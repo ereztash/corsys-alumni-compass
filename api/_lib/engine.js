@@ -44,11 +44,11 @@ For each direction, in plain Hebrew, short, without exclamation marks, hype, or 
 - loss: what the problem costs the buyer (time, mistakes, money, people leaving), with no number that is not in the text. Up to 12 words.
 - metric: one thing the buyer could count within a few weeks to see whether it helped. Up to 12 words.
 - context: the field or industry from the text, or an empty string if it is not clear.
-- relation: one sentence on how this direction follows from what they wrote, addressed to the writer in the plural ("כתבתם", "ליוויתם"). Never "הכותב", "הכותבת", "הוא" or "היא".
+- relation: one or two short sentences on how this direction follows from what they wrote, addressed to the writer in the plural ("כתבתם", "ליוויתם"). Never "הכותב", "הכותבת", "הוא" or "היא". No semicolons, no "לא כתבתם", and no contrast built as "X, not Y". When the result is not in the text, end with: "מה השתנה בזכות זה עוד לא מופיע בתיאור, וזה הדבר הראשון לבדוק."
 
 Route:
 - "direct" when you found at least one direction.
-- "clarify" when the description has no action the writer did themselves: only wishes, a course, a job title without actions, or someone else's work. Then return an empty list of directions, and in clarify_reason write one short Hebrew sentence, addressed in the plural, that says what is missing. Example: "כתבתם מה למדתם בקורס, ועוד לא מה עשיתם בעבודה עצמה."
+- "clarify" when the description has no action the writer did themselves: only wishes, a course, a job title without actions, or someone else's work. Then return an empty list of directions, and in clarify_reason write one short Hebrew sentence, addressed in the plural, that says what is missing. Write it as what is needed, without a contrast. Example: "כדי להציע כיוון, ספרו על מקרה אחד שבו עשיתם משהו בעבודה, בשביל מי, ומה קרה אחריו."
 - With "direct", clarify_reason is an empty string.
 
 Return at most three directions, strongest first. Two directions must differ in buyer or in deliverable, not only in wording.
