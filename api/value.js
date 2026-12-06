@@ -69,7 +69,8 @@ export function makeHandler(deps = {}) {
   return (request) => handle(request, deps);
 }
 
-export const POST = makeHandler();
+// Field pilot: block at the public entry point before reading the request or invoking a provider.
+export const POST = () => json({ error: "local_only" }, 503);
 
 async function handle(request, deps) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);

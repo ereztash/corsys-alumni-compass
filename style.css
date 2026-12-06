@@ -150,3 +150,9 @@ h1{font-size:clamp(34px,8vw,44px);margin-block:8px 16px}
 .visual-map-grid .fact{border:0;border-inline-start:2px solid var(--teal);padding:0 var(--s1);min-width:0;overflow-wrap:anywhere;text-align:start}
 .visual-map-grid .fact span{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:560px){.visual-map-grid{grid-template-columns:minmax(0,1fr)}.visual-map-group{padding:var(--s1)}}
+
+.example-status{border-block-start:1px solid var(--rule);padding-block-start:var(--s2);margin-block-start:var(--s2)}
+.example-status dl{display:grid;gap:var(--s1);margin:0 0 var(--s1)}
+.example-status dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s1);text-align:start}
+.example-status dt{font-weight:600;color:var(--teal)}
+.example-status dd{margin:0;overflow-wrap:anywhere}
