@@ -1,0 +1,781 @@
+{
+  "version": "v16-adaptive-clarification",
+  "source": "v11 preview",
+  "checks": [
+    [
+      "initial ownership gate",
+      true
+    ],
+    [
+      "demand gap",
+      true
+    ],
+    [
+      "ability gap",
+      true
+    ],
+    [
+      "access gap",
+      true
+    ],
+    [
+      "ready draft",
+      true
+    ],
+    [
+      "no sales without evidence",
+      true
+    ],
+    [
+      "pilot gated",
+      true
+    ],
+    [
+      "intro overrides sale",
+      true
+    ],
+    [
+      "no person branch",
+      true
+    ],
+    [
+      "no price in export unless ready",
+      true
+    ],
+    [
+      "eight distinct map entries",
+      true
+    ],
+    [
+      "editable outreach",
+      true
+    ],
+    [
+      "no send API",
+      true
+    ],
+    [
+      "case mechanism suggested",
+      true
+    ],
+    [
+      "context kept",
+      true
+    ],
+    [
+      "old results entry patched",
+      true
+    ],
+    [
+      "case path",
+      true
+    ],
+    [
+      "existing tools retained",
+      true
+    ],
+    [
+      "render initial",
+      true
+    ],
+    [
+      "results render",
+      true
+    ],
+    [
+      "offer screen",
+      true
+    ],
+    [
+      "demand screen",
+      true
+    ],
+    [
+      "ability screen",
+      true
+    ],
+    [
+      "end to end draft",
+      true
+    ],
+    [
+      "no sale price field",
+      true
+    ],
+    [
+      "contact end",
+      true
+    ],
+    [
+      "discovery message",
+      true
+    ],
+    [
+      "case results link",
+      true
+    ],
+    [
+      "case choices",
+      true
+    ],
+    [
+      "case retains input",
+      true
+    ],
+    [
+      "missing buyer route",
+      true
+    ],
+    [
+      "pilot path",
+      true
+    ],
+    [
+      "user context preserved",
+      true
+    ],
+    [
+      "edit resets downstream",
+      true
+    ]
+  ],
+  "limitations": [
+    "synthetic and DOM mock tests; no independent human validation",
+    "no live model, market search or message sending",
+    "demand and ability are self-report, not verification"
+  ],
+  "units": [
+    "H3",
+    "H7",
+    "H18",
+    "H14",
+    "H21",
+    "H12/H15"
+  ],
+  "description": "Adaptive decision-gap flow for offer, demand, capability, access, draft; optional case-to-offer fallback.",
+  "domainCorrection": {
+    "old": "https://cor-sys.co.il/",
+    "canonical": "https://corsys.co.il/",
+    "replaced": 6,
+    "scope": "index.html and app.js",
+    "checks": [
+      [
+        "no old domain",
+        true
+      ],
+      [
+        "canonical domain in both files",
+        true
+      ]
+    ]
+  },
+  "finalIteration": {
+    "checks": [
+      [
+        "early self-directed",
+        true
+      ],
+      [
+        "explicit help",
+        true
+      ],
+      [
+        "missing access tool",
+        true
+      ],
+      [
+        "unknown demand tool",
+        true
+      ],
+      [
+        "untested capability self",
+        true
+      ],
+      [
+        "pilot human option",
+        true
+      ],
+      [
+        "intro before commercial",
+        true
+      ],
+      [
+        "no personal data in message",
+        true
+      ],
+      [
+        "correct domain",
+        true
+      ],
+      [
+        "basis no private text",
+        true
+      ],
+      [
+        "journey route present",
+        true
+      ],
+      [
+        "source export retained",
+        true
+      ],
+      [
+        "share metadata",
+        true
+      ],
+      [
+        "start basis rendered",
+        true
+      ],
+      [
+        "early optional help",
+        true
+      ],
+      [
+        "full pilot route",
+        true
+      ],
+      [
+        "draft not gated",
+        true
+      ],
+      [
+        "human link exists",
+        true
+      ],
+      [
+        "full intro route",
+        true
+      ],
+      [
+        "no commercial price",
+        true
+      ],
+      [
+        "fallback tool link",
+        true
+      ]
+    ],
+    "sourceBasis": [
+      "72-transcript internal coding study 2026-10-08",
+      "34-rule matrix 2026-12-04",
+      "analogical retrieval / structural transfer literature",
+      "ProofMiner evidence lineage"
+    ],
+    "limitations": [
+      "No human efficacy test; simulated DOM only",
+      "No live model or search",
+      "No automated personal-data transfer",
+      "Unauthenticated access must be separately checked"
+    ],
+    "scope": "Next intervention, transparent research basis, canonical domain, social metadata"
+  },
+  "design": {
+    "repo": "ereztash/groundstate-protocol",
+    "ref": "0030c84d7eed0445c37774e60bb5f3fc6dc6fb4b",
+    "sources": [
+      "src/index.css",
+      "src/lib/designRules.test.ts",
+      "src/components/landing/Hero.tsx",
+      "src/components/brand/CorMark.tsx",
+      "docs/site/action-plan.md",
+      "docs/site/experiential-concept.md",
+      "tailwind.config.ts"
+    ],
+    "checks": [
+      [
+        "canonical cool paper",
+        true
+      ],
+      [
+        "font rules from repo",
+        true
+      ],
+      [
+        "font licenses",
+        true
+      ],
+      [
+        "light hero, no decoration field",
+        true
+      ],
+      [
+        "source-based display and body",
+        true
+      ],
+      [
+        "rtl logical alignment",
+        true
+      ],
+      [
+        "dark primary and no copper CTA",
+        true
+      ],
+      [
+        "no text arrows",
+        true
+      ],
+      [
+        "no forced motion",
+        true
+      ],
+      [
+        "no external font or runtime requests",
+        true
+      ],
+      [
+        "mobile input before example",
+        true
+      ],
+      [
+        "example single click",
+        true
+      ],
+      [
+        "correct home URL",
+        true
+      ],
+      [
+        "entry rendered",
+        true
+      ],
+      [
+        "blank submit disabled",
+        true
+      ],
+      [
+        "sample immediate result",
+        true
+      ],
+      [
+        "offer route",
+        true
+      ],
+      [
+        "pilot draft intact",
+        true
+      ],
+      [
+        "human option and export retained",
+        true
+      ],
+      [
+        "case route retained",
+        true
+      ]
+    ],
+    "scope": "design transfer, concrete illustrative output, one-click demo, reduce secondary action clutter; recommendation and decision algorithms unchanged",
+    "limitations": [
+      "Mock DOM and source checks, not visual browser test or human validation",
+      "Adapts design rules for static app; original React tests not run"
+    ]
+  },
+  "valueLayer": {
+    "checks": [
+      [
+        "synthetic cases expected family or abstention",
+        true
+      ],
+      [
+        "verbatim source",
+        true
+      ],
+      [
+        "H14 independent spans",
+        true
+      ],
+      [
+        "same-span no combination",
+        true
+      ],
+      [
+        "no commercial claim from combination",
+        true
+      ],
+      [
+        "zero invented numeric value",
+        true
+      ],
+      [
+        "design source retained",
+        true
+      ],
+      [
+        "canonical domain retained",
+        true
+      ],
+      [
+        "font assets",
+        true
+      ],
+      [
+        "source reset",
+        true
+      ],
+      [
+        "value result displayed",
+        true
+      ],
+      [
+        "domain-specific draft",
+        true
+      ],
+      [
+        "optional F06 question",
+        true
+      ],
+      [
+        "value retained to draft",
+        true
+      ],
+      [
+        "no price with untested ability",
+        true
+      ],
+      [
+        "contact retained",
+        true
+      ],
+      [
+        "composition visible",
+        true
+      ],
+      [
+        "both H14 probes present",
+        true
+      ],
+      [
+        "guided case value path",
+        true
+      ]
+    ],
+    "compare": [
+      {
+        "id": "A",
+        "expect": "balance",
+        "oldStructural": [],
+        "oldMatch": false,
+        "newMechanisms": [
+          "balance"
+        ],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "B",
+        "expect": "prepare",
+        "oldStructural": [],
+        "oldMatch": false,
+        "newMechanisms": [
+          "prepare"
+        ],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "C",
+        "expect": "choose",
+        "oldStructural": [],
+        "oldMatch": false,
+        "newMechanisms": [
+          "choose"
+        ],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "D",
+        "expect": "monitor",
+        "oldStructural": [
+          "struct_monitor",
+          "struct_monitor"
+        ],
+        "oldMatch": true,
+        "newMechanisms": [
+          "monitor"
+        ],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "E",
+        "expect": "knowledge",
+        "oldStructural": [
+          "struct_knowledge",
+          "struct_knowledge",
+          "struct_practice"
+        ],
+        "oldMatch": true,
+        "newMechanisms": [
+          "knowledge",
+          "practice"
+        ],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": [
+          "knowledge+practice"
+        ]
+      },
+      {
+        "id": "F",
+        "expect": "none",
+        "oldStructural": [],
+        "oldMatch": true,
+        "newMechanisms": [],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "G",
+        "expect": "none",
+        "oldStructural": [],
+        "oldMatch": true,
+        "newMechanisms": [],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "H",
+        "expect": "none",
+        "oldStructural": [],
+        "oldMatch": true,
+        "newMechanisms": [],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "I",
+        "expect": "explain",
+        "oldStructural": [
+          "struct_explain",
+          "struct_explain"
+        ],
+        "oldMatch": true,
+        "newMechanisms": [
+          "explain"
+        ],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      },
+      {
+        "id": "J",
+        "expect": "choose",
+        "oldStructural": [],
+        "oldMatch": false,
+        "newMechanisms": [
+          "choose"
+        ],
+        "newMatch": true,
+        "spansExact": true,
+        "combined": []
+      }
+    ],
+    "sourceBasis": [
+      "reference_differentiation_method_in_campaign_craft.md (25.11)",
+      "F06/S26-06/07/08/09/14/56, codebook v0.1",
+      "H14 פלייבוק בר-הוראה",
+      "Q3 cor_sys_03_questions_and_interventions_library.md",
+      "ProofMiner product thesis"
+    ],
+    "limitations": [
+      "Synthetic development cases, not independent holdout; old comparison checks structural family presence only",
+      "Lexical patterns, not full language understanding; template buyer and output hypotheses",
+      "No field validation or live demand verification",
+      "DOM mock, no visual browser test",
+      "No private transcripts in app; source phrases are user input only"
+    ]
+  },
+  "clarification": {
+    "checks": [
+      [
+        "routing new synthetic cases",
+        true
+      ],
+      [
+        "no commercial-ready on self-report",
+        true
+      ],
+      [
+        "source explicit self-report",
+        true
+      ],
+      [
+        "choice source has no quote",
+        true
+      ],
+      [
+        "nonexistent choice",
+        true
+      ],
+      [
+        "entry design kept",
+        true
+      ],
+      [
+        "canonical domain",
+        true
+      ],
+      [
+        "legacy rank absent from results",
+        true
+      ],
+      [
+        "font source",
+        true
+      ],
+      [
+        "unsafe fallback hidden",
+        true
+      ],
+      [
+        "no-experience stop",
+        true
+      ],
+      [
+        "single clarification reaches proposal",
+        true
+      ],
+      [
+        "explicit provenance carried",
+        true
+      ],
+      [
+        "discovery not sales",
+        true
+      ],
+      [
+        "end contact kept",
+        true
+      ],
+      [
+        "clear input no question",
+        true
+      ],
+      [
+        "direct source preserved",
+        true
+      ],
+      [
+        "guided case guard",
+        true
+      ]
+    ],
+    "routing": [
+      {
+        "id": "third-party",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "knowledge",
+          "choose",
+          "balance"
+        ]
+      },
+      {
+        "id": "reported-speech",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "monitor",
+          "choose",
+          "balance"
+        ]
+      },
+      {
+        "id": "course",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "knowledge",
+          "choose",
+          "balance"
+        ]
+      },
+      {
+        "id": "unclear",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "choose",
+          "balance",
+          "prepare"
+        ]
+      },
+      {
+        "id": "unclear2",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "balance",
+          "monitor",
+          "choose"
+        ]
+      },
+      {
+        "id": "direct",
+        "expected": "direct",
+        "actual": "direct",
+        "topOptions": [
+          "monitor",
+          "balance",
+          "choose"
+        ]
+      },
+      {
+        "id": "direct2",
+        "expected": "direct",
+        "actual": "direct",
+        "topOptions": [
+          "knowledge",
+          "choose",
+          "balance"
+        ]
+      },
+      {
+        "id": "mixed",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "knowledge",
+          "practice",
+          "choose"
+        ]
+      },
+      {
+        "id": "ambiguous",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "knowledge",
+          "choose",
+          "balance"
+        ]
+      },
+      {
+        "id": "empty-experience",
+        "expected": "clarify",
+        "actual": "clarify",
+        "topOptions": [
+          "choose",
+          "balance",
+          "prepare"
+        ]
+      }
+    ],
+    "limitations": [
+      "Synthetic development cases; not field validation or independent GPT comparison",
+      "Conservative lexical attribution checks cannot guarantee correct ownership; selected actions are self-report",
+      "Question options ranked by cue counts, not semantic inference",
+      "Legacy automatic fallback removed from results; explicit selection remains",
+      "DOM mock not visual browser verification"
+    ]
+  }
+}
