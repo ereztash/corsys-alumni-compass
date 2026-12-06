@@ -1,0 +1,60 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync,existsSync,mkdtempSync,rmSync,statSync} from "node:fs";
+import {spawn,spawnSync} from "node:child_process";
+import {createServer} from "node:http";
+import {tmpdir} from "node:os";
+import {join,resolve,extname,sep} from "node:path";
+import {fileURLToPath} from "node:url";
+import {setTimeout as delay} from "node:timers/promises";
+const root=fileURLToPath(new URL("../",import.meta.url));
+const css=readFileSync(join(root,"style.css"),"utf8");
+const html=readFileSync(join(root,"index.html"),"utf8");
+test("mobile visual order agrees with source: value example before input",()=>{
+ assert.ok(html.indexOf('class="example-sheet"')<html.indexOf('id="panel"'));
+ assert.match(css,/\.hero-copy\{order:0\}\.example-sheet\{order:1;[^}]+\}\.panel\{order:2;/);
+});
+const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(x=>spawnSync(x,["--version"],{stdio:"ignore"}).status===0);
+test("actual Chromium mobile and desktop layout: example, next action, input and overflow",{timeout:35000,skip:!chrome?"Chrome unavailable":false},async(t)=>{
+ const profile=mkdtempSync(join(tmpdir(),"compass-browser-"));
+ const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".woff2":"font/woff2",".json":"application/json"};
+ const server=createServer((req,res)=>{
+  const path=resolve(root,"."+new URL(req.url,"http://localhost").pathname.replace(/\/$/,"/index.html"));
+  if(!path.startsWith(resolve(root)+sep)||!existsSync(path)||!statSync(path).isFile()){res.writeHead(404).end();return;}
+  res.writeHead(200,{"content-type":mime[extname(path)]||"application/octet-stream","content-security-policy":"default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"}).end(readFileSync(path));
+ });
+ await new Promise(r=>server.listen(0,"127.0.0.1",r));
+ const url="http://127.0.0.1:"+server.address().port+"/";
+ const proc=spawn(chrome,["--headless","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:"ignore"});
+ let ws;
+ try{
+  const portFile=join(profile,"DevToolsActivePort");for(let i=0;i<100&&!existsSync(portFile);i++)await delay(100);
+  assert.ok(existsSync(portFile),"Chrome did not start");
+  const port=readFileSync(portFile,"utf8").split("\n")[0];
+  const targets=await (await fetch("http://127.0.0.1:"+port+"/json/list")).json();
+  const page=targets.find(x=>x.type==="page");assert.ok(page);
+  ws=new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((res,rej)=>{ws.addEventListener("open",res,{once:true});ws.addEventListener("error",rej,{once:true})});
+  let id=0;const pending=new Map();
+  ws.addEventListener("message",ev=>{const d=JSON.parse(ev.data);const p=pending.get(d.id);if(p){pending.delete(d.id);d.error?p.reject(Error(d.error.message)):p.resolve(d.result)}});
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
+  await send("Page.enable");
+  for(const width of [320,390,1280]){
+   await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
+   await send("Page.navigate",{url});
+   let data;
+   for(let i=0;i<60;i++){
+    await delay(100);
+    const q=await send("Runtime.evaluate",{expression:`(async()=>{if(document.readyState!=="complete"||!document.querySelector("#input"))return null;await document.fonts.ready;const rect=s=>document.querySelector(s).getBoundingClientRect().toJSON();return {width:innerWidth,scroll:document.documentElement.scrollWidth,example:rect(".example-sheet"),action:rect(".example-output div:last-child dd"),panel:rect("#panel"),input:rect("#input")}})()`,awaitPromise:true,returnByValue:true});
+    data=q.result?.value;if(data&&data.width===width)break;
+   }
+   assert.ok(data,"app did not initialize");assert.equal(data.width,width);
+   assert.ok(data.scroll<=width+1,"horizontal overflow at "+width+": "+data.scroll);
+   assert.ok(data.action.width>0&&data.action.height>0,"example action missing");
+   assert.ok(data.input.width>0&&data.input.height>0,"input missing");
+   if(width<=760){assert.ok(data.example.bottom<=data.panel.top+1,"example must precede form at "+width);assert.ok(data.action.bottom<=820,"example action below first viewport at "+width+": "+data.action.bottom);}
+   else assert.ok(data.example.top<=data.panel.top+1);
+   t.diagnostic(JSON.stringify({width,actionBottom:Math.round(data.action.bottom),panelTop:Math.round(data.panel.top),scrollWidth:data.scroll}));
+  }
+ }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
+});

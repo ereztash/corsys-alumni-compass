@@ -1,0 +1,7 @@
+# DVE-ALUMNI-UX-02 | mobile value before input
+Purpose: AI-course graduate understands the concrete output and first action before spending attention on the form.
+Preflight: existing Compass PR #6, DVE v0.2 G3, existing example and brand CSS. No new component, model, project or paid request. 
+Observed defect: mobile CSS explicitly set .panel order 1 and .example-sheet order 2 despite source order. Thus the value-first contract was broken in the visual layout. This is a code finding, not observed user abandonment.
+Alternatives: leave as-is; add another onboarding screen; reorder and compact existing example. Choose the latter: no additional input, no duplicated content. Preserve all labels, values, caveats and action; use existing spacing and colors. No production change.
+Primary technical gate, fixed before testing: at 320/390 mobile, example above input panel and example action within 820px viewport; no horizontal overflow at 320/390/1280. At desktop example visible alongside form. Browser test uses the real repository files locally in Chromium if installed, no provider requests. CI skip is not a pass. 
+Human gate: independently ask five target users after 5 seconds what the tool returns and what they would do; >=4/5 correct, no critical misconception. Compare matched device and same content with old variant. Do not infer conversion or attention improvement from layout alone. Existing map benchmark and local-only guard unchanged. Revert isolated commit if browser or user gate fails; no merge without owner approval.
