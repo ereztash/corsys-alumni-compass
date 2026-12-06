@@ -33,6 +33,7 @@ How to read the description:
 - A direction needs what they did and for whom or on what. When what changed because of it is written, use it. When it is not written but the field and the people are clear, you may still offer the direction, and say in "relation" that the change is not in the text and is the first thing to check.
 - Prefer the specific over the general. "ערכת קליטה לנציגים חדשים במוקד" is better than "ייעוץ ארגוני". Name the field they worked in.
 - An AI tool they learned is a means. The value comes from their professional experience. Mention the tool only where it makes the deliverable faster or cheaper to produce.
+- Read the full source sentence and any immediate correction before selecting a quote. A first-person phrase quoted as a wish, hypothetical, denial or somebody else’s work is not evidence of the writer’s action. A service is a hypothesis; distinguish what the quote supports from what is still unknown. Never infer a result or a payer from a title alone.
 - Never invent facts about the person: no years, employers, clients, results or numbers that are not in the text.
 
 For each direction, in plain Hebrew, short, without exclamation marks, hype, or the pattern "לא X אלא Y":
@@ -116,6 +117,47 @@ export function quoteFound(quote, text) {
   return q.length >= 6 && normalize(text).includes(q);
 }
 
+
+// A verbatim match establishes provenance, not ownership or entailment.
+// Reject explicit contradictions in the source sentence and immediate correction.
+// This is a conservative lexical guard, not a truth or general semantic verifier.
+function evidenceContextConflict(sentence, next = "") {
+  const x = normalize(sentence);
+  const following = normalize(next);
+  const thirdParty = /(?:^|[\s,:"'])(?:המנהל(?:ת)?|השות[ףפ](?:ה)?|החבר(?:ה)?|חבר(?:ה)?|המדרי[ךכ](?:ה)?|העמית(?:ה)?|הצוות)(?:\s+שלי)?\s+(?:בנה|בנתה|בנו|הכין|הכינה|הכינו|כתב|כתבה|כתבו|אסף|אספה|אספו|איחד|איחדה|איחדו|יצר|יצרה|יצרו|עשה|עשתה|עשו|סימן|סימנה|סימנו|פיתח|פיתחה|הדריך|הדריכה)(?:[\s,]|$)/;
+  const proposed = /(?:^|[\s,:"'])(?:אני\s+)?(?:רוצה|רציתי|מתכננ[תן]?|מתכוונ[תן]?|מקווה|אולי|הלוואי)\s+(?:לכתוב|להגיד|לטעון|לספר|לבנות|להכין|לאסוף|ליצור|לעשות|להציע|לפתח|לאחד|ללמוד|ש)/;
+  const watched = /(?:^|[\s,:"'])(?:רק\s+)?(?:ראיתי|צפיתי|שמעתי)\s+(?:איך|כיצד|את\s+(?:המנהל|המדריך|השותף|החבר))|(?:^|[\s,])(?:למדתי|לומד(?:ת)?)\s+(?:איך|כיצד)\s+/;
+  const negated = /(?:^|[\s,])(?:עוד\s+|עדיין\s+)?לא\s+(?:עשיתי|בניתי|הכנתי|כתבתי|אספתי|איחדתי|יצרתי|סימנתי|פיתחתי|הדרכתי|ביצעתי|ניסיתי|התנסיתי|הפקתי|ניהלתי|עבדתי)(?:[\s,.!?]|$)/;
+  const correction = /(?:^|[\s,])(?:אבל\s+)?(?:בעצם|למעשה)\s+(?:זה|הוא|היא|הם|הן|המנהל|השותף|השותפה)|(?:^|[\s,])(?:אני\s+)?רק\s+(?:ראיתי|צפיתי|הייתי\s+בפגישה)|(?:^|[\s,])(?:זה\s+)?לא\s+משהו\s+שעשיתי|(?:^|[\s,])לא\s+אני\s+(?:עשיתי|בניתי|כתבתי|הכנתי)/;
+  return thirdParty.test(x) || proposed.test(x) || watched.test(x) || negated.test(x) || correction.test(x) ||
+    correction.test(following);
+}
+
+/** Locate each selected quote in the original source, inspect its surrounding sentence,
+ * and return original characters only. Multiple possible contexts are rejected if any
+ * contradict authorship; the user can supply a clearer description instead.
+ */
+export function groundedQuote(quote, text) {
+  if (typeof quote !== "string" || typeof text !== "string" || !quoteFound(quote, text)) return null;
+  const q = trimEnds(normalize(quote));
+  if (q.length > 200) return null;
+  const sentences = text.match(/[^.!?;\n]+[.!?;]?/g) || [];
+  const contexts = [];
+  for (let i = 0; i < sentences.length; i++) {
+    const sentence = sentences[i];
+    if (!normalize(sentence).includes(q)) continue;
+    if (sentence.trim().endsWith("?") || evidenceContextConflict(sentence, sentences[i + 1] || "")) return null;
+    contexts.push(sentence.trim());
+  }
+  if (!contexts.length) return null;
+  // Preserve the source's spelling, not the model's normalized rewrite.
+  const literal = quote.trim();
+  const sentence = contexts[0];
+  if (sentence.includes(literal) && literal.length <= 200) return literal;
+  if (sentence.length <= 220) return sentence;
+  return null;
+}
+
 const clip = (s, n) => {
   const t = String(s || "").replace(/\s+/g, " ").trim();
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
@@ -123,21 +165,23 @@ const clip = (s, n) => {
 
 /**
  * Turns the model's answer into the cards the page already knows how to show.
- * A direction whose quotes are not in the text is dropped, so every card rests on
- * a sentence the visitor wrote.
+ * A direction is dropped if any quote fails source or conservative context checks.
+ * This does not establish semantic entailment or independently verify the visitor’s claims.
  */
 export function toItems(answer, text) {
   const counts = { returned: 0, kept: 0, dropped: 0, quotes_dropped: 0 };
   if (!answer || typeof answer !== "object") return { route: "error", items: [], reason: "", counts };
+  if (answer.route === "clarify") return { route: "clarify", items: [], reason: clip(answer.clarify_reason, 200), counts };
+  if (answer.route !== "direct") return { route: "error", items: [], reason: "", counts };
   const list = Array.isArray(answer.directions) ? answer.directions : [];
   counts.returned = list.length;
   const items = [];
   for (const d of list) {
     if (items.length >= MAX_DIRECTIONS) break;
     const quotes = (Array.isArray(d?.quotes) ? d.quotes : []).filter((q) => typeof q === "string");
-    const found = quotes.filter((q) => quoteFound(q, text)).map((q) => clip(trimEnds(q), 220));
+    const found = quotes.map((q) => groundedQuote(q, text)).filter(Boolean);
     counts.quotes_dropped += quotes.length - found.length;
-    if (!found.length || !d.title || !d.deliverable || !d.buyer) {
+    if (!found.length || found.length !== quotes.length || quotes.length > 2 || !["title", "deliverable", "buyer", "pain", "loss", "metric", "relation"].every((key) => typeof d[key] === "string" && d[key].trim())) {
       counts.dropped += 1;
       continue;
     }
@@ -159,7 +203,7 @@ export function toItems(answer, text) {
     });
   }
   counts.kept = items.length;
-  const reason = answer.route === "clarify" ? clip(answer.clarify_reason, 200) : "";
+  const reason = items.length ? "" : "כדי להציע כיוון, ספרו על פעולה שעשיתם בעצמכם בעבודה ומה היא שינתה, אם ידוע.";
   return { route: items.length ? "direct" : "clarify", items, reason, counts };
 }
 
