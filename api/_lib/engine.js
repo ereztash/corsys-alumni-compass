@@ -29,7 +29,8 @@ export const SYSTEM = `You read a short description, in Hebrew, that a person wr
 
 How to read the description:
 - Use only actions the writer did themselves, in the first person, that already happened. Skip plans, wishes, things they only learned or watched, and work done by someone else (for example "המנהל שלי עשה"). When the writer did something because a manager asked, it still counts as theirs.
-- A direction needs what they did, for whom or on what, and what changed because of it. If the change is not written but follows directly from the action, you may use it and say so in "relation".
+- Ongoing work written in the present tense ("אני עובדת עם", "מלמד", "מנהלת") is something they already do, and counts.
+- A direction needs what they did and for whom or on what. When what changed because of it is written, use it. When it is not written but the field and the people are clear, you may still offer the direction, and say in "relation" that the change is not in the text and is the first thing to check.
 - Prefer the specific over the general. "ערכת קליטה לנציגים חדשים במוקד" is better than "ייעוץ ארגוני". Name the field they worked in.
 - An AI tool they learned is a means. The value comes from their professional experience. Mention the tool only where it makes the deliverable faster or cheaper to produce.
 - Never invent facts about the person: no years, employers, clients, results or numbers that are not in the text.
@@ -43,7 +44,7 @@ For each direction, in plain Hebrew, short, without exclamation marks, hype, or 
 - loss: what the problem costs the buyer (time, mistakes, money, people leaving), with no number that is not in the text. Up to 12 words.
 - metric: one thing the buyer could count within a few weeks to see whether it helped. Up to 12 words.
 - context: the field or industry from the text, or an empty string if it is not clear.
-- relation: one sentence on how this direction follows from what they wrote.
+- relation: one sentence on how this direction follows from what they wrote, addressed to the writer in the plural ("כתבתם", "ליוויתם"). Never "הכותב", "הכותבת", "הוא" or "היא".
 
 Route:
 - "direct" when you found at least one direction.
