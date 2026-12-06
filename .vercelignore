@@ -1,0 +1,5 @@
+test/
+scripts/
+runs_local/
+*.md
+.env*

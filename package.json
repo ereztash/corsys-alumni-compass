@@ -1,0 +1,12 @@
+{
+  "name": "corsys-alumni-compass",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
+}

@@ -1,0 +1,123 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { EFFORT, MODEL, SCHEMA, SYSTEM, costUsd, parseAnswer, prepareText, toItems, userMessage } from "./_lib/engine.js";
+import { DAILY_BUDGET_USD, addSpend, allowVisitor, hashVisitor, spentToday } from "./_lib/limits.js";
+
+/*
+ * POST /api/value  { text }  ->  { route, items, reason }
+ *
+ * Reads a description of work experience with Claude and returns up to three directions,
+ * each resting on a sentence the visitor wrote. The text is sent to the model and is
+ * not stored or logged anywhere by this route.
+ *
+ * When there is no key, the budget is spent, or the model fails, the route answers with an
+ * error code and the page falls back to its own rules in the browser.
+ */
+
+const MAX_BODY_BYTES = 64_000;
+const TIMEOUT_MS = 50_000;
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+/** True only for requests our own page sent, so another site cannot spend the budget. */
+export function sameOrigin(request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  if (!host) return false;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+/** The address is used only to build a one-way daily hash. It is never stored. */
+function visitorAddress(request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0].trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+async function readText(request) {
+  const declared = Number(request.headers.get("content-length") || "0");
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return null;
+  let raw;
+  try {
+    raw = await request.text();
+  } catch {
+    return null;
+  }
+  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return null;
+  try {
+    return prepareText(JSON.parse(raw)?.text);
+  } catch {
+    return null;
+  }
+}
+
+/** Built from a factory so tests can pass a fake client; Vercel calls the exported POST. */
+export function makeHandler(deps = {}) {
+  return (request) => handle(request, deps);
+}
+
+export const POST = makeHandler();
+
+async function handle(request, deps) {
+  if (!sameOrigin(request)) return json({ error: "origin" }, 403);
+  const text = await readText(request);
+  if (!text) return json({ error: "bad_input" }, 400);
+
+  const env = deps.env || process.env;
+  if (!env.ANTHROPIC_API_KEY && !deps.client) return json({ error: "not_connected" }, 503);
+
+  const now = new Date();
+  if (spentToday(now) >= DAILY_BUDGET_USD) return json({ error: "budget" }, 503);
+  if (!allowVisitor(hashVisitor(visitorAddress(request), now), now)) return json({ error: "rate_limited" }, 429);
+
+  const client = deps.client || new Anthropic({ maxRetries: 1, timeout: TIMEOUT_MS });
+  const started = Date.now();
+  let outcome = "error";
+  let usd = 0;
+  let counts = null;
+  try {
+    const message = await client.messages.create({
+      model: MODEL,
+      max_tokens: 6000,
+      system: SYSTEM,
+      output_config: { effort: EFFORT, format: { type: "json_schema", schema: SCHEMA } },
+      messages: [{ role: "user", content: userMessage(text) }],
+    });
+    usd = costUsd(MODEL, message.usage);
+    if (message.stop_reason === "refusal" || message.stop_reason === "max_tokens") {
+      outcome = message.stop_reason;
+      return json({ error: "model" }, 502);
+    }
+    const result = toItems(parseAnswer(message), text);
+    counts = result.counts;
+    outcome = result.route;
+    if (result.route === "error") return json({ error: "model" }, 502);
+    return json({ route: result.route, items: result.items, reason: result.reason });
+  } catch (err) {
+    // Numbers and the error class only. Never the visitor's text.
+    outcome = err?.status ? `api_${err.status}` : err?.name || "error";
+    console.error(`[value] ${outcome}: ${String(err?.message || "").slice(0, 160)}`);
+    return json({ error: "model" }, 502);
+  } finally {
+    addSpend(usd, new Date());
+    console.log(
+      `[value] done ${outcome} ms=${Date.now() - started} usd=${usd.toFixed(4)} chars=${text.length} kept=${counts?.kept ?? 0} dropped=${counts?.dropped ?? 0} quotes_dropped=${counts?.quotes_dropped ?? 0}`,
+    );
+  }
+}
+
+export function GET() {
+  return json({ error: "method" }, 405);
+}
