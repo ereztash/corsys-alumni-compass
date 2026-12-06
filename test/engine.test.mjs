@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, prepareText, quoteFound, toItems, parseAnswer, costUsd } from "../api/_lib/engine.js";
+import { normalize, prepareText, quoteFound, groundedQuote, toItems, parseAnswer, costUsd } from "../api/_lib/engine.js";
 import { makeHandler } from "../api/value.js";
 import { allowVisitor, addSpend, resetLimits, spentToday, PER_VISITOR_DAILY, DAILY_BUDGET_USD } from "../api/_lib/limits.js";
 
@@ -151,4 +151,46 @@ test("allowVisitor counts per day", () => {
   for (let i = 0; i < PER_VISITOR_DAILY; i++) assert.ok(allowVisitor("v", day1));
   assert.ok(!allowVisitor("v", day1));
   assert.ok(allowVisitor("v", day2));
+});
+
+
+test("a real quote describing someone else's work is not evidence of the writer's action", () => {
+  const text = "המנהל שלי בנה מדריך לעובדים חדשים. אני רק ראיתי אותו עובד.";
+  assert.ok(quoteFound("בנה מדריך לעובדים חדשים", text));
+  assert.equal(groundedQuote("בנה מדריך לעובדים חדשים", text), null);
+  assert.equal(toItems({ route: "direct", directions: [direction({ quotes: ["בנה מדריך לעובדים חדשים"] })] }, text).route, "clarify");
+});
+
+test("a first-person substring is rejected when embedded in a plan or correction", () => {
+  for (const text of [
+    "אני רוצה להגיד שאספתי תשובות של עובדים והכנתי מדריך.",
+    "אספתי תשובות של עובדים והכנתי מדריך. אבל בעצם זה משהו שהשותף שלי עשה.",
+    "לא אספתי תשובות של עובדים והכנתי מדריך."
+  ]) assert.equal(groundedQuote("אספתי תשובות של עובדים והכנתי מדריך", text), null);
+});
+
+test("real work requested by a manager and preventing a negative outcome remain usable", () => {
+  const text = "המנהלת ביקשה ממני עזרה, ואספתי תשובות של עובדים כדי שלא יחזרו על אותן שאלות.";
+  assert.equal(groundedQuote("אספתי תשובות של עובדים כדי שלא יחזרו על אותן שאלות", text), "אספתי תשובות של עובדים כדי שלא יחזרו על אותן שאלות");
+});
+
+test("clarify cannot be overridden by a contradictory direction", () => {
+  const r = toItems({ route: "clarify", clarify_reason: "נדרש מקרה", directions: [direction()] }, TEXT);
+  assert.equal(r.route, "clarify");
+  assert.equal(r.items.length, 0);
+});
+
+test("a direction with one invalid quote or missing required semantic fields is discarded", () => {
+  const r = toItems({ route: "direct", directions: [
+    direction({ quotes: [...direction().quotes, "ממצא שלא נכתב"] }),
+    direction({ pain: "" })
+  ] }, TEXT);
+  assert.equal(r.route, "clarify");
+  assert.equal(r.items.length, 0);
+});
+
+test("normalized quote is returned as original source characters", () => {
+  const text = "כתבתי ״מדריך קליטה״ לנציגים חדשים.";
+  const excerpt = groundedQuote('כתבתי "מדריך קליטה"', text);
+  assert.ok(excerpt && text.includes(excerpt));
 });
