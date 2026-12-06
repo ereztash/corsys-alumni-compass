@@ -73,7 +73,18 @@ if(best)out.push({id:"struct_"+m.id,label:m.label,status:"mentioned",strength:be
  else {mode="discovery";next=j.ability==="tested"?"בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.":"בררו צורך אמיתי בשיחה; אם יש התאמה, התנסו בתוצר מצומצם על מידע לא חסוי לפני התחייבות.";msg="היי, אני בוחן/ת איך אפשר לעזור במצב הזה: "+j.pain+". אשמח להבין מתי נתקלתם בזה לאחרונה, איך אתם מתמודדים היום ומה עדיין לא עובד. מתאים לדבר עשר דקות?";}
  if(j.outreach!==null)msg=j.outreach;
  return {offer,next,mode,msg,ready};
-};const knowledgeMap=function knowledgeMap(j){
+};function groupVisualMap(rows) {
+  const schema=[
+    ["הכיוון שלכם",["ניסיון מקצועי","כיוון ותוצר","קונה ומצב"]],
+    ["מה ידוע ומה עדיין נבדק",["אות שוק","צורך בפועל","יכולת אספקה","הגעה לקונה","ערך כלכלי","מי סופג את ההפסד"]],
+    ["מצב הפעולה",["הפעלה"]]
+  ];
+  if(!Array.isArray(rows)||rows.length!==10)return null;
+  const byName=new Map(rows);
+  if(byName.size!==rows.length||schema.flatMap(x=>x[1]).some(k=>typeof byName.get(k)!=="string"))return null;
+  return schema.map(([title,keys])=>({title,rows:keys.map(k=>[k,byName.get(k)])}));
+}
+const knowledgeMap=function knowledgeMap(j){
  return [
  ["ניסיון מקצועי",j.source||j.action?"תיאור המשתמש קיים":"חסר תיאור ניסיון"],
  ["כיוון ותוצר",j.confirmed?"נבחר לבדיקה":"טרם נבחר"],
@@ -145,7 +156,29 @@ if(best)out.push({id:"struct_"+m.id,label:m.label,status:"mentioned",strength:be
  button("העתקת טיוטה",async()=>{try{await navigator.clipboard.writeText(t.value);status.textContent="הטיוטה הועתקה."}catch{t.select();status.textContent="סמנו והעתיקו את הטקסט ידנית."}},q,"secondary");let status=el("p","לא תישלח הודעה באופן אוטומטי.",q,"small");status.setAttribute("aria-live","polite");
  button("שמירת מפת ההזדמנות והפנייה",()=>{let u=URL.createObjectURL(new Blob([exportJourney(J)],{type:"text/plain;charset=utf-8"}));let a=document.createElement("a");a.href=u;a.download="הצעה-ופנייה-ראשונה.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),500)},q,"primary");
  }
- let m=el("details",undefined,p,"journey-map");m.open=g==="ready";el("summary","מה כבר ידוע ומה עדיין חסר?",m);for(const [k,v] of knowledgeMap(J))fact(k,v,m);
+ let m=el("details",undefined,p,"journey-map");m.open=g==="ready";el("summary","מה כבר ידוע ומה עדיין חסר?",m);
+ const mapRows=knowledgeMap(J);
+ const grouped=g==="ready"?groupVisualMap(mapRows):null;
+ if(!grouped){for(const [k,v] of mapRows)fact(k,v,m)}
+ else{
+   const view=el("div",undefined,m,"visual-map-controls");
+   const textButton=button("רשימה",()=>renderMap(false),view,"secondary");
+   const visualButton=button("מפה חזותית",()=>renderMap(true),view,"secondary");
+   const body=el("div",undefined,m,"visual-map-body");
+   function renderMap(visual){
+     textButton.setAttribute("aria-pressed",String(!visual));visualButton.setAttribute("aria-pressed",String(visual));
+     body.replaceChildren();
+     if(!visual){for(const [k,v] of mapRows)fact(k,v,body);return}
+     el("p","המפה מקבצת את המידע לפי תפקידו. אין כאן ציון מוכנות או אימות של הביקוש.",body,"small");
+     for(const group of grouped){
+       const section=el("section",undefined,body,"visual-map-group");
+       el("h3",group.title,section);
+       const grid=el("div",undefined,section,"visual-map-grid");
+       for(const [k,v] of group.rows)fact(k,v,grid);
+     }
+   }
+   renderMap(false);
+ }
  let row=el("div","",p,"row");
  if(g!=="offer"){button("לערוך את הכיוון",()=>{J.confirmed=false;J.lossOwner="";J.alternative="";J.valueEvidence="";J.alternativeA="";J.alternativeB="";J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";show(journey)},row,"secondary")}
  if(g==="ready")button("לעדכן את מצב הבדיקה",()=>{J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";show(journey)},row,"secondary");

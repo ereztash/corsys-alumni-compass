@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
+const start=app.indexOf("function groupVisualMap(");
+const end=app.indexOf("const knowledgeMap=",start);
+const group=vm.runInNewContext("("+app.slice(start,end).trim()+")");
+const labels=["ניסיון מקצועי","כיוון ותוצר","קונה ומצב","אות שוק","צורך בפועל","יכולת אספקה","הגעה לקונה","ערך כלכלי","מי סופג את ההפסד","הפעלה"];
+const rows=labels.map((k,i)=>[k,["דיווח עצמי","נבחר לבדיקה","השערה","מקור לבדיקה","אין עדות","טרם נוסה","טרם זוהה אדם","טרם כומת","טרם ידוע","טיוטה; לא נשלחה"][i]]);
+test("visual grouping retains all ten source labels and statuses verbatim",()=>assert.equal(JSON.stringify(group(rows).flatMap(g=>g.rows)),JSON.stringify(rows)));
+test("unknown, missing, duplicate or nontext fields fail closed",()=>{assert.equal(group(rows.slice(1)),null);assert.equal(group([...rows.slice(0,9),rows[0]]),null);assert.equal(group([...rows.slice(0,9),["חדש","?"]]),null);assert.equal(group([...rows.slice(0,9),["הפעלה",null]]),null)});
+test("long and mixed RTL/LTR values remain unchanged",()=>{let copy=rows.map(x=>[...x]);copy[7][1]="AI 2026 "+ "טקסט ".repeat(1000);assert.equal(JSON.stringify(group(copy).flatMap(g=>g.rows)),JSON.stringify(copy))});
+test("visual mode is optional and current text export stays available",()=>{assert.match(app,/renderMap\(false\);/);assert.match(app,/g==="ready"\?groupVisualMap\(mapRows\):null/);assert.match(app,/exportJourney\(J\)/);assert.match(app,/aria-pressed/);assert.ok(!app.slice(start,end).includes("fetch("))});
