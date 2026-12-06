@@ -229,7 +229,7 @@ test("missing or malformed proposed fields never become fabricated display text"
 });
 
 import { inspectText } from "../privacy.js";
-import { sectorObservation, focus, PROVIDER_CONTEXT } from "../api/_lib/market-context.js";
+import { sectorObservation, focus, PROVIDER_CONTEXT, painMapObservation, PAIN_MAPS } from "../api/_lib/market-context.js";
 test("market context is dated and scoped, not evidence of buying",()=>{
  const m=sectorObservation("trade");
  assert.equal(m.current,31);assert.equal(m.previous,17);
@@ -258,3 +258,14 @@ test("reservation prevents parallel overbooking within an instance",()=>{
  assert.equal(reserveSpend(DAILY_BUDGET_USD*0.3),null);release();release();
  const next=reserveSpend(DAILY_BUDGET_USD*0.8);assert.ok(next);next();assert.equal(reserveSpend(Infinity),null);assert.ok(requestReserveUsd(TEXT)>0);
 });
+
+ test("saved public market maps retain explicit audience, source date and limitations",()=>{
+ assert.equal(PAIN_MAPS.length,5);
+ assert.equal(painMapObservation("math-tutor"),null);
+ assert.equal(painMapObservation("unknown"),null);
+ assert.equal(painMapObservation("expert-freelancers").state,"thin");
+ for(const m of PAIN_MAPS){assert.equal(m.observed,"2026-12-03");assert.ok(m.audience&&m.limit&&m.sourcePath);assert.ok(m.url.startsWith("https://corsys-pain-map.vercel.app/examples/"));}
+ const r=toItems({route:"direct",directions:[direction({pain_map:"bookkeeping"})]},TEXT);
+ assert.equal(r.items[0].painMap.id,"bookkeeping");
+ assert.ok(SCHEMA.properties.directions.items.properties.pain_map.enum.includes("unknown"));
+ });
