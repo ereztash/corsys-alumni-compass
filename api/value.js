@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { EFFORT, MODEL, SCHEMA, SYSTEM, costUsd, parseAnswer, prepareText, toItems, userMessage } from "./_lib/engine.js";
-import { DAILY_BUDGET_USD, addSpend, allowVisitor, hashVisitor, spentToday } from "./_lib/limits.js";
+import { inspectText } from "../privacy.js";
+import { EFFORT, MODEL, SCHEMA, SYSTEM, costUsd, parseAnswer, prepareText, toItems, userMessage, requestReserveUsd } from "./_lib/engine.js";
+import { DAILY_BUDGET_USD, addSpend, allowVisitor, hashVisitor, spentToday, reserveSpend } from "./_lib/limits.js";
 
 /*
  * POST /api/value  { text }  ->  { route, items, reason }
@@ -74,20 +75,23 @@ async function handle(request, deps) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
   const text = await readText(request);
   if (!text) return json({ error: "bad_input" }, 400);
+  if (inspectText(text).findings.length) return json({error:"remove_identifiers"},400);
 
   const env = deps.env || process.env;
   if (!env.ANTHROPIC_API_KEY && !deps.client) return json({ error: "not_connected" }, 503);
 
   const now = new Date();
   if (spentToday(now) >= DAILY_BUDGET_USD) return json({ error: "budget" }, 503);
-  if (!allowVisitor(hashVisitor(visitorAddress(request), now), now)) return json({ error: "rate_limited" }, 429);
+  const release=reserveSpend(requestReserveUsd(text),now);
+  if(!release)return json({error:"budget"},503);
+  if (!allowVisitor(hashVisitor(visitorAddress(request), now), now)){release();return json({error:"rate_limited"},429);}
 
-  const client = deps.client || new Anthropic({ maxRetries: 1, timeout: TIMEOUT_MS });
   const started = Date.now();
   let outcome = "error";
   let usd = 0;
   let counts = null;
   try {
+    const client = deps.client || new Anthropic({ maxRetries: 0, timeout: TIMEOUT_MS });
     const message = await client.messages.create({
       model: MODEL,
       max_tokens: 6000,
@@ -107,11 +111,12 @@ async function handle(request, deps) {
     return json({ route: result.route, items: result.items, reason: result.reason });
   } catch (err) {
     // Numbers and the error class only. Never the visitor's text.
-    outcome = err?.status ? `api_${err.status}` : err?.name || "error";
-    console.error(`[value] ${outcome}: ${String(err?.message || "").slice(0, 160)}`);
+    outcome = Number.isInteger(err?.status) ? `api_${err.status}` : "error";
+    console.error("[value] model request failed");
     return json({ error: "model" }, 502);
   } finally {
-    addSpend(usd, new Date());
+    addSpend(usd, now);
+    release();
     console.log(
       `[value] done ${outcome} ms=${Date.now() - started} usd=${usd.toFixed(4)} chars=${text.length} kept=${counts?.kept ?? 0} dropped=${counts?.dropped ?? 0} quotes_dropped=${counts?.quotes_dropped ?? 0}`,
     );
