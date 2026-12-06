@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, prepareText, quoteFound, toItems, parseAnswer, costUsd } from "../api/_lib/engine.js";
+import { normalize, prepareText, quoteFound, toItems, parseAnswer, costUsd, SCHEMA, SYSTEM, MECHANISM_GUIDANCE } from "../api/_lib/engine.js";
 import { makeHandler } from "../api/value.js";
 import { allowVisitor, addSpend, resetLimits, spentToday, PER_VISITOR_DAILY, DAILY_BUDGET_USD } from "../api/_lib/limits.js";
 
@@ -151,4 +151,38 @@ test("allowVisitor counts per day", () => {
   for (let i = 0; i < PER_VISITOR_DAILY; i++) assert.ok(allowVisitor("v", day1));
   assert.ok(!allowVisitor("v", day1));
   assert.ok(allowVisitor("v", day2));
+});
+
+
+test("mechanism discovery instructions use one bounded hypothesis and separate buyer from evidence", () => {
+  assert.ok(SYSTEM.includes(MECHANISM_GUIDANCE));
+  assert.match(MECHANISM_GUIDANCE, /separately described abilities/);
+  assert.match(MECHANISM_GUIDANCE, /not verified market facts/);
+  assert.match(MECHANISM_GUIDANCE, /No promise of sale/);
+  for (const field of ["mechanism","first_test","test_signal"]) {
+    assert.equal(SCHEMA.properties.directions.items.properties[field].type, "string");
+    assert.ok(SCHEMA.properties.directions.items.required.includes(field));
+  }
+});
+
+test("mechanism and test remain proposed fields, not evidence", () => {
+  const d = direction({ mechanism:"ארגון תשובות עשוי לקצר חיפוש", first_test:"לשאול מנהלת על שאלה שחזרה אתמול", test_signal:"מקרה חוזר שדורש זמן חפיפה" });
+  const r = toItems({route:"direct",directions:[d]}, TEXT);
+  assert.equal(r.items.length,1);
+  assert.equal(r.items[0].mechanism,d.mechanism);
+  assert.equal(r.items[0].firstTest,d.first_test);
+  assert.equal(r.items[0].testSignal,d.test_signal);
+  assert.deepEqual(r.items[0].evidence,d.quotes);
+});
+
+test("new model fields cannot rescue an invented quote", () => {
+  const d = direction({ quotes:["ניהלתי צוות של עשרים נציגים"],mechanism:"מנגנון",first_test:"בדיקה",test_signal:"אות" });
+  assert.equal(toItems({route:"direct",directions:[d]},TEXT).items.length,0);
+});
+
+test("missing or malformed proposed fields never become fabricated display text", () => {
+  const r = toItems({route:"direct",directions:[direction({mechanism:{x:1},first_test:5,test_signal:null})]},TEXT);
+  assert.equal(r.items[0].mechanism,"");
+  assert.equal(r.items[0].firstTest,"");
+  assert.equal(r.items[0].testSignal,"");
 });
