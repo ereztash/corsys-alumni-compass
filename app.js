@@ -183,7 +183,7 @@ const knowledgeMap=function knowledgeMap(j){
  let summary=el(g==="offer"?"section":"details","",p,"journey-summary");if(g!=="offer")el("summary","השירות שאתם בודקים",summary);else el("p","השערת השירות",summary,"kicker");el("strong",J.title||J.deliverable||"שירות שאתם מגדירים בעצמכם",summary);if(g!=="offer"){fact("תוצר לבדיקה",J.deliverable,summary);if(J.buyer)fact("קהל אפשרי",J.buyer,summary);fact("מצב שהשירות אמור לשפר",J.pain,summary);}
  if(J.source){let d=el("details",undefined,summary);el("summary","מה מקור הכיוון?",d);el("p",J.source,d,"quote");el("p","ניסיון מדווח או בחירה שלכם. לא אימות עצמאי.",d,"small");}
  let q=el("section","",p,"journey-question");if(g!=="offer")p.insertBefore(q,summary);
- if(g!=="ready"){let reason=el("div",undefined,q,"stage-reason");el("strong","למה השאלה הזאת?",reason);el("p",stageReason(g,J),reason);}
+ if(g!=="ready"){let reason=el("div",undefined,q,"stage-reason stage-focus");el("p","מה בודקים עכשיו",reason,"focus-label");el("strong","למה השאלה הזאת?",reason);el("p",stageReason(g,J),reason);}
  function field(k,label,max=500){let l=el("label",label,q);l.htmlFor="j-"+k;let t=el("textarea",undefined,q);t.id="j-"+k;t.maxLength=max;t.value=J[k];t.oninput=()=>{if(J[k]!==t.value&&["deliverable","buyer","pain"].includes(k)&&g!=="buyer")invalidateOfferContext(J);J[k]=t.value;if(g==="offer")ok.disabled=!J.pain.trim()||!J.deliverable.trim();if(g==="buyer")ok.disabled=!J.buyer.trim()};return t;}
  function opts(items,key){for(const [val,label,desc] of items){let c=el("div","",q,"journey-choice");let b=button(label,()=>{J[key]=val;J.outreach=null;J.fieldStatus="";show(journey)},c,"secondary");b.setAttribute("aria-pressed",String(J[key]===val));if(desc)el("p",desc,c,"small");}}
  let ok;
@@ -220,8 +220,8 @@ const knowledgeMap=function knowledgeMap(j){
  opts([["direct","אני מכיר/ה אדם מהקהל שיכול לדבר איתי","אפשר להציע שיחת בדיקה."],["intro","אני מכיר/ה מישהו שיכול לחבר אותי","נכין בקשת היכרות."],["none","עדיין אין לי אדם מתאים","נבחר צעד לאיתור קשר, בלי לשלוח דבר."]],"access");
  }else{
  let o=journeyOutput(J);
- el("p",o.mode==="practice"?"בדיקת יכולת לפני פנייה":o.ready?"פיילוט לבדיקה מול קונה":"שיחת בירור או היכרות לפני מכירה",q,"kicker");el("h3","הצעד הבא שלכם",q);el("p",o.next,q);
- let reason=el("div",undefined,q,"stage-reason");el("strong","למה זה הצעד הבא?",reason);el("p",stageReason(g,J),reason);
+ let focus=el("section",undefined,q,"stage-focus next-focus");el("p",o.mode==="practice"?"בדיקת יכולת לפני פנייה":o.ready?"פיילוט לבדיקה מול קונה":"שיחת בירור או היכרות לפני מכירה",focus,"focus-label");el("h3","הצעד הבא שלכם",focus);el("p",o.next,focus);
+ let reason=el("div",undefined,focus,"stage-reason");el("strong","למה זה הצעד הבא?",reason);el("p",stageReason(g,J),reason);
  let footing=el("section",undefined,q,"support-basis");el("h3","מה תוכלו להביא לשיחה",footing);const support=supportPlan(J);if(support.basis)fact("ניסיון לפי התיאור שלכם",support.basis,footing);fact("מה אפשר לומר כרגע",support.claim,footing);if(J.supportMode==="grounded")el("p","בחרו פרט אחד מהניסיון הזה שנכון לכם להזכיר, אם הוא רלוונטי. אפשר לערוך את הפנייה לפני שליחה.",footing,"small");el("p",support.limit,footing,"small");if(J.transferBoundary)fact("מה עדיין צריך לבדוק בהקשר החדש",J.transferBoundary,footing);if(kind!=="example"){let reflection=el("details",undefined,footing,"discovery-reflection");el("summary","האם משהו השתנה בדרך שבה אתם רואים את הניסיון שלכם? (לא חובה)",reflection);if(J.beforeDiscovery)fact("מה כתבתם לפני שהוצגו הכיוונים",J.beforeDiscovery,reflection);else el("p","לא נשמר תיאור של מה ששקלתם לפני ההצעות. אפשר עדיין לתאר מה אתם חושבים עכשיו.",reflection,"small");let sl=el("label","איך הייתם מתארים את הכיוון הזה?",reflection);sl.htmlFor="discovery-status";let sel=el("select",undefined,reflection);sel.id="discovery-status";el("option","בלי בחירה כרגע",sel).value="";for(const [key,label] of Object.entries(DISCOVERY_STATUSES)){el("option",label,sel).value=key;}sel.value=J.discoveryStatus;sel.onchange=()=>J.discoveryStatus=sel.value;for(const [key,id,label] of [["ownDiscovery","own-discovery","מה גורם לכם לחשוב שהכיוון מתאים או לא מתאים? איזה מקרה מהניסיון שלכם מסביר זאת?"],["discoveryLimit","discovery-limit","מה עדיין חסר, או באיזה מצב הכיוון הזה לא יתאים?"]]){let l=el("label",label,reflection);l.htmlFor=id;let t=el("textarea",undefined,reflection);t.id=id;t.maxLength=500;t.placeholder="במילים שלכם, ללא פרטים מזהים";t.value=J[key];t.oninput=()=>J[key]=t.value;}el("p","אין תשובה נכונה. השדות נשארים בדפדפן ומצורפים למפה רק אם בחרתם לשמור אותה. הם אינם משפיעים על ההצעה או על ההמלצה לפעולה.",reflection,"small");}el("p",o.offer,q,"quote");if(J.aiUse.trim())fact("השימוש ב-AI שאתם מציעים לבדוק",J.aiUse,q);
  if(o.ready){let l=el("label","מחיר ראשוני שאתם רוצים לבדוק (לא חובה)",q);l.htmlFor="j-price";let x=el("input",undefined,q);x.id="j-price";x.type="text";x.maxLength=100;x.value=J.price;x.oninput=()=>J.price=x.value;el("p","לא נחשב מחיר עבורכם. הגדירו היקף, זמן ועלויות לפני נקיבת מחיר.",q,"small")}
  if(o.msg&&buyerSpecified(J)){let l=el("label","טיוטת פנייה שאפשר לערוך",q);l.htmlFor="j-outreach";let t=el("textarea",undefined,q);t.id="j-outreach";t.maxLength=2500;t.value=o.msg;t.oninput=()=>{J.outreach=t.value;};
@@ -494,22 +494,71 @@ const valueSection=function valueSection(raw,context=null){
  el("p","כיוון ראשון לבדיקה",wrap,"kicker");
  el("p","מבוסס על התיאור שלכם. זו השערה, לא תחזית מכירה.",wrap,"small");
  function add(v,parent){
-  let card=el("article",undefined,parent,"value-card");el("p","מה אפשר להציע",card,"kicker");el("h3",v.deliverable,card,"service-title");let bridge=el("section",undefined,card,"discovery-bridge");el("h4","מהניסיון שלכם לכיוון חדש",bridge,"atlas-heading");let trace=el("ol",undefined,bridge,"atlas-trace");function traceStep(role,label,value){let item=el("li",undefined,trace,"atlas-step atlas-"+role);let mark=el("span",undefined,item,"atlas-mark");mark.setAttribute("aria-hidden","true");let body=el("div",undefined,item,"atlas-body");fact(label,value,body);}if(v.evidence?.length)traceStep("source",v.inference==="structured_case"?"מה סיפרתם על המקרה":"מה סיפרתם שעשיתם",v.evidence.join(" · "));else traceStep("source","מה סיפרתם","אין קטע מקור זמין");traceStep("inference","יכולת שאולי כבר יש לכם",v.title);traceStep("proposal","כיוון שאפשר לבדוק",v.deliverable);if(v.inference==="structured_case")el("p","הכיוון מחבר בין המצב, הפעולה והתוצאה שתיארתם. הקשר ביניהם והערך ללקוח הם השערה לבדיקה.",bridge,"small");el("p","בדקו אם זה באמת מתאר את מה שעשיתם. אפשר לתקן או לבחור כיוון אחר.",bridge,"small");
-  fact("למי לבדוק",context?.buyer||v.buyer,card);
-  fact("מה תוכלו לעזור להם לחסוך או לשפר",v.loss,card);
-  el("p",v.assessment.reason,card,"small");
   const transfer=transferHypothesis(v);let selectedTransfer=false;
-  if(transfer){let d=el("details",undefined,card,"transfer-compare");el("summary","איפה עוד היכולת הזאת יכולה לעזור?",d);let pair=el("div",undefined,d,"transfer-pair");fact("מצב נוסף שאפשר לבדוק",transfer.scenario,pair);fact("מה משותף",transfer.shared,pair);fact("מה צריך לברר מחדש",transfer.boundary,pair);let lab=el("label",undefined,d,"transfer-choice");let cb=el("input",undefined,lab);cb.type="checkbox";el("span","אני רוצה לבדוק דווקא את ההקשר הנוסף",lab);cb.onchange=()=>{selectedTransfer=cb.checked;preview.textContent=selectedTransfer?transfer.deliverable:v.deliverable;};let preview=el("p",v.deliverable,d,"quote");el("p","זו אפשרות נוספת, לא המלצה על מקצוע חדש או הוכחת ביקוש.",d,"small");}
+  let card=el("article",undefined,parent,"value-card");
+  let bridge=el("section",undefined,card,"discovery-bridge");
+  el("h3","מהניסיון שלכם לכיוון חדש",bridge,"atlas-heading");
+  let trace=el("ol",undefined,bridge,"atlas-trace");
+  function traceStep(role,label,value){
+   let item=el("li",undefined,trace,"atlas-step atlas-"+role);
+   let mark=el("span",undefined,item,"atlas-mark");mark.setAttribute("aria-hidden","true");
+   let body=el("div",undefined,item,"atlas-body");
+   if(label)fact(label,value,body);
+   return body;
+  }
+  if(v.evidence?.length)traceStep("source",v.inference==="structured_case"?"מה סיפרתם על המקרה":"מה סיפרתם שעשיתם",v.evidence.join(" · "));
+  else traceStep("source","מה סיפרתם","אין קטע מקור זמין");
+  traceStep("inference","יכולת שאולי כבר יש לכם",v.title);
+  const proposal=traceStep("proposal",null,null);
+  if(transfer)el("p","אותה דרך עבודה, שני הקשרים אפשריים",proposal,"atlas-branch-caption");
+  const branches=el("div",undefined,proposal,"atlas-branches"+(transfer?" atlas-branches-pair":""));
+  const original=el("div",undefined,branches,"atlas-direction");
+  fact("כיוון שאפשר לבדוק",v.deliverable,original);
+  original.querySelector(".fact span").classList.add("service-title");
+  fact("למי לבדוק",context?.buyer||v.buyer,original);
+  let alternate=null,choiceStatus=null;
+  if(transfer){
+   alternate=el("div",undefined,branches,"atlas-direction");
+   fact("כיוון נוסף לבדיקה",transfer.deliverable,alternate);
+   fact("למי לבדוק",transfer.buyer,alternate);
+   let lab=el("label",undefined,proposal,"transfer-choice");
+   let cb=el("input",undefined,lab);cb.type="checkbox";el("span","אני רוצה לבדוק דווקא את ההקשר הנוסף",lab);
+   choiceStatus=el("p","",proposal,"atlas-selection");choiceStatus.setAttribute("aria-live","polite");
+   cb.onchange=()=>{selectedTransfer=cb.checked;refreshDirection();};
+  }
+  if(v.inference==="structured_case")el("p","הכיוון מחבר בין המצב, הפעולה והתוצאה שתיארתם. הקשר ביניהם והערך ללקוח הם השערה לבדיקה.",bridge,"small");
+  el("p","בדקו אם זה באמת מתאר את מה שעשיתם. אפשר לתקן או לבחור כיוון אחר.",bridge,"small");
+  const lossBlock=el("div",undefined,card,"atlas-loss");
+  fact("מה תוכלו לעזור להם לחסוך או לשפר",v.loss,lossBlock);
+  let assessment=el("p",v.assessment.reason,card,"small");
+  if(transfer){
+   let d=el("details",undefined,card,"transfer-compare");
+   el("summary","למה אותה יכולת עשויה להתאים גם להקשר נוסף?",d);
+   let pair=el("div",undefined,d,"transfer-pair");
+   fact("מצב נוסף שאפשר לבדוק",transfer.scenario,pair);fact("מה משותף",transfer.shared,pair);fact("מה צריך לברר מחדש",transfer.boundary,pair);
+   el("p","זו אפשרות נוספת, לא המלצה על מקצוע חדש או הוכחת ביקוש.",d,"small");
+  }
+  let variantArea=null;
+  function refreshDirection(){
+   original.classList.toggle("is-selected",!selectedTransfer);
+   if(alternate)alternate.classList.toggle("is-selected",selectedTransfer);
+   if(choiceStatus)choiceStatus.textContent=selectedTransfer?"נבחר ההקשר הנוסף לבדיקה":"נבחר הכיוון הראשון לבדיקה";
+   lossBlock.querySelector(".fact span").textContent=selectedTransfer?"טרם כומת הערך בהקשר החדש":v.loss;
+   assessment.textContent=selectedTransfer?"העברה אפשרית: "+transfer.boundary:v.assessment.reason;
+   if(variantArea)variantArea.hidden=selectedTransfer;
+  }
   let chosen=null;
   const variants=v.assessment.variants;
   if(variants.length){
-   let label=el("label","בחרו שימוש אפשרי ב-AI (לא חובה)",card);
-   let select=el("select",undefined,card);select.id="ai-method-"+v.id;label.htmlFor=select.id;
+   variantArea=el("div",undefined,card,"atlas-variants");
+   let label=el("label","בחרו שימוש אפשרי ב-AI (לא חובה)",variantArea);
+   let select=el("select",undefined,variantArea);select.id="ai-method-"+v.id;label.htmlFor=select.id;
    let none=el("option","בלי בחירה כרגע",select);none.value="";
    for(const x of variants){let opt=el("option",x.label+" — "+x.plan,select);opt.value=x.id;}
-   let note=el("p","האפשרויות מבוססות על אזכור או למידה שדיווחתם. הן אינן הוכחת יכולת.",card,"small");
+   let note=el("p","האפשרויות מבוססות על אזכור או למידה שדיווחתם. הן אינן הוכחת יכולת.",variantArea,"small");
    select.onchange=()=>{chosen=variants.find(x=>x.id===select.value)||null;note.textContent=chosen?"המקור בתיאור: "+chosen.evidence+". בדקו את השימוש לפני התחייבות.":"לא נבחר שימוש ב-AI."};
   }
+  refreshDirection();
   let row=el("div","",card,"row");
   button("זה מתאים לי, לבדוק הצעה",()=>{const selected=selectedTransfer?transferCandidate(v)||v:v;J=valueSeed(selected,selectedTransfer?null:context);if(chosen&&!selectedTransfer){J.aiUse=chosen.plan;J.ai=chosen.label;}if(selectedTransfer)J.transferBoundary=selected.transferBoundary;show(journey)},row,"primary");
   let d=el("details",undefined,card,"value-explanation-toggle");el("summary","איך הגענו לזה?",d);renderValueExplanation(v,d);
