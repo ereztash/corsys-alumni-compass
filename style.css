@@ -342,3 +342,44 @@ textarea,input[type=text],.value-card select{border-color:#777789}
 .discovery-bridge{background:var(--sheet);padding:14px;border-radius:10px;margin-block:10px;display:grid;gap:10px}.discovery-bridge .fact{border:0;padding:0;margin:0}.discovery-bridge .fact strong{font-size:14px;color:var(--muted);font-weight:500}.discovery-bridge .fact span{overflow-wrap:anywhere}.discovery-bridge p{margin:0}
 
 .transfer-compare,.recall-more,.discovery-reflection{margin-block:10px}.transfer-pair{display:grid;gap:10px;margin-block:10px}.transfer-pair .fact{border:0;padding:0}.transfer-choice{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.transfer-choice input{width:20px;height:20px;accent-color:var(--teal);flex:none}.transfer-compare .quote{overflow-wrap:anywhere}.recall-more textarea,.discovery-reflection textarea{min-height:100px}
+
+/* Data-humanism art direction: the visual marks encode provenance, never confidence.
+   Square = reported experience; ring = inferred ability; arrow = direction to test.
+   All meanings are also written in text. Existing brand tokens and typefaces are retained. */
+.atlas-heading{font-family:'Frank Ruhl Libre',Heebo,serif;font-size:21px;font-weight:700;line-height:1.3;margin:0}
+.discovery-bridge{background:#F0F2F3;border:1px solid #C8D3D4;border-radius:4px;padding:20px;gap:12px;margin-block:16px}
+.atlas-trace{list-style:none;padding:0;margin:0;display:grid;gap:0;min-width:0}
+.atlas-step{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;min-width:0;padding-block:10px}
+.atlas-step:not(:last-child)::after{content:"";position:absolute;inset-inline-start:11px;inset-block-start:31px;inset-block-end:-9px;border-inline-start:1px dashed #6E8B8C;pointer-events:none}
+.atlas-mark{position:relative;z-index:1;align-self:start;justify-self:center;margin-block-start:5px;width:14px;height:14px;background:#F0F2F3}
+.atlas-source .atlas-mark{background:var(--teal);border:2px solid var(--teal);border-radius:2px}
+.atlas-inference .atlas-mark{border:2px solid var(--teal);border-radius:50%}
+.atlas-proposal .atlas-mark{border-block-start:2px solid #98531F;border-inline-start:2px solid #98531F;transform:rotate(-45deg);background:transparent;margin-block-start:8px}
+.atlas-body{min-width:0}
+.discovery-bridge .atlas-body .fact{margin:0}
+.discovery-bridge .atlas-body .fact strong{font-size:13px;font-weight:600;line-height:1.5;margin-block-end:3px;color:var(--teal)}
+.discovery-bridge .atlas-source .fact span{font-weight:400;font-size:15px;line-height:1.6}
+.discovery-bridge .atlas-inference .fact span{font-weight:600;font-size:17px;line-height:1.55}
+.discovery-bridge .atlas-proposal .fact strong{color:#85471D}
+.discovery-bridge .atlas-proposal .fact span{font-weight:700;font-size:17px;line-height:1.55}
+.discovery-bridge>.small{font-size:13px;line-height:1.6}
+.value-card:first-of-type{border:1px solid var(--rule);border-block-start:3px solid var(--teal);box-shadow:0 16px 40px -34px var(--ink)}
+.service-title{max-width:27ch}
+.example-sheet{position:relative;border:1px solid var(--rule);border-block-start:3px solid var(--teal)}
+.example-sheet .example-input{padding-inline-start:14px;border-inline-start:2px solid var(--teal)}
+.example-sheet .example-output{position:relative;padding-inline-start:20px}
+.example-sheet .example-output::before{content:"";position:absolute;inset-inline-start:4px;inset-block:11px 20px;border-inline-start:1px dashed #6E8B8C}
+.example-sheet .example-output>div{position:relative;min-width:0;border:0;padding:0}
+.example-sheet .example-output>div::before{content:"";position:absolute;inset-inline-start:-20px;inset-block-start:6px;width:9px;height:9px;border:1.5px solid var(--teal);border-radius:50%;background:var(--sheet)}
+.example-sheet .example-output>div:first-child::before{border-radius:1px;background:var(--teal)}
+.example-sheet .example-output>div:last-child::before{border-radius:1px;border-color:#98531F;background:#98531F}
+.example-sheet .example-output>div:last-child dt{color:#85471D;font-weight:600}
+@media(min-width:761px){
+ .atlas-trace{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .atlas-step{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:24px auto;gap:8px;padding-block:0}
+ .atlas-mark{justify-self:start;margin:5px}
+ .atlas-step:not(:last-child)::after{inset-inline-start:28px;inset-inline-end:-9px;inset-block-start:12px;inset-block-end:auto;border:0;border-block-start:1px dashed #6E8B8C}
+ .atlas-proposal .atlas-mark{margin-block-start:7px}
+}
+@media(max-width:760px){.discovery-bridge{padding:12px;gap:8px;margin-block:12px}.atlas-heading{font-size:19px}.atlas-step{padding-block:8px;gap:8px}.atlas-step:not(:last-child)::after{inset-block-start:29px;inset-block-end:-7px}.value-card:first-of-type{padding:14px}.example-sheet .example-input{padding-inline-start:10px}.example-sheet .example-output{padding-inline-start:18px}.example-sheet .example-output>div::before{inset-inline-start:-18px}}
+@media print{.discovery-bridge,.value-card:first-of-type{box-shadow:none;background:#fff}}
