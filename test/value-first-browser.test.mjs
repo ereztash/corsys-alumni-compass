@@ -94,13 +94,16 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   // Semantic atlas: actual evidence, inference, and proposed direction; no invented score.
   for(const width of [320,390,1280]){
    await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
-   const atlas=await evaluate('(()=>{const x=document.querySelector(".atlas-trace");const steps=[...x.querySelectorAll(".atlas-step")];return {roles:steps.map(s=>s.className),labels:steps.map(s=>s.querySelector("strong").textContent),source:steps[0].innerText,proposal:steps[2].querySelector(".fact span").textContent,marks:steps.map(s=>s.querySelector(".atlas-mark").getAttribute("aria-hidden")),rects:steps.map(s=>s.getBoundingClientRect().toJSON()),scroll:document.documentElement.scrollWidth,columns:getComputedStyle(x).gridTemplateColumns.split(" ").length}})()');
+   const atlas=await evaluate('(()=>{const x=document.querySelector(".atlas-trace");const steps=[...x.querySelectorAll(".atlas-step")];return {roles:steps.map(s=>s.className),labels:steps.map(s=>s.querySelector("strong").textContent),source:steps[0].innerText,proposal:steps[2].querySelector(".fact span").textContent,marks:steps.map(s=>s.querySelector(".atlas-mark").getAttribute("aria-hidden")),rects:steps.map(s=>s.getBoundingClientRect().toJSON()),scroll:document.documentElement.scrollWidth,columns:getComputedStyle(x).gridTemplateColumns.split(" ").length,branchColumns:getComputedStyle(x.querySelector(".atlas-branches")).gridTemplateColumns.split(" ").length,directions:x.querySelectorAll(".atlas-direction").length,selected:x.querySelectorAll(".atlas-direction.is-selected").length}})()');
    assert.equal(atlas.roles.length,3);
    assert.deepEqual(atlas.labels,["מה סיפרתם שעשיתם","יכולת שאולי כבר יש לכם","כיוון שאפשר לבדוק"]);
    assert.ok(atlas.source.length>30);
    assert.equal(atlas.proposal,await evaluate('document.querySelector(".service-title").textContent'));
    assert.deepEqual(atlas.marks,["true","true","true"]);
-   assert.equal(atlas.columns,width<=760?1:3);
+   assert.equal(atlas.columns,1);
+   assert.equal(atlas.directions,2);assert.equal(atlas.selected,1);
+   assert.equal(atlas.branchColumns,width<=760?1:2);
+   assert.ok(atlas.rects[0].bottom<=atlas.rects[1].top&&atlas.rects[1].bottom<=atlas.rects[2].top,"experience and inference precede proposal");
    assert.ok(atlas.scroll<=width+1,"atlas overflows at "+width);
    assert.ok(atlas.rects.every(r=>r.width>0&&r.height>0));
   }
@@ -116,8 +119,16 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(explanation.text,/השערות לבדיקה/);
   await evaluate('document.querySelector(".transfer-compare").open=true');
   assert.match(await evaluate('document.querySelector(".transfer-pair").innerText'),/מה משותף/);
+  assert.equal(await evaluate('document.querySelector(".value-card").querySelectorAll(".service-title").length'),1);
+  assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/הכיוון הראשון/);
+  await evaluate('document.querySelector(".transfer-choice input").click()');
+  assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/ההקשר הנוסף/);
+  assert.match(await evaluate('document.querySelector(".atlas-loss").textContent'),/טרם כומת הערך בהקשר החדש/);
+  assert.equal(await evaluate('document.querySelector(".atlas-branches").children[1].classList.contains("is-selected")'),true);
+  await evaluate('document.querySelector(".transfer-choice input").click()');
+  assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/הכיוון הראשון/);
   await click("זה מתאים לי, לבדוק הצעה");
-  assert.match(await evaluate('document.querySelector(".stage-reason").innerText'),/למה השאלה הזאת/);
+  assert.match(await evaluate('document.querySelector(".stage-reason.stage-focus").innerText'),/למה השאלה הזאת/);
   await click("זה כיוון שאני רוצה לבדוק");
   await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
@@ -125,6 +136,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
+  assert.match(await evaluate('document.querySelector(".next-focus").innerText'),/הצעד הבא שלכם/);
   assert.match(result.text,/טרם דווחה בקשת עזרה או רכישה/);
   assert.match(result.text,/זו התנסות בדוגמה/);
   assert.equal(await evaluate('!!document.querySelector(".field-options")'),false);
