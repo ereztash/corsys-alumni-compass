@@ -14,8 +14,9 @@ test("mobile visual order agrees with source: value example before input",()=>{
  assert.ok(html.indexOf('class="example-sheet"')<html.indexOf('id="panel"'));
  assert.match(css,/\.hero-copy\{order:0\}\.example-sheet\{order:1;[^}]+\}\.panel\{order:2;/);
 });
-const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(x=>spawnSync(x,["--version"],{stdio:"ignore"}).status===0);
-test("actual Chromium mobile and desktop layout: example, next action, input and overflow",{timeout:50000,skip:!chrome?"Chrome unavailable":false},async(t)=>{
+const chrome=[process.env.CHROME_BIN,"google-chrome","google-chrome-stable","chromium","chromium-browser"].filter(Boolean).find(x=>spawnSync(x,["--version"],{stdio:"ignore"}).status===0);
+if(process.env.COMPASS_REQUIRE_BROWSER==="1")test("CI browser binary is available",()=>assert.ok(chrome,"No Chrome binary available"));
+test("actual Chromium mobile and desktop layout: example, next action, input and overflow",{timeout:90000,skip:!chrome?"Chrome unavailable":false},async(t)=>{
  const profile=mkdtempSync(join(tmpdir(),"compass-browser-"));
  const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".woff2":"font/woff2",".json":"application/json"};
  const server=createServer((req,res)=>{
@@ -25,11 +26,12 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
  });
  await new Promise(r=>server.listen(0,"127.0.0.1",r));
  const url="http://127.0.0.1:"+server.address().port+"/";
- const proc=spawn(chrome,["--headless","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:"ignore"});
+ const proc=spawn(chrome,["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--disable-gpu","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","pipe"]});
+ let chromeErrors="";proc.stderr.on("data",x=>{chromeErrors=(chromeErrors+x.toString()).slice(-4000)});proc.on("error",e=>{chromeErrors=(chromeErrors+"\n"+e.message).slice(-4000)});
  let ws;
  try{
-  const portFile=join(profile,"DevToolsActivePort");for(let i=0;i<100&&!existsSync(portFile);i++)await delay(100);
-  assert.ok(existsSync(portFile),"Chrome did not start");
+  const portFile=join(profile,"DevToolsActivePort");for(let i=0;i<200&&!existsSync(portFile)&&proc.exitCode===null&&proc.signalCode===null;i++)await delay(100);
+  assert.ok(existsSync(portFile),"Chrome did not start (exit="+proc.exitCode+", signal="+proc.signalCode+"): "+chromeErrors);
   const port=readFileSync(portFile,"utf8").split("\n")[0];
   const targets=await (await fetch("http://127.0.0.1:"+port+"/json/list")).json();
   const page=targets.find(x=>x.type==="page");assert.ok(page);
