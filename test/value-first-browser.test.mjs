@@ -81,9 +81,11 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   }
   const focus=await evaluate('({id:document.activeElement.id,style:getComputedStyle(document.activeElement).outlineStyle,width:getComputedStyle(document.activeElement).outlineWidth})');
   assert.equal(focus.id,"route-discover",JSON.stringify(focus));assert.equal(focus.style,"solid",JSON.stringify(focus));assert.ok(parseFloat(focus.width)>=2);
-  await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
-  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
-  assert.ok(await evaluate('document.querySelector("#input").getBoundingClientRect().height>0 && document.querySelector("#intro").hidden'));
+  await send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32,text:" "});
+  await send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
+  let opened=false;
+  for(let i=0;i<20;i++){opened=await evaluate('document.querySelector("#input").getBoundingClientRect().height>0 && document.querySelector("#intro").hidden');if(opened)break;await delay(100)}
+  assert.ok(opened,"Space did not activate the focused route");
   await click("לנסות עם דוגמה");
   await evaluate('document.querySelector(".value-explanation-toggle").open=true');
   const explanation=await evaluate('(()=>{const x=document.querySelector(".value-explanation");return x?{text:x.innerText,visible:x.getBoundingClientRect().height>0,overflow:document.documentElement.scrollWidth>innerWidth+1}:null})()');
