@@ -45,16 +45,15 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    let data;
    for(let i=0;i<60;i++){
     await delay(100);
-    const q=await send("Runtime.evaluate",{expression:`(async()=>{if(document.readyState!=="complete"||!document.querySelector("#input"))return null;await document.fonts.ready;const rect=s=>document.querySelector(s).getBoundingClientRect().toJSON();return {width:innerWidth,scroll:document.documentElement.scrollWidth,example:rect(".example-sheet"),action:rect(".example-output div:last-child dd"),panel:rect("#panel"),input:rect("#input")}})()`,awaitPromise:true,returnByValue:true});
+    const q=await send("Runtime.evaluate",{expression:`(async()=>{if(document.readyState!=="complete"||!document.querySelector("#input"))return null;await document.fonts.ready;const rect=s=>document.querySelector(s).getBoundingClientRect().toJSON();return {width:innerWidth,scroll:document.documentElement.scrollWidth,example:rect(".example-sheet"),action:rect(".example-output div:last-child dd"),panel:rect("#panel"),input:rect("#input"),route:rect("#route-discover"),second:rect("#route-existing"),headline:rect("#hero-title"),primary:[...document.querySelectorAll("button.primary")].filter(b=>b.getBoundingClientRect().height>0).length,exampleHeading:getComputedStyle(document.querySelector(".example-sheet h2")).fontSize,headlineSize:getComputedStyle(document.querySelector("#hero-title")).fontSize}})()`,awaitPromise:true,returnByValue:true});
     data=q.result?.value;if(data&&data.width===width)break;
    }
    assert.ok(data,"app did not initialize");assert.equal(data.width,width);
    assert.ok(data.scroll<=width+1,"horizontal overflow at "+width+": "+data.scroll);
    assert.ok(data.action.width>0&&data.action.height>0,"example action missing");
-   assert.ok(data.input.width>0&&data.input.height>0,"input missing");
-   if(width<=760){assert.ok(data.example.bottom<=data.panel.top+1,"example must precede form at "+width);assert.ok(data.action.bottom<=820,"example action below first viewport at "+width+": "+data.action.bottom);}
-   else assert.ok(data.example.top<=data.panel.top+1);
-   t.diagnostic(JSON.stringify({width,actionBottom:Math.round(data.action.bottom),panelTop:Math.round(data.panel.top),scrollWidth:data.scroll}));
+   assert.equal(data.input.height,0,"input must wait for route selection");assert.equal(data.primary,1,"one prominent primary on opening");assert.ok(data.headline.top<data.route.top);assert.ok(data.route.bottom<=820&&data.second.bottom<=820);assert.ok(parseFloat(data.headlineSize)>parseFloat(data.exampleHeading));
+   if(width<=760){assert.ok(data.action.bottom<=820,"example action below first viewport at "+width+": "+data.action.bottom);}
+   t.diagnostic(JSON.stringify({width,actionBottom:Math.round(data.action.bottom),routeBottom:Math.round(data.second.bottom),visiblePrimary:data.primary,scrollWidth:data.scroll}));
   }
 
   // Real browser flow on the existing example; no model or personal data.
@@ -74,6 +73,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    const ok=await evaluate(`(()=>{let e=document.getElementById(${JSON.stringify(id)});if(!e)return false;e.value=${JSON.stringify(value)};e.dispatchEvent(new Event("input",{bubbles:true}));return true})()`);
    assert.ok(ok,"missing field "+id);
   };
+  await evaluate('document.querySelector("#route-discover").click()');
+  assert.ok(await evaluate('document.querySelector("#input").getBoundingClientRect().height>0 && document.querySelector("#intro").hidden'));
   await click("לנסות עם דוגמה");
   await evaluate('document.querySelector(".value-explanation-toggle").open=true');
   const explanation=await evaluate('(()=>{const x=document.querySelector(".value-explanation");return x?{text:x.innerText,visible:x.getBoundingClientRect().height>0,overflow:document.documentElement.scrollWidth>innerWidth+1}:null})()');
@@ -96,6 +97,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(result.text,/זו התנסות בדוגמה/);
   assert.equal(await evaluate('!!document.querySelector(".field-options")'),false);
   assert.ok(result.draft?.length>20);assert.equal(result.price,false);
+  await evaluate('document.querySelector(".journey-map").open=true');
   const list=await evaluate('Array.from(document.querySelectorAll(".visual-map-body .fact"),x=>x.textContent)');
   assert.equal(list.length,10);
   await click("מפה חזותית");
@@ -106,12 +108,13 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה כיוון שאני רוצה לבדוק");
   await click("אין לי עדיין קהל");
   const unknown=await evaluate('({text:document.querySelector("#panel").innerText,draft:!!document.querySelector("#j-outreach"),price:!!document.querySelector("#j-price")})');
-  assert.match(unknown.text,/טרם הוגדר קהל ממוקד/);
+  assert.match(await evaluate('document.querySelector(".journey-map").textContent'),/טרם הוגדר קהל ממוקד/);
   assert.equal(unknown.draft,false);assert.equal(unknown.price,false);
   assert.match(unknown.text,/בחרו אדם אחד שכבר נעזר בכם בעבר/);
   assert.match(unknown.text,/עדיין אין קהל ממוקד/);
   await send("Page.navigate",{url});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
   await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
   await click("לגלות כיוונים מהניסיון שלי");
   await evaluate('document.querySelector(".field-report").open=true');
@@ -136,6 +139,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("עדיין אין לי אדם מתאים");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/בחרו אדם אחד שמכיר את הקהל/);
   assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
+  await evaluate('document.querySelector(".journey-map").open=true');
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טרם נשאל/);
   t.diagnostic("browser journey passed: discovery, early exit, existing service, community field report");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
