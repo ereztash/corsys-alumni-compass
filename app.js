@@ -170,7 +170,7 @@ const knowledgeMap=function knowledgeMap(j){
  if(!J){show(results);return}
  intro.hidden=true;p.classList.add("results");p.replaceChildren();
  const g=nextGap(J);el("p","מהכיוון העסקי לפנייה ראשונה",p,"kicker");
- let stage={offer:"בדקו שהכיוון מתאים לכם",support:"על מה תוכלו להישען כשתפנו ללקוח?",buyer:"למי אפשר להציע את זה?",demand:"מה ידוע לכם על הצורך?",ability:"מה כבר תוכלו לספק?",access:"למי אפשר לפנות?",ready:J.supportMode==="practice"?"בדיקה קטנה לפני פנייה":"הכיוון שלכם מוכן לבדיקה"};
+ let stage={offer:"בדקו שהכיוון מתאים לכם",support:"מה תוכלו לספר ללקוח על מה שכבר עשיתם?",buyer:"למי אפשר להציע את זה?",demand:"מה ידוע לכם על הצורך?",ability:"מה כבר תוכלו לספק?",access:"למי אפשר לפנות?",ready:J.supportMode==="practice"?"בדיקה קטנה לפני פנייה":"הכיוון שלכם מוכן לבדיקה"};
  el("h2",stage[g]);
  let rail=el("div","",p,"journey-rail");["מה למכור","מי עשוי לשלם","פנייה ראשונה"].forEach((label,i)=>{let x=el("span",label,rail);let n=(J.supportMode==="practice"?1:fieldStage(g))-1;x.className=i<n?"past":i===n?"current":"";if(i===n)x.setAttribute("aria-current","step");});
  let summary=el(g==="offer"?"section":"details","",p,"journey-summary");if(g!=="offer")el("summary","השירות שאתם בודקים",summary);else el("p","השערת השירות",summary,"kicker");el("strong",J.title||J.deliverable||"שירות שאתם מגדירים בעצמכם",summary);if(g!=="offer"){fact("תוצר לבדיקה",J.deliverable,summary);if(J.buyer)fact("קהל אפשרי",J.buyer,summary);fact("מצב שהשירות אמור לשפר",J.pain,summary);}
@@ -188,15 +188,15 @@ const knowledgeMap=function knowledgeMap(j){
  button("לא מתאים, לחזור לגילוי",()=>show(J.origin==="existing"?start:J.origin==="confirmed"?clarification:J.origin==="case"||J.origin==="value"&&J.before?openFromCase:results),q,"secondary");
  }else if(g==="support"){
  const basis=supportBasis(J);let card=el("section",undefined,q,"support-basis");
- el("p","לפני שמנסחים הודעה, בחרו מה באמת אפשר להגיד על היכולת שלכם.",card);
- if(basis){fact("משהו שסיפרתם שעשיתם",basis,card);el("p","האם הפעולה הזאת רלוונטית להצעה שבחרתם? היא אינה ראיה עצמאית לתוצאה או לביקוש.",card,"small");}
- else{el("p","לא זוהה עדיין מקרה קונקרטי שתומך בכיוון. אפשר להוסיף אחד, או להמשיך בלי להציג ניסיון שלא תיארתם.",card,"small");}
+ el("p","חשבו מה הייתם יכולים לספר לאדם שמתעניין בשירות הזה.",card);
+ if(basis){fact("משהו שסיפרתם שעשיתם",basis,card);el("p","האם זה ניסיון שתרצו להזכיר בשיחה על השירות? עדיין לא ידוע אם הלקוח צריך אותו.",card,"small");}
+ else{el("p","אפשר להיזכר במישהו שכבר נעזר בכם או במשימה שהשלמתם. אם אין מקרה מתאים, אפשר להתחיל בשיחת בירור.",card,"small");}
  let l=el("label",basis?"להוסיף מקרה רלוונטי (לא חובה)":"מקרה אחד שכבר עשיתם בעצמכם (לא חובה)",card);l.htmlFor="j-supportEvidence";let t=el("textarea",undefined,card);t.id="j-supportEvidence";t.maxLength=500;t.value=J.supportEvidence;t.placeholder="מה עשיתם, ומה השתנה או מי נעזר בכם? ללא פרטים מזהים.";
- let h=el("p","אין צורך להוכיח שאתם מומחים או להבטיח תוצאה. אפשר להתחיל מבירור.",card,"small");
+ el("p","אפשר להתחיל גם בלי לדעת מראש מה יהיה הפתרון.",card,"small");
  const select=mode=>{J.supportEvidence=t.value.trim();J.supportMode=mode;J.outreach=null;J.fieldStatus="";show(journey)};
- let b=button("זה בסיס שאני יכול/ה לעמוד מאחוריו",()=>select("grounded"),card,"secondary");b.disabled=!supportBasis(J);t.oninput=()=>{J.supportEvidence=t.value.trim();b.disabled=!supportBasis(J)};
- button("אני מוכן/ה לברר צורך, בלי להבטיח תוצר",()=>select("explore"),card,"secondary");
- button("קודם רוצה לבדוק מה אני יכול/ה לספק",()=>select("practice"),card,"secondary");
+ let b=button("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו",()=>select("grounded"),card,"secondary");b.disabled=!supportBasis(J);t.oninput=()=>{J.supportEvidence=t.value.trim();b.disabled=!supportBasis(J)};
+ button("אני רוצה קודם להבין מה הלקוח צריך",()=>select("explore"),card,"secondary");
+ button("אני רוצה קודם לנסות להכין דוגמה",()=>select("practice"),card,"secondary");
  }else if(g==="buyer"){
  el("p","חשבו על מי שנמצא היום במצב שתיארתם. מספיק אדם או סוג עסק אחד. אין צורך להגדיר שוק שלם.",q);field("buyer","אדם או סוג עסק");
  ok=button("להמשיך",()=>show(journey),q,"primary");ok.disabled=!J.buyer.trim();
@@ -215,7 +215,7 @@ const knowledgeMap=function knowledgeMap(j){
  let o=journeyOutput(J);
  el("p",o.mode==="practice"?"בדיקת יכולת לפני פנייה":o.ready?"פיילוט לבדיקה מול קונה":"שיחת בירור או היכרות לפני מכירה",q,"kicker");el("h3","הצעד הבא שלכם",q);el("p",o.next,q);
  let reason=el("div",undefined,q,"stage-reason");el("strong","למה זה הצעד הבא?",reason);el("p",stageReason(g,J),reason);
- let footing=el("section",undefined,q,"support-basis");el("h3","על מה אפשר להישען",footing);const support=supportPlan(J);if(support.basis)fact("ניסיון לפי התיאור שלכם",support.basis,footing);fact("מה אפשר לומר כרגע",support.claim,footing);if(J.supportMode==="grounded")el("p","אפשר לקחת מהניסיון הזה משפט אחד שנכון לכם לומר בשיחה. אין צורך להציג את עצמכם כמומחים מעבר למה שעשיתם.",footing,"small");el("p",support.limit,footing,"small");el("p",o.offer,q,"quote");if(J.aiUse.trim())fact("השימוש ב-AI שאתם מציעים לבדוק",J.aiUse,q);
+ let footing=el("section",undefined,q,"support-basis");el("h3","מה תוכלו להביא לשיחה",footing);const support=supportPlan(J);if(support.basis)fact("ניסיון לפי התיאור שלכם",support.basis,footing);fact("מה אפשר לומר כרגע",support.claim,footing);if(J.supportMode==="grounded")el("p","בחרו פרט אחד מהניסיון הזה שנכון לכם להזכיר, אם הוא רלוונטי. אפשר לערוך את הפנייה לפני שליחה.",footing,"small");el("p",support.limit,footing,"small");el("p",o.offer,q,"quote");if(J.aiUse.trim())fact("השימוש ב-AI שאתם מציעים לבדוק",J.aiUse,q);
  if(o.ready){let l=el("label","מחיר ראשוני שאתם רוצים לבדוק (לא חובה)",q);l.htmlFor="j-price";let x=el("input",undefined,q);x.id="j-price";x.type="text";x.maxLength=100;x.value=J.price;x.oninput=()=>J.price=x.value;el("p","לא נחשב מחיר עבורכם. הגדירו היקף, זמן ועלויות לפני נקיבת מחיר.",q,"small")}
  if(o.msg&&buyerSpecified(J)){let l=el("label","טיוטת פנייה שאפשר לערוך",q);l.htmlFor="j-outreach";let t=el("textarea",undefined,q);t.id="j-outreach";t.maxLength=2500;t.value=o.msg;t.oninput=()=>{J.outreach=t.value;};
  button("העתקת טיוטה",async()=>{try{await navigator.clipboard.writeText(t.value);status.textContent="הטיוטה הועתקה."}catch{t.select();status.textContent="סמנו והעתיקו את הטקסט ידנית."}},q,"primary");let status=el("p","לא תישלח הודעה באופן אוטומטי.",q,"small");status.setAttribute("aria-live","polite");}else el("p",o.mode==="practice"?"בחרתם לתרגל קודם. אין צורך לשלוח הודעה כדי להשלים את השלב הזה.":"לא נכין פנייה לקהל שטרם הוגדר. אפשר לשמור את המפה ולחזור לעדכן את הכיוון.",q,"small");
@@ -329,7 +329,7 @@ function stageReason(g,j){
  }
  return ({
  offer:"נבדוק שהשירות מתאר את מה שאתם באמת רוצים ויכולים לבדוק, לפני שנבחר קונה.",
- support:"נבדיל בין ניסיון שאתם יכולים להישען עליו, השערה לבדיקה ותוצר שעוד לא נוסה.",
+ support:"כדאי לחבר את ההצעה למה שעשיתם בפועל, כדי שלא תצטרכו להבטיח משהו שאתם עדיין לא יודעים.",
  buyer:"אותו ניסיון יכול לשרת קונים שונים. בחירת קהל ממקדת את בדיקת הצורך.",
  demand:"רעיון מתאים לניסיון עדיין אינו ראיה שמישהו צריך אותו או מוכן לשלם.",
  ability:"צורך בשוק אינו מבטיח שתוכלו לספק את התוצר. השאלה מפרידה בין השניים.",
@@ -403,9 +403,9 @@ const valueSection=function valueSection(raw,context=null){
  el("p","כיוון ראשון לבדיקה",wrap,"kicker");
  el("p","מבוסס על התיאור שלכם. זו השערה, לא תחזית מכירה.",wrap,"small");
  function add(v,parent){
-  let card=el("article",undefined,parent,"value-card");el("p","מה אפשר להציע",card,"kicker");el("h3",v.deliverable,card,"service-title");el("p",v.title,card,"small");if(v.evidence?.length)fact("הבסיס מתוך מה שכבר עשיתם",v.evidence.join(" · "),card);
+  let card=el("article",undefined,parent,"value-card");el("p","מה אפשר להציע",card,"kicker");el("h3",v.deliverable,card,"service-title");let bridge=el("section",undefined,card,"discovery-bridge");if(v.evidence?.length)fact("מה סיפרתם שעשיתם",v.evidence.join(" · "),bridge);fact("יכולת שאולי כבר יש לכם",v.title,bridge);el("p","בדקו אם זה באמת מתאר את מה שעשיתם. אפשר לתקן או לבחור כיוון אחר.",bridge,"small");
   fact("למי לבדוק",context?.buyer||v.buyer,card);
-  fact("מה עשוי להיות שווה להם",v.loss,card);
+  fact("מה תוכלו לעזור להם לחסוך או לשפר",v.loss,card);
   el("p",v.assessment.reason,card,"small");
   let chosen=null;
   const variants=v.assessment.variants;

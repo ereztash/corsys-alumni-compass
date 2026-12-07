@@ -87,6 +87,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   for(let i=0;i<20;i++){opened=await evaluate('document.querySelector("#input").getBoundingClientRect().height>0 && document.querySelector("#intro").hidden');if(opened)break;await delay(100)}
   assert.ok(opened,"Space did not activate the focused route");
   await click("לנסות עם דוגמה");
+  assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/מה סיפרתם שעשיתם/);
+  assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/יכולת שאולי כבר יש לכם/);
   await evaluate('document.querySelector(".value-explanation-toggle").open=true');
   const explanation=await evaluate('(()=>{const x=document.querySelector(".value-explanation");return x?{text:x.innerText,visible:x.getBoundingClientRect().height>0,overflow:document.documentElement.scrollWidth>innerWidth+1}:null})()');
   assert.ok(explanation?.visible,"visible explanation missing");
@@ -99,7 +101,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה מתאים לי, לבדוק הצעה");
   assert.match(await evaluate('document.querySelector(".stage-reason").innerText'),/למה השאלה הזאת/);
   await click("זה כיוון שאני רוצה לבדוק");
-  await click("זה בסיס שאני יכול/ה לעמוד מאחוריו");
+  await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
@@ -118,7 +120,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לערוך את הכיוון");
   await fill("j-buyer","");
   await click("זה כיוון שאני רוצה לבדוק");
-  await click("אני מוכן/ה לברר צורך, בלי להבטיח תוצר");
+  await click("אני רוצה קודם להבין מה הלקוח צריך");
   await click("אין לי עדיין קהל");
   const unknown=await evaluate('({text:document.querySelector("#panel").innerText,draft:!!document.querySelector("#j-outreach"),price:!!document.querySelector("#j-price")})');
   assert.match(await evaluate('document.querySelector(".journey-map").textContent'),/טרם הוגדר קהל ממוקד/);
@@ -136,7 +138,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה מתאים לי, לבדוק הצעה");
   await fill("j-aiUse","טיוטת מדריך עם ChatGPT ובדיקה ידנית של התשובות.");
   await click("זה כיוון שאני רוצה לבדוק");
-  await click("אני מוכן/ה לברר צורך, בלי להבטיח תוצר");
+  await click("אני רוצה קודם להבין מה הלקוח צריך");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
@@ -150,14 +152,14 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector("#route-existing").click()');
   await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
   await click("זה כיוון שאני רוצה לבדוק");
-  await click("אני מוכן/ה לברר צורך, בלי להבטיח תוצר");
+  await click("אני רוצה קודם להבין מה הלקוח צריך");
   await click("עדיין אין לי אדם מתאים");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/בחרו אדם אחד שמכיר את הקהל/);
   assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
   await evaluate('document.querySelector(".journey-map").open=true');
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טרם נשאל/);
   await click("לעדכן את מצב הבדיקה");
-  await click("קודם רוצה לבדוק מה אני יכול/ה לספק");
+  await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/בדיקת יכולת לפני פנייה/);
   assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
   await click("בדקתי דוגמה קטנה בעצמי");

@@ -337,3 +337,6 @@ textarea,input[type=text],.value-card select{border-color:#777789}
 .support-basis button:not(:disabled):hover{background:#E1E8E8;border-color:var(--teal)}
 .entry-routes .route-option:focus{outline:3px solid var(--teal);outline-offset:3px}
 @media(max-width:760px){.support-basis{padding:14px;gap:8px}.hero-copy .lead{font-size:14px}}
+
+/* Show the link between reported experience and a possible transferable skill. */
+.discovery-bridge{background:var(--sheet);padding:14px;border-radius:10px;margin-block:10px;display:grid;gap:10px}.discovery-bridge .fact{border:0;padding:0;margin:0}.discovery-bridge .fact strong{font-size:14px;color:var(--muted);font-weight:500}.discovery-bridge .fact span{overflow-wrap:anywhere}.discovery-bridge p{margin:0}
