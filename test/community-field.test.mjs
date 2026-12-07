@@ -20,7 +20,7 @@ test("report uses fixed labels, never user content; AI use is not proof of readi
 test("existing export carries user AI use and reusable question without claiming payment or automatic send",()=>{assert.match(app,/j\.aiUse\?"שימוש מוצע ב-AI/);assert.match(app,/explainValue\(\{id:j\.family\}\)\.question/);assert.match(app,/הכלי לא שולח פניות/);});
 test("local professional context follows evidence span, not unrelated career text",()=>{
  const x=vm.createContext({});
- vm.runInContext(app.slice(app.indexOf("const VREL="),app.indexOf("const modelFor="))+";globalThis.derive=deriveValueRules",x);
+ vm.runInContext(app.slice(app.indexOf("const VREL="),app.indexOf("const modelFor="))+app.slice(app.indexOf("function ownershipConcern("),app.indexOf("const discoveryRoute="))+";globalThis.derive=deriveValueRules",x);
  const a="עבדתי באבטחת מידע, זיהיתי פערים בין דוחות וסימנתי חריגים לטיפול. למדתי Make.";
  const b=a+" קודם לכן עבדתי במוקד שירות לקוחות.";
  assert.equal(x.derive(a)[0].buyer,x.derive(b)[0].buyer);
