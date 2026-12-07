@@ -133,6 +133,7 @@ const knowledgeMap=function knowledgeMap(j){
  let summary=el("section","",p,"journey-summary");el("p","השערת השירות",summary,"kicker");el("strong",J.title||J.deliverable,summary);if(g!=="offer"){fact("תוצר לבדיקה",J.deliverable,summary);if(J.buyer)fact("קהל אפשרי",J.buyer,summary);fact("מצב שהשירות אמור לשפר",J.pain,summary);}
  if(J.source){let d=el("details",undefined,summary);el("summary","מה מקור הכיוון?",d);el("p",J.source,d,"quote");el("p","ניסיון מדווח או בחירה שלכם. לא אימות עצמאי.",d,"small");}
  let q=el("section","",p,"journey-question");
+ if(g!=="ready"){let reason=el("div",undefined,q,"stage-reason");el("strong","למה השאלה הזאת?",reason);el("p",stageReason(g,J),reason);}
  function field(k,label,max=500){let l=el("label",label,q);l.htmlFor="j-"+k;let t=el("textarea",undefined,q);t.id="j-"+k;t.maxLength=max;t.value=J[k];t.oninput=()=>{if(J[k]!==t.value&&["deliverable","buyer","pain"].includes(k))invalidateOfferContext(J);J[k]=t.value;if(g==="offer")ok.disabled=!J.pain.trim()||!J.deliverable.trim();if(g==="buyer")ok.disabled=!J.buyer.trim()};return t;}
  function opts(items,key){for(const [val,label,desc] of items){let c=el("div","",q,"journey-choice");let b=button(label,()=>{J[key]=val;J.outreach=null;show(journey)},c,"secondary");b.setAttribute("aria-pressed",String(J[key]===val));if(desc)el("p",desc,c,"small");}}
  let ok;
@@ -158,6 +159,7 @@ const knowledgeMap=function knowledgeMap(j){
  }else{
  let o=journeyOutput(J);
  el("p",o.ready?"פיילוט לבדיקה מול קונה":"שיחת בירור או היכרות לפני מכירה",q,"kicker");el("h3","הצעד הבא שלכם",q);el("p",o.next,q);
+ let reason=el("div",undefined,q,"stage-reason");el("strong","למה זה הצעד הבא?",reason);el("p",stageReason(g,J),reason);
  el("p",o.offer,q,"quote");
  if(o.ready){let l=el("label","מחיר ראשוני שאתם רוצים לבדוק (לא חובה)",q);l.htmlFor="j-price";let x=el("input",undefined,q);x.id="j-price";x.type="text";x.maxLength=100;x.value=J.price;x.oninput=()=>J.price=x.value;el("p","לא נחשב מחיר עבורכם. הגדירו היקף, זמן ועלויות לפני נקיבת מחיר.",q,"small")}
  if(buyerSpecified(J)){let l=el("label","טיוטת פנייה שאפשר לערוך",q);l.htmlFor="j-outreach";let t=el("textarea",undefined,q);t.id="j-outreach";t.maxLength=2500;t.value=o.msg;t.oninput=()=>J.outreach=t.value;
@@ -241,7 +243,62 @@ const knowledgeMap=function knowledgeMap(j){
  return out;
 };const valueSeed=function valueSeed(v,d=null){
  return journeyState({origin:"value",title:v.title,source:v.span,before:d?.before||"",action:d?.action||"",after:d?.after||"",buyer:d?.buyer||v.buyer,pain:d?.before||v.pain,deliverable:v.deliverable,family:v.id,valueMetric:v.metric,valueLoss:v.loss,combination:v.type==="combined"?v.relation:"",mechanism:v.mechanism||"",firstTest:v.firstTest||"",testSignal:v.testSignal||"",marketContext:v.marketContext||null,helpFocus:v.helpFocus||"none",painMap:v.painMap||null});
-};const valueSection=function valueSection(raw,context=null){
+};function explainValue(v){
+ const questions={
+ choose:"מה ההכרעה שהלקוח צריך לקבל, לפי אילו אילוצים, ומה יבדיל בין חלופה מתאימה לחלופה גרועה?",
+ balance:"אילו משאבים מוגבלים, איך נמדוד עודף או חוסר, ואיפה שינוי קטן עשוי לחסוך הכי הרבה?",
+ prepare:"מה צריך להיות מוכן לפני הפעולה, ומה בדרך כלל חסר כשמגיעים אליה?",
+ monitor:"אילו מקורות צריך להשוות, מה נחשב פער, ואיך נבדוק שלא החמצנו חריגה חשובה?",
+ knowledge:"איזה ידע נדרש שוב ושוב, מי מחזיק בו, ואיך נדע שאדם חדש יכול להשתמש בו בעצמו?",
+ practice:"איזו פעולה צריך ללמוד לבצע, באיזה תרחיש נתרגל אותה, ומה ייחשב ביצוע מוצלח?",
+ explain:"מה האדם צריך להבין כדי לפעול, ואיזו בדיקה תראה אם ההסבר באמת הובן?",
+ coordinate:"מי תלוי במי, איפה העבודה נתקעת, ואיזה תנאי מסירה ימנע עבודה חוזרת?"
+ };
+ const ids=String(v.id||"").split("+");
+ const selected=ids.map(id=>questions[id]).filter(Boolean);
+ const evidence=Array.isArray(v.evidence)?v.evidence.filter(s=>typeof s==="string"&&s.trim()):[];
+ return {evidence,mechanism:v.mechanism||v.relation||v.title||"",metric:v.metric||"",question:selected.length===ids.length?selected.join("\n"):"איזו פעולה מתוך הניסיון שלי יכולה לעזור במצב החדש, ואיך נבדוק אם היא מתאימה לפני שמתחייבים?"};
+}
+function stageReason(g,j){
+ if(g==="ready"){
+  if(!buyerSpecified(j))return "עדיין אין קהל ממוקד. לכן הצעד הוא לזהות אדם או סוג עסק, לפני כתיבת פנייה.";
+  if(j.access==="none")return "יש כיוון לבדיקה, אך אין עדיין אדם נגיש. לכן מתחילים באיתור קשר.";
+  if(j.access==="intro")return "יש קשר מתווך, אך לא גישה ישירה לקונה. לכן מבקשים היכרות בהסכמה.";
+  if(commercialReady(j))return "לפי מה שסיפרתם, כבר ביקשו עזרה או שילמו על עבודה דומה, יש ניסיון בתוצר ואדם נגיש. לכן אפשר לברר היקף של פיילוט; ביקוש להצעה החדשה עדיין לא אומת.";
+  if(j.demand==="unknown"||j.demand==="known")return "טרם דווחה בקשת עזרה או רכישה. לכן בודקים צורך בשיחה לפני שמציעים מחיר.";
+  return "דווח סימן לצורך, אבל התוצר עדיין לא נוסה. לכן בודקים התאמה ויכולת אספקה לפני התחייבות.";
+ }
+ return ({
+ offer:"נבדוק שהשירות מתאר את מה שאתם באמת רוצים ויכולים לבדוק, לפני שנבחר קונה.",
+ buyer:"אותו ניסיון יכול לשרת קונים שונים. בחירת קהל ממקדת את בדיקת הצורך.",
+ demand:"רעיון מתאים לניסיון עדיין אינו ראיה שמישהו צריך אותו או מוכן לשלם.",
+ ability:"צורך בשוק אינו מבטיח שתוכלו לספק את התוצר. השאלה מפרידה בין השניים.",
+ access:"הצעד הבא תלוי בשאלה אם אפשר להגיע לאדם מתאים, ישירות או דרך היכרות."
+ })[g]||"";
+}
+function renderValueExplanation(v,parent){
+ const x=explainValue(v);
+ const block=el("section",undefined,parent,"value-explanation");
+ el("h4","איך הגענו לכיוון הזה?",block);
+ const steps=el("div",undefined,block,"explanation-steps");
+ if(x.evidence.length){
+  const step=el("div",undefined,steps,"explanation-step");
+  el("strong","מה תיארתם מהניסיון שלכם",step);
+  for(const span of x.evidence)el("p",span,step,"quote");
+ }else fact("מקור","אין קטע תיאור זמין. בדקו את הכיוון בעצמכם.",steps);
+ if(x.mechanism)fact("דרך עבודה אפשרית שעולה מהתיאור",x.mechanism,steps);
+ const ask=el("div",undefined,steps,"explanation-step transfer-question");
+ el("strong","שאלה שאפשר לקחת למשימת AI חדשה",ask);
+ el("p",x.question,ask);
+ el("p","בדקו אם דרך החשיבה הזאת באמת מאפיינת אתכם. השאלה היא הצעה להעברת ידע, לא אבחון של מיומנות.",block,"small");
+ const test=el("div",undefined,block,"explanation-check");
+ el("strong","מה לבדוק אצל קונה לפני שבונים",test);
+ el("p",v.firstTest||"בררו אם המצב שתואר אכן חוזר אצל הקונה ואיך הוא מתמודד איתו היום.",test);
+ if(x.metric)fact("מדד אפשרי לבדיקה",x.metric,test);
+ if(v.testSignal)fact("אות אפשרי להמשך",v.testSignal,test);
+ el("p","הערך, המדד והביקוש הם השערות לבדיקה, לא תוצאות שנמדדו.",test,"small");
+}
+const valueSection=function valueSection(raw,context=null){
  let items=deriveValue(raw,context?.buyer||"");
  let all=[...combineValue(items),...items].filter(v=>!rejectedValue.includes(v.id));
  if(!all.length)return false;
@@ -249,9 +306,8 @@ const knowledgeMap=function knowledgeMap(j){
  el("p","מה אפשר להפיק מהניסיון שלכם",wrap,"kicker");el("h3","השינוי שאולי כבר ידעתם ליצור",wrap);
  for(const v of all.slice(0,3)){
   let card=el("article","",wrap,"value-card");el("p",v.type==="combined"?"חיבור בין שני מהלכים שתיארתם":"כיוון מתוך פעולה שתיארתם",card,"kicker");el("h3",v.title,card);
-  fact("מה אפשר להציע",v.deliverable,card);fact("למי לבדוק",context?.buyer||v.buyer,card);fact("מה עשוי להיות שווה להם",v.loss,card);if(v.mechanism)fact("איך הניסיון שלכם עשוי לעזור",v.mechanism,card);if(v.firstTest){let test=el("details",undefined,card);el("summary","איך לבדוק את הכיוון לפני שבונים משהו?",test);fact("בדיקה קטנה מוצעת",v.firstTest,test);if(v.testSignal)fact("מה לחפש בתוצאה",v.testSignal,test);el("p","הצעה לבדיקה, לא תוצאה שנמדדה או הוכחת ביקוש.",test,"small");}
-  let ev=el("details",undefined,card);el("summary","למה זה עלה מתוך הניסיון שלכם?",ev);for(const span of v.evidence)el("p",span,ev,"quote");if(v.relation)el("p",v.relation,ev);
-  el("p","זו השערת שימוש שמבוססת על התיאור שלכם. היא אינה אימות של מיומנות, ביקוש או בידול.",ev,"small");
+  fact("מה אפשר להציע",v.deliverable,card);fact("למי לבדוק",context?.buyer||v.buyer,card);fact("מה עשוי להיות שווה להם",v.loss,card);
+  renderValueExplanation(v,card);
   let row=el("div","",card,"row");button("זה מתאים לי, לבדוק הצעה",()=>{J=valueSeed(v,context);show(journey)},row,"primary");button("זה לא מתאר את מה שעשיתי",()=>{rejectedValue.push(v.id);show(context?openFromCase:results)},row,"text-action");
  }
  return true;

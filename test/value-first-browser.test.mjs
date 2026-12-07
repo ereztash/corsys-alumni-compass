@@ -75,13 +75,24 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    assert.ok(ok,"missing field "+id);
   };
   await click("לנסות עם דוגמה");
+  const explanation=await evaluate('(()=>{const x=document.querySelector(".value-explanation");return x?{text:x.innerText,visible:x.getBoundingClientRect().height>0,overflow:document.documentElement.scrollWidth>innerWidth+1}:null})()');
+  assert.ok(explanation?.visible,"visible explanation missing");
+  assert.equal(explanation.overflow,false);
+  assert.match(explanation.text,/מה תיארתם מהניסיון שלכם/);
+  assert.match(explanation.text,/דרך עבודה אפשרית/);
+  assert.match(explanation.text,/שאלה שאפשר לקחת למשימת AI חדשה/);
+  assert.match(explanation.text,/מה לבדוק אצל קונה לפני שבונים/);
+  assert.match(explanation.text,/השערות לבדיקה/);
   await click("זה מתאים לי, לבדוק הצעה");
+  assert.match(await evaluate('document.querySelector(".stage-reason").innerText'),/למה השאלה הזאת/);
   await click("זה כיוון שאני רוצה לבדוק");
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   await click("למדתי כלי AI, אבל עוד לא הפקתי תוצר דומה");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
+  assert.match(result.text,/למה זה הצעד הבא/);
+  assert.match(result.text,/טרם דווחה בקשת עזרה או רכישה/);
   assert.ok(result.draft?.length>20);assert.equal(result.price,false);
   const list=await evaluate('Array.from(document.querySelectorAll(".visual-map-body .fact"),x=>x.textContent)');
   assert.equal(list.length,10);
@@ -98,6 +109,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(unknown.text,/טרם הוגדר קהל ממוקד/);
   assert.equal(unknown.draft,false);assert.equal(unknown.price,false);
   assert.match(unknown.text,/בחרו אדם אחד שכבר נעזר בכם בעבר/);
+  assert.match(unknown.text,/עדיין אין קהל ממוקד/);
   t.diagnostic("browser journey passed: example, discovery, ten-field visual parity, no-buyer safety");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
