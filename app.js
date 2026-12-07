@@ -144,7 +144,7 @@ const knowledgeMap=function knowledgeMap(j){
  ["צורך בפועל",j.demand===null?"טרם נשאל":({unknown:"אין עדות",known:"בעיה מוכרת למשתמש",asked:"בקשת עזרה מדווחת",paid:"תשלום קודם מדווח"})[j.demand]],
  ["יכולת אספקה",j.ability===null?"טרם נשאלה":({learned:"למידה בלבד",untested:"טרם נוסה",tested:"תוצר דומה נוסה לפי המשתמש"})[j.ability]],
  ["הגעה לקונה",j.access===null?"טרם נבדקה":({direct:"אדם נגיש",intro:"קשר מתווך",none:"טרם זוהה אדם"})[j.access]],
- ["ערך כלכלי",j.valueEvidence?"מידע שסיפק המשתמש: "+j.valueEvidence:j.valueMetric?"מדד לבדיקה: "+j.valueMetric:"טרם כומת"],["מי סופג את ההפסד",j.lossOwner||"טרם ידוע"],["הפעלה",nextGap(j)==="ready"?(buyerSpecified(j)?"טיוטת פנייה מוכנה לבדיקה; לא נשלחה":"קהל חסר; טרם גובשה פנייה"):"טרם גובשה"]
+ ["ערך כלכלי",j.valueEvidence?"מידע שסיפק המשתמש: "+j.valueEvidence:j.valueMetric?"מדד לבדיקה: "+j.valueMetric:"טרם כומת"],["מי סופג את ההפסד",j.lossOwner||"טרם ידוע"],["הפעלה",nextGap(j)==="ready"?(j.supportMode==="practice"?"נבחרה בדיקת יכולת; אין טיוטת פנייה":buyerSpecified(j)?"טיוטת פנייה מוכנה לבדיקה; לא נשלחה":"קהל חסר; טרם גובשה פנייה"):"טרם גובשה"]
  ];
 };const exportJourney=function exportJourney(j){
  let o=journeyOutput(j);
@@ -177,7 +177,7 @@ const knowledgeMap=function knowledgeMap(j){
  if(J.source){let d=el("details",undefined,summary);el("summary","מה מקור הכיוון?",d);el("p",J.source,d,"quote");el("p","ניסיון מדווח או בחירה שלכם. לא אימות עצמאי.",d,"small");}
  let q=el("section","",p,"journey-question");if(g!=="offer")p.insertBefore(q,summary);
  if(g!=="ready"){let reason=el("div",undefined,q,"stage-reason");el("strong","למה השאלה הזאת?",reason);el("p",stageReason(g,J),reason);}
- function field(k,label,max=500){let l=el("label",label,q);l.htmlFor="j-"+k;let t=el("textarea",undefined,q);t.id="j-"+k;t.maxLength=max;t.value=J[k];t.oninput=()=>{if(J[k]!==t.value&&["deliverable","buyer","pain"].includes(k))invalidateOfferContext(J);J[k]=t.value;if(g==="offer")ok.disabled=!J.pain.trim()||!J.deliverable.trim();if(g==="buyer")ok.disabled=!J.buyer.trim()};return t;}
+ function field(k,label,max=500){let l=el("label",label,q);l.htmlFor="j-"+k;let t=el("textarea",undefined,q);t.id="j-"+k;t.maxLength=max;t.value=J[k];t.oninput=()=>{if(J[k]!==t.value&&["deliverable","buyer","pain"].includes(k)&&g!=="buyer")invalidateOfferContext(J);J[k]=t.value;if(g==="offer")ok.disabled=!J.pain.trim()||!J.deliverable.trim();if(g==="buyer")ok.disabled=!J.buyer.trim()};return t;}
  function opts(items,key){for(const [val,label,desc] of items){let c=el("div","",q,"journey-choice");let b=button(label,()=>{J[key]=val;J.outreach=null;J.fieldStatus="";show(journey)},c,"secondary");b.setAttribute("aria-pressed",String(J[key]===val));if(desc)el("p",desc,c,"small");}}
  let ok;
  if(g==="offer"){
@@ -200,7 +200,7 @@ const knowledgeMap=function knowledgeMap(j){
  }else if(g==="buyer"){
  el("p","חשבו על מי שנמצא היום במצב שתיארתם. מספיק אדם או סוג עסק אחד. אין צורך להגדיר שוק שלם.",q);field("buyer","אדם או סוג עסק");
  ok=button("להמשיך",()=>show(journey),q,"primary");ok.disabled=!J.buyer.trim();
- button("אין לי עדיין קהל",()=>{invalidateOfferContext(J);J.buyer=UNSPECIFIED_BUYER;J.access="none";show(journey)},q,"secondary");
+ button("אין לי עדיין קהל",()=>{J.buyer=UNSPECIFIED_BUYER;J.access="none";J.demand=null;J.ability=null;J.outreach=null;J.price="";J.fieldStatus="";show(journey)},q,"secondary");
  }else if(g==="demand"){
  el("p","העניין שלנו הוא מה קרה בפועל, לא האם הרעיון נשמע מעניין.",q);marketContextCard(J,q);valueProbe(q,J);
  if(J.market){el("p",J.market[2],q,"small");link("מקור שוק קשור לבדיקה",J.market[1],q);el("p","מקור שנאסף מראש, אינו אימות לקונה שלכם.",q,"small")}

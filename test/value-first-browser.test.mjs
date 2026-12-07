@@ -73,8 +73,14 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    const ok=await evaluate(`(()=>{let e=document.getElementById(${JSON.stringify(id)});if(!e)return false;e.value=${JSON.stringify(value)};e.dispatchEvent(new Event("input",{bubbles:true}));return true})()`);
    assert.ok(ok,"missing field "+id);
   };
-  await evaluate('document.querySelector("#route-discover").focus()');
-  assert.ok(await evaluate('document.activeElement.id==="route-discover" && getComputedStyle(document.activeElement).outlineStyle==="solid"'));
+  // A real Tab sequence, rather than programmatic focus after navigation.
+  for(let i=0;i<12;i++){
+    await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+    await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+    if(await evaluate('document.activeElement.id==="route-discover"'))break;
+  }
+  const focus=await evaluate('({id:document.activeElement.id,style:getComputedStyle(document.activeElement).outlineStyle,width:getComputedStyle(document.activeElement).outlineWidth})');
+  assert.equal(focus.id,"route-discover",JSON.stringify(focus));assert.equal(focus.style,"solid",JSON.stringify(focus));assert.ok(parseFloat(focus.width)>=2);
   await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
   await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
   assert.ok(await evaluate('document.querySelector("#input").getBoundingClientRect().height>0 && document.querySelector("#intro").hidden'));
