@@ -91,6 +91,20 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לנסות עם דוגמה");
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/מה סיפרתם שעשיתם/);
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/יכולת שאולי כבר יש לכם/);
+  // Semantic atlas: actual evidence, inference, and proposed direction; no invented score.
+  for(const width of [320,390,1280]){
+   await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
+   const atlas=await evaluate('(()=>{const x=document.querySelector(".atlas-trace");const steps=[...x.querySelectorAll(".atlas-step")];return {roles:steps.map(s=>s.className),labels:steps.map(s=>s.querySelector("strong").textContent),source:steps[0].innerText,proposal:steps[2].querySelector(".fact span").textContent,marks:steps.map(s=>s.querySelector(".atlas-mark").getAttribute("aria-hidden")),rects:steps.map(s=>s.getBoundingClientRect().toJSON()),scroll:document.documentElement.scrollWidth,columns:getComputedStyle(x).gridTemplateColumns.split(" ").length}})()');
+   assert.equal(atlas.roles.length,3);
+   assert.deepEqual(atlas.labels,["מה סיפרתם שעשיתם","יכולת שאולי כבר יש לכם","כיוון שאפשר לבדוק"]);
+   assert.ok(atlas.source.length>30);
+   assert.equal(atlas.proposal,await evaluate('document.querySelector(".service-title").textContent'));
+   assert.deepEqual(atlas.marks,["true","true","true"]);
+   assert.equal(atlas.columns,width<=760?1:3);
+   assert.ok(atlas.scroll<=width+1,"atlas overflows at "+width);
+   assert.ok(atlas.rects.every(r=>r.width>0&&r.height>0));
+  }
+  await send("Emulation.setDeviceMetricsOverride",{width:390,height:820,deviceScaleFactor:1,mobile:false});
   await evaluate('document.querySelector(".value-explanation-toggle").open=true');
   const explanation=await evaluate('(()=>{const x=document.querySelector(".value-explanation");return x?{text:x.innerText,visible:x.getBoundingClientRect().height>0,overflow:document.documentElement.scrollWidth>innerWidth+1}:null})()');
   assert.ok(explanation?.visible,"visible explanation missing");
