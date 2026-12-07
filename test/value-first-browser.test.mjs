@@ -169,6 +169,22 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
   await click("בדקתי דוגמה קטנה בעצמי");
   assert.match(await evaluate('document.querySelector(".field-status").textContent'),/שלב 1/);
-  t.diagnostic("browser journey passed: discovery, grounded evidence, early exit, existing service, practice without outreach, community field report");
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input","כל פעם שהגיע עובד חדש הוא היה בא אליי עם אותן שאלות, אז עשיתי לו דף אחד עם כל מה שצריך לדעת. למדתי ChatGPT.");
+  await click("לגלות כיוונים מהניסיון שלי");
+  assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/דף אחד/);
+  await evaluate('document.querySelector(".recall-more").open=true');
+  await fill("recall-extra","זיהיתי פערים בין דוחות וסימנתי חריגים לטיפול.");
+  await click("לבדוק אם זה מוסיף כיוון");
+  assert.equal(await evaluate('!!document.querySelector(".recall-more")'),false);
+  assert.match(await evaluate('document.querySelector(".additional-directions").textContent'),/פערים בין דוחות/);
+  await evaluate('document.querySelector(".transfer-compare").open=true;document.querySelector(".transfer-choice input").click()');
+  await click("זה מתאים לי, לבדוק הצעה");
+  assert.match(await evaluate('document.querySelector("#j-deliverable").value'),/קליטת לקוחות/);
+  assert.match(await evaluate('document.querySelector("#j-buyer").value'),/קליטת לקוחות/);
+  assert.equal(await evaluate('document.querySelector("#j-aiUse").value'),"");
+  t.diagnostic("browser journey passed: discovery, grounded evidence, early exit, existing service, practice, community report, natural-language recall, transfer and reflection");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
