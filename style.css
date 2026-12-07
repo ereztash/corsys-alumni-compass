@@ -340,3 +340,5 @@ textarea,input[type=text],.value-card select{border-color:#777789}
 
 /* Show the link between reported experience and a possible transferable skill. */
 .discovery-bridge{background:var(--sheet);padding:14px;border-radius:10px;margin-block:10px;display:grid;gap:10px}.discovery-bridge .fact{border:0;padding:0;margin:0}.discovery-bridge .fact strong{font-size:14px;color:var(--muted);font-weight:500}.discovery-bridge .fact span{overflow-wrap:anywhere}.discovery-bridge p{margin:0}
+
+.transfer-compare,.recall-more,.discovery-reflection{margin-block:10px}.transfer-pair{display:grid;gap:10px;margin-block:10px}.transfer-pair .fact{border:0;padding:0}.transfer-choice{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.transfer-choice input{width:20px;height:20px;accent-color:var(--teal);flex:none}.transfer-compare .quote{overflow-wrap:anywhere}.recall-more textarea,.discovery-reflection textarea{min-height:100px}

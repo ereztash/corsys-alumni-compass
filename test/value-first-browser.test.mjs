@@ -98,6 +98,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(explanation.text,/שאלה שאפשר לקחת למשימת AI חדשה/);
   assert.match(explanation.text,/מה לבדוק אצל קונה לפני שבונים/);
   assert.match(explanation.text,/השערות לבדיקה/);
+  await evaluate('document.querySelector(".transfer-compare").open=true');
+  assert.match(await evaluate('document.querySelector(".transfer-pair").innerText'),/מה משותף/);
   await click("זה מתאים לי, לבדוק הצעה");
   assert.match(await evaluate('document.querySelector(".stage-reason").innerText'),/למה השאלה הזאת/);
   await click("זה כיוון שאני רוצה לבדוק");
@@ -142,6 +144,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
+  await evaluate('document.querySelector(".discovery-reflection").open=true');
+  await fill("own-discovery","לא התחדש לי דבר.");
+  assert.equal(await evaluate('document.querySelector("#own-discovery").value'),"לא התחדש לי דבר.");
   await click("הכנתי טיוטה, עדיין לא שלחתי");
   assert.match(await evaluate('document.querySelector(".field-status").textContent'),/עדיין לא שלחתי/);
   await click("שלחתי פנייה בפועל");
