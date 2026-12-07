@@ -364,7 +364,7 @@ function recallGain(raw,extra){
 function caseEvidenceText(d){return [d.before,d.action,d.after].map(x=>String(x||"").trim()).filter(Boolean).join("\n");}
 function deriveCaseValues(d){
  const action=String(d.action||"").trim(),raw=caseEvidenceText(d);
- if(!action||ownershipConcern(action)||!/(?:תי(?=$|[\s,.!?;])|הייתי\s)/.test(action))return [];
+ if(!action||!everydayEpisode(action,[])||/(?:^|[\s,])(?:אם|אילו|לו)\s/.test(action)||!/(?:תי(?=$|[\s,.!?;])|הייתי\s)/.test(action))return [];
  const direct=deriveValueRules(action,d.buyer||"");
  const out=[...direct];
  for(const m of VREL){
