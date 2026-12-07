@@ -15,7 +15,7 @@ test("mobile visual order agrees with source: value example before input",()=>{
  assert.match(css,/\.hero-copy\{order:0\}\.example-sheet\{order:1;[^}]+\}\.panel\{order:2;/);
 });
 const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(x=>spawnSync(x,["--version"],{stdio:"ignore"}).status===0);
-test("actual Chromium mobile and desktop layout: example, next action, input and overflow",{timeout:35000,skip:!chrome?"Chrome unavailable":false},async(t)=>{
+test("actual Chromium mobile and desktop layout: example, next action, input and overflow",{timeout:50000,skip:!chrome?"Chrome unavailable":false},async(t)=>{
  const profile=mkdtempSync(join(tmpdir(),"compass-browser-"));
  const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".woff2":"font/woff2",".json":"application/json"};
  const server=createServer((req,res)=>{
@@ -56,5 +56,48 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    else assert.ok(data.example.top<=data.panel.top+1);
    t.diagnostic(JSON.stringify({width,actionBottom:Math.round(data.action.bottom),panelTop:Math.round(data.panel.top),scrollWidth:data.scroll}));
   }
+
+  // Real browser flow on the existing example; no model or personal data.
+  await send("Emulation.setDeviceMetricsOverride",{width:390,height:820,deviceScaleFactor:1,mobile:false});
+  await send("Page.navigate",{url});
+  const evaluate=async(expression)=>{
+   const q=await send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});
+   assert.ok(!q.exceptionDetails,q.exceptionDetails?.exception?.description||q.exceptionDetails?.text);
+   return q.result?.value;
+  };
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  const click=async(label)=>{
+   const ok=await evaluate(`(()=>{const b=[...document.querySelectorAll("#panel button")].find(x=>x.textContent.trim()===${JSON.stringify(label)});if(!b||b.disabled)return false;b.click();return true})()`);
+   assert.ok(ok,"missing or disabled button: "+label);
+  };
+  const fill=async(id,value)=>{
+   const ok=await evaluate(`(()=>{let e=document.getElementById(${JSON.stringify(id)});if(!e)return false;e.value=${JSON.stringify(value)};e.dispatchEvent(new Event("input",{bubbles:true}));return true})()`);
+   assert.ok(ok,"missing field "+id);
+  };
+  await click("לנסות עם דוגמה");
+  await click("זה מתאים לי, לבדוק הצעה");
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
+  await click("למדתי כלי AI, אבל עוד לא הפקתי תוצר דומה");
+  await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
+  assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
+  assert.ok(result.draft?.length>20);assert.equal(result.price,false);
+  const list=await evaluate('Array.from(document.querySelectorAll(".visual-map-body .fact"),x=>x.textContent)');
+  assert.equal(list.length,10);
+  await click("מפה חזותית");
+  const map=await evaluate('Array.from(document.querySelectorAll(".visual-map-body .fact"),x=>x.textContent)');
+  assert.deepEqual(map,list);
+  await click("לערוך את הכיוון");
+  await fill("j-buyer","");
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("אין לי עדיין קהל");
+  await click("כבר ביקשו ממני עזרה בעניין");
+  await click("כבר הפקתי תוצר דומה בעצמי");
+  const unknown=await evaluate('({text:document.querySelector("#panel").innerText,draft:!!document.querySelector("#j-outreach"),price:!!document.querySelector("#j-price")})');
+  assert.match(unknown.text,/טרם הוגדר קהל ממוקד/);
+  assert.equal(unknown.draft,false);assert.equal(unknown.price,false);
+  assert.match(unknown.text,/בחרו אדם אחד שכבר נעזר בכם בעבר/);
+  t.diagnostic("browser journey passed: example, discovery, ten-field visual parity, no-buyer safety");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
