@@ -133,6 +133,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
+  await evaluate('document.querySelector("#discovery-before").closest("details").open=true');
+  await fill("discovery-before","הדרכה בלבד");
   await click("לגלות כיוונים מהניסיון שלי");
   await evaluate('document.querySelector(".field-report").open=true');
   await click("עדיין תקוע/ה בשלב הזה");
@@ -145,7 +147,13 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
   await evaluate('document.querySelector(".discovery-reflection").open=true');
+  assert.match(await evaluate('document.querySelector(".discovery-reflection").innerText'),/הדרכה בלבד/);
+  const draftBefore=await evaluate('document.querySelector("#j-outreach").value');
+  await evaluate('(()=>{const s=document.querySelector("#discovery-status");s.value="known";s.dispatchEvent(new Event("change"));return true})()');
   await fill("own-discovery","לא התחדש לי דבר.");
+  await fill("discovery-limit","עוד לא בדקתי מול קונה");
+  assert.equal(await evaluate('document.querySelector("#j-outreach").value'),draftBefore);
+  assert.equal(await evaluate('Boolean(document.querySelector("#j-price"))'),false);
   assert.equal(await evaluate('document.querySelector("#own-discovery").value'),"לא התחדש לי דבר.");
   await click("הכנתי טיוטה, עדיין לא שלחתי");
   assert.match(await evaluate('document.querySelector(".field-status").textContent'),/עדיין לא שלחתי/);
