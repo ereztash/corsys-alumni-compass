@@ -45,15 +45,15 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    let data;
    for(let i=0;i<60;i++){
     await delay(100);
-    const q=await send("Runtime.evaluate",{expression:`(async()=>{if(document.readyState!=="complete"||!document.querySelector("#input"))return null;await document.fonts.ready;const rect=s=>document.querySelector(s).getBoundingClientRect().toJSON();return {width:innerWidth,scroll:document.documentElement.scrollWidth,example:rect(".example-sheet"),action:rect(".example-output div:last-child dd"),panel:rect("#panel"),input:rect("#input"),route:rect("#route-discover"),second:rect("#route-existing"),headline:rect("#hero-title"),primary:[...document.querySelectorAll("button.primary")].filter(b=>b.getBoundingClientRect().height>0).length,exampleHeading:getComputedStyle(document.querySelector(".example-sheet h2")).fontSize,headlineSize:getComputedStyle(document.querySelector("#hero-title")).fontSize}})()`,awaitPromise:true,returnByValue:true});
+    const q=await send("Runtime.evaluate",{expression:`(async()=>{if(document.readyState!=="complete"||!document.querySelector("#input"))return null;await document.fonts.ready;const rect=s=>document.querySelector(s).getBoundingClientRect().toJSON();return {width:innerWidth,scroll:document.documentElement.scrollWidth,example:rect(".example-sheet"),action:rect(".example-output div:last-child dd"),panel:rect("#panel"),input:rect("#input"),route:rect("#route-discover"),second:rect("#route-existing"),headline:rect("#hero-title"),primary:[...document.querySelectorAll("button.primary")].filter(b=>b.getBoundingClientRect().height>0).length,routeStyles:["#route-discover","#route-existing"].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderColor,c.fontSize,c.borderRadius]}),outcomes:rect(".outcome-list"),exampleHeading:getComputedStyle(document.querySelector(".example-sheet h2")).fontSize,headlineSize:getComputedStyle(document.querySelector("#hero-title")).fontSize}})()`,awaitPromise:true,returnByValue:true});
     data=q.result?.value;if(data&&data.width===width)break;
    }
    assert.ok(data,"app did not initialize");assert.equal(data.width,width);
    assert.ok(data.scroll<=width+1,"horizontal overflow at "+width+": "+data.scroll);
    assert.ok(data.action.width>0&&data.action.height>0,"example action missing");
-   assert.equal(data.input.height,0,"input must wait for route selection");assert.equal(data.primary,1,"one prominent primary on opening");assert.ok(data.headline.top<data.route.top);assert.ok(data.route.bottom<=820&&data.second.bottom<=820);assert.ok(parseFloat(data.headlineSize)>parseFloat(data.exampleHeading));
-   if(width<=760){assert.ok(data.action.bottom<=820,"example action below first viewport at "+width+": "+data.action.bottom);}
-   t.diagnostic(JSON.stringify({width,actionBottom:Math.round(data.action.bottom),routeBottom:Math.round(data.second.bottom),visiblePrimary:data.primary,scrollWidth:data.scroll}));
+   assert.equal(data.input.height,0,"input must wait for route selection");assert.equal(data.primary,0,"no biased primary at symmetric route selection");assert.deepEqual(data.routeStyles[0],data.routeStyles[1],"route treatments must match");assert.ok(data.headline.top<data.outcomes.top&&data.outcomes.bottom<data.route.top);assert.ok(data.route.bottom<=820&&data.second.bottom<=820);assert.ok(parseFloat(data.headlineSize)>parseFloat(data.exampleHeading));
+   assert.ok(data.outcomes.bottom<=820,"actual promised outcomes below first viewport");if(width<=760){assert.ok(data.action.bottom<=1020,"supplementary example action too far below viewport at "+width+": "+data.action.bottom);}
+   t.diagnostic(JSON.stringify({width,actionBottom:Math.round(data.action.bottom),routeBottom:Math.round(data.second.bottom),visiblePrimary:data.primary,outcomeBottom:Math.round(data.outcomes.bottom),scrollWidth:data.scroll}));
   }
 
   // Real browser flow on the existing example; no model or personal data.
@@ -73,7 +73,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    const ok=await evaluate(`(()=>{let e=document.getElementById(${JSON.stringify(id)});if(!e)return false;e.value=${JSON.stringify(value)};e.dispatchEvent(new Event("input",{bubbles:true}));return true})()`);
    assert.ok(ok,"missing field "+id);
   };
-  await evaluate('document.querySelector("#route-discover").click()');
+  await evaluate('document.querySelector("#route-discover").focus()');
+  assert.ok(await evaluate('document.activeElement.id==="route-discover" && getComputedStyle(document.activeElement).outlineStyle==="solid"'));
+  await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
   assert.ok(await evaluate('document.querySelector("#input").getBoundingClientRect().height>0 && document.querySelector("#intro").hidden'));
   await click("לנסות עם דוגמה");
   await evaluate('document.querySelector(".value-explanation-toggle").open=true');
