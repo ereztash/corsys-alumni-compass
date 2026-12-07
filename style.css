@@ -383,3 +383,29 @@ textarea,input[type=text],.value-card select{border-color:#777789}
 }
 @media(max-width:760px){.discovery-bridge{padding:12px;gap:8px;margin-block:12px}.atlas-heading{font-size:19px}.atlas-step{padding-block:8px;gap:8px}.atlas-step:not(:last-child)::after{inset-block-start:29px;inset-block-end:-7px}.value-card:first-of-type{padding:14px}.example-sheet .example-input{padding-inline-start:10px}.example-sheet .example-output{padding-inline-start:18px}.example-sheet .example-output>div::before{inset-inline-start:-18px}}
 @media print{.discovery-bridge,.value-card:first-of-type{box-shadow:none;background:#fff}}
+
+/* Discovery-first atlas. The third step branches only for supported transfer hypotheses.
+   Selection is explicit text plus outline, not a color-only distinction or certainty score. */
+.atlas-trace{grid-template-columns:minmax(0,1fr);gap:0}
+.atlas-step{grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto;gap:12px;padding-block:10px}
+.atlas-mark{justify-self:center;margin:5px 0 0}
+.atlas-proposal .atlas-mark{margin-block-start:8px}
+.atlas-step:not(:last-child)::after{inset-inline-start:11px;inset-inline-end:auto;inset-block-start:31px;inset-block-end:-9px;border:0;border-inline-start:1px dashed #6E8B8C}
+.atlas-branch-caption{font-size:13px;font-weight:600;color:var(--muted);margin-block-end:10px!important}
+.atlas-branches{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.atlas-direction{min-width:0;padding:12px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;display:grid;gap:8px;align-content:start}
+.atlas-direction.is-selected{border-color:var(--teal);outline:1px solid var(--teal);outline-offset:-2px}
+.discovery-bridge .atlas-direction .fact span{font-family:Heebo,Arial,sans-serif;font-size:16px;font-weight:600;line-height:1.5;max-width:none}
+.discovery-bridge .atlas-direction .fact+.fact span{font-size:14px;font-weight:400}
+.discovery-bridge .atlas-direction .fact+.fact strong{color:var(--muted)}
+.atlas-selection{font-size:13px;color:var(--muted);font-weight:500}
+.atlas-proposal .transfer-choice{margin-block:8px 2px;font-size:14px;line-height:1.5}
+.atlas-variants[hidden]{display:none!important}
+.stage-focus{padding:14px 16px;background:#F0F2F3;border-inline-start:3px solid var(--teal);border-radius:4px;margin-block:8px 12px}
+.stage-focus .focus-label{font-size:13px;font-weight:600;color:var(--teal);margin:0 0 6px}
+.stage-focus .stage-reason{margin-block:10px 0}
+.stage-focus p:last-child{margin-block-end:0}
+.next-focus h3{font-family:'Frank Ruhl Libre',Heebo,serif;font-size:25px;font-weight:700;margin-block:0 8px}
+.next-focus>p:not(.focus-label){font-size:17px;font-weight:500}
+@media(min-width:761px){.atlas-branches-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.atlas-step{gap:8px;padding-block:8px}.atlas-step:not(:last-child)::after{inset-block-start:29px;inset-block-end:-7px}.atlas-direction{padding:10px}.stage-focus{padding:12px}.next-focus h3{font-size:23px}}
