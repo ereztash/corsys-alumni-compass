@@ -116,6 +116,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
   await click("לגלות כיוונים מהניסיון שלי");
+  await evaluate('document.querySelector(".field-report").open=true');
+  await click("עדיין תקוע/ה בשלב הזה");
+  assert.match(await evaluate('document.querySelector(".field-status").textContent'),/שלב 1/);
   await click("זה מתאים לי, לבדוק הצעה");
   await fill("j-aiUse","טיוטת מדריך עם ChatGPT ובדיקה ידנית של התשובות.");
   await click("זה כיוון שאני רוצה לבדוק");
