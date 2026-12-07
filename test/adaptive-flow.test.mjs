@@ -2,7 +2,7 @@ import test from "node:test";import assert from "node:assert/strict";import vm f
 const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
 const ctx=vm.createContext({});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,nextGap,commercialReady,journeyOutput,UNSPECIFIED_BUYER}",ctx);
-const f=ctx.f;const j=(extra={})=>Object.assign(f.journeyState({origin:"existing",buyer:"מנהלי שירות",deliverable:"מדריך",pain:"שאלות"}),{confirmed:true},extra);
+const f=ctx.f;const j=(extra={})=>Object.assign(f.journeyState({origin:"existing",buyer:"מנהלי שירות",deliverable:"מדריך",pain:"שאלות"}),{confirmed:true,supportMode:"grounded",supportEvidence:"הכנתי מדריך עבודה."},extra);
 test("adaptive gate asks access before demand and skips irrelevant questions",()=>{
  assert.equal(f.nextGap(j()),"access");
  for(const access of ["none","intro"]) {let x=j({access});assert.equal(f.nextGap(x),"ready");assert.equal(f.commercialReady(x),false);}

@@ -3,7 +3,7 @@ const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
 const ctx=vm.createContext({});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("const exportJourney="))+";globalThis.f={journeyState,commercialReady,journeyOutput,knowledgeMap,buyerSpecified,invalidateOfferContext,UNSPECIFIED_BUYER};",ctx);
 const f=ctx.f;
-const state=(over={})=>Object.assign(f.journeyState({source:"ניסיון מדווח",buyer:"מנהלת מוקד",pain:"חפיפה ארוכה",deliverable:"ערכת קליטה",market:["מקור","https://example.test","אות"],valueMetric:"ימים",mechanism:"ארגון ידע"}),{confirmed:true,demand:"paid",ability:"tested",access:"direct"},over);
+const state=(over={})=>Object.assign(f.journeyState({source:"ניסיון מדווח",buyer:"מנהלת מוקד",pain:"חפיפה ארוכה",deliverable:"ערכת קליטה",market:["מקור","https://example.test","אות"],valueMetric:"ימים",mechanism:"ארגון ידע"}),{confirmed:true,supportMode:"grounded",supportEvidence:"הכנתי מדריך.",demand:"paid",ability:"tested",access:"direct"},over);
 test("all 36 combinations of demand, delivery, access preserve pilot readiness and unknown demand",()=>{
  let n=0;for(const demand of ["unknown","known","asked","paid"])for(const ability of ["learned","untested","tested"])for(const access of ["none","intro","direct"]){let j=state({demand,ability,access});let o=f.journeyOutput(j);let ready=["asked","paid"].includes(demand)&&ability==="tested"&&access==="direct";assert.equal(o.ready,ready);assert.equal(o.mode,access==="none"?"locate":access==="intro"?"intro":ready?"pilot":"discovery");n++}assert.equal(n,36)
 });

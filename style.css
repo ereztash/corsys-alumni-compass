@@ -329,3 +329,11 @@ textarea,input[type=text],.value-card select{border-color:#777789}
  .example-input{margin-block-end:8px}
  .example-output{gap:6px}
 }
+
+/* Grounded support: evidence first, no confidence score or visual pressure. */
+.support-basis{background:var(--sheet);border-radius:12px;padding:20px;margin-block:12px;display:grid;gap:12px}
+.support-basis .fact{border:0;padding:0;margin:0}.support-basis .fact strong{font-size:14px;color:var(--muted);font-weight:500}
+.support-basis button{min-height:48px;text-align:start;justify-content:flex-start;border:1px solid #777789;border-radius:10px;color:var(--ink);background:transparent;white-space:normal}
+.support-basis button:not(:disabled):hover{background:#E1E8E8;border-color:var(--teal)}
+.entry-routes .route-option:focus{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:760px){.support-basis{padding:14px;gap:8px}.hero-copy .lead{font-size:14px}}

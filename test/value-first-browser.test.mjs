@@ -91,6 +91,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה מתאים לי, לבדוק הצעה");
   assert.match(await evaluate('document.querySelector(".stage-reason").innerText'),/למה השאלה הזאת/);
   await click("זה כיוון שאני רוצה לבדוק");
+  await click("זה בסיס שאני יכול/ה לעמוד מאחוריו");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
@@ -109,6 +110,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לערוך את הכיוון");
   await fill("j-buyer","");
   await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני מוכן/ה לברר צורך, בלי להבטיח תוצר");
   await click("אין לי עדיין קהל");
   const unknown=await evaluate('({text:document.querySelector("#panel").innerText,draft:!!document.querySelector("#j-outreach"),price:!!document.querySelector("#j-price")})');
   assert.match(await evaluate('document.querySelector(".journey-map").textContent'),/טרם הוגדר קהל ממוקד/);
@@ -126,6 +128,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה מתאים לי, לבדוק הצעה");
   await fill("j-aiUse","טיוטת מדריך עם ChatGPT ובדיקה ידנית של התשובות.");
   await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני מוכן/ה לברר צורך, בלי להבטיח תוצר");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
@@ -139,11 +142,18 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector("#route-existing").click()');
   await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
   await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני מוכן/ה לברר צורך, בלי להבטיח תוצר");
   await click("עדיין אין לי אדם מתאים");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/בחרו אדם אחד שמכיר את הקהל/);
   assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
   await evaluate('document.querySelector(".journey-map").open=true');
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טרם נשאל/);
-  t.diagnostic("browser journey passed: discovery, early exit, existing service, community field report");
+  await click("לעדכן את מצב הבדיקה");
+  await click("קודם רוצה לבדוק מה אני יכול/ה לספק");
+  assert.match(await evaluate('document.querySelector("#panel").innerText'),/בדיקת יכולת לפני פנייה/);
+  assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
+  await click("בדקתי דוגמה קטנה בעצמי");
+  assert.match(await evaluate('document.querySelector(".field-status").textContent'),/שלב 1/);
+  t.diagnostic("browser journey passed: discovery, grounded evidence, early exit, existing service, practice without outreach, community field report");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
