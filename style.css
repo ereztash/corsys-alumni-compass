@@ -195,3 +195,10 @@ main.wrap:has(.hero:not([hidden])){gap:16px;padding-block:16px}
 .field-options button{min-width:0;text-align:start;justify-content:flex-start;line-height:1.5}
 .field-options button[aria-pressed="true"]{border:2px solid var(--teal);background:var(--desk)}
 .field-status{overflow-wrap:anywhere;margin-block:var(--s1);font-size:14px}
+
+/* Adaptive entry and progressive disclosure. */
+.entry-time{font-size:14px;color:var(--muted);margin-block:8px 12px}
+.entry-routes{display:grid;gap:8px;margin-block:8px}.entry-routes button{width:100%;text-align:start;justify-content:flex-start}
+.value-card select{max-width:100%;width:100%;font:inherit;padding:8px;border:1px solid var(--input);background:var(--sheet);color:var(--ink)}
+.value-explanation-toggle{margin-block:8px}.value-explanation-toggle summary{color:var(--teal);cursor:pointer}
+@media(max-width:760px){.hero-copy h1{font-size:clamp(28px,7vw,38px)}.hero-copy .author-credit{font-size:12px}.hero-copy .lead{font-size:16px}.entry-routes{gap:4px}.entry-routes button{min-height:44px;padding-block:6px;font-size:15px}.example-sheet{padding:12px}.example-sheet h2{font-size:20px}.example-input{margin-block-end:6px;padding-block-end:6px}.example-input p{margin-block:4px}.example-output{gap:4px}.example-output dd{font-size:15px}.example-output dt{font-size:13px}.example-status{padding-block-start:6px;margin-block-start:6px}}

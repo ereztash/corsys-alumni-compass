@@ -75,6 +75,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    assert.ok(ok,"missing field "+id);
   };
   await click("לנסות עם דוגמה");
+  await evaluate('document.querySelector(".value-explanation-toggle").open=true');
   const explanation=await evaluate('(()=>{const x=document.querySelector(".value-explanation");return x?{text:x.innerText,visible:x.getBoundingClientRect().height>0,overflow:document.documentElement.scrollWidth>innerWidth+1}:null})()');
   assert.ok(explanation?.visible,"visible explanation missing");
   assert.equal(explanation.overflow,false);
@@ -86,9 +87,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה מתאים לי, לבדוק הצעה");
   assert.match(await evaluate('document.querySelector(".stage-reason").innerText'),/למה השאלה הזאת/);
   await click("זה כיוון שאני רוצה לבדוק");
-  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
-  await click("למדתי כלי AI, אבל עוד לא הפקתי תוצר דומה");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
@@ -105,8 +105,6 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await fill("j-buyer","");
   await click("זה כיוון שאני רוצה לבדוק");
   await click("אין לי עדיין קהל");
-  await click("כבר ביקשו ממני עזרה בעניין");
-  await click("כבר הפקתי תוצר דומה בעצמי");
   const unknown=await evaluate('({text:document.querySelector("#panel").innerText,draft:!!document.querySelector("#j-outreach"),price:!!document.querySelector("#j-price")})');
   assert.match(unknown.text,/טרם הוגדר קהל ממוקד/);
   assert.equal(unknown.draft,false);assert.equal(unknown.price,false);
@@ -122,15 +120,23 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה מתאים לי, לבדוק הצעה");
   await fill("j-aiUse","טיוטת מדריך עם ChatGPT ובדיקה ידנית של התשובות.");
   await click("זה כיוון שאני רוצה לבדוק");
-  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
-  await click("למדתי כלי AI, אבל עוד לא הפקתי תוצר דומה");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
   await click("הכנתי טיוטה, עדיין לא שלחתי");
   assert.match(await evaluate('document.querySelector(".field-status").textContent'),/עדיין לא שלחתי/);
   await click("שלחתי פנייה בפועל");
   const report=await evaluate('document.querySelector(".field-status").textContent');
   assert.match(report,/שלחתי פנייה בפועל/);assert.doesNotMatch(report,/ChatGPT|מנהלי צוות/);
-  t.diagnostic("browser journey passed: example, discovery, ten-field visual parity, no-buyer safety, community field report");
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("עדיין אין לי אדם מתאים");
+  assert.match(await evaluate('document.querySelector("#panel").innerText'),/בחרו אדם אחד שמכיר את הקהל/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
+  assert.match(await evaluate('document.querySelector("#panel").innerText'),/טרם נשאל/);
+  t.diagnostic("browser journey passed: discovery, early exit, existing service, community field report");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
