@@ -93,6 +93,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
   assert.match(result.text,/טרם דווחה בקשת עזרה או רכישה/);
+  assert.match(result.text,/זו התנסות בדוגמה/);
+  assert.equal(await evaluate('!!document.querySelector(".field-options")'),false);
   assert.ok(result.draft?.length>20);assert.equal(result.price,false);
   const list=await evaluate('Array.from(document.querySelectorAll(".visual-map-body .fact"),x=>x.textContent)');
   assert.equal(list.length,10);
@@ -110,6 +112,22 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(unknown.draft,false);assert.equal(unknown.price,false);
   assert.match(unknown.text,/בחרו אדם אחד שכבר נעזר בכם בעבר/);
   assert.match(unknown.text,/עדיין אין קהל ממוקד/);
-  t.diagnostic("browser journey passed: example, discovery, ten-field visual parity, no-buyer safety");
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
+  await click("לגלות כיוונים מהניסיון שלי");
+  await click("זה מתאים לי, לבדוק הצעה");
+  await fill("j-aiUse","טיוטת מדריך עם ChatGPT ובדיקה ידנית של התשובות.");
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
+  await click("למדתי כלי AI, אבל עוד לא הפקתי תוצר דומה");
+  await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
+  await click("הכנתי טיוטה, עדיין לא שלחתי");
+  assert.match(await evaluate('document.querySelector(".field-status").textContent'),/עדיין לא שלחתי/);
+  await click("שלחתי פנייה בפועל");
+  const report=await evaluate('document.querySelector(".field-status").textContent');
+  assert.match(report,/שלחתי פנייה בפועל/);assert.doesNotMatch(report,/ChatGPT|מנהלי צוות/);
+  t.diagnostic("browser journey passed: example, discovery, ten-field visual parity, no-buyer safety, community field report");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });

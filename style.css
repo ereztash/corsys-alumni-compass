@@ -187,3 +187,11 @@ main.wrap:has(.hero:not([hidden])){gap:16px;padding-block:16px}
 .explanation-check .fact{margin-block-start:var(--s1)}
 .stage-reason{padding:var(--s1) var(--s2);border-inline-start:2px solid var(--teal);margin-block:var(--s2);background:var(--sheet)}
 @media(max-width:560px){.value-explanation{padding:var(--s1)}.explanation-steps{padding-inline-start:var(--s1)}}
+
+/* Community field pilot: three stages and voluntary action report. */
+.journey-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-report{border:1px solid var(--rule);background:var(--sheet);padding:var(--s2);margin-block:var(--s2)}
+.field-options{display:grid;gap:var(--s1);margin-block:var(--s2)}
+.field-options button{min-width:0;text-align:start;justify-content:flex-start;line-height:1.5}
+.field-options button[aria-pressed="true"]{border:2px solid var(--teal);background:var(--desk)}
+.field-status{overflow-wrap:anywhere;margin-block:var(--s1);font-size:14px}

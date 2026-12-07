@@ -54,7 +54,7 @@ if(best)out.push({id:"struct_"+m.id,label:m.label,status:"mentioned",strength:be
  const t=[d.before,d.action,d.after].join(" ");
  return FAMILIES.filter(x=>x.id!=="other").map((x,i)=>({x,i,score:(t.match(new RegExp(x.cue,"g"))||[]).length})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.x);
 };const journeyState=function journeyState(seed){
- return {origin:seed.origin||"graph",title:seed.title||"",source:seed.source||"",before:seed.before||"",action:seed.action||"",after:seed.after||"",buyer:seed.buyer||"",pain:seed.pain||"",deliverable:seed.deliverable||"",family:seed.family||"",market:seed.market||null,ai:seed.ai||"",confirmed:false,demand:null,ability:null,access:null,price:"",priceMode:"",outreach:null,valueMetric:seed.valueMetric||"",valueLoss:seed.valueLoss||"",combination:seed.combination||"",lossOwner:"",alternative:"",valueEvidence:"",alternativeA:"",alternativeB:"",mechanism:seed.mechanism||"",firstTest:seed.firstTest||"",testSignal:seed.testSignal||"",marketContext:seed.marketContext||null,helpFocus:seed.helpFocus||"none",painMap:seed.painMap||null};
+ return {origin:seed.origin||"graph",title:seed.title||"",source:seed.source||"",before:seed.before||"",action:seed.action||"",after:seed.after||"",buyer:seed.buyer||"",pain:seed.pain||"",deliverable:seed.deliverable||"",family:seed.family||"",market:seed.market||null,ai:seed.ai||"",confirmed:false,demand:null,ability:null,access:null,aiUse:"",fieldStatus:"",price:"",priceMode:"",outreach:null,valueMetric:seed.valueMetric||"",valueLoss:seed.valueLoss||"",combination:seed.combination||"",lossOwner:"",alternative:"",valueEvidence:"",alternativeA:"",alternativeB:"",mechanism:seed.mechanism||"",firstTest:seed.firstTest||"",testSignal:seed.testSignal||"",marketContext:seed.marketContext||null,helpFocus:seed.helpFocus||"none",painMap:seed.painMap||null};
 };const nextGap=function nextGap(j){
  if(!j.confirmed)return "offer";
  if(!j.buyer.trim())return "buyer";
@@ -66,7 +66,7 @@ if(best)out.push({id:"struct_"+m.id,label:m.label,status:"mentioned",strength:be
 };const UNSPECIFIED_BUYER="אנשים או עסקים שנתקלים במצב שתיארתי";
 function buyerSpecified(j){return !!j.buyer.trim()&&j.buyer!==UNSPECIFIED_BUYER}
 function invalidateOfferContext(j){
- for(const key of ["title","ai","valueMetric","valueLoss","combination","mechanism","firstTest","testSignal","lossOwner","alternative","valueEvidence","alternativeA","alternativeB","price"])j[key]="";
+ for(const key of ["title","ai","aiUse","fieldStatus","valueMetric","valueLoss","combination","mechanism","firstTest","testSignal","lossOwner","alternative","valueEvidence","alternativeA","alternativeB","price"])j[key]="";
  for(const key of ["market","marketContext","painMap","demand","ability","access","outreach"])j[key]=null;
  j.helpFocus="none";
 }
@@ -81,7 +81,38 @@ const commercialReady=function commercialReady(j){return j.confirmed&&buyerSpeci
  else {mode="discovery";next=j.ability==="tested"?"בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.":"בררו צורך אמיתי בשיחה; אם יש התאמה, התנסו בתוצר מצומצם על מידע לא חסוי לפני התחייבות.";msg="היי, אני בוחן/ת איך אפשר לעזור במצב הזה: "+j.pain+". אשמח להבין מתי נתקלתם בזה לאחרונה, איך אתם מתמודדים היום ומה עדיין לא עובד. מתאים לדבר עשר דקות?";}
  if(j.outreach!==null&&buyerSpecified(j))msg=j.outreach;
  return {offer,next,mode,msg,ready};
-};function groupVisualMap(rows) {
+};function fieldStage(g){
+ return g==="offer"?1:g==="buyer"||g==="demand"||g==="ability"?2:3;
+}
+function fieldChoices(g,j){
+ const blocked={id:"blocked",label:"עדיין תקוע/ה בשלב הזה"};
+ if(g!=="ready")return [blocked];
+ if(!buyerSpecified(j)||j.access==="none")return [blocked,{id:"contact_found",label:"מצאתי אדם שיכול לעזור להגיע לקונה"}];
+ if(j.access==="intro")return [blocked,{id:"contact_found",label:"מצאתי אדם שיכול לחבר אותי"},{id:"intro_sent",label:"שלחתי בקשת היכרות בפועל"}];
+ return [blocked,{id:"contact_found",label:"בחרתי אדם מסוים לפנייה"},{id:"draft",label:"הכנתי טיוטה, עדיין לא שלחתי"},{id:"sent",label:"שלחתי פנייה בפועל"}];
+}
+function fieldReport(g,j,status,isExample=false){
+ const choice=fieldChoices(g,j).find(x=>x.id===status);
+ if(!choice||isExample)return "";
+ const stage=status==="blocked"?fieldStage(g):3;
+ return "מצפן | דיווח עצמי: שלב "+stage+" | "+choice.label+" | טרם אומת תשלום.";
+}
+function renderFieldReport(parent,g,j){
+ const d=el("details",undefined,parent,"field-report");
+ d.open=g==="ready";
+ el("summary",g==="ready"?"התנסות בקהילה: מה קרה בפועל?":"נתקעתם? אפשר לשתף איפה",d);
+ if(kind==="example"){el("p","זו התנסות בדוגמה. כדי לדווח על פעולה שלכם, חזרו והזינו את הניסיון שלכם.",d,"small");return;}
+ el("p","בחרו רק פעולה שביצעתם. אפשר להעתיק את הסטטוס לקהילה אם תרצו. לא נשלחים נתונים מהכלי, ואין צורך בשמות או בתוכן הפנייה.",d,"small");
+ const choices=el("div",undefined,d,"field-options");
+ const out=el("p","",d,"field-status");
+ const copy=button("העתקת סטטוס לקהילה",async()=>{const t=fieldReport(g,j,j.fieldStatus,kind==="example");if(!t)return;try{await navigator.clipboard.writeText(t);note.textContent="הסטטוס הועתק. אפשר להדביק בקהילה."}catch{note.textContent="אפשר לסמן ולהעתיק את הסטטוס המוצג."}},d,"secondary");
+ const note=el("p","",d,"small");note.setAttribute("aria-live","polite");
+ const bs=[];
+ function refresh(){const txt=fieldReport(g,j,j.fieldStatus,kind==="example");out.textContent=txt;copy.disabled=!txt;for(const [b,id] of bs)b.setAttribute("aria-pressed",String(j.fieldStatus===id));}
+ for(const x of fieldChoices(g,j)){const b=button(x.label,()=>{j.fieldStatus=x.id;refresh()},choices,"secondary");bs.push([b,x.id]);}
+ refresh();
+}
+function groupVisualMap(rows) {
   const schema=[
     ["הכיוון שלכם",["ניסיון מקצועי","כיוון ותוצר","קונה ומצב"]],
     ["מה ידוע ומה עדיין נבדק",["אות שוק","צורך בפועל","יכולת אספקה","הגעה לקונה","ערך כלכלי","מי סופג את ההפסד"]],
@@ -105,7 +136,7 @@ const knowledgeMap=function knowledgeMap(j){
  ];
 };const exportJourney=function exportJourney(j){
  let o=journeyOutput(j);
- return ["מפת הזדמנות עסקית | COR-SYS",j.source?"ניסיון מדווח: "+j.source:"",j.before?"מצב קודם: "+j.before:"",j.action?"פעולה: "+j.action:"",j.after?"שינוי מדווח: "+j.after:"",o.offer,...knowledgeMap(j).map(x=>x.join(": ")),j.market?"מקור לבדיקה: "+j.market[1]:"",j.alternative?"חלופה קיימת לפי המשתמש: "+j.alternative:"",j.combination?"השערת חיבור: "+j.combination:"",j.alternativeA?"בדיקת הצטלבות ראשונה: "+j.alternativeA:"",j.alternativeB?"בדיקת הצטלבות שנייה: "+j.alternativeB:"",j.mechanism?"השערת מנגנון מהכיוון המקורי: "+j.mechanism:"",j.firstTest?"בדיקה מוצעת לכיוון המקורי (יש להתאים אם נערך): "+j.firstTest:"",j.testSignal?"אות להמשך לבדיקה, לא תוצאה שנמדדה: "+j.testSignal:"",j.marketContext?"הקשר ענפי (לא ביקוש): "+j.marketContext.label+"; "+j.marketContext.current+"% במרץ 2026; "+j.marketContext.scope+"; "+j.marketContext.url:"",j.painMap?"מפת כאב אפשרית: "+j.painMap.audience+"; "+j.painMap.limit+"; "+j.painMap.url:"",j.price&&o.ready?"מחיר ראשוני שהמשתמש בחר לבדוק: "+j.price:"", "הצעד הבא: "+o.next,o.msg?"טיוטת פנייה: "+o.msg:"טרם נוסחה פנייה לקהל ממוקד.","הצעת שירות ונכונות לשלם אינן מאומתות. לא נשלחה פנייה."].filter(Boolean).join("\n\n");
+ return ["מפת הזדמנות עסקית | COR-SYS",j.source?"ניסיון מדווח: "+j.source:"",j.before?"מצב קודם: "+j.before:"",j.action?"פעולה: "+j.action:"",j.after?"שינוי מדווח: "+j.after:"",o.offer,j.aiUse?"שימוש מוצע ב-AI לפי התיאור שלכם: "+j.aiUse:"",j.family?"שאלה להעברה למשימת AI: "+explainValue({id:j.family}).question:"",...knowledgeMap(j).map(x=>x.join(": ")),j.market?"מקור לבדיקה: "+j.market[1]:"",j.alternative?"חלופה קיימת לפי המשתמש: "+j.alternative:"",j.combination?"השערת חיבור: "+j.combination:"",j.alternativeA?"בדיקת הצטלבות ראשונה: "+j.alternativeA:"",j.alternativeB?"בדיקת הצטלבות שנייה: "+j.alternativeB:"",j.mechanism?"השערת מנגנון מהכיוון המקורי: "+j.mechanism:"",j.firstTest?"בדיקה מוצעת לכיוון המקורי (יש להתאים אם נערך): "+j.firstTest:"",j.testSignal?"אות להמשך לבדיקה, לא תוצאה שנמדדה: "+j.testSignal:"",j.marketContext?"הקשר ענפי (לא ביקוש): "+j.marketContext.label+"; "+j.marketContext.current+"% במרץ 2026; "+j.marketContext.scope+"; "+j.marketContext.url:"",j.painMap?"מפת כאב אפשרית: "+j.painMap.audience+"; "+j.painMap.limit+"; "+j.painMap.url:"",j.price&&o.ready?"מחיר ראשוני שהמשתמש בחר לבדוק: "+j.price:"", "הצעד הבא: "+o.next,o.msg?"טיוטת פנייה: "+o.msg:"טרם נוסחה פנייה לקהל ממוקד.","הצעת שירות ונכונות לשלם אינן מאומתות. הכלי לא שולח פניות.",...(j.fieldStatus&&typeof kind!=="undefined"?[fieldReport(nextGap(j),j,j.fieldStatus,kind==="example")]:[])].filter(Boolean).join("\n\n");
 };const fromCase=function fromCase(d,f){
  return journeyState({origin:"case",title:f.label,source:[d.before,d.action,d.after].filter(Boolean).join(" | "),before:d.before,action:d.action,after:d.after,buyer:d.buyer,pain:d.before,deliverable:f.output,family:f.id});
 };const openFromCase=function openFromCase(){
@@ -129,17 +160,18 @@ const knowledgeMap=function knowledgeMap(j){
  const g=nextGap(J);el("p","מהכיוון העסקי לפנייה ראשונה",p,"kicker");
  let stage={offer:"בדקו שהכיוון מתאים לכם",buyer:"למי אפשר להציע את זה?",demand:"מה ידוע לכם על הצורך?",ability:"מה כבר תוכלו לספק?",access:"למי אפשר לפנות?",ready:"הכיוון שלכם מוכן לבדיקה"};
  el("h2",stage[g]);
- let rail=el("div","",p,"journey-rail");["כיוון","צורך","יכולת","פנייה"].forEach((label,i)=>{let x=el("span",label,rail);let n={offer:0,buyer:0,demand:1,ability:2,access:3,ready:3}[g];x.className=i<n?"past":i===n?"current":"";if(i===n)x.setAttribute("aria-current","step");});
+ let rail=el("div","",p,"journey-rail");["מה למכור","מי עשוי לשלם","פנייה ראשונה"].forEach((label,i)=>{let x=el("span",label,rail);let n=fieldStage(g)-1;x.className=i<n?"past":i===n?"current":"";if(i===n)x.setAttribute("aria-current","step");});
  let summary=el("section","",p,"journey-summary");el("p","השערת השירות",summary,"kicker");el("strong",J.title||J.deliverable,summary);if(g!=="offer"){fact("תוצר לבדיקה",J.deliverable,summary);if(J.buyer)fact("קהל אפשרי",J.buyer,summary);fact("מצב שהשירות אמור לשפר",J.pain,summary);}
  if(J.source){let d=el("details",undefined,summary);el("summary","מה מקור הכיוון?",d);el("p",J.source,d,"quote");el("p","ניסיון מדווח או בחירה שלכם. לא אימות עצמאי.",d,"small");}
  let q=el("section","",p,"journey-question");
  if(g!=="ready"){let reason=el("div",undefined,q,"stage-reason");el("strong","למה השאלה הזאת?",reason);el("p",stageReason(g,J),reason);}
  function field(k,label,max=500){let l=el("label",label,q);l.htmlFor="j-"+k;let t=el("textarea",undefined,q);t.id="j-"+k;t.maxLength=max;t.value=J[k];t.oninput=()=>{if(J[k]!==t.value&&["deliverable","buyer","pain"].includes(k))invalidateOfferContext(J);J[k]=t.value;if(g==="offer")ok.disabled=!J.pain.trim()||!J.deliverable.trim();if(g==="buyer")ok.disabled=!J.buyer.trim()};return t;}
- function opts(items,key){for(const [val,label,desc] of items){let c=el("div","",q,"journey-choice");let b=button(label,()=>{J[key]=val;J.outreach=null;show(journey)},c,"secondary");b.setAttribute("aria-pressed",String(J[key]===val));if(desc)el("p",desc,c,"small");}}
+ function opts(items,key){for(const [val,label,desc] of items){let c=el("div","",q,"journey-choice");let b=button(label,()=>{J[key]=val;J.outreach=null;J.fieldStatus="";show(journey)},c,"secondary");b.setAttribute("aria-pressed",String(J[key]===val));if(desc)el("p",desc,c,"small");}}
  let ok;
  if(g==="offer"){
  el("p","הטיוטה היא נקודת התחלה. שנו אותה אם היא לא מתארת את מה שתרצו לבדוק.",q);
  field("deliverable","מה הלקוח יקבל?");field("pain","באיזה מצב זה יכול לעזור?");field("buyer","למי זה עשוי להתאים? (אפשר להשאיר ריק ולבחור בהמשך)");
+ let aiField=field("aiUse","איך תשתמשו ביכולת AI שכבר רכשתם כדי להפיק את התוצר? (לא חובה)",400);aiField.placeholder="כלי שאתם יודעים להפעיל, מה הוא יעשה ומה תבדקו בעצמכם";el("p","כתבו רק מה שאתם יודעים לעשות או רוצים לבדוק. אין צורך לבנות דבר לפני שיחה עם קונה.",q,"small");
  ok=button("זה כיוון שאני רוצה לבדוק",()=>{J.confirmed=true;show(journey)},q,"primary");ok.disabled=!J.pain.trim()||!J.deliverable.trim();
  button("לא מתאים, לחזור לגילוי",()=>show(J.origin==="confirmed"?clarification:J.origin==="confirmed"?clarification:J.origin==="case"||J.origin==="value"&&J.before?openFromCase:results),q,"secondary");
  }else if(g==="buyer"){
@@ -160,12 +192,13 @@ const knowledgeMap=function knowledgeMap(j){
  let o=journeyOutput(J);
  el("p",o.ready?"פיילוט לבדיקה מול קונה":"שיחת בירור או היכרות לפני מכירה",q,"kicker");el("h3","הצעד הבא שלכם",q);el("p",o.next,q);
  let reason=el("div",undefined,q,"stage-reason");el("strong","למה זה הצעד הבא?",reason);el("p",stageReason(g,J),reason);
- el("p",o.offer,q,"quote");
+ el("p",o.offer,q,"quote");if(J.aiUse.trim())fact("השימוש ב-AI שאתם מציעים לבדוק",J.aiUse,q);
  if(o.ready){let l=el("label","מחיר ראשוני שאתם רוצים לבדוק (לא חובה)",q);l.htmlFor="j-price";let x=el("input",undefined,q);x.id="j-price";x.type="text";x.maxLength=100;x.value=J.price;x.oninput=()=>J.price=x.value;el("p","לא נחשב מחיר עבורכם. הגדירו היקף, זמן ועלויות לפני נקיבת מחיר.",q,"small")}
- if(buyerSpecified(J)){let l=el("label","טיוטת פנייה שאפשר לערוך",q);l.htmlFor="j-outreach";let t=el("textarea",undefined,q);t.id="j-outreach";t.maxLength=2500;t.value=o.msg;t.oninput=()=>J.outreach=t.value;
+ if(buyerSpecified(J)){let l=el("label","טיוטת פנייה שאפשר לערוך",q);l.htmlFor="j-outreach";let t=el("textarea",undefined,q);t.id="j-outreach";t.maxLength=2500;t.value=o.msg;t.oninput=()=>{J.outreach=t.value;J.fieldStatus="";};
  button("העתקת טיוטה",async()=>{try{await navigator.clipboard.writeText(t.value);status.textContent="הטיוטה הועתקה."}catch{t.select();status.textContent="סמנו והעתיקו את הטקסט ידנית."}},q,"secondary");let status=el("p","לא תישלח הודעה באופן אוטומטי.",q,"small");status.setAttribute("aria-live","polite");}else el("p","לא נכין פנייה לקהל שטרם הוגדר. אפשר לשמור את המפה ולחזור לעדכן את הכיוון.",q,"small");
  button(buyerSpecified(J)?"שמירת מפת ההזדמנות והפנייה":"שמירת מפת ההזדמנות",()=>{let u=URL.createObjectURL(new Blob([exportJourney(J)],{type:"text/plain;charset=utf-8"}));let a=document.createElement("a");a.href=u;a.download="הצעה-ופנייה-ראשונה.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),500)},q,"primary");
  }
+ renderFieldReport(p,g,J);
  let m=el("details",undefined,p,"journey-map");m.open=g==="ready";el("summary","מה כבר ידוע ומה עדיין חסר?",m);
  const mapRows=knowledgeMap(J);
  const grouped=g==="ready"?groupVisualMap(mapRows):null;
@@ -190,8 +223,8 @@ const knowledgeMap=function knowledgeMap(j){
    renderMap(false);
  }
  let row=el("div","",p,"row");
- if(g!=="offer"){button("לערוך את הכיוון",()=>{J.confirmed=false;J.lossOwner="";J.alternative="";J.valueEvidence="";J.alternativeA="";J.alternativeB="";J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";show(journey)},row,"secondary")}
- if(g==="ready")button("לעדכן את מצב הבדיקה",()=>{J.demand=null;J.ability=null;J.access=buyerSpecified(J)?null:"none";J.outreach=null;J.price="";show(journey)},row,"secondary");
+ if(g!=="offer"){button("לערוך את הכיוון",()=>{J.confirmed=false;J.fieldStatus="";J.lossOwner="";J.alternative="";J.valueEvidence="";J.alternativeA="";J.alternativeB="";J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";show(journey)},row,"secondary")}
+ if(g==="ready")button("לעדכן את מצב הבדיקה",()=>{J.fieldStatus="";J.demand=null;J.ability=null;J.access=buyerSpecified(J)?null:"none";J.outreach=null;J.price="";show(journey)},row,"secondary");
  button("לחזור לאפשרויות אחרות",()=>show(J.origin==="case"?openFromCase:results),row,"secondary");
  if(g==="ready"){if(J.helpFocus!=="technical")interventionCard(J);handoffChoice(J,p);let more=el("details",undefined,p,"optional-help");el("summary","כלים נוספים להמשך עצמאי",more);for(const key of ["pain","contact","read","proof"])link(names[key][0],LINKS[key],more);researchBasis();}else optionalHelp();
 };const nextIntervention=function nextIntervention(j,help=false){
@@ -218,7 +251,6 @@ const knowledgeMap=function knowledgeMap(j){
 };const VREL=[{"id":"choose","label":"לעזור לאנשים לבחור לפי הצורך והאילוצים","act":"שאלתי|ביררתי|התאמתי|השוויתי|הצעתי|עזרתי|בדקתי","object":"לקוח|לקוחו|אפשרוי|חלופ|תקציב|אילוצ|סגנונ|העדפ|צרכ|ספק","result":"לבחור|בחיר|להחליט|החלט|חלופ|התאמ|אפשרוי|תקציב|אילוצ","output":"דף בירור צרכים ואילוצים, עם חלופות מנומקות","pain":"קושי לבחור אפשרות שמתאימה לצורך ולאילוצים","metric":"מספר סבבי הבחירה או זמן עד לבחירה","loss":"זמן החלטה ועבודה חוזרת","buyer":"מי שאחראי לסגור את הבחירה מול לקוחות"},{"id":"balance","label":"להתאים משאבים לביקוש ולצמצם עודפים","act":"תכננתי|התאמתי|שיניתי|חישבתי|קבעתי|עדכנתי|הזמנתי|צמצמתי","object":"כמוי|מלאי|חומר|הזמנות|ייצור|משאבים|שאריות","result":"עודפ|בזבוז|שאריות|לזרוק|חוסר|ביקוש|הזמנות","output":"טבלת תכנון כמויות לפי הזמנות, אילוצים ועודפים","pain":"עודפים או חוסרים שנוצרים כשכמות העבודה או החומר אינה מותאמת לביקוש","metric":"כמות עודפים או חוסרים לאורך שבוע","loss":"חומר, זמן ועלויות מלאי","buyer":"מי שאחראי לכמויות, מלאי או ייצור"},{"id":"prepare","label":"להכין אנשים לפעולה ולמנוע חוסרים","act":"ביררתי|הסברתי|הכנתי|שלחתי|בניתי|בדקתי|ריכזתי|הנחיתי","object":"מסמכ|להביא|תור|ביקור|הכנה|רשימ|הנחיות|קליט","result":"חוסר|חוסרים|להביא|מוכנ|הכנה|מנע|טעו|הגיעו|תור|ביקור","output":"ערכת הכנה עם רשימת בדיקה והנחיות לפי סוג המקרה","pain":"אנשים מגיעים לפעולה בלי מידע או ציוד נדרש","metric":"מספר מקרים של חוסר או פנייה חוזרת","loss":"זמן צוות ועיכובים","buyer":"מי שאחראי על קליטה או תיאום"},{"id":"monitor","label":"להפוך נתונים לפערים שאפשר לטפל בהם","act":"איחדתי|חיברתי|הצלבתי|השוויתי|סימנתי|בדקתי|זיהיתי","object":"קובצ|קובצי|נתונ|דוח|מספר|מלאי|תשלומ|מכיר","result":"פער|חריג|לא הסתדר|טעו|אי התאמה|הבדל","output":"דוח התאמה בין מקורות עם רשימת פערים לבדיקה ידנית","pain":"פערים בין מקורות מידע מתגלים מאוחר או נשארים בלתי מטופלים","metric":"מספר פערים שלא אותרו וזמן הבדיקה","loss":"זמן בדיקה וסיכון לטעויות","buyer":"מי שאחראי על הנתונים או התפעול"},{"id":"knowledge","label":"להפוך ידע שתלוי באנשים לידע שאפשר להשתמש בו","act":"אספתי|ריכזתי|רכזתי|איגדתי|כתבתי|הפכתי|תיעדתי|בניתי","object":"תשובות|ידע|שאלות|וותיק|מומח|נציג","result":"מדריך|מאגר|הנחיות|תיעוד|מסמך|תשובות מסודרות|באופן עצמאי","output":"מדריך עבודה קצר עם תשובות מאושרות ודוגמאות","pain":"אנשים חוזרים על שאלות או תלויים בזמינות מומחים","metric":"מספר שאלות חוזרות או זמן חיפוש תשובה","loss":"זמן מומחים וזמן קליטה","buyer":"מי שאחראי להכשרת עובדים או לשימור ידע"},{"id":"practice","label":"להפוך מצבים חוזרים לתרגול שאפשר ללמוד ממנו","act":"בניתי|יצרתי|הכנתי|פיתחתי|הדרכתי|תרגלתי","object":"תרחיש|תרגיל|תרגול|מדריכ|סימולצי|משחק תפקידים","result":"תרחיש|תרגול|תרגילים|משוב|להתאמן|להתמודד|הכשרה","output":"ערכת תרגול עם שלושה תרחישים ומשוב אנושי","pain":"אנשים צריכים להתנסות במצב חוזר לפני שיפגשו אותו בפועל","metric":"יכולת ביצוע בתרחיש חדש לפי קריטריון מוסכם","loss":"טעויות והכשרה חוזרת","buyer":"מי שאחראי להכשרה מקצועית"},{"id":"explain","label":"להפוך הסבר מורכב למשהו שאפשר להבין","act":"הסברתי|הפכתי|המחשת|המחישתי|יצרתי|פישטתי|תרגמתי|בניתי","object":"הסבר|מורכב|שרטוט|תמונ|דוגמא|מידע|נושא","result":"להבין|יבינו|הבינו|המחשה|תמונות|דוגמאות|מובן|פשוט","output":"דף המחשה עם דוגמאות ובדיקת הבנה","pain":"פער בין הסבר מקצועי לבין מה שאנשים צריכים להבין כדי לפעול","metric":"מספר אי-הבנות או שאלות חוזרות","loss":"טעויות, זמן הסבר ועבודה חוזרת","buyer":"מי שאחראי להסביר או להדריך"},{"id":"coordinate","label":"לתאם בין גורמים ולמנוע עבודה חוזרת","act":"תיאמתי|סידרתי|חילקתי|פתרתי|ביררתי|מיפיתי|דאגתי","object":"גורמים|ספק|בעלי מקצוע|משימות|אחריות|צוות|שרטוט","result":"תלות|התנגש|אחריות|עיכוב|הבינו|מנע|תיאום|מסירה","output":"מפת אחריות ותלויות עם רשימת בדיקה למסירה","pain":"גורמים שונים פועלים בלי תיאום ונוצרות טעויות או המתנה","metric":"מספר תקלות תיאום או זמן המתנה","loss":"עבודה חוזרת ועיכובים","buyer":"מי שאחראי על תיאום העבודה"}];const VDOM=[{"cue":"מאפי|מאפייה|מסעד|מטבח","name":"מאפיות ועסקי מזון","buyer":"מנהלי ייצור בעסקי מזון"},{"cue":"דפוס|נייר|בית דפוס","name":"בתי דפוס","buyer":"מנהלי ייצור בבתי דפוס"},{"cue":"מרפא|מטופל|תורים|מזכיר","name":"מרפאות","buyer":"מנהלי מרפאות או מזכירות רפואית"},{"cue":"אולם אירוע|אולם|שולחנות|אירוע","name":"אולמות אירועים","buyer":"מנהלי אולמות אירועים"},{"cue":"מתנות|פרחים|חנות פרחים","name":"חנויות מתנות ופרחים","buyer":"בעלי חנויות מתנות ופרחים"},{"cue":"עיצוב פנים|אדריכ|שיפוץ|שרטוט","name":"משרדי עיצוב ותכנון","buyer":"מנהלי משרדי עיצוב ותכנון"},{"cue":"מלאי|מחסן","name":"עסקים עם מלאי","buyer":"מנהלי מלאי או תפעול"},{"cue":"תשלומים|חשבונ|גבייה","name":"עסקים שמנהלים תשלומים","buyer":"מנהלי כספים או תפעול"},{"cue":"מוקד|נציג|שירות לקוחות","name":"צוותי שירות","buyer":"מנהלי צוותי שירות"},{"cue":"תנועת נוער|מדריכים|קייטנ","name":"ארגוני הדרכה","buyer":"רכזי הדרכה"},{"cue":"הוראה|תלמיד|מורים|גננת|הורים","name":"מסגרות חינוך והדרכה","buyer":"מנהלי מסגרות חינוך והדרכה"}];const VPAIR=[{"ids":["knowledge","practice"],"title":"ערכת קליטה ותרגול","output":"מדריך עבודה עם שלושה תרחישים שמתרגלים את ההנחיות","relation":"הידע נותן את ההנחיה; התרגול בודק אם אפשר ליישם אותה."},{"ids":["monitor","explain"],"title":"דוח פערים עם הנחיות לפעולה","output":"דוח פערים עם המחשה והסבר מה צריך לבדוק בכל פער","relation":"הנתונים מסמנים מה חריג; ההסבר עוזר לאדם לדעת מה לבדוק."},{"ids":["choose","explain"],"title":"ערכת החלטה והמחשה","output":"דף חלופות לפי אילוצים עם המחשה של ההבדלים","relation":"הבירור קובע אילוצים; ההמחשה מאפשרת להשוות את החלופות."},{"ids":["prepare","coordinate"],"title":"ערכת הכנה ותיאום","output":"רשימת הכנה עם אחריות לכל פעולה ותנאי מסירה","relation":"ההכנה מונעת חוסרים; התיאום מגדיר מי מטפל בהם."}];let rejectedValue=[];let modelUnavailable=false;let MODEL={input:null,items:null,reason:""};const deriveValueRules=function deriveValueRules(raw,domainHint=""){
  const txt=String(raw||"").slice(0,24000);
  const clauses=txt.match(/[^.!?\n;]+[.!?]?/g)||[];
- const domain=VDOM.find(x=>new RegExp(x.cue).test(domainHint+" "+txt));
  let out=[];
  for(const m of VREL){
   for(const orig of clauses){
@@ -226,6 +258,7 @@ const knowledgeMap=function knowledgeMap(j){
    // Conservative exclusion: uncertain, aspirational, negative and third-person clauses.
    if(/(?:^|[\s,])(?:לא|עוד לא|רוצה|רציתי|מתכננ|מתכנן|מתכוונ|מתכוון|הלוואי|אולי|חבר שלי|המנהל שלי|מישה[וי] אחר|רק ראיתי)(?:[\s,]|$)/.test(span)||/למדתי (?:איך|כיצד) ל/.test(span))continue;
    if(!new RegExp(m.act).test(span)||!new RegExp(m.object).test(span)||!new RegExp(m.result).test(span))continue;
+   const domain=VDOM.find(x=>new RegExp(x.cue).test(span))||VDOM.find(x=>new RegExp(x.cue).test(domainHint));
    const role=domain?.buyer||m.buyer;
    let output=m.output;
    if(domain?.name)output+=" בהקשר של "+domain.name;
