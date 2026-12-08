@@ -715,3 +715,46 @@ h1,h2,.atlas-eyebrow{letter-spacing:normal}
 .resume-ai h4{font-size:15px;color:var(--teal);margin:8px 0 4px}
 .resume-ai p{margin:4px 0}
 [data-candidate] .atlas-source .fact span{overflow-wrap:anywhere;unicode-bidi:plaintext}
+
+/* Quiet discovery: one canvas, one headline, one question, one next action.
+   White space carries grouping. Borders are reserved for actual input and focus. */
+body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
+.panel[data-design-view="resume"]{max-width:640px;margin:clamp(16px,4vw,48px) auto 56px;padding:0;background:transparent;border:0;box-shadow:none}
+.panel[data-design-view="resume"]>h2{font:500 17px/1.55 Heebo,Arial,sans-serif;color:var(--muted);margin:0 0 24px}
+.panel[data-design-view="resume"]>.kicker{font-size:12px;font-weight:500;color:var(--muted);margin:0 0 4px}
+.quiet-discovery{border:0!important;background:transparent!important;margin:0;padding:0!important;display:block}
+.quiet-stage{scroll-margin-top:16px;padding:0;min-width:0}
+.quiet-eyebrow{color:var(--muted);font-size:13px;margin:0 0 6px}
+.quiet-eyebrow::before{content:"";display:inline-block;width:6px;height:6px;background:var(--copper);border-radius:50%;margin-inline-end:8px;vertical-align:middle}
+.quiet-title{font-family:'Frank Ruhl Libre',Heebo,serif;font-size:clamp(32px,5vw,48px);font-weight:700;line-height:1.16;margin:0 0 16px;color:var(--ink);max-width:17ch;text-wrap:balance}
+.quiet-title:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.quiet-offer{font-size:18px;line-height:1.55;max-width:45ch;margin:0 0 8px;color:var(--ink)}
+.quiet-buyer,.quiet-boundary{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 6px}
+.quiet-question{margin:32px 0 16px}
+.quiet-question label{display:block;font-weight:600;font-size:19px;line-height:1.5;color:var(--ink);margin:0 0 12px}
+.quiet-question textarea{min-height:88px;max-height:240px;padding:12px;font-size:16px;background:transparent;border:1px solid var(--input);border-radius:6px}
+.quiet-actions{display:flex;justify-content:flex-start;margin:0 0 20px}
+.quiet-actions .primary{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:none;border-radius:6px;min-height:52px;padding:10px 24px;font-weight:600}
+.quiet-actions .primary:hover{background:#215957;border-color:#215957}
+.quiet-stage>.quiet-evidence,.quiet-discovery>.quiet-evidence,.quiet-alternatives,.quiet-footer{background:transparent;border:0!important;box-shadow:none;padding:0!important;margin:0 0 6px}
+.quiet-evidence summary,.quiet-alternatives summary{min-height:44px;display:list-item;padding:10px 0;font-weight:500;color:var(--muted);font-size:14px;cursor:pointer}
+.quiet-evidence[open]{padding-block-end:16px!important}
+.quiet-evidence .fact{border:0;padding:8px 0}
+.quiet-evidence .fact strong{color:var(--muted);font-weight:500}
+.quiet-evidence .fact span{unicode-bidi:plaintext}
+.quiet-alternative-list{display:grid;gap:0;padding-block:4px 8px}
+.quiet-alternative-list button.text-action,.quiet-reject.text-action{display:flex;min-height:44px;justify-content:flex-start;text-align:start;color:var(--muted);font-size:14px;font-weight:500;border:0;background:transparent;box-shadow:none;padding:8px 0;text-decoration:none}
+.quiet-alternative-list button:hover,.quiet-reject:hover{color:var(--teal);text-decoration:underline}
+.quiet-alternative-list button::after{content:"←";margin-inline-start:auto}
+.quiet-reject.text-action{margin:0}
+@media(max-width:760px){
+ .panel[data-design-view="resume"]{padding:0 2px;margin:16px auto 32px}
+ .panel[data-design-view="resume"]>h2{margin-block-end:18px;font-size:15px}
+ .quiet-title{font-size:32px;max-width:19ch;margin-block-end:12px}
+ .quiet-offer{font-size:16px}
+ .quiet-question{margin:24px 0 12px}
+ .quiet-question label{font-size:17px;margin-block-end:8px}
+ .quiet-question textarea{min-height:80px}
+ .quiet-actions .primary{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){.quiet-actions .primary{transition:background-color 140ms ease}}
