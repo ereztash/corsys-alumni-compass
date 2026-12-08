@@ -221,6 +221,41 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector("#j-deliverable").value'),/קליטת לקוחות/);
   assert.match(await evaluate('document.querySelector("#j-buyer").value'),/קליטת לקוחות/);
   assert.equal(await evaluate('document.querySelector("#j-aiUse").value'),"");
-  t.diagnostic("browser journey passed: discovery, grounded evidence, early exit, existing service, practice, community report, natural-language recall, transfer and reflection");
+  // Purpose is explicit, optional, and never grants commercial readiness.
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-existing").click()');
+  assert.equal(await evaluate('document.querySelector("#j-purpose").value'),"");
+  await evaluate('(()=>{const x=document.querySelector("#j-purpose");x.value="offer";x.dispatchEvent(new Event("change"));return true})()');
+  assert.equal(await evaluate('[...document.querySelectorAll("#panel button")].find(b=>b.textContent==="לשמור טיוטת שירות ולעצור כאן").disabled'),true);
+  await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");
+  const saved=await evaluate(`(async()=>{let b=[...document.querySelectorAll("#panel button")].find(b=>b.textContent==="לשמור טיוטת שירות ולעצור כאן");let blob;const u=URL.createObjectURL,c=HTMLAnchorElement.prototype.click;try{URL.createObjectURL=x=>{blob=x;return u.call(URL,x)};HTMLAnchorElement.prototype.click=function(){};b.click();return await blob.text()}finally{URL.createObjectURL=u;HTMLAnchorElement.prototype.click=c}})()`);
+  assert.match(saved,/טרם נבדקו צורך, יכולת אספקה או גישה לקונה/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  await evaluate('(()=>{const x=document.querySelector("#j-purpose");x.value="practice";x.dispatchEvent(new Event("change"));return true})()');
+  assert.equal(await evaluate('[...document.querySelectorAll("#panel button")].find(b=>b.textContent==="לשמור טיוטת שירות ולעצור כאן").hidden'),true);
+  await click("זה כיוון שאני רוצה לבדוק");
+  assert.match(await evaluate('document.querySelector(".support-basis").innerText'),/בחרתם לבדוק יכולת אספקה/);
+  await click("אני רוצה קודם לנסות להכין דוגמה");
+  assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
+  // A user-authored criterion is optional, local and not treated as evidence.
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
+  await click("לגלות כיוונים מהניסיון שלי");
+  assert.match(await evaluate('document.querySelector(".judgment-probe label").textContent'),/המדריך או המידע/);
+  await evaluate('document.querySelector(".judgment-probe").open=true');
+  await fill("judgment-knowledge","עובד חדש ניסה לענות לבד על שאלה בלי לפנות לוותיק.");
+  await click("זה מתאים לי, לבדוק הצעה");
+  assert.match(await evaluate('document.querySelector(".judgment-review").textContent'),/עובד חדש ניסה לענות לבד/);
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני רוצה קודם לנסות להכין דוגמה");
+  assert.match(await evaluate('document.querySelector(".next-focus").innerText'),/עובד חדש ניסה לענות לבד/);
+  assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
+  await click("לערוך את הכיוון");
+  await fill("j-deliverable","תוצר אחר");
+  assert.equal(await evaluate('!!document.querySelector(".judgment-review")'),false);
+  t.diagnostic("browser journey passed: explicit purpose, optional local judgment, practice criterion, context reset and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
