@@ -704,3 +704,14 @@ h1,h2,.atlas-eyebrow{letter-spacing:normal}
 .clarity-lens:has(>details.clarity-context:not([open])){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding-block:0 4px}
 .clarity-lens:has(>details.clarity-context:not([open])) .clarity-caption{margin:0;flex:1;min-width:140px}
 .clarity-lens:has(>details.clarity-context:not([open])) .clarity-context>summary{white-space:nowrap}
+
+/* Resume evidence: compact exploration index, actual grounded cards below. */
+.resume-overview{background:var(--sheet);border-block:1px solid var(--rule);padding:12px 0;margin-block:8px 16px}
+.resume-overview h3{font-size:21px;margin:0 0 6px}
+.resume-directions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:6px}
+.resume-directions button{text-align:start;min-height:44px;white-space:normal;justify-content:flex-start;font-weight:600;color:var(--teal)}
+.resume-directions button::after{content:"←";margin-inline-start:auto;padding-inline-start:8px;color:var(--teal)}
+.resume-ai{border-inline-start:2px solid var(--teal);padding:8px 12px;margin-block:12px;background:var(--sheet)}
+.resume-ai h4{font-size:15px;color:var(--teal);margin:8px 0 4px}
+.resume-ai p{margin:4px 0}
+[data-candidate] .atlas-source .fact span{overflow-wrap:anywhere;unicode-bidi:plaintext}
