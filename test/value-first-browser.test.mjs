@@ -375,6 +375,23 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  // Opt-in variant: same source and proposal, visible mechanism, no duplicate.
+  await send("Page.navigate",{url:url+"?demo=resume&bridge=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-bridge"))'))break;await delay(100)}
+  assert.equal(await evaluate('document.querySelector(".quiet-stage").dataset.candidate'),"monitor");
+  assert.equal(await evaluate('document.querySelectorAll(".quiet-bridge").length'),1);
+  assert.match(await evaluate('document.querySelector(".quiet-bridge").innerText'),/דרך עבודה אפשרית/);
+  assert.equal(await evaluate('document.querySelector(".quiet-bridge").compareDocumentPosition(document.querySelector(".quiet-title")) & Node.DOCUMENT_POSITION_FOLLOWING'),4);
+  assert.equal(await evaluate('document.querySelector(".quiet-stage .quiet-evidence").open'),false);
+  assert.equal(await evaluate('document.querySelector(".quiet-stage .quiet-evidence").textContent.includes("דרך עבודה אפשרית")'),false);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  t.diagnostic("bridge primary bottom="+await evaluate('Math.round(document.querySelector(".quiet-actions button").getBoundingClientRect().bottom)'));
+  await visual("resume-bridge390");
+  await click("לבדוק את הכיוון הזה");
+  assert.ok(await evaluate('Boolean(document.querySelector("#j-deliverable"))'));
+  await send("Page.navigate",{url:url+"?demo=resume"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
+  assert.equal(await evaluate('document.querySelectorAll(".quiet-bridge").length'),0);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
