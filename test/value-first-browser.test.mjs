@@ -342,12 +342,12 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   // Fictional resume showcase deep link; no real personal data in fixtures or logs.
   await send("Page.navigate",{url:url+"?demo=resume"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".resume-overview"))'))break;await delay(100)}
-  assert.equal(await evaluate('document.querySelectorAll(".resume-directions button").length'),4);
+  assert.equal(await evaluate('document.querySelectorAll(".resume-directions button").length'),6);
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/דוגמה להמחשה בלבד/);
   assert.match(await evaluate('document.querySelector(".resume-ai").innerText'),/לא זוהתה מכאן יכולת AI/);
   await visual("resume390");
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
-  await evaluate('document.querySelector(".resume-directions button:nth-child(2)").click()');
+  await evaluate('document.querySelector(".resume-directions button:nth-child(4)").click()');
   assert.equal(await evaluate('document.querySelector(".additional-directions").open'),true);
   assert.match(await evaluate('document.querySelector("[data-candidate=practice] .judgment-probe label").textContent'),/חוסר ידע לקושי בביצוע/);
   await evaluate('document.querySelector("[data-candidate=coordinate] button.primary").click()');
@@ -355,6 +355,6 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
-  t.diagnostic("browser journey passed: resume showcase, four grounded directions, no automatic support claim, safe practice and all original flows");
+  t.diagnostic("browser journey passed: resume showcase, six grounded directions, no automatic support claim, safe practice and all original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
