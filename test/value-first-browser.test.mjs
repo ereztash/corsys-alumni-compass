@@ -339,22 +339,38 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelectorAll(".case-input-step[data-filled=true]").length'),3);
   await click("לראות את מבנה הניסיון שלי");
   assert.equal((await lensState()).view,"caseResult");assert.equal((await lensState()).status[1],"unknown");
-  // Fictional resume showcase deep link; no real personal data in fixtures or logs.
+  // Resume discovery has one active proposal, with all other directions accessible on demand.
   await send("Page.navigate",{url:url+"?demo=resume"});
-  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".resume-overview"))'))break;await delay(100)}
-  assert.equal(await evaluate('document.querySelectorAll(".resume-directions button").length'),6);
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
+  assert.equal(await evaluate('document.querySelectorAll(".quiet-stage").length'),1);
+  assert.equal(await evaluate('document.querySelector(".quiet-alternatives").open'),false);
+  assert.equal(await evaluate('document.querySelectorAll(".quiet-alternative-list button").length'),5);
+  assert.equal(await evaluate('document.querySelector(".quiet-stage .quiet-evidence").open'),false);
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/דוגמה להמחשה בלבד/);
-  assert.match(await evaluate('document.querySelector(".resume-ai").innerText'),/לא זוהתה מכאן יכולת AI/);
+  assert.equal(await evaluate('document.querySelectorAll(".quiet-stage button.primary").length'),1);
+  assert.equal(await evaluate('document.querySelectorAll(".quiet-stage textarea").length'),1);
+  assert.equal(await evaluate('document.querySelectorAll(".quiet-stage .atlas-direction").length'),0);
+  assert.equal(await evaluate('document.querySelector(".quiet-stage").dataset.candidate'),"monitor");
+  const readyTop=await evaluate('Math.round(document.querySelector(".quiet-actions button").getBoundingClientRect().bottom)');
+  t.diagnostic("quiet resume primary bottom="+readyTop);
+  assert.ok(readyTop<=820,"primary action should fit in reference mobile viewport");
   await visual("resume390");
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
-  await evaluate('document.querySelector(".resume-directions button:nth-child(4)").click()');
-  assert.equal(await evaluate('document.querySelector(".additional-directions").open'),true);
-  assert.match(await evaluate('document.querySelector("[data-candidate=practice] .judgment-probe label").textContent'),/חוסר ידע לקושי בביצוע/);
-  await evaluate('document.querySelector("[data-candidate=coordinate] button.primary").click()');
+  await fill("quiet-answer","בדקתי נתון נוסף");
+  await evaluate('document.querySelector(".quiet-alternatives").open=true;[...document.querySelectorAll(".quiet-alternative-list button")].find(b=>b.textContent.includes("להכשרה של צוותים")).click()');
+  assert.equal(await evaluate('document.querySelector(".quiet-stage").dataset.candidate'),"practice");
+  assert.match(await evaluate('document.querySelector(".quiet-question label").textContent'),/חוסר ידע לקושי בביצוע/);
+  assert.equal(await evaluate('document.querySelector("#quiet-answer").value'),"");
+  await evaluate('document.querySelector(".quiet-alternatives").open=true;[...document.querySelectorAll(".quiet-alternative-list button")].find(b=>b.textContent.includes("פערים בין צורך")).click()');
+  assert.equal(await evaluate('document.querySelector("#quiet-answer").value'),"בדקתי נתון נוסף");
+  await evaluate('document.querySelector(".quiet-stage .quiet-evidence").open=true');
+  assert.match(await evaluate('document.querySelector(".quiet-stage .quiet-evidence").innerText'),/לא זוהתה מכאן יכולת AI/);
+  await evaluate('document.querySelector(".quiet-alternatives").open=true;[...document.querySelectorAll(".quiet-alternative-list button")].find(b=>b.textContent.includes("הטמעת שינוי")).click()');
+  await click("לבדוק את הכיוון הזה");
   await click("זה כיוון שאני רוצה לבדוק");
   assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
-  t.diagnostic("browser journey passed: resume showcase, six grounded directions, no automatic support claim, safe practice and all original flows");
+  t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
