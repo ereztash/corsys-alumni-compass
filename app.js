@@ -426,9 +426,9 @@ function deriveCaseValues(d){
  return out;
 }
 // Resume evidence: reported action, not proven outcomes or qualifications.
-function deriveResumeValues(raw){
+function resumeEvidence(raw){
  const txt=String(raw||"").slice(0,6000);
- if(ownershipConcern(txt))return [];
+ if(ownershipConcern(txt))return {actions:[],medical:false};
  // Skills, education and objective sections are not evidence of performed actions.
  const experienceLines=[];let excluded=false,explicitExperience=false;
  for(const line of txt.split(/\n/)){
@@ -438,15 +438,23 @@ function deriveResumeValues(raw){
   if(!excluded)experienceLines.push(line);
  }
  const clauses=(experienceLines.join("\n").match(/[^.!?;\n•]+[.!?]?/g)||[]).map(x=>x.trim().replace(/^[-–—]\s*/,"")).filter(Boolean);
- const actionStart=/^(?:I\s+)?(?:led|managed|implemented|established|developed|built|delivered|trained|coached|conducted|coordinated|collaborated|created|designed|organized|training and coaching|training|coaching)\b/i;
+ const actionStart=/^(?:I\s+)?(?:led|managed|implemented|established|developed|built|delivered|trained|coached|conducted|coordinated|collaborated|created|designed|organized|identified|found|mapped|audited|reviewed|launched|training and coaching|training|coaching)\b/i;
  const hebStart=/^(?:הובלתי|ניהלתי|הטמעתי|הקמתי|פיתחתי|בניתי|העברתי|הדרכתי|אימנתי|תיאמתי|יצרתי|ארגנתי|שיתפתי|הדרכה ואימון|פיתוח|הקמת|יצירת)(?:\s|$)/;
  const safe=span=>!/\?|["״]|(?:^|\s)(?:not|never|no experience|did not|want to|hope to|plan to|will|would|could|should|learned how|observed|responsible for|seeking|job requires|my manager|my team member|he|she|they|לא|טרם|מתכננ|רוצה|למדתי|ראיתי|אם)(?:\s|$)/i.test(span);
- const actions=clauses.filter(span=>safe(span)&&(actionStart.test(span)||hebStart.test(span))&&(explicitExperience||!/^(?:training|coaching)\b/i.test(span)&&!/^(?:הדרכה ואימון|פיתוח|הקמת|יצירת)\s/.test(span)));
- if(!explicitExperience&&actions.length<2)return [];
+ const additional=/^(?:זיהיתי|איתרתי|מיפיתי|בדקתי|השקתי|הקמתי)(?:\s|$)/;
+ const cvFragment=/^(?:establish|finding|identifying|creating|conduct|הקמת|איתור|זיהוי|יצירת)\s/i;
+ const actions=clauses.filter(span=>safe(span)&&(actionStart.test(span)||hebStart.test(span)||additional.test(span)||(explicitExperience&&cvFragment.test(span)))&&(explicitExperience||!/^(?:training|coaching)\b/i.test(span)&&!/^(?:הדרכה ואימון|פיתוח|הקמת|יצירת)\s/.test(span)));
+ if(!explicitExperience&&actions.length<2)return {actions:[],medical:false};
  const medical=/\b(?:medical|physicians?|doctors?|clinical|healthcare|hospitals?|pharma(?:ceutical)?|hematology|COPD|rare disease|KOLs?)\b|רופא|רפואה|רפואי|מרפא|פרוטוקולי טיפול|בתי חולים|מחלות נדירות/i.test(txt);
+ return {actions,medical};
+}
+function deriveResumeValues(raw){
+ const {actions,medical}=resumeEvidence(raw);
  const domain=medical?"מערכות בריאות ופארמה":"ארגונים וצוותים מקצועיים";
  const rules=[
- {id:"coordinate",match:/(?:led|implemented|managed|coordinated|established|הובלתי|הטמעתי|ניהלתי|תיאמתי|הקמתי).*(?:implementation|protocols?|rollout|process|workflow|cross.department|multidisciplinary|הטמע|פרוטוקול|תהליכ|מחלקות|גורמים|שיתוף פעולה)/i,title:"להוביל הטמעת שינוי בין בעלי תפקידים",mechanism:"לתרגם שינוי נדרש לצעדים מתואמים בין אנשים ולזהות חסמים בדרך ליישום",buyer:medical?"מנהלי תפעול והטמעה בארגוני בריאות":"מנהלי תפעול והטמעה בארגונים",pain:"הנחיה חדשה אינה הופכת בהכרח לעבודה עקבית של בעלי התפקידים",deliverable:"ערכת הטמעה לתהליך אחד: מפת בעלי תפקידים, חסמים ורשימת בדיקה",metric:"שלבים שלא הושלמו, שאלות פתוחות וזמן עד יישום",loss:"זמן תיאום, עיכובים ועבודה חוזרת",question:"כשניסיתם להטמיע שינוי, איך זיהיתם אם החסם היה ידע, סמכות, תיאום או משאבים? מה עשיתם בעקבות ההבחנה?",ai:"טיוטת מפת תפקידים ורשימת חסמים על בסיס תהליך דמה או מידע מאושר, עם בדיקת בעל התהליך"},
+ {id:"monitor",match:/(?:found|finding|identified|identifying|mapped|איתרתי|איתור|זיהיתי|זיהוי|מיפיתי).*(?:untreated patients|unmet needs|unserved (?:customers|clients|users)|unmet service needs|service gaps?|פערי (?:שירות|מענה)|צרכים שלא קיבלו מענה|מטופלים שלא קיבלו טיפול|מטופלים לא מטופלים)/i,title:"לזהות פערים בין צורך למענה",mechanism:"לברר מהו פער במענה, כיצד הוא מתגלה ומה מבדיל אותו מחוסר מידע",buyer:medical?"מנהלי איכות ושיפור שירות בארגוני בריאות":"מנהלי איכות ושירות בארגונים",pain:"הארגון אינו יודע באיזה שלב צורך שאמור לקבל מענה נשאר ללא מענה",deliverable:"מפת פערי שירות ותנאי בדיקה של תהליך אחד על נתוני דמה",metric:"פערי תהליך שאומתו על ידי בעל התהליך",loss:"עיכובים ואי־בהירות באחריות",question:"כיצד ידעתם שקיים צורך שלא קיבל מענה, ולא רק מידע חסר? איזה סימן או בדיקה אפשרו לכם להבחין בין השניים?",ai:"טיוטת קטגוריות לפערים ומפת תהליך על נתונים סינתטיים בלבד, ללא זיהוי אנשים, החלטה קלינית או פנייה למטופלים",lexicon:"Needs assessment / service gap identification",boundary:"אין להסיק סמכות קלינית, הרשאה למידע אישי או יכולת לאתר מטופלים; בודקים רק תהליך ארגוני."},
+ {id:"choose",match:/(?:establish(?:ed)?|launched|created|הקמתי|הקמת|השקתי|יצרתי).*(?:rare disease cent(?:er|re)s?|service cent(?:er|re)s?|service hubs?|new service (?:units?|cent(?:er|re)s?)|מרכזים למחלות נדירות|מרכזי שירות|מערכי שירות|יחידות שירות)/i,title:"לגבש מערך שירות סביב צורך לא מטופל",mechanism:"לברר אילו תנאים ובעלי תפקידים נדרשים להפיכת צורך למערך שירות",buyer:medical?"מנהלי פיתוח שירות בארגוני בריאות":"מנהלי פיתוח שירות ותפעול",pain:"הקמת מערך שירות חדש דורשת תיאום בין צורך, משאבים, אחריות ודרך מסירה",deliverable:"מפת היתכנות להקמת שירות אחד: צרכים, תלות, משאבים ותנאי קבלה",metric:"תנאים הכרחיים שנבדקו מול אחראי השירות",loss:"השקעה בהקמה שאינה מתאימה לצורך",question:"מה היה החלק שלכם בהקמת המערך: זיהוי הצורך, הגדרת מבנה השירות, גיוס בעלי תפקידים או תיאום ההקמה? תארו החלטה אחת שקיבלתם בעצמכם.",ai:"טיוטת מפת היתכנות וחלופות הקמה על בסיס תיאור לא חסוי; אימות מקצועי של כל תנאי",lexicon:"Service development / implementation planning",boundary:"הקמה אינה מוכיחה סמכות תכנון, הצלחה או אחריות לכל חלקי המערך."},
+ {id:"coordinate",match:/(?:led|implemented|managed|coordinated|established|הובלתי|הטמעתי|ניהלתי|תיאמתי|הקמתי).*(?:implementation|protocols?|rollout|process|workflow|cross.department|multidisciplinary|הטמע|פרוטוקול|תהליכ|מחלקות|גורמים|שיתוף פעולה)/i,title:"להוביל הטמעת שינוי בין בעלי תפקידים",mechanism:"לתרגם שינוי נדרש לצעדים מתואמים בין אנשים ולזהות חסמים בדרך ליישום",buyer:medical?"מנהלי תפעול והטמעה בארגוני בריאות":"מנהלי תפעול והטמעה בארגונים",pain:"הנחיה חדשה אינה הופכת בהכרח לעבודה עקבית של בעלי התפקידים",deliverable:"ערכת הטמעה לתהליך אחד: מפת בעלי תפקידים, חסמים ורשימת בדיקה",metric:"שלבים שלא הושלמו, שאלות פתוחות וזמן עד יישום",loss:"זמן תיאום, עיכובים ועבודה חוזרת",question:"במקרה אחד, מה היה האתגר: לגרום לאנשים להתחיל להשתמש בתהליך, לבדוק שהוא מיושם כנדרש, או לשמר אותו לאורך זמן? מה עשיתם בעצמכם כדי להתמודד איתו?",lexicon:"Adoption / fidelity / sustainment",boundary:"שלבי הטמעה שונים אינם הוכחה שביצעתם את כולם.",ai:"טיוטת מפת תפקידים ורשימת חסמים על בסיס תהליך דמה או מידע מאושר, עם בדיקת בעל התהליך"},
  {id:"practice",match:/(?:trained|coached|training(?: and coaching)?|coaching|הדרכתי|אימנתי|הדרכה ואימון).*(?:teams?|staff|employees|sales|professionals|צוות|עובד|מכירו|אנשי מקצוע)/i,title:"להפוך ניסיון מקצועי להכשרה של צוותים",mechanism:"להתאים הדרכה לקושי של אנשי הצוות ולבדוק מה הם יכולים לבצע בעקבותיה",buyer:medical?"מנהלי הכשרת צוותים בחברות בריאות ופארמה":"מנהלי הכשרת צוותים",pain:"צוותים צריכים לתרגם ידע מקצועי לפעולה עקבית",deliverable:"ערכת הכשרה לתרחיש מקצועי אחד עם שאלות תרגול ומשוב של מומחה",metric:"יכולת לבצע תרחיש חדש לפי תנאי קבלה מוסכם",loss:"זמן הדרכה חוזרת וטעויות בתהליך",question:"מה עשיתם אחרת כשאדם הכיר את החומר אבל התקשה ליישם אותו? איך הבחנתם בין חוסר ידע לקושי בביצוע, אם בכלל?",ai:"טיוטת תרחישי הדרכה ממידע מאושר בלבד ובדיקה אנושית של התוכן"},
  {id:"explain",match:/(?:delivered|conducted|gave|presented|created|העברתי|יצרתי|הצגתי).*(?:lectures?|presentations?|professional forums?|awareness campaigns?|הרצא|מצג|קמפיינ|מודעות)/i,title:"להנגיש ידע מקצועי לקהלים שונים",mechanism:"להתאים את מסירת הידע לקהל ולהבחין בין חשיפה למידע לבין הבנה",buyer:medical?"מנהלי הדרכה ותקשורת מקצועית בארגוני בריאות":"מנהלי הדרכה ותקשורת מקצועית",pain:"מידע מקצועי מורכב אינו בהכרח ברור לקהל שאליו הוא מופנה",deliverable:"ערכת הסברה לנושא אחד: מסרים, שאלות נפוצות ובדיקת הבנה",metric:"יכולת להסביר את המסר במילים עצמאיות ושאלות שנותרו פתוחות",loss:"זמן הסברים חוזרים ואי־הבנות",question:"האם שיניתם את ההסבר בין שני קהלים מקצועיים? לפי מה ידעתם שהשינוי נדרש?",ai:"טיוטת גרסאות הסבר שונות על בסיס תוכן ציבורי או מאושר, באישור מומחה"},
  {id:"prepare",match:/(?:developed|built|established|maintained|פיתחתי|בניתי|יצרתי|הקמתי).*(?:KOLs?|key opinion leaders?|speakers?|stakeholder relationships?|מובילי דעה|דוברים|קשרים מקצועיים)/i,title:"לפתח שותפים מקצועיים ולהכין אותם למעורבות",mechanism:"לזהות בעלי עניין מתאימים ולבנות תנאים לשיתוף פעולה מקצועי",buyer:medical?"מנהלי קשרי מקצוע ושותפויות בארגוני בריאות":"מנהלי שותפויות וקשרי מקצוע",pain:"קשה לזהות מה נדרש כדי ששותפים מקצועיים יוכלו להשתתף בתהליך",deliverable:"מפת שותפים לפי תפקידים ותוכנית הכנה לשיתוף פעולה אחד",metric:"בהירות תפקידים, שאלות פתוחות ומוכנות לפעולה מוסכמת",loss:"זמן תיאום ופניות שאינן מתאימות",question:"לפי מה ידעתם איזה אדם מתאים לשיתוף פעולה מקצועי, ומה עשיתם אם הוא עדיין לא היה מוכן?",ai:"טיוטת מפת תפקידים ודרישות הכנה ללא פרטים מזהים, עם בדיקה אנושית"}
@@ -456,9 +464,14 @@ function deriveResumeValues(raw){
   const matches=actions.filter(x=>r.match.test(x));
   const span=r.id==="prepare"?(matches.find(x=>/(?:developed|פיתחתי).*(?:speakers?|דוברים|KOLs?|מובילי דעה)/i.test(x))||matches[0]):matches[0];
   if(!span)continue;
-  out.push({id:r.id,title:r.title,span,buyer:r.buyer,pain:r.pain,deliverable:r.deliverable,metric:r.metric,loss:r.loss,context:domain,type:"single",evidence:[span],inference:"resume",mechanism:r.mechanism,judgmentPrompt:r.question,aiHypothesis:r.ai,firstTest:"בררו עם אדם אחד בקהל אם הבעיה מתרחשת בפועל, ובדקו אם התוצר המוצע יהיה שימושי לפני בנייה.",testSignal:"מקרה קונקרטי ותנאי קבלה מוסכם"});
+  out.push({id:r.id,title:r.title,span,buyer:r.buyer,pain:r.pain,deliverable:r.deliverable,metric:r.metric,loss:r.loss,context:domain,type:"single",evidence:[span],inference:"resume",mechanism:r.mechanism,judgmentPrompt:r.question,aiHypothesis:r.ai,lexicon:r.lexicon||"",lexicalBoundary:r.boundary||"",firstTest:"בררו עם אדם אחד בקהל אם הבעיה מתרחשת בפועל, ובדקו אם התוצר המוצע יהיה שימושי לפני בנייה.",testSignal:"מקרה קונקרטי ותנאי קבלה מוסכם"});
  }
  return out;
+}
+// Uncovered action is a research/elicitation candidate, never a new inferred capability.
+function unresolvedResumeAction(raw,items){
+ const {actions}=resumeEvidence(raw);
+ return actions.find(x=>!items.some(v=>v.evidence?.some(e=>e===x))&&/(?:campaign|awareness|sales|territory|workflow|protocol|service|center|centre|process|team|קמפיינ|מודעות|מכירו|אזור פעילות|תהליכ|פרוטוקול|שירות|מרכז|צוות)/i.test(x))||"";
 }
 const modelFor=function modelFor(raw){return MODEL.items&&MODEL.input===String(raw||"")?MODEL:null};const deriveValue=function deriveValue(raw,domainHint=""){const m=modelFor(raw);if(m)return m.items.map(x=>({...x,evidence:[...x.evidence]}));const direct=deriveValueRules(raw,domainHint);const resume=deriveResumeValues(raw);return [...resume,...direct.filter(x=>!resume.some(r=>r.id===x.id))]};const combineValue=function combineValue(items){
  const out=[];
@@ -668,6 +681,7 @@ const valueSection=function valueSection(raw,context=null){
    assessment.textContent=selectedTransfer?"העברה אפשרית: "+transfer.boundary:v.assessment.reason;
    if(variantArea)variantArea.hidden=selectedTransfer;
   }
+  if(v.lexicon){const lex=el("details",undefined,card,"clarity-secondary");el("summary","הבחנה מקצועית שמאחורי הכיוון",lex);el("p",v.lexicon,lex);el("p",v.lexicalBoundary,lex,"small");}
   if(v.aiHypothesis){const ai=el("section",undefined,card,"resume-ai");el("h4","איך AI עשוי לעזור כאן?",ai);el("p",v.aiHypothesis,ai);el("p","אפשרות לבדיקה בלבד. לא זוהתה מכאן יכולת AI, ואין צורך להשתמש במידע אישי או רפואי.",ai,"small");el("h4","בדיקת הצורך לפני בנייה",ai);el("p",v.firstTest,ai);}
   let chosen=null;
   const variants=v.assessment.variants;
@@ -707,6 +721,8 @@ const valueSection=function valueSection(raw,context=null){
  add(valid[0],wrap,true);
  if(!context&&!recallUsed&&kind!=="example"&&valid.length&&transferHypothesis(valid[0])){const d=el("details",undefined,wrap,"recall-more");el("summary","נזכרתם בעוד משהו שעשיתם?",d);el("p",transferHypothesis(valid[0]).recall,d);let lab=el("label","מקרה נוסף, אם עולה לכם (לא חובה, ללא פרטים מזהים)",d);lab.htmlFor="recall-extra";let t=el("textarea",undefined,d);t.id="recall-extra";t.maxLength=500;let note=el("p","",d,"small");note.setAttribute("aria-live","polite");button("לבדוק אם זה מוסיף כיוון",()=>{const extra=t.value.trim();const gains=recallGain(input,extra);if(!gains.length){note.textContent="לא זוהתה יכולת נוספת מהתיאור הזה. אפשר להמשיך בכיוון הקיים או לתאר מקרה אחר.";return;}recallAnchor=valid[0].id;input+="\n"+extra;recallUsed=true;hits=[...extract(input,G),...graphExtract(input,true)];ah=extract(input,A,true);s=hits.filter(x=>x.status!=="unknown").map(x=>x.id);a=ah.filter(x=>x.status==="mentioned"&&x.strength>=3).map(x=>x.id);show(results);},d,"secondary");}
  if(valid.length>1){let more=el("details",undefined,wrap,"additional-directions");el("summary","עוד כיוונים לבדיקה ("+(valid.length-1)+")",more);for(const v of valid.slice(1))add(v,more);}
+ const unmapped=!context?unresolvedResumeAction(raw,items):"";
+ if(unmapped){const d=el("details",undefined,wrap,"clarity-secondary");el("summary","פעולה נוספת שעדיין לא פענחנו",d);fact("מה מופיע בתיאור",unmapped,d);el("p","איזו החלטה קיבלתם בעצמכם בפעולה הזאת, ועל סמך מה? תיאור של מקרה אחד יכול לעזור להבחין בין יכולות שונות.",d);button("לתאר מקרה מהפעולה",()=>show(guidedCase),d,"secondary");}
  if(all.some(v=>v.assessment.status==="excluded"))el("p","כיוונים ללא עיגון מספיק לא הוצגו. אפשר לתאר מקרה נוסף.",wrap,"small");
  return true;
 };const valueProbe=function valueProbe(q,j){
@@ -740,6 +756,7 @@ const valueSection=function valueSection(raw,context=null){
  el("p","שאלה אחת כדי לדייק",p,"kicker");
  el("h2","איזו פעולה כבר עשיתם בעצמכם?");clarityLens("clarify");if(modelUnavailable)el("p","Claude לא זמין כרגע. נמשיך לפי כללים מקומיים, בלי להציג את התוצאה כאילו התקבלה מהמודל.",p,"small");
  el("p",modelFor(input)?.reason?modelFor(input).reason:ownershipConcern(input)?"בתיאור שלכם ייתכן שחלק מהפעולות שייכות למישהו אחר או שנלמדו בקורס. בחרו רק פעולה שביצעתם בעצמכם.":"עוד לא זיהינו מספיק בבירור מה השתנה בזכות העבודה שלכם. בחרו פעולה אחת שאתם מזהים מתוך הניסיון שלכם.");
+ const unresolved=unresolvedResumeAction(input,[]);if(unresolved){const d=el("section",undefined,p,"resume-ai");fact("פעולה שדורשת בירור",unresolved,d);el("p","איזו החלטה קיבלתם בעצמכם בפעולה הזאת, ועל סמך מה?",d);button("לתאר מקרה אחד מהפעולה",()=>show(guidedCase),d,"secondary");}
  const opts=questionOptions(input);
  let first=el("section","",p,"clarify-options");
  function add(o,par){button(o.label,()=>{let v=selectedValue(o.id,input);if(v){show(()=>confirmedDirection(v))}},par,"secondary");}
