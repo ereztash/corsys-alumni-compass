@@ -688,3 +688,19 @@ h1,h2,.atlas-eyebrow{letter-spacing:normal}
 @media(prefers-reduced-motion:no-preference){
  .atlas-reveal .decision-fork{transform-origin:center top;animation:fork-align 620ms cubic-bezier(.2,.7,.2,1) both}
 }
+
+/* Micro-pass: distinguish direct selection from optional examination without
+   adding a second row of controls or a full-panel focus frame. */
+.panel[data-design-view] h2:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.atlas-select-label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;cursor:pointer;min-height:44px}
+.atlas-select-label input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--teal)}
+.atlas-select-content{min-width:0;display:grid;gap:6px}
+.atlas-featured .atlas-select-label{color:var(--ink)}
+.atlas-featured .atlas-direction.is-selected::before{display:none}
+.atlas-featured .atlas-selection{color:var(--muted);font-size:13px;margin:6px 0}
+.atlas-featured .atlas-selection::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--copper);margin-inline-end:6px}
+.atlas-direction .branch-inspect{border:0;border-block-start:1px solid var(--rule);border-radius:0;padding:4px 0;font-size:13px}
+.journey-question .journey-choice button::after{content:"";display:block;flex:none;width:7px;height:7px;border-block-end:2px solid var(--teal);border-inline-end:2px solid var(--teal);transform:rotate(45deg);margin-inline-start:auto;margin-inline-end:4px}
+.clarity-lens:has(>details.clarity-context:not([open])){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding-block:0 4px}
+.clarity-lens:has(>details.clarity-context:not([open])) .clarity-caption{margin:0;flex:1;min-width:140px}
+.clarity-lens:has(>details.clarity-context:not([open])) .clarity-context>summary{white-space:nowrap}
