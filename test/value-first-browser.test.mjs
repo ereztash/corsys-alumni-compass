@@ -350,6 +350,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelectorAll(".quiet-stage button.primary").length'),1);
   assert.equal(await evaluate('document.querySelectorAll(".quiet-stage textarea").length'),1);
   assert.equal(await evaluate('document.querySelectorAll(".quiet-stage .atlas-direction").length'),0);
+  assert.equal(await evaluate('document.querySelector(".quiet-source").getBoundingClientRect().height>0'),true);
+  assert.match(await evaluate('document.querySelector(".quiet-source").innerText'),/Identified service gaps/);
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-actions .primary")).backgroundColor'),"rgb(28, 28, 46)");
+  assert.equal(await evaluate('document.querySelector(".quiet-source").compareDocumentPosition(document.querySelector(".quiet-title")) & Node.DOCUMENT_POSITION_FOLLOWING'),4);
   assert.equal(await evaluate('document.querySelector(".quiet-stage").dataset.candidate'),"monitor");
   const readyTop=await evaluate('Math.round(document.querySelector(".quiet-actions button").getBoundingClientRect().bottom)');
   t.diagnostic("quiet resume primary bottom="+readyTop);
