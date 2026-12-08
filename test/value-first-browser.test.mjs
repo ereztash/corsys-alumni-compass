@@ -41,7 +41,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   ws.addEventListener("message",ev=>{const d=JSON.parse(ev.data);const p=pending.get(d.id);if(p){pending.delete(d.id);d.error?p.reject(Error(d.error.message)):p.resolve(d.result)}});
   const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
   await send("Page.enable");
-  const visual=async(name)=>{await delay(250);const r=await send("Page.captureScreenshot",{format:"jpeg",quality:45,captureBeyondViewport:false});console.log("VISUAL_"+name+"="+r.data)};
+  const visual=async(name)=>{await delay(250);const r=await send("Page.captureScreenshot",{format:"jpeg",quality:45,captureBeyondViewport:false});for(let i=0;i<r.data.length;i+=30000)console.log("VISUAL_"+name+"_"+(i/30000)+"="+r.data.slice(i,i+30000))};
   for(const width of [320,390,1280]){
    await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
    await send("Page.navigate",{url});
@@ -104,9 +104,14 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   // Signature atlas: content and the primary action are immediately available.
   const reveal=await evaluate('(()=>{let b=document.querySelector(".atlas-featured"),p=document.querySelector(".value-card button.primary"),m=b.querySelector(".atlas-source .atlas-mark");return {featured:!!b,animated:b.classList.contains("atlas-reveal"),surface:getComputedStyle(b).backgroundColor,text:getComputedStyle(b).color,opacity:getComputedStyle(b.querySelector(".atlas-source .fact span")).opacity,available:!p.disabled&&p.getBoundingClientRect().height>0,name:getComputedStyle(m).animationName}})()');
   assert.equal(reveal.featured,true);assert.equal(reveal.animated,true);
-  assert.equal(reveal.surface,"rgb(28, 28, 46)");assert.equal(reveal.text,"rgb(246, 246, 249)");
+  assert.equal(reveal.surface,"rgb(246, 246, 249)");assert.equal(reveal.text,"rgb(28, 28, 46)");
   assert.equal(reveal.opacity,"1");assert.equal(reveal.available,true);
   assert.equal(reveal.name,"atlas-node-accent");
+  assert.equal(await evaluate('document.querySelector(".clarity-context").open'),false);
+  assert.equal(await evaluate('document.querySelectorAll(".decision-fork path").length'),2);
+  const firstDirection=await evaluate('Math.round(document.querySelector(".atlas-direction").getBoundingClientRect().top)');
+  t.diagnostic("visual discovery first direction top="+firstDirection);
+  assert.ok(firstDirection<820,"first opportunity should be visible on reference mobile viewport");
   assert.equal((await lensState()).slot,"1");assert.equal((await lensState()).from,"0");assert.equal((await lensState()).status[1],"candidate");assert.equal((await lensState()).current,1);
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".clarity-cursor")).animationName'),"clarity-travel");
   const animatedDirections=await evaluate('Array.from(document.querySelectorAll(".atlas-featured .atlas-direction"),x=>x.textContent)');
@@ -186,6 +191,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector(".journey-question .clarity-secondary").open'),false);
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.equal((await lensState()).view,"ready");assert.equal((await lensState()).labels[3],"בירור צורך");await visual("ready390");
+  assert.equal(await evaluate('document.querySelector(".clarity-context").open'),false);
+  t.diagnostic("visual ready draft top="+await evaluate('Math.round(document.querySelector("#j-outreach").getBoundingClientRect().top)'));
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
