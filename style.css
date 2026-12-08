@@ -810,3 +810,10 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
  .quiet-reveal::before{animation:reveal-evidence-point 420ms cubic-bezier(.2,.7,.2,1) both}
 }
 @keyframes reveal-evidence-point{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+
+/* Opt-in AARRR experiment: visual connection, no new copy. */
+.quiet-bridge{position:relative;margin-block-start:14px;padding-block-start:12px;border-block-start:1px solid var(--rule)}
+.quiet-bridge::before{content:"";position:absolute;inset-inline-start:-21px;inset-block-start:17px;width:8px;height:8px;border-radius:50%;background:var(--copper)}
+.quiet-source .quiet-bridge .fact strong{color:var(--muted)}
+.quiet-source .quiet-bridge .fact span{color:var(--ink);font-weight:500}
+@media(max-width:600px){.quiet-bridge::before{inset-inline-start:-17px}}
