@@ -88,6 +88,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   let opened=false;
   for(let i=0;i<20;i++){opened=await evaluate('document.querySelector("#input").getBoundingClientRect().height>0 && document.querySelector("#intro").hidden');if(opened)break;await delay(100)}
   assert.ok(opened,"Space did not activate the focused route");
+  const lensState=async()=>evaluate('(()=>{let l=document.querySelector(".clarity-lens");return {view:l.dataset.view,slot:l.dataset.slot,from:l.dataset.from,now:l.querySelector(".clarity-now").textContent,status:[...l.querySelectorAll(".clarity-node")].map(n=>n.dataset.status),labels:[...l.querySelectorAll(".clarity-state")].map(n=>n.textContent),current:l.querySelectorAll("[aria-current=step]").length}})()');
+  assert.equal((await lensState()).view,"input");assert.equal((await lensState()).slot,"0");assert.equal((await lensState()).status[0],"unknown");
+  await fill("input","משימה");assert.equal((await lensState()).status[0],"reported");assert.equal(await evaluate('document.querySelector(".entry-actions button.primary").disabled'),true);
+  await fill("input","");assert.equal((await lensState()).status[0],"unknown");
   await click("לנסות עם דוגמה");
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/מה סיפרתם שעשיתם/);
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/יכולת שאולי כבר יש לכם/);
@@ -97,11 +101,14 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(reveal.surface,"rgb(28, 28, 46)");assert.equal(reveal.text,"rgb(246, 246, 249)");
   assert.equal(reveal.opacity,"1");assert.equal(reveal.available,true);
   assert.equal(reveal.name,"atlas-node-accent");
+  assert.equal((await lensState()).slot,"1");assert.equal((await lensState()).from,"0");assert.equal((await lensState()).status[1],"candidate");assert.equal((await lensState()).current,1);
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".clarity-cursor")).animationName'),"clarity-travel");
   const animatedDirections=await evaluate('Array.from(document.querySelectorAll(".atlas-featured .atlas-direction"),x=>x.textContent)');
   const animatedDeliverable=await evaluate('document.querySelector(".atlas-featured .service-title").textContent');
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source .atlas-mark")).animationName'),"none");
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source"),"::after").animationName'),"none");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".clarity-cursor")).animationName'),"none");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   // Semantic atlas: actual evidence, inference, and proposed direction; no invented score.
   for(const width of [320,390,1280]){
@@ -141,10 +148,16 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/הכיוון הראשון/);
   await click("זה מתאים לי, לבדוק הצעה");
   assert.match(await evaluate('document.querySelector(".stage-reason.stage-focus").innerText'),/למה השאלה הזאת/);
+  assert.equal((await lensState()).view,"offer");
   await click("זה כיוון שאני רוצה לבדוק");
+  assert.equal((await lensState()).view,"support");assert.equal((await lensState()).from,"1");
   await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
+  assert.equal((await lensState()).view,"access");assert.equal((await lensState()).slot,"2");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  assert.equal((await lensState()).view,"demand");
+  assert.equal(await evaluate('document.querySelector(".journey-question .clarity-secondary").open'),false);
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
+  assert.equal((await lensState()).view,"ready");assert.equal((await lensState()).labels[3],"בירור צורך");
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
@@ -186,7 +199,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
-  await evaluate('document.querySelector(".discovery-reflection").open=true');
+  await evaluate('document.querySelector(".support-basis.clarity-secondary").open=true;document.querySelector(".discovery-reflection").open=true');
   assert.match(await evaluate('document.querySelector(".discovery-reflection").innerText'),/הדרכה בלבד/);
   const draftBefore=await evaluate('document.querySelector("#j-outreach").value');
   await evaluate('(()=>{const s=document.querySelector("#discovery-status");s.value="known";s.dispatchEvent(new Event("change"));return true})()');
@@ -274,10 +287,21 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector("#route-discover").click()');
   await click("לנסות עם דוגמה");
   assert.equal(await evaluate('document.querySelector(".atlas-featured").classList.contains("atlas-reveal")'),false);
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".clarity-cursor")).animationName'),"none");
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source .atlas-mark")).animationName'),"none");
   assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".atlas-featured .atlas-direction"),x=>x.textContent)'),animatedDirections);
   await click("זה מתאים לי, לבדוק הצעה");
   assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),animatedDeliverable);
-  t.diagnostic("browser journey passed: signature reveal, immediate action, reduced motion, static variant and all original flows");
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await click("קשה להיזכר? תארו מקרה אחד");
+  assert.equal((await lensState()).view,"case");
+  assert.equal(await evaluate('document.querySelector(".case-input-step[data-key=before]").dataset.focused'),"true");
+  await fill("case-before","הצוות שאל שאלות חוזרות");await fill("case-action","אספתי תשובות וכתבתי מדריך");await fill("case-after","לא ידוע אם השתפר");
+  assert.equal(await evaluate('document.querySelectorAll(".case-input-step[data-filled=true]").length'),3);
+  await click("לראות את מבנה הניסיון שלי");
+  assert.equal((await lensState()).view,"caseResult");assert.equal((await lensState()).status[1],"unknown");
+  t.diagnostic("browser journey passed: clarity states and transitions, guided case, nonblocking motion, static/reduced variants and all original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
