@@ -91,6 +91,16 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לנסות עם דוגמה");
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/מה סיפרתם שעשיתם/);
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/יכולת שאולי כבר יש לכם/);
+  // Signature atlas: content and the primary action are immediately available.
+  const reveal=await evaluate('(()=>{let b=document.querySelector(".atlas-featured"),p=document.querySelector(".value-card button.primary"),m=b.querySelector(".atlas-source .atlas-mark");return {featured:!!b,animated:b.classList.contains("atlas-reveal"),surface:getComputedStyle(b).backgroundColor,text:getComputedStyle(b).color,opacity:getComputedStyle(b.querySelector(".atlas-source .fact span")).opacity,available:!p.disabled&&p.getBoundingClientRect().height>0,name:getComputedStyle(m).animationName}})()');
+  assert.equal(reveal.featured,true);assert.equal(reveal.animated,true);
+  assert.equal(reveal.surface,"rgb(28, 28, 46)");assert.equal(reveal.text,"rgb(246, 246, 249)");
+  assert.equal(reveal.opacity,"1");assert.equal(reveal.available,true);
+  assert.equal(reveal.name,"atlas-node-accent");
+  await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source .atlas-mark")).animationName'),"none");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source"),"::after").animationName'),"none");
+  await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   // Semantic atlas: actual evidence, inference, and proposed direction; no invented score.
   for(const width of [320,390,1280]){
    await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
@@ -256,6 +266,16 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לערוך את הכיוון");
   await fill("j-deliverable","תוצר אחר");
   assert.equal(await evaluate('!!document.querySelector(".judgment-review")'),false);
-  t.diagnostic("browser journey passed: explicit purpose, optional local judgment, practice criterion, context reset and original flows");
+  // Matched static variant: identical semantic content, no animation or delay.
+  await send("Page.navigate",{url:url+"?atlas=static"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await click("לנסות עם דוגמה");
+  assert.equal(await evaluate('document.querySelector(".atlas-featured").classList.contains("atlas-reveal")'),false);
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source .atlas-mark")).animationName'),"none");
+  assert.equal(await evaluate('document.querySelectorAll(".atlas-direction").length'),2);
+  await click("זה מתאים לי, לבדוק הצעה");
+  assert.match(await evaluate('document.querySelector("#j-deliverable").value'),/קליטה/);
+  t.diagnostic("browser journey passed: signature reveal, immediate action, reduced motion, static variant and all original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
