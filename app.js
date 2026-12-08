@@ -581,12 +581,12 @@ const valueSection=function valueSection(raw,context=null){
    alternate=el("div",undefined,branches,"atlas-direction");
    fact("כיוון נוסף לבדיקה",transfer.deliverable,alternate);
    fact("למי לבדוק",transfer.buyer,alternate);
-   branches.setAttribute("role","radiogroup");branches.setAttribute("aria-label","באיזה כיוון תרצו להתמקד לבדיקה?");
+   branches.setAttribute("role","group");branches.setAttribute("aria-label","באיזה כיוון תרצו להתמקד לבדיקה?");
    function directChoice(node,id){
     const facts=[...node.querySelectorAll(":scope > .fact")];
     const lab=el("label",undefined,node,"atlas-select-label");
     const radio=el("input",undefined,lab);radio.type="radio";radio.name="direction-"+v.id;radio.value=id;radio.checked=id==="first";
-    const content=el("div",undefined,lab,"atlas-select-content");facts.forEach(x=>content.append(x));
+    const content=el("span",undefined,lab,"atlas-select-content");facts.forEach(x=>{const phrasing=el("span",undefined,content,"fact");phrasing.append(...x.childNodes);x.remove()});
     radio.onchange=()=>{if(!radio.checked)return;selectedTransfer=id==="other";pinnedBranch=null;refreshDirection();showBranchInspection(null);};
     node.prepend(lab);
    }
