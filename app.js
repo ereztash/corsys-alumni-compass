@@ -724,6 +724,8 @@ const valueSection=function valueSection(raw,context=null){
    const top=el("p","כיוון אפשרי מתוך הניסיון שלכם",stage,"quiet-eyebrow");
    const source=el("div",undefined,stage,"quiet-source");
    fact("מקור בתיאור שלכם (דיווח עצמי)",v.evidence?.join(" · ")||v.span,source);
+    const visibleBridge=new URLSearchParams(location.search).get("bridge")==="1" && Boolean(v.mechanism);
+    if(visibleBridge){const bridge=el("div",undefined,source,"quiet-bridge");fact("דרך עבודה אפשרית",v.mechanism,bridge);}
    const reveal=el("div",undefined,stage,"quiet-reveal");
    const h=el("h3",v.title,reveal,"quiet-title");h.tabIndex=-1;
    el("p",v.deliverable,reveal,"quiet-offer");
@@ -738,7 +740,7 @@ const valueSection=function valueSection(raw,context=null){
    const next=button("לבדוק את הכיוון הזה",()=>{J=valueSeed(v);const d=drafts.get(v.id)||{};if(t.value.trim()){J.judgmentQuestion=question;J.judgmentAnswer=t.value.trim().slice(0,500);}if(d.ai){J.aiUse=d.ai.plan;J.ai=d.ai.label;}show(journey)},row,"primary");
    const more=el("details",undefined,stage,"quiet-evidence");
    el("summary","למה הצענו את זה, ואיך AI יכול לעזור?",more);
-   if(v.mechanism)fact("דרך עבודה אפשרית",v.mechanism,more);
+   if(v.mechanism&&!visibleBridge)fact("דרך עבודה אפשרית",v.mechanism,more);
    if(v.lexicon)fact("הבחנה מקצועית",v.lexicon,more);
    if(v.lexicalBoundary)el("p",v.lexicalBoundary,more,"small");
    if(v.aiHypothesis){fact("שימוש אפשרי ב-AI",v.aiHypothesis,more);el("p","לא זוהתה מכאן יכולת AI. אין להשתמש במידע אישי או רפואי.",more,"small");}
