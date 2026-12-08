@@ -429,13 +429,20 @@ function deriveCaseValues(d){
 function deriveResumeValues(raw){
  const txt=String(raw||"").slice(0,6000);
  if(ownershipConcern(txt))return [];
- const clauses=(txt.match(/[^.!?;\n•]+[.!?]?/g)||[]).map(x=>x.trim().replace(/^[-–—]\s*/,"")).filter(Boolean);
- const header=/(?:^|\n)\s*(?:experience|work experience|professional experience|employment|education|skills)\b/im.test(txt)||/(?:^|\n)\s*(?:ניסיון מקצועי|ניסיון תעסוקתי|השכלה|כישורים)/m.test(txt);
+ // Skills, education and objective sections are not evidence of performed actions.
+ const experienceLines=[];let excluded=false,explicitExperience=false;
+ for(const line of txt.split(/\n/)){
+  const heading=line.trim();
+  if(/^(?:experience|work experience|professional experience|employment|ניסיון מקצועי|ניסיון תעסוקתי)\s*:?$/i.test(heading)){excluded=false;explicitExperience=true;continue;}
+  if(/^(?:skills|education|certifications?|qualifications?|objective|profile|job requirements|כישורים|השכלה|הסמכות|מטרה)\s*:?\s*/i.test(heading)){excluded=true;continue;}
+  if(!excluded)experienceLines.push(line);
+ }
+ const clauses=(experienceLines.join("\n").match(/[^.!?;\n•]+[.!?]?/g)||[]).map(x=>x.trim().replace(/^[-–—]\s*/,"")).filter(Boolean);
  const actionStart=/^(?:I\s+)?(?:led|managed|implemented|established|developed|built|delivered|trained|coached|conducted|coordinated|collaborated|created|designed|organized|training and coaching|training|coaching)\b/i;
  const hebStart=/^(?:הובלתי|ניהלתי|הטמעתי|הקמתי|פיתחתי|בניתי|העברתי|הדרכתי|אימנתי|תיאמתי|יצרתי|ארגנתי|שיתפתי|הדרכה ואימון|פיתוח|הקמת|יצירת)(?:\s|$)/;
  const safe=span=>!/\?|["״]|(?:^|\s)(?:not|never|no experience|did not|want to|hope to|plan to|will|would|could|should|learned how|observed|responsible for|seeking|job requires|my manager|my team member|he|she|they|לא|טרם|מתכננ|רוצה|למדתי|ראיתי|אם)(?:\s|$)/i.test(span);
- const actions=clauses.filter(span=>safe(span)&&(actionStart.test(span)||hebStart.test(span)));
- if(!header&&actions.length<2)return [];
+ const actions=clauses.filter(span=>safe(span)&&(actionStart.test(span)||hebStart.test(span))&&(explicitExperience||!/^(?:training|coaching)\b/i.test(span)&&!/^(?:הדרכה ואימון|פיתוח|הקמת|יצירת)\s/.test(span)));
+ if(!explicitExperience&&actions.length<2)return [];
  const medical=/\b(?:medical|physicians?|doctors?|clinical|healthcare|hospitals?|pharma(?:ceutical)?|hematology|COPD|rare disease|KOLs?)\b|רופא|רפואה|רפואי|מרפא|פרוטוקולי טיפול|בתי חולים|מחלות נדירות/i.test(txt);
  const domain=medical?"מערכות בריאות ופארמה":"ארגונים וצוותים מקצועיים";
  const rules=[
@@ -446,7 +453,8 @@ function deriveResumeValues(raw){
  ];
  const out=[];
  for(const r of rules){
-  const span=actions.find(x=>r.match.test(x));
+  const matches=actions.filter(x=>r.match.test(x));
+  const span=r.id==="prepare"?(matches.find(x=>/(?:developed|פיתחתי).*(?:speakers?|דוברים|KOLs?|מובילי דעה)/i.test(x))||matches[0]):matches[0];
   if(!span)continue;
   out.push({id:r.id,title:r.title,span,buyer:r.buyer,pain:r.pain,deliverable:r.deliverable,metric:r.metric,loss:r.loss,context:domain,type:"single",evidence:[span],inference:"resume",mechanism:r.mechanism,judgmentPrompt:r.question,aiHypothesis:r.ai,firstTest:"בררו עם אדם אחד בקהל אם הבעיה מתרחשת בפועל, ובדקו אם התוצר המוצע יהיה שימושי לפני בנייה.",testSignal:"מקרה קונקרטי ותנאי קבלה מוסכם"});
  }
@@ -660,7 +668,7 @@ const valueSection=function valueSection(raw,context=null){
    assessment.textContent=selectedTransfer?"העברה אפשרית: "+transfer.boundary:v.assessment.reason;
    if(variantArea)variantArea.hidden=selectedTransfer;
   }
-  if(v.aiHypothesis){const ai=el("section",undefined,card,"resume-ai");el("h4","איך AI עשוי לעזור כאן?",ai);el("p",v.aiHypothesis,ai);el("p","אפשרות לבדיקה בלבד. לא זוהתה מכאן יכולת AI, ואין צורך להשתמש במידע אישי או רפואי.",ai,"small");}
+  if(v.aiHypothesis){const ai=el("section",undefined,card,"resume-ai");el("h4","איך AI עשוי לעזור כאן?",ai);el("p",v.aiHypothesis,ai);el("p","אפשרות לבדיקה בלבד. לא זוהתה מכאן יכולת AI, ואין צורך להשתמש במידע אישי או רפואי.",ai,"small");el("h4","בדיקת הצורך לפני בנייה",ai);el("p",v.firstTest,ai);}
   let chosen=null;
   const variants=v.assessment.variants;
   if(variants.length){
