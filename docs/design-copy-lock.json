@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
+  "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
+  "sourceFiles": {
+    "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "app.js": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
+    "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
+  }
+}
