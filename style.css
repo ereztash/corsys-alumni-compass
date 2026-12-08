@@ -562,3 +562,36 @@ textarea,input[type=text],.value-card select{border-color:#777789}
  .journey-question .next-focus{padding:14px}
 }
 @media print{.clarity-lens,.journey-question .next-focus{background:#fff;color:#1C1C2E;box-shadow:none;border-color:#777}.clarity-name,.clarity-state,.clarity-now,.clarity-kicker,.journey-question .next-focus .small{color:#1C1C2E!important}.clarity-cursor{display:none}}
+
+/* Contextual exploration: focus differs from selection and recorded state. */
+.pointer-surface{position:relative;isolation:isolate}
+.pointer-surface::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),#80D4CB28,transparent 65%);opacity:0}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .pointer-surface::after{transition:opacity 160ms ease}
+ .pointer-surface:hover::after{opacity:1}
+}
+.hero[data-inspect="discover"] .example-input,.hero[data-inspect="discover"] .example-output>div:first-child{background:#80D4CB16;outline:1px solid #80D4CB80;outline-offset:4px;border-radius:4px}
+.hero[data-inspect="existing"] .example-output>div:last-child{background:#E2B4831C;outline:1px solid #E2B483;outline-offset:4px;border-radius:4px}
+.atlas-direction .branch-inspect{font-size:13px;min-height:44px;text-align:start;justify-content:flex-start;white-space:normal;width:100%;border:1px solid var(--rule);background:transparent;color:var(--teal);padding:6px 10px;border-radius:8px;box-shadow:none}
+.atlas-featured .branch-inspect{color:#80D4CB;border-color:#626477}
+.atlas-featured .branch-inspect[aria-pressed="true"]{border-color:#80D4CB;background:#263A43}
+.discovery-bridge[data-inspecting="true"] .atlas-inference .atlas-body{outline:2px solid #80D4CB;outline-offset:2px}
+.discovery-bridge[data-inspecting="true"] .atlas-step:not(:last-child)::after{border-inline-start-color:#80D4CB}
+.discovery-bridge[data-inspecting="true"] .atlas-direction.is-inspected{box-shadow:0 0 0 3px #80D4CB;outline-offset:-2px}
+.discovery-bridge[data-inspecting="true"] .atlas-direction:not(.is-inspected){border-style:dashed}
+.branch-preview{min-width:0;padding:12px;border:1px solid var(--rule);border-radius:10px;margin-block-start:10px;background:var(--sheet)}
+.branch-preview-label{font-size:13px;color:var(--teal);font-weight:700}
+.branch-preview-text{font-size:14px;line-height:1.5}
+.atlas-featured .branch-preview{background:#27283C;border-color:#626477}
+.atlas-featured .branch-preview-label{color:#80D4CB}
+.atlas-featured .branch-preview-text{color:#F6F6F9}
+.atlas-featured[data-inspecting="true"] .branch-preview{border-color:#80D4CB}
+.support-options{display:grid;gap:8px}
+.journey-question .choice-consequence{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 8px;padding-inline-start:10px;border-inline-start:2px solid var(--rule)}
+.journey-question .journey-choice.is-inspecting{border-color:var(--teal);background:#E9F0EF}
+.journey-question .is-inspecting .choice-consequence{color:#215957;border-color:var(--teal)}
+.clarity-lens[data-inspect="0"] .clarity-node:nth-child(1),.clarity-lens[data-inspect="1"] .clarity-node:nth-child(2),.clarity-lens[data-inspect="2"] .clarity-node:nth-child(3),.clarity-lens[data-inspect="3"] .clarity-node:nth-child(4){outline:1px dashed #E2B483;outline-offset:-1px;border-radius:6px}
+.clarity-lens[data-inspect="0"] .clarity-node:nth-child(1)::before,.clarity-lens[data-inspect="1"] .clarity-node:nth-child(2)::before,.clarity-lens[data-inspect="2"] .clarity-node:nth-child(3)::before,.clarity-lens[data-inspect="3"] .clarity-node:nth-child(4)::before{box-shadow:0 0 0 5px #E2B48340}
+@media(prefers-reduced-motion:no-preference){.atlas-direction,.branch-preview,.journey-choice{transition:border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease}}
+@media(prefers-reduced-motion:reduce){.pointer-surface::after{display:none}}
+@media print{.branch-preview{background:#fff!important;color:#1C1C2E!important}.branch-preview p{color:#1C1C2E!important}.branch-inspect{display:none!important}}
