@@ -83,6 +83,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   }
   const focus=await evaluate('({id:document.activeElement.id,style:getComputedStyle(document.activeElement).outlineStyle,width:getComputedStyle(document.activeElement).outlineWidth})');
   assert.equal(focus.id,"route-discover",JSON.stringify(focus));assert.equal(focus.style,"solid",JSON.stringify(focus));assert.ok(parseFloat(focus.width)>=2);
+  assert.equal(await evaluate('document.querySelector("#intro").dataset.inspect'),"discover");
+  assert.equal(await evaluate('document.querySelector("#intro").hidden'),false);
   await send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32,text:" "});
   await send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
   let opened=false;
@@ -139,6 +141,21 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector(".transfer-compare").open=true');
   assert.match(await evaluate('document.querySelector(".transfer-pair").innerText'),/מה משותף/);
   assert.equal(await evaluate('document.querySelector(".value-card").querySelectorAll(".service-title").length'),1);
+  const beforeInspection=await lensState();
+  await evaluate('document.querySelector(".atlas-branches").children[1].dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}))');
+  assert.equal(await evaluate('document.querySelector(".atlas-featured").dataset.inspect'),"other");
+  assert.match(await evaluate('document.querySelector(".branch-preview-label").textContent'),/בחינה בלבד/);
+  assert.equal(await evaluate('document.querySelector(".transfer-choice input").checked'),false);
+  assert.deepEqual(await lensState(),beforeInspection);
+  await evaluate('document.querySelector(".atlas-branches").children[1].dispatchEvent(new PointerEvent("pointerleave",{pointerType:"mouse"}))');
+  assert.equal(await evaluate('document.querySelector(".atlas-featured").dataset.inspect'),"first");
+  // Explicit preview button works without hover, including touch and keyboard activation.
+  await evaluate('document.querySelector(".atlas-branches").children[1].querySelector(".branch-inspect").click()');
+  assert.equal(await evaluate('document.querySelector(".atlas-branches").children[1].querySelector(".branch-inspect").getAttribute("aria-pressed")'),"true");
+  assert.equal(await evaluate('document.querySelector(".transfer-choice input").checked'),false);
+  await evaluate('document.querySelector(".atlas-featured").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
+  assert.equal(await evaluate('document.querySelector(".atlas-featured").dataset.inspect'),"first");
+  assert.equal(await evaluate('document.querySelector(".atlas-branches").children[1].querySelector(".branch-inspect").getAttribute("aria-pressed")'),"false");
   assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/הכיוון הראשון/);
   await evaluate('document.querySelector(".transfer-choice input").click()');
   assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/ההקשר הנוסף/);
@@ -153,6 +170,13 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal((await lensState()).view,"support");assert.equal((await lensState()).from,"1");
   await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
   assert.equal((await lensState()).view,"access");assert.equal((await lensState()).slot,"2");
+  const beforeAccess=await lensState();
+  await evaluate('document.querySelectorAll(".journey-question .journey-choice")[1].dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}))');
+  assert.equal(await evaluate('document.querySelector(".clarity-lens").dataset.inspect'),"3");
+  assert.match(await evaluate('document.querySelectorAll(".journey-question .journey-choice")[1].querySelector(".choice-consequence").innerText'),/היכרות/);
+  assert.deepEqual(await lensState(),beforeAccess);
+  await evaluate('document.querySelectorAll(".journey-question .journey-choice")[1].dispatchEvent(new PointerEvent("pointerleave",{pointerType:"mouse"}))');
+  assert.equal(await evaluate('document.querySelector(".clarity-lens").hasAttribute("data-inspect")'),false);
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
   assert.equal((await lensState()).view,"demand");
   assert.equal(await evaluate('document.querySelector(".journey-question .clarity-secondary").open'),false);
@@ -302,6 +326,6 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelectorAll(".case-input-step[data-filled=true]").length'),3);
   await click("לראות את מבנה הניסיון שלי");
   assert.equal((await lensState()).view,"caseResult");assert.equal((await lensState()).status[1],"unknown");
-  t.diagnostic("browser journey passed: clarity states and transitions, guided case, nonblocking motion, static/reduced variants and all original flows");
+  t.diagnostic("browser journey passed: entry focus, branch inspection without selection, explicit preview, escape, hypothetical next step, clarity states and all original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
