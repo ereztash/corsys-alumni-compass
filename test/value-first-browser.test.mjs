@@ -154,23 +154,25 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector(".atlas-branches").children[1].dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}))');
   assert.equal(await evaluate('document.querySelector(".atlas-featured").dataset.inspect'),"other");
   assert.match(await evaluate('document.querySelector(".branch-preview-label").textContent'),/בחינה בלבד/);
-  assert.equal(await evaluate('document.querySelector(".transfer-choice input").checked'),false);
+  assert.equal(await evaluate('document.querySelector(".atlas-select-label input[value=other]").checked'),false);
   assert.deepEqual(await lensState(),beforeInspection);
   await evaluate('document.querySelector(".atlas-branches").children[1].dispatchEvent(new PointerEvent("pointerleave",{pointerType:"mouse"}))');
   assert.equal(await evaluate('document.querySelector(".atlas-featured").dataset.inspect'),"first");
   // Explicit preview button works without hover, including touch and keyboard activation.
   await evaluate('document.querySelector(".atlas-branches").children[1].querySelector(".branch-inspect").click()');
   assert.equal(await evaluate('document.querySelector(".atlas-branches").children[1].querySelector(".branch-inspect").getAttribute("aria-pressed")'),"true");
-  assert.equal(await evaluate('document.querySelector(".transfer-choice input").checked'),false);
+  assert.equal(await evaluate('document.querySelector(".atlas-select-label input[value=other]").checked'),false);
   await evaluate('document.querySelector(".atlas-featured").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
   assert.equal(await evaluate('document.querySelector(".atlas-featured").dataset.inspect'),"first");
   assert.equal(await evaluate('document.querySelector(".atlas-branches").children[1].querySelector(".branch-inspect").getAttribute("aria-pressed")'),"false");
+  assert.equal(await evaluate('document.querySelectorAll(".atlas-select-label input[type=radio]").length'),2);
+  assert.equal(await evaluate('document.querySelectorAll(".atlas-select-label input:checked").length'),1);
   assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/הכיוון הראשון/);
-  await evaluate('document.querySelector(".transfer-choice input").click()');
+  await evaluate('document.querySelector(".atlas-select-label input[value=other]").click()');
   assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/ההקשר הנוסף/);
   assert.match(await evaluate('document.querySelector(".atlas-loss").textContent'),/טרם כומת הערך בהקשר החדש/);
   assert.equal(await evaluate('document.querySelector(".atlas-branches").children[1].classList.contains("is-selected")'),true);
-  await evaluate('document.querySelector(".transfer-choice input").click()');
+  await evaluate('document.querySelector(".atlas-select-label input[value=first]").click()');
   assert.match(await evaluate('document.querySelector(".atlas-selection").textContent'),/הכיוון הראשון/);
   await click("זה מתאים לי, לבדוק הצעה");
   assert.match(await evaluate('document.querySelector(".stage-reason.stage-focus").innerText'),/למה השאלה הזאת/);
@@ -276,7 +278,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לבדוק אם זה מוסיף כיוון");
   assert.equal(await evaluate('!!document.querySelector(".recall-more")'),false);
   assert.match(await evaluate('document.querySelector(".additional-directions").textContent'),/פערים בין דוחות/);
-  await evaluate('document.querySelector(".transfer-compare").open=true;document.querySelector(".transfer-choice input").click()');
+  await evaluate('document.querySelector(".transfer-compare").open=true;document.querySelector(".atlas-select-label input[value=other]").click()');
   await click("זה מתאים לי, לבדוק הצעה");
   assert.match(await evaluate('document.querySelector("#j-deliverable").value'),/קליטת לקוחות/);
   assert.match(await evaluate('document.querySelector("#j-buyer").value'),/קליטת לקוחות/);
