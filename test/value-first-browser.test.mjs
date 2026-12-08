@@ -97,6 +97,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(reveal.surface,"rgb(28, 28, 46)");assert.equal(reveal.text,"rgb(246, 246, 249)");
   assert.equal(reveal.opacity,"1");assert.equal(reveal.available,true);
   assert.equal(reveal.name,"atlas-node-accent");
+  const animatedDirections=await evaluate('Array.from(document.querySelectorAll(".atlas-featured .atlas-direction"),x=>x.textContent)');
+  const animatedDeliverable=await evaluate('document.querySelector(".atlas-featured .service-title").textContent');
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source .atlas-mark")).animationName'),"none");
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source"),"::after").animationName'),"none");
@@ -273,9 +275,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לנסות עם דוגמה");
   assert.equal(await evaluate('document.querySelector(".atlas-featured").classList.contains("atlas-reveal")'),false);
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".atlas-source .atlas-mark")).animationName'),"none");
-  assert.equal(await evaluate('document.querySelectorAll(".atlas-direction").length'),2);
+  assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".atlas-featured .atlas-direction"),x=>x.textContent)'),animatedDirections);
   await click("זה מתאים לי, לבדוק הצעה");
-  assert.match(await evaluate('document.querySelector("#j-deliverable").value'),/קליטה/);
+  assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),animatedDeliverable);
   t.diagnostic("browser journey passed: signature reveal, immediate action, reduced motion, static variant and all original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
