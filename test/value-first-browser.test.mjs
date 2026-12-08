@@ -41,6 +41,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   ws.addEventListener("message",ev=>{const d=JSON.parse(ev.data);const p=pending.get(d.id);if(p){pending.delete(d.id);d.error?p.reject(Error(d.error.message)):p.resolve(d.result)}});
   const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
   await send("Page.enable");
+  const visual=async(name)=>{await delay(250);const r=await send("Page.captureScreenshot",{format:"jpeg",quality:45,captureBeyondViewport:false});console.log("VISUAL_"+name+"="+r.data)};
   for(const width of [320,390,1280]){
    await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
    await send("Page.navigate",{url});
@@ -55,6 +56,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    assert.ok(data.action.width>0&&data.action.height>0,"example action missing");
    assert.equal(data.input.height,0,"input must wait for route selection");assert.equal(data.primary,0,"no biased primary at symmetric route selection");assert.deepEqual(data.routeStyles[0],data.routeStyles[1],"route treatments must match");assert.ok(data.headline.top<data.outcomes.top&&data.outcomes.bottom<data.route.top);assert.ok(data.route.bottom<=820&&data.second.bottom<=820);assert.ok(parseFloat(data.headlineSize)>parseFloat(data.exampleHeading));
    assert.ok(data.outcomes.bottom<=820,"actual promised outcomes below first viewport");if(width<=760){assert.ok(data.action.bottom<=1020,"supplementary example action too far below viewport at "+width+": "+data.action.bottom);}
+   if(width===390||width===1280)await visual("entry"+width);
    t.diagnostic(JSON.stringify({width,actionBottom:Math.round(data.action.bottom),routeBottom:Math.round(data.second.bottom),visiblePrimary:data.primary,outcomeBottom:Math.round(data.outcomes.bottom),scrollWidth:data.scroll}));
   }
 
@@ -94,7 +96,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal((await lensState()).view,"input");assert.equal((await lensState()).slot,"0");assert.equal((await lensState()).status[0],"unknown");
   await fill("input","משימה");assert.equal((await lensState()).status[0],"reported");assert.equal(await evaluate('document.querySelector(".entry-actions button.primary").disabled'),true);
   await fill("input","");assert.equal((await lensState()).status[0],"unknown");
+  await visual("input390");
   await click("לנסות עם דוגמה");
+  await visual("discovery390");
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/מה סיפרתם שעשיתם/);
   assert.match(await evaluate('document.querySelector(".discovery-bridge").innerText'),/יכולת שאולי כבר יש לכם/);
   // Signature atlas: content and the primary action are immediately available.
@@ -169,7 +173,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("זה כיוון שאני רוצה לבדוק");
   assert.equal((await lensState()).view,"support");assert.equal((await lensState()).from,"1");
   await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
-  assert.equal((await lensState()).view,"access");assert.equal((await lensState()).slot,"2");
+  assert.equal((await lensState()).view,"access");assert.equal((await lensState()).slot,"2");await visual("access390");
   const beforeAccess=await lensState();
   await evaluate('document.querySelectorAll(".journey-question .journey-choice")[1].dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}))');
   assert.equal(await evaluate('document.querySelector(".clarity-lens").dataset.inspect'),"3");
@@ -181,7 +185,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal((await lensState()).view,"demand");
   assert.equal(await evaluate('document.querySelector(".journey-question .clarity-secondary").open'),false);
   await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
-  assert.equal((await lensState()).view,"ready");assert.equal((await lensState()).labels[3],"בירור צורך");
+  assert.equal((await lensState()).view,"ready");assert.equal((await lensState()).labels[3],"בירור צורך");await visual("ready390");
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
