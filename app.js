@@ -581,15 +581,22 @@ const valueSection=function valueSection(raw,context=null){
    alternate=el("div",undefined,branches,"atlas-direction");
    fact("כיוון נוסף לבדיקה",transfer.deliverable,alternate);
    fact("למי לבדוק",transfer.buyer,alternate);
-   let lab=el("label",undefined,proposal,"transfer-choice");
-   let cb=el("input",undefined,lab);cb.type="checkbox";el("span","אני רוצה לבדוק דווקא את ההקשר הנוסף",lab);
+   branches.setAttribute("role","radiogroup");branches.setAttribute("aria-label","באיזה כיוון תרצו להתמקד לבדיקה?");
+   function directChoice(node,id){
+    const facts=[...node.querySelectorAll(":scope > .fact")];
+    const lab=el("label",undefined,node,"atlas-select-label");
+    const radio=el("input",undefined,lab);radio.type="radio";radio.name="direction-"+v.id;radio.value=id;radio.checked=id==="first";
+    const content=el("div",undefined,lab,"atlas-select-content");facts.forEach(x=>content.append(x));
+    radio.onchange=()=>{if(!radio.checked)return;selectedTransfer=id==="other";pinnedBranch=null;refreshDirection();showBranchInspection(null);};
+    node.prepend(lab);
+   }
+   directChoice(original,"first");directChoice(alternate,"other");
    choiceStatus=el("p","",proposal,"atlas-selection");choiceStatus.setAttribute("aria-live","polite");
-   cb.onchange=()=>{selectedTransfer=cb.checked;pinnedBranch=null;refreshDirection();showBranchInspection(null);};
    branchPreview=el("div",undefined,proposal,"branch-preview");
    const previewLabel=el("p","",branchPreview,"branch-preview-label");
    const previewText=el("p","",branchPreview,"branch-preview-text");
    function setupBranch(node,branch){
-    const b=button("לבחון את הכיוון",()=>{pinnedBranch=pinnedBranch===branch?null:branch;showBranchInspection(pinnedBranch)},node,"branch-inspect");
+    const b=button("מה צריך לברר?",()=>{pinnedBranch=pinnedBranch===branch?null:branch;showBranchInspection(pinnedBranch)},node,"branch-inspect");
     b.setAttribute("aria-label",branch==="first"?"לבחון את הכיוון הראשון בלי לבחור בו":"לבחון את ההקשר הנוסף בלי לבחור בו");
     inspectButtons.push([b,branch]);
     bindInspection(node,()=>showBranchInspection(branch),()=>showBranchInspection(pinnedBranch),true);
@@ -788,7 +795,7 @@ function bindEntryInspection(){
 }
 function resetClarity(){previousClaritySlot=null;previousClarityView="";delete intro.dataset.inspect;}
 function markInputReady(lens,value){const node=lens.querySelector(".clarity-node");const has=!!value.trim();node.dataset.status=has?"reported":"unknown";node.querySelector(".clarity-state").textContent=has?"תיאור הוזן":"טרם תואר";}
-function show(f){p.hidden=false;f();if(p.hidden){delete p.dataset.designView;document.querySelector('#hero-title')?.focus();document.querySelector('#main-content').scrollIntoView({block:'start'});}else{p.focus();p.scrollIntoView({block:'start'});}}function fact(k,v,par){let b=el('div','',par,'fact');el('strong',k,b);el('span',v,b)}function toggle(arr,id){let i=arr.indexOf(id);i===-1?arr.push(id):arr.splice(i,1);results(true)}function chip(t,id,arr,par){let b=button(t,()=>toggle(arr,id),par,'chip');b.setAttribute('aria-pressed',String(arr.includes(id)));return b}
+function show(f){p.hidden=false;f();if(p.hidden){delete p.dataset.designView;document.querySelector('#hero-title')?.focus();document.querySelector('#main-content').scrollIntoView({block:'start'});}else{const heading=p.querySelector("h2");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}else p.focus({preventScroll:true});p.scrollIntoView({block:'start'});}}function fact(k,v,par){let b=el('div','',par,'fact');el('strong',k,b);el('span',v,b)}function toggle(arr,id){let i=arr.indexOf(id);i===-1?arr.push(id):arr.splice(i,1);results(true)}function chip(t,id,arr,par){let b=button(t,()=>toggle(arr,id),par,'chip');b.setAttribute('aria-pressed',String(arr.includes(id)));return b}
 function privacyReview(audit){
  p.replaceChildren();el("h2","לפני ששולחים את התיאור");el("p","מצאנו פרטים שעשויים לזהות אדם או מפתח גישה. הסרנו אותם בעותק שלפניכם. הבדיקה אינה מזהה כל שם או פרט חסוי.",p);el("p","אין חובה לשלוח. אם תאשרו, התיאור הערוך יישלח ל-Claude דרך Vercel וייתכן שיעובד מחוץ לישראל. אפשר להמשיך מקומית.",p,"small");link("מדיניות פרטיות","/privacy.html",p);p.focus();
  let l=el("label","בדקו וערכו את הטקסט שיישלח",p);l.htmlFor="review-text";let x=el("textarea",undefined,p);x.id="review-text";x.maxLength=INPUT_LIMIT;x.value=audit.cleaned;
