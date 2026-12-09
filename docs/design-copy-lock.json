@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "f2121f7118a3a87d0adc0783643365e47fda2ad8",
+    "app.js": "d2e3e54b37d8381735968c8d40dde407923c2e2d",
     "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
   },
   "experiment": {
@@ -34,5 +34,9 @@
   "telosActionContext": {
     "parentApp": "29f84301c2ab2105c0859f429a01c6a8fb51e3ea",
     "scope": "Owner-requested history=1 experiment: optional report of completed contact for current offer; route to review without evidence promotion. No engine/index change or production merge."
+  },
+  "caseAbstention": {
+    "parentApp": "f2121f7118a3a87d0adc0783643365e47fda2ad8",
+    "scope": "Owner-authorized telos optimization: remove unsupported fallback templates in guided case; preserve evidence and manual continuation. No provider or engine change."
   }
 }
