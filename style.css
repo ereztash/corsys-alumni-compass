@@ -848,3 +848,12 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .five-plan>.small:empty{display:none}
 .five-share .five-share-preview{font-size:15px;color:var(--muted);border-inline-start:2px solid var(--rule);padding-inline-start:10px}
 @media(max-width:420px){.five-plan-fields{grid-template-columns:auto minmax(0,1fr)}}
+
+/* State-transition experiment; absent unless opt-in controls are rendered. */
+.ownership-control{margin-block:.8rem;padding-block:.7rem;border-block-start:1px solid currentColor;}
+.ownership-control textarea{box-sizing:border-box;width:100%;min-height:3.5rem;}
+.ownership-control fieldset{min-width:0;margin:.5rem 0;border:0;padding:0;}
+.ownership-control fieldset[hidden]{display:none;}
+.ownership-control .five-ai-choice,.local-research label{display:flex;align-items:flex-start;gap:.6rem;}
+.local-research label input{flex:0 0 auto;width:1.15rem;height:1.15rem;}
+.action-gate{margin-block:1rem;}
