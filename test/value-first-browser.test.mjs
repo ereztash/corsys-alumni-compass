@@ -392,6 +392,36 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await send("Page.navigate",{url:url+"?demo=resume"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
   assert.equal(await evaluate('document.querySelectorAll(".quiet-bridge").length'),0);
+  // Five local wins: use the ordinary landing example and its actual journey.
+  await send("Page.navigate",{url:url+"?aarrr=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".example-try"))'))break;await delay(100)}
+  assert.equal(await evaluate('document.querySelector(".example-try").getBoundingClientRect().height>=44'),true);
+  await visual("five-acquisition390");
+  await evaluate('document.querySelector(".example-try").click()');
+  assert.equal(await evaluate('document.querySelector("#intro").hidden'),true);
+  assert.ok(await evaluate('document.querySelectorAll(".five-ai-choice").length>=2'));
+  assert.equal(await evaluate('document.querySelector(".five-ai input:checked").value'),"");
+  assert.equal(await evaluate('document.querySelector(".atlas-variants select")===null'),true);
+  await evaluate('document.querySelector(".five-ai input:not([value=\\"\\"])").click()');
+  assert.ok(await evaluate('document.querySelector(".five-ai input:checked").value'));
+  await evaluate('document.querySelector(".five-ai input[value=\\"\\"]").click()');
+  assert.equal(await evaluate('document.querySelector(".five-ai input:checked").value'),"");
+  await visual("five-activation390");
+  await click("זה מתאים לי, לבדוק הצעה");
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני רוצה קודם לנסות להכין דוגמה");
+  assert.ok(await evaluate('document.querySelector(".five-next button").getBoundingClientRect().height>=44'));
+  assert.ok(await evaluate('document.querySelector(".five-share button").getBoundingClientRect().height>=44'));
+  assert.ok(await evaluate('document.querySelector(".five-contact").href.startsWith("https://wa.me/")'));
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await evaluate('document.querySelector(".five-next").scrollIntoView({block:"start"})');
+  await visual("five-retention390");
+  await evaluate('document.querySelector(".five-share").scrollIntoView({block:"start"})');
+  await visual("five-referral-revenue390");
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  assert.equal(await evaluate('Boolean(document.querySelector(".example-try"))'),false);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
