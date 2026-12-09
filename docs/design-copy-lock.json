@@ -4,11 +4,15 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "f5d7cb4883afcc5c66fc30bcd64b8c27f9eeb473",
+    "app.js": "a1150479d35b3d802757441d711b7ea4ac77834a",
     "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
   },
   "experiment": {
     "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
     "scope": "Owner-requested isolated markup experiment; default unchanged; no copy or engine change; do not merge without review."
+  },
+  "adaptiveExperiment": {
+    "parentApp": "f5d7cb4883afcc5c66fc30bcd64b8c27f9eeb473",
+    "scope": "Owner requested opt-in semantic/UI experiment. New copy only in opt-in branch; no engine or index changes. No production merge."
   }
 }
