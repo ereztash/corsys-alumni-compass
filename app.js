@@ -886,7 +886,7 @@ const discoveryRoute=function discoveryRoute(raw){
   el("h3",review.kind==="repair"?"נדמה שתיקנתם חלק מהתיאור":"ייתכן שתיארתם גם פעולה שלכם",d);
   fact(review.clipped?"קטע מהתיאור המקורי":"מתוך התיאור שלכם",review.excerpt,d);
   el("p",review.kind==="repair"?"מה עשיתם בעצמכם אחרי התיקון? נשתמש רק במה שתאשרו, בלי להסיק מהאמירה הקודמת.":"האם זו פעולה שביצעתם בעצמכם? אפשר להשתמש במשפט כנקודת התחלה ולתקן אותו.",d);
-  button(review.kind==="repair"?"לדייק את הפעולה שלי":"להשתמש במשפט כטיוטה למקרה",()=>{caseData.action=review.action;show(guidedCase)},d,"primary");
+  button(review.kind==="repair"?"לדייק את הפעולה שלי":"להשתמש במשפט כטיוטה למקרה",()=>{if(caseData.action!==review.action)Object.assign(caseData,{before:"",action:review.action,after:"",buyer:"",own:""});show(guidedCase)},d,"primary");
   el("p","עדיין לא הסקנו מכך יכולת, תוצאה או ביקוש.",d,"small");
  }
  const unresolved=unresolvedResumeAction(input,[]);if(unresolved&&!review){const d=el("section",undefined,p,"resume-ai");fact("פעולה שדורשת בירור",unresolved,d);el("p","איזו החלטה קיבלתם בעצמכם בפעולה הזאת, ועל סמך מה?",d);button("לתאר מקרה אחד מהפעולה",()=>show(guidedCase),d,"secondary");}
