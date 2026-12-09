@@ -589,7 +589,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   // Actual opt-in service bridge; independent continuation has no contact link.
   await send("Page.navigate",{url:url+"?service=1"});
-  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#route-existing"))'))break;await delay(100)}
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete" && location.search==="?service=1" && Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  assert.equal(await evaluate('location.search==="?service=1" && Boolean(document.querySelector("#input"))'),true);
   await evaluate('document.querySelector("#route-existing").click()');
   await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
   await click("זה כיוון שאני רוצה לבדוק");
