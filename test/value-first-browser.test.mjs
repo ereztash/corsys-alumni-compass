@@ -500,6 +500,25 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
   assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  // Reuse an action already taken for the same offer, without promoting commercial evidence.
+  await send("Page.navigate",{url:url+"?demo=resume&history=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
+  await click("לבדוק את הכיוון הזה");
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני רוצה קודם להבין מה הלקוח צריך");
+  await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"demand");
+  await evaluate('document.querySelector(".prior-action").open=true;document.querySelector("#prior-purpose").value="feedback";document.querySelector("#prior-purpose").dispatchEvent(new Event("change"))');
+  await click("לעדכן לפי הפנייה שכבר ביצעתי");
+  assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
+  assert.match(await evaluate('document.querySelector(".next-focus").textContent'),/מה ביקשתם מהם ומה חזר/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  await evaluate('document.querySelector("#prior-response").value="declined"');
+  await click("לעדכן לפי הפנייה שכבר ביצעתי");
+  assert.match(await evaluate('document.querySelector(".next-focus").textContent'),/כבדו את הסירוב/);
+  await click("לבטל את הדיווח ולחזור לבדיקה הרגילה");
+  assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"demand");
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
