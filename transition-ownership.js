@@ -18,6 +18,8 @@ const allowed={
  ownership:["proposed","same","reframe","reject"],
  field:["blocked","practice_done","contact_found","intro_sent","draft","sent"],
  gate:["confirmed","support_grounded","support_explore","support_practice"],
+ remap:["source_candidate","template","manual"],
+ access:["direct","intro","none","unknown"],
 };
 export function createResearchLog(clock=()=>performance.now()) {
  let enabled=false,items=[],visible=true,active=0,last=0;
@@ -43,4 +45,45 @@ const tests={
 export function actionTest(mode){
  const t=tests[mode];if(!t)return null;
  return {action:t[0],go:t[1],noGo:t[2],revise:t[3],hold:"אין מספיק מידע או לא התקבלה תשובה. אין להסיק מכך דחייה.",boundary:"הכרעה על הבדיקה הזאת בלבד. אין כאן אישור לבנות מוצר מלא או הבטחת הכנסה."};
+}
+
+// Lexical routing only. A match is a possible interpretation, never a capability claim.
+// Priority prevents generic "gap" from silently meaning data reconciliation when the
+// person describes understanding or learning. No automatic selection or evidence promotion.
+const semanticRoutes=[
+ ["explain",/פערי?\s+הבנה|אי[ -]?הבנ|להבין|הבנה|הנגשה|להנגיש|המחשה|הסבר|understand|explain|comprehension/i],
+ ["practice",/תרגול|תרגיל|סימולצי|הכשר|להדריך|הדרכה|אימון|practice|train|coach/i],
+ ["knowledge",/ידע|מדריכ|שאלות חוזרות|תיעוד|knowledge|documentation|manual/i],
+ ["monitor",/חריג|הצלב|נתונ|פער|טעויות|בקרה|data|discrepanc|anomal|monitor/i],
+ ["choose",/לבחור|בחיר|החלט|חלופ|אילוצ|choose|decision|alternativ/i],
+ ["prepare",/הכנה|להכין|מוכנות|חוסרים|checklist|prepar/i],
+ ["balance",/כמויות|עודפ|בזבוז|מלאי|משאבים|inventory|resource|waste/i],
+ ["coordinate",/תיאום|לתאם|אחריות|תלות|גורמים|coordinat|handoff/i],
+ ["flow",/המתנה|שלבים|ידני|עיכוב|workflow|delay|manual step/i],
+];
+export function remapOptions(wording, candidates, templates, oldFamily="", oldOffer=""){
+ const text=String(wording||"").trim();
+ if(!text||/(?:^|\s)(?:לא|אינני|אין לי|never|not|cannot)\s/i.test(text))return [];
+ const routes=semanticRoutes.filter(([,re])=>re.test(text)).map(([id])=>id);
+ const found=[];
+ for(const id of routes){
+  // Only previously filtered source candidates, with an explicit source span.
+  for(const v of candidates.filter(x=>x.id===id && x.assessment?.status!=="excluded" && Array.isArray(x.evidence)&&x.evidence.some(e=>typeof e==="string"&&e.trim()))){
+   if(v.id!==oldFamily && v.deliverable!==oldOffer && v.deliverable&&v.pain&&v.buyer)found.push({kind:"source_candidate",id,title:v.title,deliverable:v.deliverable,pain:v.pain,buyer:v.buyer,source:v.evidence.join(" · ")});
+  }
+  const t=templates.find(x=>x.id===id);
+  if(t&&t.output!==oldOffer&&t.output&&t.pain&&t.buyer)found.push({kind:"template",id,title:t.label,deliverable:t.output,pain:t.pain,buyer:t.buyer});
+ }
+ // Prefer source candidates within the matching family; don't fill the list with
+ // nearly identical alternatives, and don't force a match if none is supported.
+ const seen=new Set(),unique=[];
+ for(const v of found){if(seen.has(v.id))continue;seen.add(v.id);unique.push(v);if(unique.length===2)break;}
+ return unique;
+}
+export function useRemap(j,option){
+ if(!option||!["source_candidate","template"].includes(option.kind)||!option.deliverable||!option.pain||!option.buyer)return false;
+ if(j.origin!=="reauthored"||j.confirmed)return false;
+ // A suggested draft never installs a claim of ability, market demand, or access.
+ Object.assign(j,{deliverable:option.deliverable,pain:option.pain,buyer:option.buyer,access:null,demand:null,ability:null,supportMode:null,supportEvidence:"",ai:"",aiUse:"",outreach:null,price:"",remapChoice:option.kind});
+ return true;
 }
