@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "29f84301c2ab2105c0859f429a01c6a8fb51e3ea",
+    "app.js": "ac05c7b9f6eb6537d35b9a024bc35b9ca2bbd917",
     "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
   },
   "experiment": {
@@ -30,5 +30,9 @@
   "caseOwnMeaning": {
     "parentApp": "048d7a37a29a951ce5aab245d6d36bde8867864b",
     "scope": "Owner-authorized follow-up: a guided case keeps the offer sentence the user already wrote (capability, audience, problem) instead of dropping it; the chosen deliverable form is never filled from it; no engine/index change or production merge."
+  },
+  "telosActionContext": {
+    "parentApp": "29f84301c2ab2105c0859f429a01c6a8fb51e3ea",
+    "scope": "Owner-requested history=1 experiment: optional report of completed contact for current offer; route to review without evidence promotion. No engine/index change or production merge."
   }
 }
