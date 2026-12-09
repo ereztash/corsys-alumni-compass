@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "5d2d49b3ce50874795d9d6dbca8c82dc0c64be31",
+    "app.js": "048d7a37a29a951ce5aab245d6d36bde8867864b",
     "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
   },
   "experiment": {
@@ -22,5 +22,9 @@
   "stateTransitionOwnership": {
     "parentApp": "124a44f9be4b2cabd911654f0947b4b0e80efee1",
     "scope": "Owner authorized semantic transition and local measurement experiment; independent opt-in flags, no index or engine change, no production merge."
+  },
+  "meaningToOpportunity": {
+    "parentApp": "5d2d49b3ce50874795d9d6dbca8c82dc0c64be31",
+    "scope": "Owner-authorized follow-up: opt-in hypothesis remapping and optional early access; baseline unchanged, no engine/index change or production merge."
   }
 }
