@@ -519,6 +519,28 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לבטל את הדיווח ולחזור לבדיקה הרגילה");
   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"demand");
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  // No lexical match: abstain rather than rank unrelated offers, but preserve input.
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await click("קשה להיזכר? תארו מקרה אחד");
+  await fill("case-before","הכלי היה כבד מדי");
+  await fill("case-action","שקלתי את הכלי ושייפתי אותו");
+  await fill("case-after","הוא היה קל יותר");
+  await click("לראות את מבנה הניסיון שלי");
+  await fill("case-buyer","סדנאות נגרות");
+  await fill("case-own","אני יכול לעזור לסדנאות נגרות במצב של כלי כבד באמצעות שיוף");
+  await click("לגבש הצעה מהניסיון הזה");
+  assert.ok(await evaluate('Boolean(document.querySelector(".case-unmatched"))'));
+  assert.equal(await evaluate('document.querySelectorAll(".journey-choice").length'),0);
+  await click("להגדיר תוצר לפי המקרה שלי");
+  assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),"");
+  assert.equal(await evaluate('document.querySelector("#j-buyer").value'),"סדנאות נגרות");
+  assert.match(await evaluate('document.querySelector(".journey-question").textContent'),/באמצעות שיוף/);
+  assert.equal(await evaluate('document.querySelector(".journey-question button.primary").disabled'),true);
+  await fill("j-deliverable","בדיקת כלי אחד");
+  await click("זה כיוון שאני רוצה לבדוק");
+  assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"support");
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
