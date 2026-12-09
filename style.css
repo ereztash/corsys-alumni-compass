@@ -817,3 +817,22 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .quiet-source .quiet-bridge .fact strong{color:var(--muted)}
 .quiet-source .quiet-bridge .fact span{color:var(--ink);font-weight:500}
 @media(max-width:600px){.quiet-bridge::before{inset-inline-start:-17px}}
+
+/* Five AARRR micro-improvements. Existing typography and semantic tokens only. */
+.example-sheet .example-try{width:100%;margin-block-start:14px;color:var(--ink);background:var(--sheet);border-color:var(--input);min-height:44px}
+.example-sheet .example-try:hover{background:var(--paper);border-color:var(--teal)}
+.five-ai{min-width:0;border:0;padding:0;margin:14px 0}
+.five-ai legend{font-weight:600;color:var(--ink);margin-bottom:8px}
+.five-ai-choice{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:6px 0;border:1px solid var(--rule);border-radius:5px;cursor:pointer;min-height:44px}
+.five-ai-choice:has(input:checked){border-color:var(--teal);background:var(--paper)}
+.five-ai-choice input{width:18px;height:18px;flex:0 0 18px;margin:4px 0;accent-color:var(--teal)}
+.five-ai-choice span{display:block;min-width:0;overflow-wrap:anywhere}
+.five-ai-choice:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+.five-next{margin-block-start:14px}
+.five-next button,.five-share-action button{min-height:44px}
+.five-next .small:empty,.five-share-action .small:empty{display:none}
+.five-share,.five-handoff{border-block-start:1px solid var(--rule);padding-block:16px;margin-block:12px;max-width:680px}
+.five-share h3,.five-handoff h3{font-size:19px;margin:0 0 6px;color:var(--ink)}
+.five-share p,.five-handoff p{margin:0 0 10px}
+.five-contact{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.five-next textarea,.five-share-action textarea{width:100%;margin-block-start:8px}
