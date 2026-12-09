@@ -35,3 +35,29 @@ test("an explicit correction takes precedence over any earlier draft action",()=
  const raw="המנהל שלי עשה את המצגת. "+action+" רגע, לא אני.";
  const r=f.spokenReview(raw);assert.equal(r.kind,"repair");assert.equal(r.action,"");assert.equal(f.deriveValue(raw).length,0);
 });
+
+test("illustrative frames are not performed experience without confirmation",()=>{
+ for(const prefix of ["לצורך העניין, ","בוא נגיד ש","נניח ש","נניח. "]){
+  const raw=prefix+action;
+  assert.equal(f.discoveryRoute(raw),"clarify",raw);assert.equal(f.deriveValue(raw).length,0);
+  const r=f.spokenReview(raw);assert.equal(r.kind,"example");assert.equal(r.action,"");assert.ok(raw.includes(r.excerpt));
+ }
+});
+test("complete unfamiliar episode is reused as exact editable source, not inferred value",()=>{
+ const parts=["לפני כן הכלי היה כבד.","הכנתי כלי עבודה חדש.","אחר כך הוא היה קל יותר."];
+ for(const sep of [" ","\n"]){
+  const raw=parts.join(sep);assert.equal(f.discoveryRoute(raw),"clarify");assert.equal(f.deriveValue(raw).length,0);
+  const r=f.spokenReview(raw);assert.equal(r.kind,"case");assert.deepEqual(Object.values(r.draft),parts);assert.ok(Object.values(r.draft).every(x=>raw.includes(x)));
+ }
+});
+test("ambiguous, aspirational, quoted, multiple and retracted episodes never prefill complete case",()=>{
+ const cases=[
+ "לפני כן הכלי היה כבד. רציתי להכין כלי עבודה חדש. אחר כך הוא היה קל יותר.",
+ "לפני כן הכלי היה כבד. המנהל שלי הכין כלי עבודה חדש. אחר כך הוא היה קל יותר.",
+ "לפני כן הכלי היה כבד. הכנתי כלי עבודה חדש? אחר כך הוא היה קל יותר.",
+ "לפני כן הכלי היה כבד. הכנתי כלי עבודה חדש. אחר כך הוא היה קל יותר. הכנתי גם שולחן.",
+ "לפני כן הכלי היה כבד. הכנתי כלי עבודה חדש. אחר כך הוא היה קל יותר. בעצם לא.",
+ "נניח. לפני כן הכלי היה כבד. הכנתי כלי עבודה חדש. אחר כך הוא היה קל יותר."
+ ];
+ for(const raw of cases)assert.notEqual(f.spokenReview(raw)?.kind,"case",raw);
+});
