@@ -201,8 +201,18 @@ const fromCase=function fromCase(d,f){
  intro.hidden=true;p.classList.add("results");p.replaceChildren();
  el("p","מהניסיון להצעת שירות",p,"kicker");el("h2","איזה תוצר יכול להעביר את השינוי הזה ללקוח נוסף?");clarityLens("caseResult");
  let map=el("div","",p,"facts");fact("המצב שתיארתם",d.before,map);fact("מה כבר עשיתם",d.action,map);fact("השינוי לפי התיאור שלכם",d.after,map);
- el("p","אלה צורות אפשריות של תוצר קטן. בחרו רק משהו שתוכלו לבדוק. אפשר לערוך את התוצר בשלב הבא.");
- let found=!ownershipConcern(d.action)&&valueSection(d.action,d);let ordered=found?[]:(ownershipConcern(d.action)?[]:[...caseCandidates(d),...FAMILIES.filter(f=>!caseCandidates(d).some(x=>x.id===f.id))]);if(!found&&ownershipConcern(d.action)){el("p","כדי להציע שירות, צריך להפריד בין מה שאתם עשיתם לבין מה שאדם אחר ביצע.");button("לתקן את הפעולה שעשיתי בעצמי",()=>show(guidedCase),p,"primary");}
+ el("p","אפשר לחבר את מה שעשיתם לתוצר שאדם נוסף עשוי להזדקק לו. נבדוק התאמה לפני התחייבות.");
+ const uncertainOwner=ownershipConcern(d.action);
+ let found=!uncertainOwner&&valueSection(d.action,d);
+ // A lexical match is only a possible category. Never append unrelated templates
+ // or imply that a fixed first choice is personalized when there is no match.
+ let ordered=found||uncertainOwner?[]:caseCandidates(d);
+ if(!found&&uncertainOwner){el("p","כדי להציע שירות, צריך להפריד בין מה שאתם עשיתם לבין מה שאדם אחר ביצע.");button("לתקן את הפעולה שעשיתי בעצמי",()=>show(guidedCase),p,"primary");}
+ if(!found&&!uncertainOwner){
+  if(!ordered.length)el("p","לא זיהינו תוצר מסוים שמתאים למקרה שלכם. במקום לנחש, אפשר להגדיר מה אדם במצב דומה צריך לקבל, ולהמשיך מהניסיון שכבר תיארתם.",p,"case-unmatched");
+  else el("p","אלה דוגמאות לפי מילים שהופיעו במקרה, לא דירוג של הזדמנויות או הוכחת התאמה לקונה.",p,"small");
+  button("להגדיר תוצר לפי המקרה שלי",()=>{J=fromCase(d,{id:"",label:"",output:""});show(journey)},p,ordered.length?"secondary":"primary");
+ }
  for(const f of ordered){let c=el("section","",p,"journey-choice");el("strong",f.label,c);el("p",f.output,c,"small");button("לבדוק כיוון זה",()=>{J=fromCase(d,f);show(journey)},c,"secondary");}
  button("לתקן את המקרה שלי",()=>show(guidedCase),p,"secondary");contactBlock("results");
 };const launchJourney=function launchJourney(i){
