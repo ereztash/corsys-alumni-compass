@@ -478,6 +478,28 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await send("Page.navigate",{url:url+"?demo=resume"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
   assert.equal(await evaluate('Boolean(document.querySelector(".ownership-control"))'),false);
+  await send("Page.navigate",{url:url+"?demo=resume&ownership=1&remap=1&access=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".ownership-control textarea"))'))break;await delay(100)}
+  await fill(await evaluate('document.querySelector(".ownership-control textarea").id'),"לזהות פערי הבנה של עובדים");
+  await evaluate('document.querySelector(".ownership-control input[value=reframe]").click()');
+  await click("להגדיר כיוון לפי ההבחנה שלי");
+  assert.ok(await evaluate('document.querySelectorAll(".remap-option").length>=1'));
+  assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),"");
+  await click("להשתמש בטיוטה הזאת");
+  assert.ok(await evaluate('document.querySelector("#j-deliverable").value.length>0'));
+  assert.ok(await evaluate('document.querySelector("#j-buyer").value.length>0'));
+  assert.match(await evaluate('document.querySelector(".journey-question").textContent'),/לזהות פערי הבנה של עובדים/);
+  await evaluate('document.querySelector(".early-access").open=true;document.querySelector(".early-access input[value=direct]").click()');
+  assert.equal(await evaluate('document.querySelector(".early-access input:checked").value'),"direct");
+  await fill("j-buyer","מנהלי צוותים אחרים");
+  assert.equal(await evaluate('document.querySelector(".early-access input:checked").value'),"unknown");
+  await evaluate('document.querySelector(".early-access input[value=intro]").click()');
+  await click("זה כיוון שאני רוצה לבדוק");
+  assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
+  await click("אני רוצה קודם להבין מה הלקוח צריך");
+  assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
+  assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
