@@ -392,6 +392,37 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await send("Page.navigate",{url:url+"?demo=resume"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
   assert.equal(await evaluate('document.querySelectorAll(".quiet-bridge").length'),0);
+  // Codebook demo is opt-in and uses only synthetic text.
+  const adaptiveDemo=url+"?demo=intervention&adaptive=1";
+  async function openAdaptive(){
+    await send("Page.navigate",{url:adaptiveDemo});
+    for(let i=0;i<60;i++){if(await evaluate('document.querySelector(".adaptive-intervention")?.dataset.family==="F07"'))break;await delay(100)}
+    assert.equal(await evaluate('document.querySelector(".adaptive-intervention")?.dataset.family'),"F07");
+  }
+  await openAdaptive();
+  assert.match(await evaluate('document.querySelector(".adaptive-quote").textContent'),/שמתי לב שתמיד פנו אליי/);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await visual("adaptive-reflection390");
+  await click("כן, זה מתאר את מה שקרה");
+  assert.equal(await evaluate('document.querySelector(".adaptive-intervention").dataset.family'),"F06");
+  await fill("adaptive-answer","העובדים קיבלו מדריך מסודר לשאלות חוזרות");
+  await click("להוסיף לתיאור ולגלות כיוונים");
+  assert.equal(await evaluate('Boolean(document.querySelector(".adaptive-intervention"))'),false);
+  await openAdaptive();await click("חלקית, יש עוד משהו");
+  assert.equal(await evaluate('document.querySelector(".adaptive-intervention").dataset.family'),"F04");
+  await click("להמשיך בלי להוסיף");
+  assert.equal(await evaluate('Boolean(document.querySelector(".adaptive-intervention"))'),false);
+  await openAdaptive();await click("לא, זה לא מה שהתכוונתי");
+  assert.equal(await evaluate('document.querySelector(".adaptive-intervention").dataset.family'),"F11");
+  await click("לערוך את התיאור");
+  assert.match(await evaluate('document.querySelector("#input").value'),/שמתי לב/);
+  await openAdaptive();await click("לדלג ולהמשיך לכיוונים");
+  assert.equal(await evaluate('Boolean(document.querySelector(".adaptive-intervention"))'),false);
+  await send("Page.navigate",{url:url+"?demo=resume&adaptive=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
+  assert.equal(await evaluate('Boolean(document.querySelector(".adaptive-intervention"))'),false);
+  await evaluate('document.querySelector(".quiet-stage .quiet-evidence").open=true');
+  assert.ok(await evaluate('document.querySelector(".adaptive-ai input[type=radio]")!==null || document.querySelector("#quiet-ai")!==null || !document.querySelector(".quiet-stage .quiet-evidence").textContent.includes("שימוש אפשרי ב-AI (לא חובה)")'));
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
