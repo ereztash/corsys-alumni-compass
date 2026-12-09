@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "c8914b5fea4921941bfd9ff39f541e2a0a7714d2",
+    "app.js": "124a44f9be4b2cabd911654f0947b4b0e80efee1",
     "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
   },
   "experiment": {
@@ -14,5 +14,9 @@
   "fiveWins": {
     "parentApp": "f5d7cb4883afcc5c66fc30bcd64b8c27f9eeb473",
     "scope": "Owner-requested opt-in AARRR micro-changes; no engine or index changes; no production merge."
+  },
+  "outcomeFirst": {
+    "parentApp": "c8914b5fea4921941bfd9ff39f541e2a0a7714d2",
+    "scope": "Owner requested refinement of five opt-in AARRR interventions; no engine changes or production merge."
   }
 }
