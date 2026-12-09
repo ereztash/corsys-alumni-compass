@@ -541,6 +541,28 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await fill("j-deliverable","בדיקת כלי אחד");
   await click("זה כיוון שאני רוצה לבדוק");
   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"support");
+  // Spoken input: correction must not promote an earlier retracted action.
+  const reportedAction="אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים.";
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction+" רגע, לא אני.");
+  await evaluate('document.querySelector("#panel button.primary").click()');
+  assert.match(await evaluate('document.querySelector(".spoken-review").textContent'),/רגע, לא אני/);
+  await click("לדייק את הפעולה שלי");
+  assert.equal(await evaluate('document.querySelector("#case-action").value'),"");
+  assert.match(await evaluate('document.querySelector(".case-original").textContent'),/רגע, לא אני/);
+  await send("Page.navigate",{url});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input","המנהל שלי עשה את המצגת. "+reportedAction);
+  await evaluate('document.querySelector("#panel button.primary").click()');
+  await click("להשתמש במשפט כטיוטה למקרה");
+  assert.equal(await evaluate('document.querySelector("#case-action").value'),reportedAction);
+  assert.equal(await evaluate('document.querySelector("#case-before").value'),"");
+  assert.equal(await evaluate('document.querySelector("#case-after").value'),"");
+  assert.equal(await evaluate('document.querySelector(".case-form button.primary").disabled'),true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
