@@ -857,3 +857,11 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .ownership-control .five-ai-choice,.local-research label{display:flex;align-items:flex-start;gap:.6rem;}
 .local-research label input{flex:0 0 auto;width:1.15rem;height:1.15rem;}
 .action-gate{margin-block:1rem;}
+
+.remap-options{margin-block:1rem;display:grid;gap:.65rem;}
+.remap-option{border:1px solid currentColor;border-radius:8px;padding:.8rem;min-width:0;overflow-wrap:anywhere;}
+.remap-option .fact{margin-block:.35rem;}
+.remap-option button{margin-block-start:.5rem;}
+.early-access{margin-block:.65rem;}
+.early-access fieldset{border:0;padding:0;margin:.5rem 0;min-width:0;}
+.early-access[hidden]{display:none;}
