@@ -32,6 +32,9 @@ const allowed={
  gate:["confirmed","support_grounded","support_explore","support_practice"],
  remap:["source_candidate","template","manual"],
  access:["direct","intro","none","unknown"],
+ prior_purpose:["feedback","need","offer","price","other"],
+ prior_response:["unknown","pending","no_reply","declined","received"],
+ prior_action:["cleared"],
 };
 export function createResearchLog(clock=()=>performance.now()) {
  let enabled=false,items=[],visible=true,active=0,last=0;
