@@ -839,13 +839,30 @@ const valueSection=function valueSection(raw,context=null){
  }
 };const OUTCOMES=[{"id":"choose","label":"עזרתי למישהו לבחור אפשרות מתאימה","cue":"בחיר|לבחור|מתאי[םמ]|בירו[ר]|מברר|מוצא|מוצאת|העדפ|תקציב|אפשרוי|אילוצ|סגנון"},{"id":"balance","label":"התאמתי כמויות או משאבים כדי לצמצם חוסרים ובזבוז","cue":"כמוי|מלאי|רכש|להזמין|מדפים|נשאר|עודפ|בזבוז|חוסר|לזרוק|קנו|הזמנות"},{"id":"prepare","label":"הכנתי אנשים מראש או עדכנתי אותם כדי שידעו מה לעשות","cue":"הכנה|לפני|עדכונ|הודע|סטטוס|הקלט|להביא|הגיע|מחכה|שאלות מקדימות|מרואיינ"},{"id":"monitor","label":"זיהיתי טעויות, פערים או דברים שדרשו טיפול","cue":"חריג|פער|ליקוי|ליקויים|כפילות|רשימ|דחוף|טעות|בדק|מסמנ|סימנ"},{"id":"knowledge","label":"ארגנתי ידע או תשובות שאנשים היו צריכים שוב ושוב","cue":"תשובות|מדריך|ידע|שאלות|וותיק|מומח|מסמך"},{"id":"practice","label":"בניתי תרגול שעזר לאנשים ללמוד לבצע משהו","cue":"תרגיל|תרגול|תרחיש|הדרכ|סימולצי"},{"id":"explain","label":"הפכתי דבר מורכב למובן יותר","cue":"הסבר|תמונ|דוגמא|נוהל|להבין|הבינו|מורכב|שרטוט"},{"id":"coordinate","label":"תיאמתי בין אנשים או משימות כדי שהעבודה תתקדם","cue":"תיאמ|תיאום|גורמ|קבלן|צוות|שלב|אחריות|עיכוב|משימות"}];let clarifySkipped=false;const ownershipConcern=function ownershipConcern(raw){
  const t=String(raw||"");
- return !!explicitSpeechRepair(t)||/(?:חבר(?:ה)?|שות[ףפ](?:ה)?|מנהל(?:ת)?|מדרי[ךכ](?:ה)?|עמית(?:ה)?|אחראי(?:ת)?)\s+שלי|(?:ראיתי|צפיתי)\s+(?:איך|את|כיצד)|(?:רוצה|מתכוונ[תן]?)\s+(?:להגיד|לכתוב|לטעון)|(?:לא|טרם|עוד לא|עדיין לא)\s+(?:עשיתי|בניתי|הכנתי|ניסיתי|ביצעתי|יצרתי|הפקתי|התנסיתי|משהו שעשיתי)|(?:בעצם|למעשה)\s+(?:זה|הוא|היא)|(?:הוא|היא)\s+(?:עשה|עשתה|בנה|בנתה|כתב|כתבה|הכין|הכינה)|(?:רק הייתי|רק צפיתי|רק ראיתי)|(?:איך|כיצד)\s+(?:המדרי[ךכ](?:ה)?|המנהל(?:ת)?|השות[ףפ](?:ה)?)/.test(t);
+ return !!explicitSpeechRepair(t)||!!illustrativeSpeech(t)||/(?:חבר(?:ה)?|שות[ףפ](?:ה)?|מנהל(?:ת)?|מדרי[ךכ](?:ה)?|עמית(?:ה)?|אחראי(?:ת)?)\s+שלי|(?:ראיתי|צפיתי)\s+(?:איך|את|כיצד)|(?:רוצה|מתכוונ[תן]?)\s+(?:להגיד|לכתוב|לטעון)|(?:לא|טרם|עוד לא|עדיין לא)\s+(?:עשיתי|בניתי|הכנתי|ניסיתי|ביצעתי|יצרתי|הפקתי|התנסיתי|משהו שעשיתי)|(?:בעצם|למעשה)\s+(?:זה|הוא|היא)|(?:הוא|היא)\s+(?:עשה|עשתה|בנה|בנתה|כתב|כתבה|הכין|הכינה)|(?:רק הייתי|רק צפיתי|רק ראיתי)|(?:איך|כיצד)\s+(?:המדרי[ךכ](?:ה)?|המנהל(?:ת)?|השות[ףפ](?:ה)?)/.test(t);
 };
 // Explicit retractions are ambiguous until repaired by the person. A marker
 // alone (including כלומר/כאילו) is never evidence of agency or its absence.
 function explicitSpeechRepair(raw){
  const t=String(raw||"");
  return /(?:^|[\s,.!?;])(?:בעצם|למעשה|סליחה|רגע)\s*[,：:\-–]*\s*לא(?=\s*(?:[.!?;,]|$)|\s+(?:אני|עשיתי|בניתי|הכנתי|כתבתי|אספתי|הפכתי|ביצעתי|הדרכתי|ניהלתי|הובלתי|יצרתי|פיתחתי|הסברתי|בדקתי|תיאמתי)(?=[\s,.!?;]|$))/.exec(t);
+}
+// An illustrative frame can describe either a real or imagined episode.
+// Abstain from treating it as performed experience until the user confirms.
+function illustrativeSpeech(raw){
+ return /(?:^|[\s,.!?;])(?:לצורך העניין|בוא(?:י)? נגיד|נניח)(?=[\s,.:!?;]|$)/.exec(String(raw||""));
+}
+// Exact-source draft for one explicitly ordered episode, never a new inference.
+// Keep punctuation/newlines in each source span, and avoid guessing references.
+function structuredSpokenCase(raw){
+ const t=String(raw||"");
+ if(ownershipConcern(t))return null;
+ const pieces=(t.match(/[^.!?;\n]+[.!?]?/g)||[]).map(x=>x.trim()).filter(Boolean);
+ if(pieces.length!==3||pieces.some(x=>x.length>1500||/[?"״]/.test(x)))return null;
+ const [before,action,after]=pieces;
+ if(!/^(?:לפני כן|לפני זה|בהתחלה|המצב לפני כן|המצב לפני)(?=[\s,:]|$)/.test(before)||!/^(?:אחר כך|לאחר מכן|בעקבות זאת|בעקבות זה|בסוף המקרה)(?=[\s,:]|$)/.test(after))return null;
+ if(!/^(?:אני\s+)?(?:אספתי|ריכזתי|הכנתי|כתבתי|בניתי|יצרתי|הדרכתי|ניהלתי|הובלתי|פיתחתי|תיאמתי|הסברתי|בדקתי|השוויתי|שלחתי|עזרתי|התאמתי|הפכתי|זיהיתי|הטמעתי|ליוויתי|שקלתי|מדדתי|שייפתי|חתכתי|תיקנתי)(?=[\s,.!?;]|$)/.test(action)||!everydayEpisode(action,[]))return null;
+ return {before,action,after};
 }
 function spokenReview(raw){
  const t=String(raw||"");
@@ -854,7 +871,15 @@ function spokenReview(raw){
   const from=Math.max(0,repair.index-260),to=Math.min(t.length,repair.index+repair[0].length+160);
   return {kind:"repair",excerpt:t.slice(from,to),clipped:from>0||to<t.length,action:""};
  }
- if(!ownershipConcern(t))return null;
+ const example=illustrativeSpeech(t);
+ if(example){
+  const from=Math.max(0,example.index-100),to=Math.min(t.length,example.index+260);
+  return {kind:"example",excerpt:t.slice(from,to),clipped:from>0||to<t.length,action:""};
+ }
+ if(!ownershipConcern(t)){
+  const draft=structuredSpokenCase(t);
+  return draft?{kind:"case",excerpt:t,clipped:false,action:draft.action,draft}:null;
+ }
  // A separately stated action can be selected as a draft for clarification,
  // not automatically promoted to an inferred capability. Do not pick among
  // multiple candidates or infer the referent of a correction.
@@ -883,10 +908,10 @@ const discoveryRoute=function discoveryRoute(raw){
  const review=spokenReview(input);
  if(review){
   const d=el("section",undefined,p,"spoken-review next");
-  el("h3",review.kind==="repair"?"נדמה שתיקנתם חלק מהתיאור":"ייתכן שתיארתם גם פעולה שלכם",d);
+  el("h3",review.kind==="repair"?"נדמה שתיקנתם חלק מהתיאור":review.kind==="example"?"האם זה קרה בפועל?":review.kind==="case"?"כבר תיארתם מקרה שלם":"ייתכן שתיארתם גם פעולה שלכם",d);
   fact(review.clipped?"קטע מהתיאור המקורי":"מתוך התיאור שלכם",review.excerpt,d);
-  el("p",review.kind==="repair"?"מה עשיתם בעצמכם אחרי התיקון? נשתמש רק במה שתאשרו, בלי להסיק מהאמירה הקודמת.":"האם זו פעולה שביצעתם בעצמכם? אפשר להשתמש במשפט כנקודת התחלה ולתקן אותו.",d);
-  button(review.kind==="repair"?"לדייק את הפעולה שלי":"להשתמש במשפט כטיוטה למקרה",()=>{if(caseData.action!==review.action)Object.assign(caseData,{before:"",action:review.action,after:"",buyer:"",own:""});show(guidedCase)},d,"primary");
+  el("p",review.kind==="repair"?"מה עשיתם בעצמכם אחרי התיקון? נשתמש רק במה שתאשרו, בלי להסיק מהאמירה הקודמת.":review.kind==="example"?"ייתכן שזו דוגמה להמחשה. אם זה מקרה אמיתי, דייקו מה עשיתם בעצמכם.":review.kind==="case"?"אפשר להעביר את שלושת המשפטים כמו שהם, לבדוק ולתקן אותם במקום לכתוב שוב.":"האם זו פעולה שביצעתם בעצמכם? אפשר להשתמש במשפט כנקודת התחלה ולתקן אותו.",d);
+  button(review.kind==="repair"?"לדייק את הפעולה שלי":review.kind==="example"?"לתאר מה קרה בפועל":review.kind==="case"?"להמשיך מהמקרה שכבר תיארתי":"להשתמש במשפט כטיוטה למקרה",()=>{if(review.draft){if(!caseDraft(caseData).complete||caseData.action!==review.action)Object.assign(caseData,{...review.draft,buyer:"",own:""});}else if(caseData.action!==review.action)Object.assign(caseData,{before:"",action:review.action,after:"",buyer:"",own:""});show(guidedCase)},d,"primary");
   el("p","עדיין לא הסקנו מכך יכולת, תוצאה או ביקוש.",d,"small");
  }
  const unresolved=unresolvedResumeAction(input,[]);if(unresolved&&!review){const d=el("section",undefined,p,"resume-ai");fact("פעולה שדורשת בירור",unresolved,d);el("p","איזו החלטה קיבלתם בעצמכם בפעולה הזאת, ועל סמך מה?",d);button("לתאר מקרה אחד מהפעולה",()=>show(guidedCase),d,"secondary");}
