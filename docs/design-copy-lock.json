@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "c8ca16d0f2f6bf2239f5a808224daf48cb4d6c6e",
+    "app.js": "513fde9cd92ff15b50d80570237d703a5f496adb",
     "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
   },
   "experiment": {
@@ -42,5 +42,9 @@
   "spokenIntentRepair": {
     "parentApp": "d2e3e54b37d8381735968c8d40dde407923c2e2d",
     "scope": "Narrow spoken self-repair guard and optional reuse of exact sentence in existing guided case. No audio collection, provider or automatic capability promotion. Follow-up: illustrative frames require clarification; an exact explicitly ordered three-clause case may prefill the existing editable case fields on user request."
+  },
+  "serviceBridge": {
+    "parentApp": "c8ca16d0f2f6bf2239f5a808224daf48cb4d6c6e",
+    "scope": "Owner-requested bounded service integration; opt-in service=1; existing journey unchanged, local editable brief and generic topic-only voluntary handoff; no production merge, engine, index, network or storage changes."
   }
 }

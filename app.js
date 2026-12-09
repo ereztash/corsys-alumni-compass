@@ -351,7 +351,7 @@ const fromCase=function fromCase(d,f){
  if(g!=="offer"){button("לערוך את הכיוון",()=>{J.confirmed=false;J.supportMode=null;J.supportEvidence="";J.fieldStatus="";J.lossOwner="";J.alternative="";J.valueEvidence="";J.alternativeA="";J.alternativeB="";J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary")}
  if(g==="ready")button("לעדכן את מצב הבדיקה",()=>{J.supportMode=null;J.fieldStatus="";J.demand=null;J.ability=null;J.access=buyerSpecified(J)?null:"none";J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary");
  button("לחזור לאפשרויות אחרות",()=>show(J.origin==="existing"?start:J.origin==="case"?openFromCase:results),row,"secondary");
- if(g==="ready"){if(fiveWins()){const share=el("section",undefined,p,"five-share");el("h3","מכירים מישהו שהכלי יכול לעזור לו?",share);el("p","הודעה מוכנה עם קישור לכלי, בלי התשובות שלכם.",share,"small");el("p","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI.",share,"five-share-preview");copySmallWin(share,"להעתיק הודעה לחבר או לעמית","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI. https://corsys-alumni-compass.vercel.app/?utm_source=compass&utm_medium=referral&utm_campaign=peer_share","ההודעה הועתקה. אתם מחליטים אם ולמי לשלוח.","five-share-action");if(J.helpFocus!=="technical"){const hand=el("section",undefined,p,"five-handoff");const n=nextIntervention(J,false);const h=J.supportMode==="practice"?{title:"לבדוק יחד מה כדאי לתרגל",why:"אם קשה להגדיר דוגמה שתאפשר לבדוק את השירות, אפשר לברר יחד מה כדאי להכין ואיך לדעת אם זה מספיק.",msg:"היי ארז, הגעתי דרך הכלי. אשמח לבדוק איך להגדיר דוגמה קטנה שתאפשר לבחון את השירות."}:n.msg?n:nextIntervention(J,true);el("h3",h.title,hand);el("p",h.why,hand,"small");const c=link("לבדוק את זה עם ארז",LINKS.whatsapp+"?text="+encodeURIComponent(h.msg),hand);c.className="five-contact";el("p","לא חובה. התיאור והתשובות שלכם אינם נשלחים.",hand,"small");}}let help=el("details",undefined,p,"optional-help");el("summary","עזרה בהמשך הדרך (לא חובה)",help);if(J.helpFocus!=="technical")interventionCard(J,false,help);handoffChoice(J,help);let more=el("details",undefined,p,"optional-help");el("summary","כלים נוספים להמשך עצמאי",more);for(const key of ["pain","contact","read","proof"])link(names[key][0],LINKS[key],more);researchBasis();}else optionalHelp();
+ if(g==="ready"){if(fiveWins()){const share=el("section",undefined,p,"five-share");el("h3","מכירים מישהו שהכלי יכול לעזור לו?",share);el("p","הודעה מוכנה עם קישור לכלי, בלי התשובות שלכם.",share,"small");el("p","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI.",share,"five-share-preview");copySmallWin(share,"להעתיק הודעה לחבר או לעמית","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI. https://corsys-alumni-compass.vercel.app/?utm_source=compass&utm_medium=referral&utm_campaign=peer_share","ההודעה הועתקה. אתם מחליטים אם ולמי לשלוח.","five-share-action");if(J.helpFocus!=="technical"){const hand=el("section",undefined,p,"five-handoff");const n=nextIntervention(J,false);const h=J.supportMode==="practice"?{title:"לבדוק יחד מה כדאי לתרגל",why:"אם קשה להגדיר דוגמה שתאפשר לבדוק את השירות, אפשר לברר יחד מה כדאי להכין ואיך לדעת אם זה מספיק.",msg:"היי ארז, הגעתי דרך הכלי. אשמח לבדוק איך להגדיר דוגמה קטנה שתאפשר לבחון את השירות."}:n.msg?n:nextIntervention(J,true);el("h3",h.title,hand);el("p",h.why,hand,"small");const c=link("לבדוק את זה עם ארז",LINKS.whatsapp+"?text="+encodeURIComponent(h.msg),hand);c.className="five-contact";el("p","לא חובה. התיאור והתשובות שלכם אינם נשלחים.",hand,"small");}}let help=el("details",undefined,p,"optional-help");el("summary","עזרה בהמשך הדרך (לא חובה)",help);if(J.helpFocus!=="technical")interventionCard(J,false,help);if(new URLSearchParams(location.search).get("service")==="1"){serviceBridge(J,help);}else handoffChoice(J,help);let more=el("details",undefined,p,"optional-help");el("summary","כלים נוספים להמשך עצמאי",more);for(const key of ["pain","contact","read","proof"])link(names[key][0],LINKS[key],more);researchBasis();}else optionalHelp();
 };const nextIntervention=function nextIntervention(j,help=false){
  if(help)return {kind:"human",title:"לבדוק את הכיוון יחד",why:"אם קשה לבחור, אפשר להביא את מפת ההזדמנות לשיחה ולבחון התאמה לניסיון ולקונה.",cta:"לבדוק כיוון עם ארז",msg:"היי ארז, השתמשתי בכלי ואני רוצה לבדוק איזה כיוון עסקי מתאים לי."};
  if(!j||nextGap(j)!=="ready")return {kind:"self",title:"להמשיך בקצב שלכם"};
@@ -1040,6 +1040,54 @@ const HUMAN_HELP={
  technical:["לתרגל יכולת טכנית","כדאי לבנות דוגמה קטנה או לפנות למדריך בתחום"],
  none:["אני יודע/ת איך להמשיך","אפשר להמשיך עצמאית"]
 };
+const SERVICE_FOCUS={offer:["גיבוש שירות אחד","מה בדיוק כלול בשירות, מה התוצאה ומה לא כלול?"],buyer:["בחירת קונה ובדיקת ביקוש","מי יכול לקנות ומה צריך לברר מולו?"],pricing:["היקף ותמחור","מה עלות האספקה, כמה זמן היא דורשת ומה המחיר שכדאי לבדוק?"],outreach:["פנייה ראשונה","למי אפשר לפנות ואיזו פנייה תייצר מידע חדש?"],integration:["שילוב AI בעבודה המקצועית","באיזה שלב בעבודה AI יכול לסייע, ומה מחייב בדיקה אנושית?"],technical:["תרגול טכני","איזו דוגמה קטנה כדאי להכין ולבדוק בעצמי?"],none:["המשך עצמאי","מה אבדוק בעצמי לפני שאשקיע עוד זמן או כסף?"]};
+function serviceBrief(j,focus){
+ const f=Object.hasOwn(SERVICE_FOCUS,focus)?focus:"none", clean=v=>String(v??"").trim().slice(0,1000),o=journeyOutput(j);
+ const status=(v,map)=>Object.hasOwn(map,v)?map[v]:"עדיין לא ידוע";
+ return ["דף עבודה אישי | COR-SYS","טיוטה המבוססת על התשובות שלכם; אינה אימות של ביקוש או יכולת אספקה.",
+ "תוצר לבדיקה: "+(clean(j.deliverable)||"טרם הוגדר"),
+ "קהל אפשרי: "+(buyerSpecified(j)?clean(j.buyer):"טרם נבחר"),
+ "מצב לשיפור: "+(clean(j.pain)||"טרם הוגדר"),
+ "שימוש אפשרי ב-AI: "+(clean(j.aiUse)||clean(j.ai)||"טרם הוגדר"),
+ "ביקוש לפי דיווח עצמי: "+status(j.demand,{unknown:"אין עדות",known:"בעיה מוכרת",asked:"ביקשו עזרה",paid:"דווח על תשלום בעבר; לא אימות להצעה החדשה"}),
+ "יכולת אספקה לפי דיווח עצמי: "+status(j.ability,{learned:"לימוד בלבד",untested:"תוצר טרם נוסה",tested:"דווח על תוצר דומה"}),
+ "גישה לקונה: "+status(j.access,{direct:"קשר ישיר לפי דיווח",intro:"אפשרות להיכרות",none:"טרם נמצא קשר"}),
+ "הצעד הבא: "+clean(o.next),
+ "הכרעה שאני רוצה לבדוק: "+SERVICE_FOCUS[f][0],
+ "שאלה לעבודה: "+SERVICE_FOCUS[f][1],
+ "כדאיות לבדיקה: זמן, עלויות חד-פעמיות ושוטפות, ערך צפוי לקונה ותנאי קבלה. אין עדיין תחזית הכנסה.",
+ "אפשר לערוך ולשמור מקומית. שתפו רק מידע שאתם בוחרים לשתף."].join("\n\n");
+}
+function serviceContactMessage(focus){
+ if(!["offer","buyer","pricing","outreach","integration"].includes(focus))return "";
+ return "היי ארז, השתמשתי במצפן. אשמח לבדוק אם הליווי העסקי שלך מתאים לי בנושא: "+SERVICE_FOCUS[focus][0]+".";
+}
+function serviceBridge(j,parent){
+ const c=el("section",undefined,parent,"journey-summary service-bridge");
+ el("h3","להמשיך מהכיוון הזה",c);
+ el("p","אפשר להכין דף עבודה מתוך מה שכבר הזנתם, להמשיך בעצמכם או לבדוק התאמה לשיחת עבודה עם ארז.",c,"small");
+ const l=el("label","איזו הכרעה תרצו לבדוק עכשיו?",c);l.htmlFor="service-focus";
+ const s=el("select",undefined,c);s.id="service-focus";
+ for(const [key,item] of Object.entries(SERVICE_FOCUS))el("option",item[0],s).value=key;
+ s.value="none";
+ const label=el("label","דף עבודה לעריכה (נשאר בדפדפן)",c);label.htmlFor="service-brief";
+ const t=el("textarea",undefined,c);t.id="service-brief";t.rows=9;t.value=serviceBrief(j,s.value);
+ let edited=false;t.oninput=()=>edited=true;
+ const actions=el("div",undefined,c,"row");
+ button("לשמור דף עבודה",()=>saveLocalText(t.value,"cor-sys-work-brief.txt"),actions,"secondary");
+ button("לעדכן דף לפי ההכרעה",()=>{t.value=serviceBrief(j,s.value);edited=false;},actions,"text-action");
+ const note=el("p","",c,"small");note.setAttribute("aria-live","polite");
+ const contact=el("div",undefined,c,"row");
+ function refresh(){
+  if(!edited)t.value=serviceBrief(j,s.value);
+  note.textContent=edited?"העריכה שלכם נשמרה. אפשר לעדכן את הדף במפורש לפי ההכרעה החדשה.":"הדף מבוסס על המידע שכבר הזנתם.";
+  contact.replaceChildren();const msg=serviceContactMessage(s.value);
+  if(msg){el("p","ארז מלווה עצמאים ומומחים בגיבוש שירות, מחיר ופנייה ראשונה. בשיחה אפשר לבדוק אם זה מתאים להכרעה שבחרתם.",contact,"small");const a=link("לבדוק התאמה לשיחת עבודה",LINKS.whatsapp+"?text="+encodeURIComponent(msg),contact);a.className="contact-button";}
+  else el("p","אפשר להמשיך עצמאית. אין צורך לפנות לארז כדי לשמור את הדף.",contact,"small");
+ }
+ s.onchange=refresh;refresh();
+ el("p","הקישור לשיחה כולל רק את נושא ההכרעה, ללא דף העבודה, התיאור המקורי או התשובות. אין שליחה אוטומטית.",c,"small");
+}
 function handoffChoice(j,parent){
  let c=el("section","",parent,"intervention section");el("h3","מה עוד תרצו לפתור?",c);
  el("p","ארז טל-שיר, מייסד COR-SYS, מלווה עצמאים ומומחים בגיבוש שירות, מחיר ופנייה ראשונה. אפשר להיעזר בו רק אם זה רלוונטי לכם.",c);

@@ -587,6 +587,24 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לגבש הצעה מהניסיון הזה");
   assert.ok(await evaluate('Boolean(document.querySelector(".case-unmatched"))'));
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  // Actual opt-in service bridge; independent continuation has no contact link.
+  await send("Page.navigate",{url:url+"?service=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#route-existing"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני רוצה קודם לנסות להכין דוגמה");
+  await evaluate('document.querySelector(".service-bridge").closest("details").open=true');
+  assert.match(await evaluate('document.querySelector("#service-brief").value'),/מדריך קליטה/);
+  assert.equal(await evaluate('document.querySelectorAll(".service-bridge a.contact-button").length'),0);
+  await evaluate('(()=>{const s=document.querySelector("#service-focus");s.value="pricing";s.dispatchEvent(new Event("change"))})()');
+  assert.match(await evaluate('document.querySelector("#service-brief").value'),/היקף ותמחור/);
+  assert.doesNotMatch(await evaluate('decodeURIComponent(document.querySelector(".service-bridge a.contact-button").href)'),/מדריך קליטה|מנהלי צוות|שאלות חוזרות/);
+  await fill("service-brief","my edited draft");
+  await evaluate('(()=>{const s=document.querySelector("#service-focus");s.value="none";s.dispatchEvent(new Event("change"))})()');
+  assert.equal(await evaluate('document.querySelector("#service-brief").value'),"my edited draft");
+  assert.equal(await evaluate('document.querySelectorAll(".service-bridge a.contact-button").length'),0);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });

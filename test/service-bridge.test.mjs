@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import {readFileSync} from "node:fs";
+const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
+const ctx=vm.createContext({journeyOutput:j=>({next:j.next}),buyerSpecified:j=>Boolean(j.buyer)&&j.buyer!=="UNSPECIFIED"});
+vm.runInContext(app.slice(app.indexOf("const SERVICE_FOCUS="),app.indexOf("function serviceBridge("))+";globalThis.f={serviceBrief,serviceContactMessage}",ctx);
+const j={deliverable:"מדריך קליטה",buyer:"מנהלי צוות",pain:"שאלות חוזרות",aiUse:"טיוטות תשובה",demand:"paid",ability:"tested",access:"direct",next:"בדיקת מקרה אחד",source:"PRIVATE_RAW_SOURCE",outreach:"PRIVATE_MESSAGE"};
+test("service brief reuses selected offer and next action without raw source or outreach",()=>{const v=ctx.f.serviceBrief(j,"pricing");for(const s of [j.deliverable,j.buyer,j.pain,j.aiUse,j.next,"היקף ותמחור","דווח על תשלום בעבר"])assert.ok(v.includes(s),s);assert.doesNotMatch(v,/PRIVATE_/);assert.match(v,/אינה אימות/);});
+test("unknown information remains unknown; no inferred readiness or return on investment",()=>{const v=ctx.f.serviceBrief({buyer:"UNSPECIFIED",next:"בירור"},"invalid");assert.match(v,/טרם נבחר/);assert.match(v,/עדיין לא ידוע/);assert.match(v,/המשך עצמאי/);assert.match(v,/אין עדיין תחזית הכנסה/);});
+test("contact is explicit, topic-only and absent for technical or independent continuation",()=>{for(const f of ["none","technical","invalid","__proto__"])assert.equal(ctx.f.serviceContactMessage(f),"");for(const f of ["offer","buyer","pricing","outreach","integration"]){const v=ctx.f.serviceContactMessage(f);assert.ok(v.includes("הליווי העסקי"));assert.doesNotMatch(v,/PRIVATE_|מדריך קליטה|מנהלי צוות/);}});
+test("service bridge is opt-in and uses local save plus generic explicit link",()=>{assert.match(app,/get\("service"\)==="1"\)\{serviceBridge\(J,help\)/);const v=app.slice(app.indexOf("function serviceBridge("),app.indexOf("function handoffChoice("));assert.match(v,/saveLocalText\(t.value/);assert.match(v,/encodeURIComponent\(msg\)/);assert.doesNotMatch(v,/fetch\(|localStorage|sessionStorage|encodeURIComponent\(t.value/);});
