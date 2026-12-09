@@ -438,6 +438,46 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await send("Page.navigate",{url});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   assert.equal(await evaluate('Boolean(document.querySelector(".example-try"))'),false);
+  // Independent semantic-ownership and local research flags; no forced interaction.
+  await send("Page.navigate",{url:url+"?demo=resume&ownership=1&research=1&gate=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".ownership-control textarea"))'))break;await delay(100)}
+  assert.ok(await evaluate('Boolean(document.querySelector(".local-research input"))'));
+  assert.equal(await evaluate('document.querySelector(".local-research input").checked'),false);
+  await evaluate('document.querySelector(".local-research input").click()');
+  assert.equal(await evaluate('document.querySelector(".local-research button").disabled'),false);
+  const ownId=await evaluate('document.querySelector(".ownership-control textarea").id');
+  await fill(ownId,"לזהות פערי הבנה של עובדים");
+  assert.equal(await evaluate('document.querySelector(".quiet-actions button").disabled'),true);
+  await evaluate('document.querySelector(".ownership-control input[value=reframe]").click()');
+  await click("להגדיר כיוון לפי ההבחנה שלי");
+  assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),"");
+  assert.equal(await evaluate('document.querySelector("#j-pain").value'),"");
+  assert.equal(await evaluate('document.querySelector("#j-buyer").value'),"");
+  assert.match(await evaluate('document.querySelector(".journey-question").textContent'),/לזהות פערי הבנה של עובדים/);
+  assert.equal(await evaluate('document.querySelector(".journey-question button.primary").disabled'),true);
+  await fill("j-deliverable","בדיקת הדרכה אחת");
+  await fill("j-pain","עובדים מתקשים לבצע פעולה");
+  await click("זה כיוון שאני רוצה לבדוק");
+  assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
+  await click("אני רוצה קודם לנסות להכין דוגמה");
+  assert.match(await evaluate('document.querySelector(".action-gate").textContent'),/אין מספיק מידע/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  await evaluate('document.querySelector(".local-research input").click()');
+  assert.equal(await evaluate('document.querySelector(".local-research button").disabled'),true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await send("Page.navigate",{url:url+"?demo=resume&ownership=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".ownership-control textarea"))'))break;await delay(100)}
+  const sameId=await evaluate('document.querySelector(".ownership-control textarea").id');
+  const oldOffer=await evaluate('document.querySelector(".quiet-offer").textContent');
+  await fill(sameId,"הגדרה מדויקת יותר");
+  await evaluate('document.querySelector(".ownership-control input[value=same]").click()');
+  await click("לבדוק את הכיוון הזה");
+  assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),oldOffer);
+  assert.match(await evaluate('document.querySelector(".journey-question").textContent'),/הגדרה מדויקת יותר/);
+  assert.equal(await evaluate('Boolean(document.querySelector(".local-research"))'),false);
+  await send("Page.navigate",{url:url+"?demo=resume"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
+  assert.equal(await evaluate('Boolean(document.querySelector(".ownership-control"))'),false);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
