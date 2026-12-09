@@ -1,0 +1,5 @@
+# DVE-ALUMNI-UX-04 | end-to-end verification
+2026-12-07. Baseline db13b4f: 48/48 CI, 36 decision states, 3 viewport widths. 
+Purpose: verify actual app route from local demo to action, list/visual parity, and no-buyer path. Reuse existing Chromium CDP harness; no dependency, no provider requests, no personal data, no production change.
+Gate: example produces a selectable direction; unknown demand and untested delivery with direct access yields discovery (not price); list and visual display exactly ten identical fact texts; editing to no buyer and favorable demand/ability cannot generate a draft/price; output says how to locate a buyer. DOM click path, not human or keyboard audit. Test may uncover real defects; do not lower gate to claim success.
+Marginal decision: if this path passes, remaining major uncertainty is human comprehension, suitability of local rules for real cases and actual action. Further speculative UI additions have lower expected value than field feedback. Stop coding except a reproducible blocking defect. Existing comparison and privacy gates still apply.

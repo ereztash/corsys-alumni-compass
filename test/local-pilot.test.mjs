@@ -1,0 +1,6 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {POST} from "../api/value.js";import {GET} from "../api/status.js";
+const read=n=>readFileSync(new URL("../"+n,import.meta.url),"utf8");
+test("public provider POST fails closed before any request processing",async()=>{const res=await POST();assert.equal(res.status,503);assert.deepEqual(await res.json(),{error:"local_only"})});
+test("status reports disconnected even with a configured key",async()=>{const res=GET();const d=await res.json();assert.equal(d.connected,false);assert.equal(d.open,false)});
+test("local-only entry and no network connections in browser CSP",()=>{assert.match(read("app.js"),/localOnly=true;/);const v=JSON.parse(read("vercel.json"));assert.ok(v.headers.flatMap(x=>x.headers).find(x=>x.key==="Content-Security-Policy").value.includes("connect-src 'none'"))});
+test("example shows uncertainty before input and relevant article",()=>{let h=read("index.html");assert.ok(h.indexOf("נכונות לשלם")<h.indexOf('id="panel"'));assert.match(h,/לא ידועה/);assert.match(h,/how-to-get-clients-after-going-freelance/);assert.match(read("privacy.html"),/מסלול Claude אינו פעיל/)});

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
+  "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
+  "sourceFiles": {
+    "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "app.js": "d2e3e54b37d8381735968c8d40dde407923c2e2d",
+    "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
+  },
+  "experiment": {
+    "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
+    "scope": "Owner-requested isolated markup experiment; default unchanged; no copy or engine change; do not merge without review."
+  },
+  "fiveWins": {
+    "parentApp": "f5d7cb4883afcc5c66fc30bcd64b8c27f9eeb473",
+    "scope": "Owner-requested opt-in AARRR micro-changes; no engine or index changes; no production merge."
+  },
+  "outcomeFirst": {
+    "parentApp": "c8914b5fea4921941bfd9ff39f541e2a0a7714d2",
+    "scope": "Owner requested refinement of five opt-in AARRR interventions; no engine changes or production merge."
+  },
+  "stateTransitionOwnership": {
+    "parentApp": "124a44f9be4b2cabd911654f0947b4b0e80efee1",
+    "scope": "Owner authorized semantic transition and local measurement experiment; independent opt-in flags, no index or engine change, no production merge."
+  },
+  "meaningToOpportunity": {
+    "parentApp": "5d2d49b3ce50874795d9d6dbca8c82dc0c64be31",
+    "scope": "Owner-authorized follow-up: opt-in hypothesis remapping and optional early access; baseline unchanged, no engine/index change or production merge."
+  },
+  "caseOwnMeaning": {
+    "parentApp": "048d7a37a29a951ce5aab245d6d36bde8867864b",
+    "scope": "Owner-authorized follow-up: a guided case keeps the offer sentence the user already wrote (capability, audience, problem) instead of dropping it; the chosen deliverable form is never filled from it; no engine/index change or production merge."
+  },
+  "telosActionContext": {
+    "parentApp": "29f84301c2ab2105c0859f429a01c6a8fb51e3ea",
+    "scope": "Owner-requested history=1 experiment: optional report of completed contact for current offer; route to review without evidence promotion. No engine/index change or production merge."
+  },
+  "caseAbstention": {
+    "parentApp": "f2121f7118a3a87d0adc0783643365e47fda2ad8",
+    "scope": "Owner-authorized telos optimization: remove unsupported fallback templates in guided case; preserve evidence and manual continuation. No provider or engine change."
+  }
+}
