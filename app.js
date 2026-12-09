@@ -119,9 +119,10 @@ function invalidateOfferContext(j){
  for(const key of ["market","marketContext","painMap","supportMode","demand","ability","access","outreach"])j[key]=null;
  j.helpFocus="none";j.priorAction=null;
 }
-const commercialReady=function commercialReady(j){return j.confirmed&&j.supportMode==="grounded"&&!!supportBasis(j)&&buyerSpecified(j)&&!!j.pain.trim()&&!!j.deliverable.trim()&&["asked","paid"].includes(j.demand)&&j.ability==="tested"&&j.access==="direct";};const journeyOutput=function journeyOutput(j){
+const commercialReady=function commercialReady(j){return !j.decisionReviewHold&&j.confirmed&&j.supportMode==="grounded"&&!!supportBasis(j)&&buyerSpecified(j)&&!!j.pain.trim()&&!!j.deliverable.trim()&&["asked","paid"].includes(j.demand)&&j.ability==="tested"&&j.access==="direct";};const journeyOutput=function journeyOutput(j){
  let ready=commercialReady(j);
  const offer="טיוטת שירות לבדיקה: "+j.deliverable+" עבור "+(j.buyer||"קהל שטרם נבחר")+". המצב שנרצה לשפר: "+j.pain+".";
+ if(j.decisionReviewHold){const review={summary:"הפעולה הקודמת מושהית בעקבות בחינה מחודשת.",boundary:"אין להשתמש במחיר או בפנייה הקודמים כהמלצה.",next:"חזרו לברר את ההצעה והראיות לפני פעולה נוספת.",reason:"בחרתם לבחון מחדש את ההכרעה במקום להמשיך על סמך ההנחה הקודמת."};return {offer,next:review.next,mode:"review",msg:"",ready:false,review};}
  const review=j.priorAction?priorActionPlan(j):null;
  if(review)return {offer,next:review.next,mode:"review",msg:"",ready:false,review};
  let next,mode,msg;
@@ -138,7 +139,7 @@ const commercialReady=function commercialReady(j){return j.confirmed&&j.supportM
 }
 function fieldChoices(g,j){
  const blocked={id:"blocked",label:"עדיין תקוע/ה בשלב הזה"};
- if(g!=="ready")return [blocked];
+ if(g!=="ready"||j.decisionReviewHold)return [blocked];
  if(j.supportMode==="practice")return [blocked,{id:"practice_done",label:"בדקתי דוגמה קטנה בעצמי"}];
  if(!buyerSpecified(j)||j.access==="none")return [blocked,{id:"contact_found",label:"מצאתי אדם שיכול לעזור להגיע לקונה"}];
  if(j.access==="intro")return [blocked,{id:"contact_found",label:"מצאתי אדם שיכול לחבר אותי"},{id:"intro_sent",label:"שלחתי בקשת היכרות בפועל"}];
@@ -315,17 +316,19 @@ const fromCase=function fromCase(d,f){
  let focus=el("section",undefined,q,"stage-focus next-focus");el("p",o.review?"בירור תוצאה לפני פנייה נוספת":o.mode==="practice"?"בדיקת יכולת לפני פנייה":o.ready?"פיילוט לבדיקה מול קונה":"שיחת בירור או היכרות לפני מכירה",focus,"focus-label");el("h3","הצעד הבא שלכם",focus);if(o.review){el("p",o.review.summary,focus,"small");el("p",o.review.boundary,focus,"small");}el("p",o.next,focus);if(o.mode==="practice"&&J.judgmentAnswer){fact("תנאי אפשרי לבדיקה, לפי מה שסיפרתם",J.judgmentAnswer,focus);el("p","הגדירו מראש איך תבדקו אם התנאי מתקיים בתוצר החדש. אפשר לבחור תנאי אחר.",focus,"small");}
  let reason=el("div",undefined,focus,"stage-reason");el("strong","למה זה הצעד הבא?",reason);el("p",stageReason(g,J),reason);
  if(new URLSearchParams(location.search).get("gate")==="1"){const t=actionTest(o.mode);if(t){const d=el("details",undefined,focus,"action-gate");el("summary","איך תדעו אם להמשיך?",d);fact("מה בודקים",t.action,d);fact("אם זה קורה – המשיכו",t.go,d);fact("אם זה קורה – שנו או עצרו",t.noGo,d);el("p",t.revise,d,"small");fact("אם עדיין לא ברור",t.hold,d);el("p",t.boundary,d,"small");}}
- if(fiveWins()){const plan=el("div",undefined,focus,"five-plan");el("strong","מתי תוכלו לעשות את הצעד הזה?",plan);const fields=el("div",undefined,plan,"five-plan-fields");const dayLabel=el("label","יום",fields);dayLabel.htmlFor="five-day";const day=el("input",undefined,fields);day.type="date";day.id="five-day";const timeLabel=el("label","שעה",fields);timeLabel.htmlFor="five-time";const time=el("input",undefined,fields);time.type="time";time.id="five-time";day.value=J.planDay||"";time.value=J.planTime||"";const note=el("p","",plan,"small");note.setAttribute("role","status");const save=button("לשמור מועד ביומן",()=>{const dt=new Date(day.value+"T"+time.value);if(!Number.isFinite(dt.getTime())||dt<=new Date())return;const stamp=d=>d.toISOString().replace(/[-:]/g,"").replace(/\\.\\d{3}/,"");const event=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//COR-SYS//Compass//HE","BEGIN:VEVENT","UID:"+crypto.randomUUID()+"@corsys.co.il","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(dt),"DTEND:"+stamp(new Date(dt.getTime()+15*60000)),"SUMMARY:בדיקת הצעד הבא שלי","DESCRIPTION:פתחו את מפת ההזדמנות ששמרתם ובצעו את הצעד שבחרתם.","END:VEVENT","END:VCALENDAR",""].join("\\r\\n");const u=URL.createObjectURL(new Blob([event],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="cor-sys-next-step.ics";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);note.textContent="נוצר קובץ ליומן. פתחו אותו כדי להוסיף את המועד.";},plan,"secondary");function refresh(){J.planDay=day.value;J.planTime=time.value;const dt=new Date(day.value+"T"+time.value);save.disabled=!Number.isFinite(dt.getTime())||dt<=new Date();}day.oninput=time.oninput=refresh;refresh();copySmallWin(focus,"להעתיק את הצעד הבא",o.next,"הצעד הועתק. אפשר לשמור אותו ביומן או ברשימת משימות.","five-next");}
+ if(fiveWins()&&!J.decisionReviewHold){const plan=el("div",undefined,focus,"five-plan");el("strong","מתי תוכלו לעשות את הצעד הזה?",plan);const fields=el("div",undefined,plan,"five-plan-fields");const dayLabel=el("label","יום",fields);dayLabel.htmlFor="five-day";const day=el("input",undefined,fields);day.type="date";day.id="five-day";const timeLabel=el("label","שעה",fields);timeLabel.htmlFor="five-time";const time=el("input",undefined,fields);time.type="time";time.id="five-time";day.value=J.planDay||"";time.value=J.planTime||"";const note=el("p","",plan,"small");note.setAttribute("role","status");const save=button("לשמור מועד ביומן",()=>{const dt=new Date(day.value+"T"+time.value);if(!Number.isFinite(dt.getTime())||dt<=new Date())return;const stamp=d=>d.toISOString().replace(/[-:]/g,"").replace(/\\.\\d{3}/,"");const event=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//COR-SYS//Compass//HE","BEGIN:VEVENT","UID:"+crypto.randomUUID()+"@corsys.co.il","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(dt),"DTEND:"+stamp(new Date(dt.getTime()+15*60000)),"SUMMARY:בדיקת הצעד הבא שלי","DESCRIPTION:פתחו את מפת ההזדמנות ששמרתם ובצעו את הצעד שבחרתם.","END:VEVENT","END:VCALENDAR",""].join("\\r\\n");const u=URL.createObjectURL(new Blob([event],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="cor-sys-next-step.ics";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);note.textContent="נוצר קובץ ליומן. פתחו אותו כדי להוסיף את המועד.";},plan,"secondary");function refresh(){J.planDay=day.value;J.planTime=time.value;const dt=new Date(day.value+"T"+time.value);save.disabled=!Number.isFinite(dt.getTime())||dt<=new Date();}day.oninput=time.oninput=refresh;refresh();copySmallWin(focus,"להעתיק את הצעד הבא",o.next,"הצעד הועתק. אפשר לשמור אותו ביומן או ברשימת משימות.","five-next");}
  let footing=el("details",undefined,q,"support-basis clarity-secondary");el("summary",o.mode==="practice"?"הבסיס לבדיקה ומה עדיין חסר":"מה תוכלו להביא לשיחה ומה עדיין חסר",footing);const support=supportPlan(J);if(support.basis)fact("ניסיון לפי התיאור שלכם",support.basis,footing);fact("מה אפשר לומר כרגע",support.claim,footing);if(J.supportMode==="grounded")el("p","בחרו פרט אחד מהניסיון הזה שנכון לכם להזכיר, אם הוא רלוונטי. אפשר לערוך את הפנייה לפני שליחה.",footing,"small");el("p",support.limit,footing,"small");if(J.transferBoundary)fact("מה עדיין צריך לבדוק בהקשר החדש",J.transferBoundary,footing);if(J.judgmentAnswer){let jd=el("details",undefined,footing,"judgment-review");el("summary","דרך השיפוט שתיארתם",jd);fact(J.judgmentQuestion,J.judgmentAnswer,jd);el("p","השתמשו בזה כתנאי אפשרי לבדיקה של התוצר. בדקו אם הוא רלוונטי גם בהקשר החדש; זו אינה ראיה לביקוש או לאיכות מוכחת.",jd,"small");}if(kind!=="example"){let reflection=el("details",undefined,footing,"discovery-reflection");el("summary","האם משהו השתנה בדרך שבה אתם רואים את הניסיון שלכם? (לא חובה)",reflection);if(J.beforeDiscovery)fact("מה כתבתם לפני שהוצגו הכיוונים",J.beforeDiscovery,reflection);else el("p","לא נשמר תיאור של מה ששקלתם לפני ההצעות. אפשר עדיין לתאר מה אתם חושבים עכשיו.",reflection,"small");let sl=el("label","איך הייתם מתארים את הכיוון הזה?",reflection);sl.htmlFor="discovery-status";let sel=el("select",undefined,reflection);sel.id="discovery-status";el("option","בלי בחירה כרגע",sel).value="";for(const [key,label] of Object.entries(DISCOVERY_STATUSES)){el("option",label,sel).value=key;}sel.value=J.discoveryStatus;sel.onchange=()=>J.discoveryStatus=sel.value;for(const [key,id,label] of [["ownDiscovery","own-discovery","מה גורם לכם לחשוב שהכיוון מתאים או לא מתאים? איזה מקרה מהניסיון שלכם מסביר זאת?"],["discoveryLimit","discovery-limit","מה עדיין חסר, או באיזה מצב הכיוון הזה לא יתאים?"]]){let l=el("label",label,reflection);l.htmlFor=id;let t=el("textarea",undefined,reflection);t.id=id;t.maxLength=500;t.placeholder="במילים שלכם, ללא פרטים מזהים";t.value=J[key];t.oninput=()=>J[key]=t.value;}el("p","אין תשובה נכונה. השדות נשארים בדפדפן ומצורפים למפה רק אם בחרתם לשמור אותה. הם אינם משפיעים על ההצעה או על ההמלצה לפעולה.",reflection,"small");}el("p",o.offer,footing,"quote");if(J.aiUse.trim())fact("השימוש ב-AI שאתם מציעים לבדוק",J.aiUse,q);
  if(o.ready){let l=el("label","מחיר ראשוני שאתם רוצים לבדוק (לא חובה)",q);l.htmlFor="j-price";let x=el("input",undefined,q);x.id="j-price";x.type="text";x.maxLength=100;x.value=J.price;x.oninput=()=>J.price=x.value;el("p","לא נחשב מחיר עבורכם. הגדירו היקף, זמן ועלויות לפני נקיבת מחיר.",q,"small")}
  if(o.msg&&buyerSpecified(J)){let l=el("label","טיוטת פנייה שאפשר לערוך",q);l.htmlFor="j-outreach";let t=el("textarea",undefined,q);t.id="j-outreach";t.maxLength=2500;t.value=o.msg;t.oninput=()=>{J.outreach=t.value;};
  button("העתקת טיוטה",async()=>{try{await navigator.clipboard.writeText(t.value);status.textContent="הטיוטה הועתקה."}catch{t.select();status.textContent="סמנו והעתיקו את הטקסט ידנית."}},q,"primary");let status=el("p","לא תישלח הודעה באופן אוטומטי.",q,"small");status.setAttribute("aria-live","polite");}else el("p",o.review?"לא נציע פנייה חוזרת לפני שנבין מה קרה בפנייה שכבר ביצעתם.":o.mode==="practice"?"בחרתם לתרגל קודם. אין צורך לשלוח הודעה כדי להשלים את השלב הזה.":"לא נכין פנייה לקהל שטרם הוגדר. אפשר לשמור את המפה ולחזור לעדכן את הכיוון.",q,"small");
  button(o.msg?"שמירת מפת ההזדמנות והפנייה":"שמירת מפת ההזדמנות",()=>{let u=URL.createObjectURL(new Blob([exportJourney(J)],{type:"text/plain;charset=utf-8"}));let a=document.createElement("a");a.href=u;a.download="הצעה-ופנייה-ראשונה.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),500)},q,o.msg?"secondary":"primary");
  q.append(footing);
- if(advantageEnabled())advantageCard(J,q);
+ if(advantageEnabled()&&!J.decisionReviewHold)advantageCard(J,q);
+ if(decisionReviewEnabled())decisionReviewCard(J,q);
  }
  if(g!=="ready"){const why=q.querySelector(".clarity-reason");if(why)q.append(why);}
  if(!(g==="ready"&&J.priorAction&&priorActionPlan(J)))renderFieldReport(p,g,J);
+ if(decisionReviewEnabled())decisionReviewHistory(J,p);
  let m=el("details",undefined,p,"journey-map");m.open=false;el("summary","מה כבר ידוע ומה עדיין חסר?",m);
  const mapRows=knowledgeMap(J);
  const grouped=g==="ready"?groupVisualMap(mapRows):null;
@@ -350,11 +353,12 @@ const fromCase=function fromCase(d,f){
    renderMap(false);
  }
  let row=el("div","",p,"row");
- if(g!=="offer"){button("לערוך את הכיוון",()=>{J.confirmed=false;J.supportMode=null;J.supportEvidence="";J.fieldStatus="";J.lossOwner="";J.alternative="";J.valueEvidence="";J.alternativeA="";J.alternativeB="";J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary")}
- if(g==="ready")button("לעדכן את מצב הבדיקה",()=>{J.supportMode=null;J.fieldStatus="";J.demand=null;J.ability=null;J.access=buyerSpecified(J)?null:"none";J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary");
+ if(g!=="offer"){button("לערוך את הכיוון",()=>{if(J.decisionReviewHold)restartDecisionReview(J);J.confirmed=false;J.supportMode=null;J.supportEvidence="";J.fieldStatus="";J.lossOwner="";J.alternative="";J.valueEvidence="";J.alternativeA="";J.alternativeB="";J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary")}
+ if(g==="ready")button("לעדכן את מצב הבדיקה",()=>{if(J.decisionReviewHold){restartDecisionReview(J);show(journey);return;}J.supportMode=null;J.fieldStatus="";J.demand=null;J.ability=null;J.access=buyerSpecified(J)?null:"none";J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary");
  button("לחזור לאפשרויות אחרות",()=>show(J.origin==="existing"?start:J.origin==="case"?openFromCase:results),row,"secondary");
- if(g==="ready"){if(fiveWins()){const share=el("section",undefined,p,"five-share");el("h3","מכירים מישהו שהכלי יכול לעזור לו?",share);el("p","הודעה מוכנה עם קישור לכלי, בלי התשובות שלכם.",share,"small");el("p","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI.",share,"five-share-preview");copySmallWin(share,"להעתיק הודעה לחבר או לעמית","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI. https://corsys-alumni-compass.vercel.app/?utm_source=compass&utm_medium=referral&utm_campaign=peer_share","ההודעה הועתקה. אתם מחליטים אם ולמי לשלוח.","five-share-action");if(J.helpFocus!=="technical"){const hand=el("section",undefined,p,"five-handoff");const n=nextIntervention(J,false);const h=J.supportMode==="practice"?{title:"לבדוק יחד מה כדאי לתרגל",why:"אם קשה להגדיר דוגמה שתאפשר לבדוק את השירות, אפשר לברר יחד מה כדאי להכין ואיך לדעת אם זה מספיק.",msg:"היי ארז, הגעתי דרך הכלי. אשמח לבדוק איך להגדיר דוגמה קטנה שתאפשר לבחון את השירות."}:n.msg?n:nextIntervention(J,true);el("h3",h.title,hand);el("p",h.why,hand,"small");const c=link("לבדוק את זה עם ארז",LINKS.whatsapp+"?text="+encodeURIComponent(h.msg),hand);c.className="five-contact";el("p","לא חובה. התיאור והתשובות שלכם אינם נשלחים.",hand,"small");}}let help=el("details",undefined,p,"optional-help");el("summary","עזרה בהמשך הדרך (לא חובה)",help);if(J.helpFocus!=="technical")interventionCard(J,false,help);if(new URLSearchParams(location.search).get("service")==="1"){serviceBridge(J,help);}else handoffChoice(J,help);let more=el("details",undefined,p,"optional-help");el("summary","כלים נוספים להמשך עצמאי",more);for(const key of ["pain","contact","read","proof"])link(names[key][0],LINKS[key],more);researchBasis();}else optionalHelp();
+ if(g==="ready"){if(fiveWins()){const share=el("section",undefined,p,"five-share");el("h3","מכירים מישהו שהכלי יכול לעזור לו?",share);el("p","הודעה מוכנה עם קישור לכלי, בלי התשובות שלכם.",share,"small");el("p","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI.",share,"five-share-preview");copySmallWin(share,"להעתיק הודעה לחבר או לעמית","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI. https://corsys-alumni-compass.vercel.app/?utm_source=compass&utm_medium=referral&utm_campaign=peer_share","ההודעה הועתקה. אתם מחליטים אם ולמי לשלוח.","five-share-action");if(J.helpFocus!=="technical"&&!J.decisionReviewHold){const hand=el("section",undefined,p,"five-handoff");const n=nextIntervention(J,false);const h=J.supportMode==="practice"?{title:"לבדוק יחד מה כדאי לתרגל",why:"אם קשה להגדיר דוגמה שתאפשר לבדוק את השירות, אפשר לברר יחד מה כדאי להכין ואיך לדעת אם זה מספיק.",msg:"היי ארז, הגעתי דרך הכלי. אשמח לבדוק איך להגדיר דוגמה קטנה שתאפשר לבחון את השירות."}:n.msg?n:nextIntervention(J,true);el("h3",h.title,hand);el("p",h.why,hand,"small");const c=link("לבדוק את זה עם ארז",LINKS.whatsapp+"?text="+encodeURIComponent(h.msg),hand);c.className="five-contact";el("p","לא חובה. התיאור והתשובות שלכם אינם נשלחים.",hand,"small");}}let help=el("details",undefined,p,"optional-help");el("summary","עזרה בהמשך הדרך (לא חובה)",help);if(J.helpFocus!=="technical")interventionCard(J,false,help);if(new URLSearchParams(location.search).get("service")==="1"){serviceBridge(J,help);}else handoffChoice(J,help);let more=el("details",undefined,p,"optional-help");el("summary","כלים נוספים להמשך עצמאי",more);for(const key of ["pain","contact","read","proof"])link(names[key][0],LINKS[key],more);researchBasis();}else optionalHelp();
 };const nextIntervention=function nextIntervention(j,help=false){
+ if(j?.decisionReviewHold)return {kind:"self",title:"לבחון מחדש את ההכרעה",why:"הפעולה הקודמת מושהית. חזרו לבירור לפני פנייה או מחיר."};
  if(help)return {kind:"human",title:"לבדוק את הכיוון יחד",why:"אם קשה לבחור, אפשר להביא את מפת ההזדמנות לשיחה ולבחון התאמה לניסיון ולקונה.",cta:"לבדוק כיוון עם ארז",msg:"היי ארז, השתמשתי בכלי ואני רוצה לבדוק איזה כיוון עסקי מתאים לי."};
  if(!j||nextGap(j)!=="ready")return {kind:"self",title:"להמשיך בקצב שלכם"};
  const review=j.priorAction?priorActionPlan(j):null;if(review)return {kind:"self",title:"לברר מה קרה בפנייה שכבר ביצעתם",why:review.next};
@@ -553,6 +557,7 @@ const modelFor=function modelFor(raw){return MODEL.items&&MODEL.input===String(r
 }
 function stageReason(g,j){
  if(g==="ready"){
+  if(j.decisionReviewHold)return "בחרתם לבחון מחדש את ההכרעה לפני פעולה נוספת.";
   const review=j.priorAction?priorActionPlan(j):null;if(review)return review.reason;
   if(j.supportMode==="practice")return "בחרתם קודם לבדוק יכולת. דוגמה קטנה יכולה לתת בסיס אמיתי להחלטה, בלי להתחייב ללקוח.";
   if(!buyerSpecified(j))return "עדיין אין קהל ממוקד. לכן הצעד הוא לזהות אדם או סוג עסק, לפני כתיבת פנייה.";
@@ -1102,6 +1107,77 @@ function advantageLanding(){
  const outcomes=copy.querySelectorAll(".outcome-list li");
  if(outcomes.length===3){outcomes[0].textContent="איזה ערך מקצועי אפשר למנף בעזרת AI";outcomes[1].textContent="למי ההבדל עשוי להיות חשוב";outcomes[2].textContent="צעד מעשי לבדיקת היתרון בשוק";}
  copy.querySelector(".lead").textContent="מתחילים בניסיון שכבר רכשתם, ומבררים מה AI יכול להרחיב ואיך לבדוק אם זה כדאי.";
+}
+// User-owned decision review: local, scoped, no automatic evidence promotion.
+const REVIEW_LEVELS={keep:"להשאיר את ההכרעה כרגע",hold:"לעצור ולברר מידע חסר",action:"לשנות את הפעולה הבאה",strategy:"לשנות את ההצעה או הקהל",goal:"לשנות את המטרה העסקית"};
+const REVIEW_EVIDENCE={observed:"משהו שקרה בפועל (דיווח עצמי)",idea:"רעיון, השערה או שינוי העדפה",unknown:"עדיין לא ברור"};
+function decisionReviewEnabled(){return new URLSearchParams(location.search).get("review")==="1";}
+function decisionSnapshot(j){
+ const clean=v=>String(v??"").trim().slice(0,500),goal=Object.hasOwn(ADVANTAGE_GOALS,j.advantageGoal)?ADVANTAGE_GOALS[j.advantageGoal].label:"טרם נבחרה";
+ const notes=j.advantageNotes?.key===advantageKey(j)&&j.advantageNotes?.goal===j.advantageGoal?j.advantageNotes:{};
+ const plan=advantagePlan(j,j.advantageGoal,notes),o=journeyOutput(j);
+ return {goal,offer:clean(j.deliverable),buyer:clean(j.buyer),problem:clean(j.pain),basis:clean(notes.expertise||j.judgmentAnswer||supportBasis(j)),alternative:clean(notes.contrast),test:plan.stage==="test"?plan.question:o.next,action:o.next,demand:j.demand,ability:j.ability,access:j.access};
+}
+function decisionReviewPlan(j,input){
+ const level=input?.level,evidence=input?.evidence,note=String(input?.note??"").trim().slice(0,500),goal=input?.goal;
+ if(!Object.hasOwn(REVIEW_LEVELS,level)||!Object.hasOwn(REVIEW_EVIDENCE,evidence)||!note)return null;
+ if(level==="goal"&&(!Object.hasOwn(ADVANTAGE_GOALS,goal)||goal===j.advantageGoal))return null;
+ const impact={keep:"לא נשנה את ההכרעה או את מצב הראיות. אין בכך אישור שההצעה טובה.",hold:"נעצור פנייה או מחיר חדשים עד לבירור מחודש. המידע הקודם נשאר כדיווח היסטורי.",action:"נשהה את הפעולה הישנה ואת טיוטת הפנייה. נברר מחדש מה נכון לעשות לפני התחייבות.",strategy:"נחזור לגיבוש הצעה וקהל. תוצר קודם יישאר כטיוטה בלבד; ביקוש, גישה לקונה, מחיר ויכולת אספקה ייבדקו מחדש.",goal:"נעדכן את המטרה ונחזור לגיבוש הכיוון. לא נעביר את ההצעה, הקהל, המחיר או ראיות ההתאמה הקודמות למטרה החדשה."};
+ return {level,evidence,note,goal:level==="goal"?goal:"",impact:impact[level]};
+}
+function applyDecisionReview(j,input){
+ const r=decisionReviewPlan(j,input);if(!r)return false;
+ const before=decisionSnapshot(j);
+ j.decisionReviews=[...(j.decisionReviews||[]),{before,...r}].slice(-8);
+ if(r.level==="keep")return true;
+ j.outreach=null;j.price="";j.fieldStatus="";j.priorAction=null;j.planDay="";j.planTime="";
+ if(r.level==="hold"||r.level==="action"){j.decisionReviewHold=true;return true;}
+ j.decisionReviewHold=false;j.confirmed=false;
+ invalidateOfferContext(j);
+ j.buyer="";j.pain="";j.family="";j.advantageNotes=null;j.remapOptions=[];j.ownCapability="";j.ownershipStatus="";
+ if(r.level==="goal"){j.advantageGoal=r.goal;j.deliverable="";j.purpose="";}
+ return true;
+}
+function restartDecisionReview(j){
+ if(!j.decisionReviewHold)return false;
+ j.decisionReviewHold=false;j.confirmed=false;
+ // Previous reports remain in the review history, not active commercial evidence.
+ j.supportMode=null;j.supportEvidence="";j.demand=null;j.ability=null;j.access=null;j.outreach=null;j.price="";j.fieldStatus="";j.priorAction=null;j.planDay="";j.planTime="";j.advantageNotes=null;
+ return true;
+}
+function decisionReviewHistory(j,parent){
+ if(!j.decisionReviews?.length)return;
+ const d=el("details",undefined,parent,"decision-review-history");el("summary","הכרעות קודמות והמידע ששינה אותן",d);
+ el("p","עד שמונה הכרעות נשמרות בזיכרון הדף בלבד. אלו דיווחים אישיים, לא אימות חיצוני. רענון הדף מוחק אותם.",d,"small");
+ for(const r of [...j.decisionReviews].reverse()){
+  const c=el("section",undefined,d,"journey-summary");fact("מטרה בעת ההכרעה",r.before.goal,c);fact("הצעה וקהל קודם",[r.before.offer,r.before.buyer].filter(Boolean).join(" | ")||"טרם הוגדרו",c);fact("מה השתנה",REVIEW_EVIDENCE[r.evidence]+": "+r.note,c);fact("הכרעה",REVIEW_LEVELS[r.level],c);if(r.goal)fact("מטרה חדשה",ADVANTAGE_GOALS[r.goal].label,c);fact("מה מחייב בדיקה מחדש",r.impact,c);
+ }
+ button("לשמור יומן הכרעות אישי",()=>saveLocalText(JSON.stringify({note:"דיווח עצמי; לא אומת ביקוש. עשוי לכלול מידע אישי. שתפו רק לפי בחירתכם.",reviews:j.decisionReviews},null,2),"cor-sys-decision-review.json"),d,"secondary");
+}
+function decisionReviewCard(j,parent){
+ const d=el("details",undefined,parent,"decision-review");d.open=Boolean(j.decisionReviewHold);
+ el("summary","האם מידע חדש משנה את הכיוון? (לא חובה)",d);
+ if(j.decisionReviewHold){
+  el("p","הפעולה הקודמת מושהית. אפשר לחזור לבירור ההצעה והראיות; המחיר והפנייה הקודמים לא יוצגו כהמלצה.",d);
+  button("לחזור לבירור לפני פעולה",()=>{if(restartDecisionReview(j))show(journey)},d,"primary");
+  return;
+ }
+ const s=decisionSnapshot(j);fact("המטרה הנוכחית",s.goal,d);fact("ההכרעה הנוכחית",s.action,d);
+ const assumptions=el("details",undefined,d);el("summary","על מה ההכרעה נשענת ומה אפשר לבדוק?",assumptions);
+ fact("הצעה וקהל",[s.offer,s.buyer,s.problem].filter(Boolean).join(" | "),assumptions);
+ fact("בסיס מקצועי מדווח",s.basis||"טרם תואר",assumptions);
+ fact("חלופה להשוואה",s.alternative||"טרם הוגדרה",assumptions);fact("בדיקה מוצעת",s.test,assumptions);
+ el("p","גם תוצאה שלילית או שינוי העדפה עשויים להצדיק בחינה מחדש. אין צורך לשנות מטרה בגלל רעיון בלבד.",d,"small");
+ function select(id,label,options,placeholder){const l=el("label",label,d);l.htmlFor=id;const x=el("select",undefined,d);x.id=id;el("option",placeholder,x).value="";for(const [key,v] of Object.entries(options))el("option",v,x).value=key;return x;}
+ const e=select("review-evidence","מה סוג המידע החדש?",REVIEW_EVIDENCE,"בחרו סוג מידע");
+ const l=el("label","מה למדתם או מה השתנה?",d);l.htmlFor="review-note";const t=el("textarea",undefined,d);t.id="review-note";t.maxLength=500;t.placeholder="ללא פרטים מזהים. למשל: קונה אמר שהחלופה הקיימת מספיקה.";
+ const level=select("review-level","מה לדעתכם צריך להשתנות?",REVIEW_LEVELS,"בחרו הכרעה");
+ const goalBox=el("div",undefined,d);const gl=el("label","מטרה חדשה",goalBox);gl.htmlFor="review-goal";const goal=el("select",undefined,goalBox);goal.id="review-goal";el("option","בחרו מטרה חדשה",goal).value="";for(const [key,v] of Object.entries(ADVANTAGE_GOALS))if(key!==j.advantageGoal)el("option",v.label,goal).value=key;
+ const impact=el("p","",d,"small");impact.setAttribute("aria-live","polite");
+ const input=()=>({level:level.value,evidence:e.value,note:t.value,goal:goal.value});
+ const b=button("לאשר את ההכרעה ולעדכן",()=>{if(applyDecisionReview(j,input()))show(journey)},d,"secondary");
+ function refresh(){goalBox.hidden=level.value!=="goal";const r=decisionReviewPlan(j,input());impact.textContent=r?.impact||"";b.disabled=!r;}
+ e.onchange=level.onchange=goal.onchange=t.oninput=refresh;refresh();
 }
 const SERVICE_FOCUS={offer:["גיבוש שירות אחד","מה בדיוק כלול בשירות, מה התוצאה ומה לא כלול?"],buyer:["בחירת קונה ובדיקת ביקוש","מי יכול לקנות ומה צריך לברר מולו?"],pricing:["היקף ותמחור","מה עלות האספקה, כמה זמן היא דורשת ומה המחיר שכדאי לבדוק?"],outreach:["פנייה ראשונה","למי אפשר לפנות ואיזו פנייה תייצר מידע חדש?"],integration:["שילוב AI בעבודה המקצועית","באיזה שלב בעבודה AI יכול לסייע, ומה מחייב בדיקה אנושית?"],technical:["תרגול טכני","איזו דוגמה קטנה כדאי להכין ולבדוק בעצמי?"],none:["המשך עצמאי","מה אבדוק בעצמי לפני שאשקיע עוד זמן או כסף?"]};
 function serviceBrief(j,focus){

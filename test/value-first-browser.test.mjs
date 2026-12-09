@@ -628,6 +628,23 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".advantage-content label").textContent'),/ידעתם/);
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await send("Page.navigate",{url:url+"?advantage=1&review=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete" && location.search==="?advantage=1&review=1" && Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
+  await evaluate('(()=>{const s=document.querySelector("#advantage-goal");s.value="niche";s.dispatchEvent(new Event("change"))})()');
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני רוצה קודם לנסות להכין דוגמה");
+  await evaluate('document.querySelector(".decision-review").open=true');
+  await evaluate('(()=>{for(const [id,v] of [["review-evidence","observed"],["review-level","goal"],["review-goal","improve"]]){const s=document.getElementById(id);s.value=v;s.dispatchEvent(new Event("change"))}})()');
+  await fill("review-note","קונה אמר שהחלופה מספיקה");
+  await click("לאשר את ההכרעה ולעדכן");
+  assert.equal(await evaluate('document.querySelector("#advantage-goal").value'),"improve");
+  assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),"");
+  assert.equal(await evaluate('document.querySelector("#j-buyer").value'),"");
+  assert.match(await evaluate('document.querySelector(".decision-review-history").textContent'),/קונה אמר שהחלופה מספיקה/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
