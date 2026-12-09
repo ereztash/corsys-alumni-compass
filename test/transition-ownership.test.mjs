@@ -25,3 +25,32 @@ test("no semantic match, negation, or repeated old proposal cannot be promoted",
  assert.deepEqual(remapOptions("הבנה",candidates,templates,"explain","comprehension check"),[]);
  assert.equal(useRemap({origin:"value",confirmed:false}, {kind:"template",deliverable:"x",pain:"y",buyer:"z"}),false);
 });
+
+// Guided case: the offer sentence the user already wrote is kept, never becomes the deliverable.
+import {ownParts} from "../transition-ownership.js";
+import vm from "node:vm";
+import {readFileSync} from "node:fs";
+test("own offer sentence is split only on the prompt pattern and otherwise kept whole",()=>{
+ const p=ownParts("אני יכולה לעזור למרפאות קטנות במצב של ביטולים ודחיות של תורים באמצעות הכנה מראש של המטופל.");
+ assert.deepEqual([p.audience,p.problem,p.means],["מרפאות קטנות","ביטולים ודחיות של תורים","הכנה מראש של המטופל"]);
+ const free=ownParts("מדריך קליטה לחברות שעובדים עוזבים אותן מהר");
+ assert.equal(free.statement,"מדריך קליטה לחברות שעובדים עוזבים אותן מהר");
+ assert.equal(free.audience,undefined);assert.equal(free.problem,undefined);
+ assert.deepEqual(ownParts("  "),{statement:""});
+ assert.equal(ownParts("x".repeat(900)).statement.length,500);
+});
+test("guided case keeps the user's wording and audience; deliverable stays the chosen form",()=>{
+ const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
+ const ctx=vm.createContext({kind:"description",discoveryBaseline:"",ownParts});
+ const cut=(a,b)=>app.slice(app.indexOf(a),app.indexOf(b));
+ vm.runInContext(cut("const journeyState=","function groupVisualMap(")+";"+cut("const withOwn=","const openFromCase=")+";globalThis.f={fromCase,journeyOutput}",ctx);
+ const fam={id:"prepare",label:"להכין אנשים לפעולה",output:"ערכת הכנה קצרה"};
+ const own="אני יכולה לעזור למרפאות קטנות במצב של ביטולים ודחיות של תורים באמצעות הכנה מראש של המטופל.";
+ const j=ctx.f.fromCase({before:"משפחות לא ידעו מה להביא.",action:"בניתי רשימת הכנה.",after:"פחות דחיות.",buyer:"",own},fam);
+ assert.equal(j.ownCapability,own);assert.equal(j.buyer,"מרפאות קטנות");assert.equal(j.pain,"ביטולים ודחיות של תורים");
+ assert.equal(j.deliverable,"ערכת הכנה קצרה");assert.notEqual(j.deliverable,own);assert.equal(j.confirmed,false);
+ // An explicit buyer field wins over the sentence; no own -> behaviour unchanged.
+ assert.equal(ctx.f.fromCase({before:"a",action:"b",after:"c",buyer:"מנהלות מרפאה",own},fam).buyer,"מנהלות מרפאה");
+ const plain=ctx.f.fromCase({before:"משפחות לא ידעו מה להביא.",action:"בניתי רשימת הכנה.",after:"",buyer:"",own:""},fam);
+ assert.equal(plain.pain,"משפחות לא ידעו מה להביא.");assert.equal(plain.ownCapability,undefined);assert.equal(plain.buyer,"");
+});

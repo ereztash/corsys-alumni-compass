@@ -1,3 +1,15 @@
+// The user's own offer sentence from the guided case. Kept whole as their wording; split into
+// audience / problem / means only when it follows the prompt's own pattern, otherwise nothing is
+// inferred. The sentence never becomes the deliverable and is not evidence of demand or ability.
+export function ownParts(own){
+ const statement=String(own||"").trim().slice(0,500);
+ if(!statement)return {statement:""};
+ const m=statement.match(/^אני\s+(?:יכול|יכולה|יכול\/ה|יכולה\/ה)\s+לעזור\s+ל(\S.*?)\s+(?:במצב\s+של|במצב\s+ש\S*|כש)\s*(\S.*?)\s+(?:באמצעות|בעזרת|דרך)\s+(\S.*?)[.!]?$/);
+ if(!m)return {statement};
+ const [audience,problem,means]=m.slice(1).map(x=>x.trim());
+ return audience&&problem&&means?{statement,audience,problem,means}:{statement};
+}
+
 // Explicit human semantic choice; no language-model inference and no evidence promotion.
 export function ownershipPlan(original, wording, choice) {
  const text=String(wording||"").trim().slice(0,500);
