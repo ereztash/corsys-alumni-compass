@@ -606,6 +606,28 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector("#service-brief").value'),"my edited draft");
   assert.equal(await evaluate('document.querySelectorAll(".service-bridge a.contact-button").length'),0);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await send("Page.navigate",{url:url+"?advantage=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete" && location.search==="?advantage=1" && Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  assert.match(await evaluate('document.querySelector("#hero-title").textContent'),/לבדל/);
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
+  await evaluate('(()=>{const s=document.querySelector("#advantage-goal");s.value="niche";s.dispatchEvent(new Event("change"))})()');
+  await click("זה כיוון שאני רוצה לבדוק");
+  await click("אני רוצה קודם לנסות להכין דוגמה");
+  assert.match(await evaluate('document.querySelector(".advantage-content label").textContent'),/ידעתם/);
+  await fill("advantage-answer","ידעתי להבחין בין שאלות חוזרות לחריגות");
+  await click("להמשיך לבדיקה הבאה");
+  assert.match(await evaluate('document.querySelector(".advantage-content label").textContent'),/AI/);
+  await fill("advantage-answer","טיוטת תשובות עם בדיקה אנושית");
+  await click("להמשיך לבדיקה הבאה");
+  assert.match(await evaluate('document.querySelector(".advantage-content label").textContent'),/כלי AI כללי/);
+  await fill("advantage-answer","השוואה למדריך כללי");
+  await click("להמשיך לבדיקה הבאה");
+  assert.match(await evaluate('document.querySelector(".advantage-content").textContent'),/בחרו קונה אפשרי אחד/);
+  await evaluate('(()=>{const s=document.querySelector("#advantage-goal");s.value="improve";s.dispatchEvent(new Event("change"))})()');
+  assert.match(await evaluate('document.querySelector(".advantage-content label").textContent'),/ידעתם/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
