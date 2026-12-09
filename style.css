@@ -817,3 +817,18 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .quiet-source .quiet-bridge .fact strong{color:var(--muted)}
 .quiet-source .quiet-bridge .fact span{color:var(--ink);font-weight:500}
 @media(max-width:600px){.quiet-bridge::before{inset-inline-start:-17px}}
+
+/* Optional codebook adaptation: quote is evidence, not a verdict. */
+.adaptive-intervention{max-width:700px;margin:0 auto;padding-block:12px 24px}
+.adaptive-intervention h2{max-width:26ch;margin-block:8px 20px}
+.adaptive-quote{margin:12px 0 20px;padding:14px 18px;border-inline-start:3px solid var(--copper);background:var(--sheet);font-size:clamp(20px,3vw,28px);line-height:1.55;overflow-wrap:anywhere}
+.adaptive-options{display:grid;gap:8px;margin-block:16px}
+.adaptive-options button{text-align:start;width:100%;white-space:normal}
+.adaptive-intervention textarea{display:block;width:100%;margin-block:8px 16px}
+.adaptive-intervention>button{margin-block:4px}
+.adaptive-ai{min-width:0;border:0;margin:16px 0;padding:0}
+.adaptive-radio{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:6px 0;border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+.adaptive-radio:has(input:checked){border-color:var(--teal)}
+.adaptive-radio input{width:18px;height:18px;flex:0 0 18px;margin:4px 0;accent-color:var(--teal)}
+.adaptive-radio span{display:block;min-width:0;overflow-wrap:anywhere}
+.adaptive-radio:focus-within{outline:2px solid var(--teal);outline-offset:2px}
