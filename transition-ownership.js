@@ -84,6 +84,6 @@ export function useRemap(j,option){
  if(!option||!["source_candidate","template"].includes(option.kind)||!option.deliverable||!option.pain||!option.buyer)return false;
  if(j.origin!=="reauthored"||j.confirmed)return false;
  // A suggested draft never installs a claim of ability, market demand, or access.
- Object.assign(j,{deliverable:option.deliverable,pain:option.pain,buyer:option.buyer,access:null,demand:null,ability:null,supportMode:null,supportEvidence:"",ai:"",aiUse:"",outreach:null,price:"",remapChoice:option.kind});
+ Object.assign(j,{deliverable:option.deliverable,pain:option.pain,buyer:option.buyer,access:null,demand:null,ability:null,supportMode:null,supportEvidence:"",ai:"",aiUse:"",outreach:null,price:"",remapChoice:option.kind,remapSource:option.source||""});
  return true;
 }
