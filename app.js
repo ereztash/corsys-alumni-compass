@@ -688,12 +688,12 @@ const valueSection=function valueSection(raw,context=null){
   const variants=v.assessment.variants;
   if(variants.length){
    variantArea=el("div",undefined,card,"atlas-variants");
-   let label=el("label","בחרו שימוש אפשרי ב-AI (לא חובה)",variantArea);
+   if(fiveWins()&&variants.length<=3){const group=el("fieldset",undefined,variantArea,"five-ai");el("legend","בחרו שימוש אפשרי ב-AI (לא חובה)",group);const note=el("p","האפשרויות מבוססות על אזכור או למידה שדיווחתם. הן אינן הוכחת יכולת.",variantArea,"small");for(const x of [...variants,{id:"",label:"בלי בחירה כרגע",plan:""}]){const l=el("label",undefined,group,"five-ai-choice");const r=el("input",undefined,l);r.type="radio";r.name="five-ai-"+v.id;r.value=x.id;r.checked=!x.id;r.onchange=()=>{if(!r.checked)return;chosen=variants.find(z=>z.id===x.id)||null;note.textContent=chosen?"המקור בתיאור: "+chosen.evidence+". בדקו את השימוש לפני התחייבות.":"לא נבחר שימוש ב-AI.";};const text=el("span",undefined,l);el("strong",x.label,text);if(x.plan)el("span",x.plan,text,"small");}}else{let label=el("label","בחרו שימוש אפשרי ב-AI (לא חובה)",variantArea);
    let select=el("select",undefined,variantArea);select.id="ai-method-"+v.id;label.htmlFor=select.id;
    let none=el("option","בלי בחירה כרגע",select);none.value="";
    for(const x of variants){let opt=el("option",x.label+" — "+x.plan,select);opt.value=x.id;}
    let note=el("p","האפשרויות מבוססות על אזכור או למידה שדיווחתם. הן אינן הוכחת יכולת.",variantArea,"small");
-   select.onchange=()=>{chosen=variants.find(x=>x.id===select.value)||null;note.textContent=chosen?"המקור בתיאור: "+chosen.evidence+". בדקו את השימוש לפני התחייבות.":"לא נבחר שימוש ב-AI."};
+   select.onchange=()=>{chosen=variants.find(x=>x.id===select.value)||null;note.textContent=chosen?"המקור בתיאור: "+chosen.evidence+". בדקו את השימוש לפני התחייבות.":"לא נבחר שימוש ב-AI."};}
   }
   refreshDirection();
   let judgment=null;
