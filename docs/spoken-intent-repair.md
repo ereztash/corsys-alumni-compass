@@ -1,0 +1,10 @@
+# Spoken intent repair | 2026-12-09
+Purpose: allow natural descriptions of professional experience without treating a retracted or third-party action as evidence. This is a bounded transfer hypothesis from the owner's four-meeting pragmatic language pilot and this session, not a generalized model of Hebrew speakers.
+
+Baseline main 1403cbe: extracted real functions produced a knowledge opportunity for a reported action followed by "בעצם לא." or "רגע, לא אני.". A separate third-party action blocked a later first-person action, as intended by the conservative global gate, but the UI did not preserve the latter as a draft.
+
+Change: detect narrow explicit retractions, require clarification, retain original text in the existing guided case, and offer one exact first-person sentence as a draft when mixed agency contains exactly one locally eligible candidate. Never automatically infer capability from the review. Clear dependent case fields when choosing a different action. Ordinary reformulation and negative outcomes are not treated as explicit retractions. The system still cannot reliably resolve unrestricted spoken discourse, actor reference, or ASR errors. No audio recording, external model, storage, or new network calls.
+
+Tests: paired synthetic cases, exact-source preservation, multiple-candidate abstention, negative-outcome and ordinary elaboration controls, browser walkthrough. Compare next on naturally dictated held-out descriptions with human-confirmed intent, measuring incorrect promotions, unnecessary clarifications, duplicated input, completion time, and useful buyer-specific output. No claim of field efficacy or personalized model accuracy. Stop before adding a general discourse-marker ontology unless the comparison justifies it.
+
+Next candidate: distinguish stated capability, hypothesis of value, existing resource, performed action and correction across turns. Reuse current case/offer state rather than build a parallel dialogue engine. Prioritize buyer-specific value translation and resource-sensitive opportunity selection separately; this change does not solve them.
