@@ -45,6 +45,7 @@ if(best)out.push({id:"struct_"+m.id,label:m.label,status:"mentioned",strength:be
  }
  refreshCaseSteps();
  submit=button("לראות את מבנה הניסיון שלי",()=>{captureDiscoveryBaseline();show(caseResult)},box,"primary");submit.disabled=!caseDraft(caseData).complete;
+ if(input.trim()){const original=el("details",undefined,box,"case-original");el("summary","התיאור המקורי שלכם (אפשר להיעזר בו)",original);el("p",input,original,"quote");}
  el("p","שלושת השדות נשארים במכשיר שלכם. התוצאה מתבססת על מה שתכתבו, ללא טענה שהמערכת אימתה אותו.",box,"small");
  button("לחזור לכיוונים שהמערכת הציעה",()=>show(results),p,"secondary");renderFieldReport(p,"offer",{fieldStatus:""});
 };const caseResult=function caseResult(){
@@ -838,8 +839,31 @@ const valueSection=function valueSection(raw,context=null){
  }
 };const OUTCOMES=[{"id":"choose","label":"עזרתי למישהו לבחור אפשרות מתאימה","cue":"בחיר|לבחור|מתאי[םמ]|בירו[ר]|מברר|מוצא|מוצאת|העדפ|תקציב|אפשרוי|אילוצ|סגנון"},{"id":"balance","label":"התאמתי כמויות או משאבים כדי לצמצם חוסרים ובזבוז","cue":"כמוי|מלאי|רכש|להזמין|מדפים|נשאר|עודפ|בזבוז|חוסר|לזרוק|קנו|הזמנות"},{"id":"prepare","label":"הכנתי אנשים מראש או עדכנתי אותם כדי שידעו מה לעשות","cue":"הכנה|לפני|עדכונ|הודע|סטטוס|הקלט|להביא|הגיע|מחכה|שאלות מקדימות|מרואיינ"},{"id":"monitor","label":"זיהיתי טעויות, פערים או דברים שדרשו טיפול","cue":"חריג|פער|ליקוי|ליקויים|כפילות|רשימ|דחוף|טעות|בדק|מסמנ|סימנ"},{"id":"knowledge","label":"ארגנתי ידע או תשובות שאנשים היו צריכים שוב ושוב","cue":"תשובות|מדריך|ידע|שאלות|וותיק|מומח|מסמך"},{"id":"practice","label":"בניתי תרגול שעזר לאנשים ללמוד לבצע משהו","cue":"תרגיל|תרגול|תרחיש|הדרכ|סימולצי"},{"id":"explain","label":"הפכתי דבר מורכב למובן יותר","cue":"הסבר|תמונ|דוגמא|נוהל|להבין|הבינו|מורכב|שרטוט"},{"id":"coordinate","label":"תיאמתי בין אנשים או משימות כדי שהעבודה תתקדם","cue":"תיאמ|תיאום|גורמ|קבלן|צוות|שלב|אחריות|עיכוב|משימות"}];let clarifySkipped=false;const ownershipConcern=function ownershipConcern(raw){
  const t=String(raw||"");
- return /(?:חבר(?:ה)?|שות[ףפ](?:ה)?|מנהל(?:ת)?|מדרי[ךכ](?:ה)?|עמית(?:ה)?|אחראי(?:ת)?)\s+שלי|(?:ראיתי|צפיתי)\s+(?:איך|את|כיצד)|(?:רוצה|מתכוונ[תן]?)\s+(?:להגיד|לכתוב|לטעון)|(?:לא|טרם|עוד לא|עדיין לא)\s+(?:עשיתי|בניתי|הכנתי|ניסיתי|ביצעתי|יצרתי|הפקתי|התנסיתי|משהו שעשיתי)|(?:בעצם|למעשה)\s+(?:זה|הוא|היא)|(?:הוא|היא)\s+(?:עשה|עשתה|בנה|בנתה|כתב|כתבה|הכין|הכינה)|(?:רק הייתי|רק צפיתי|רק ראיתי)|(?:איך|כיצד)\s+(?:המדרי[ךכ](?:ה)?|המנהל(?:ת)?|השות[ףפ](?:ה)?)/.test(t);
-};const discoveryRoute=function discoveryRoute(raw){
+ return !!explicitSpeechRepair(t)||/(?:חבר(?:ה)?|שות[ףפ](?:ה)?|מנהל(?:ת)?|מדרי[ךכ](?:ה)?|עמית(?:ה)?|אחראי(?:ת)?)\s+שלי|(?:ראיתי|צפיתי)\s+(?:איך|את|כיצד)|(?:רוצה|מתכוונ[תן]?)\s+(?:להגיד|לכתוב|לטעון)|(?:לא|טרם|עוד לא|עדיין לא)\s+(?:עשיתי|בניתי|הכנתי|ניסיתי|ביצעתי|יצרתי|הפקתי|התנסיתי|משהו שעשיתי)|(?:בעצם|למעשה)\s+(?:זה|הוא|היא)|(?:הוא|היא)\s+(?:עשה|עשתה|בנה|בנתה|כתב|כתבה|הכין|הכינה)|(?:רק הייתי|רק צפיתי|רק ראיתי)|(?:איך|כיצד)\s+(?:המדרי[ךכ](?:ה)?|המנהל(?:ת)?|השות[ףפ](?:ה)?)/.test(t);
+};
+// Explicit retractions are ambiguous until repaired by the person. A marker
+// alone (including כלומר/כאילו) is never evidence of agency or its absence.
+function explicitSpeechRepair(raw){
+ const t=String(raw||"");
+ return /(?:^|[\s,.!?;])(?:בעצם|למעשה|סליחה|רגע)\s*[,：:\-–]*\s*לא(?=\s*(?:[.!?;,]|$)|\s+(?:אני|עשיתי|בניתי|הכנתי|כתבתי|אספתי|הפכתי|ביצעתי|הדרכתי|ניהלתי|הובלתי|יצרתי|פיתחתי|הסברתי|בדקתי|תיאמתי)(?=[\s,.!?;]|$))/.exec(t);
+}
+function spokenReview(raw){
+ const t=String(raw||"");
+ const repair=explicitSpeechRepair(t);
+ if(repair){
+  const from=Math.max(0,repair.index-260),to=Math.min(t.length,repair.index+repair[0].length+160);
+  return {kind:"repair",excerpt:t.slice(from,to),clipped:from>0||to<t.length,action:""};
+ }
+ if(!ownershipConcern(t))return null;
+ // A separately stated action can be selected as a draft for clarification,
+ // not automatically promoted to an inferred capability. Do not pick among
+ // multiple candidates or infer the referent of a correction.
+ const sentences=(t.match(/[^.!?;\n]+[.!?]?/g)||[]).map(x=>x.trim());
+ const candidates=sentences.filter(x=>x.length<=1500&&/^(?:אני\s+)?(?:אספתי|ריכזתי|הכנתי|כתבתי|בניתי|יצרתי|הדרכתי|ניהלתי|הובלתי|פיתחתי|תיאמתי|הסברתי|בדקתי|השוויתי|שלחתי|עזרתי|התאמתי|הפכתי|זיהיתי|הטמעתי|ליוויתי)(?=[\s,.!?;]|$)/.test(x)&&everydayEpisode(x,[])&&!/(?:בעצם|למעשה|סליחה|רגע|אבל לא|לא אני)/.test(x));
+ if(candidates.length!==1)return null;
+ return {kind:"mixed",excerpt:candidates[0],clipped:false,action:candidates[0]};
+}
+const discoveryRoute=function discoveryRoute(raw){
  const m=modelFor(raw);if(m)return m.items.length?"direct":"clarify";
  return !ownershipConcern(raw)&&deriveValue(raw).length?"direct":"clarify";
 };const questionOptions=function questionOptions(raw){
@@ -856,12 +880,21 @@ const valueSection=function valueSection(raw,context=null){
  el("p","שאלה אחת כדי לדייק",p,"kicker");
  el("h2","איזו פעולה כבר עשיתם בעצמכם?");clarityLens("clarify");if(modelUnavailable)el("p","Claude לא זמין כרגע. נמשיך לפי כללים מקומיים, בלי להציג את התוצאה כאילו התקבלה מהמודל.",p,"small");
  el("p",modelFor(input)?.reason?modelFor(input).reason:ownershipConcern(input)?"בתיאור שלכם ייתכן שחלק מהפעולות שייכות למישהו אחר או שנלמדו בקורס. בחרו רק פעולה שביצעתם בעצמכם.":"עוד לא זיהינו מספיק בבירור מה השתנה בזכות העבודה שלכם. בחרו פעולה אחת שאתם מזהים מתוך הניסיון שלכם.");
- const unresolved=unresolvedResumeAction(input,[]);if(unresolved){const d=el("section",undefined,p,"resume-ai");fact("פעולה שדורשת בירור",unresolved,d);el("p","איזו החלטה קיבלתם בעצמכם בפעולה הזאת, ועל סמך מה?",d);button("לתאר מקרה אחד מהפעולה",()=>show(guidedCase),d,"secondary");}
+ const review=spokenReview(input);
+ if(review){
+  const d=el("section",undefined,p,"spoken-review next");
+  el("h3",review.kind==="repair"?"נדמה שתיקנתם חלק מהתיאור":"ייתכן שתיארתם גם פעולה שלכם",d);
+  fact(review.clipped?"קטע מהתיאור המקורי":"מתוך התיאור שלכם",review.excerpt,d);
+  el("p",review.kind==="repair"?"מה עשיתם בעצמכם אחרי התיקון? נשתמש רק במה שתאשרו, בלי להסיק מהאמירה הקודמת.":"האם זו פעולה שביצעתם בעצמכם? אפשר להשתמש במשפט כנקודת התחלה ולתקן אותו.",d);
+  button(review.kind==="repair"?"לדייק את הפעולה שלי":"להשתמש במשפט כטיוטה למקרה",()=>{caseData.action=review.action;show(guidedCase)},d,"primary");
+  el("p","עדיין לא הסקנו מכך יכולת, תוצאה או ביקוש.",d,"small");
+ }
+ const unresolved=unresolvedResumeAction(input,[]);if(unresolved&&!review){const d=el("section",undefined,p,"resume-ai");fact("פעולה שדורשת בירור",unresolved,d);el("p","איזו החלטה קיבלתם בעצמכם בפעולה הזאת, ועל סמך מה?",d);button("לתאר מקרה אחד מהפעולה",()=>show(guidedCase),d,"secondary");}
  const opts=questionOptions(input);
  let first=el("section","",p,"clarify-options");
  function add(o,par){button(o.label,()=>{let v=selectedValue(o.id,input);if(v){show(()=>confirmedDirection(v))}},par,"secondary");}
- for(const o of opts.slice(0,3))add(o,first);
- let more=el("details",undefined,p,"optional-help");el("summary","אפשרויות נוספות",more);let rest=el("div","",more,"clarify-options");for(const o of opts.slice(3))add(o,rest);
+ if(!review)for(const o of opts.slice(0,3))add(o,first);
+ let more=el("details",undefined,p,"optional-help");el("summary","אפשרויות נוספות",more);let rest=el("div","",more,"clarify-options");for(const o of (review?opts:opts.slice(3)))add(o,rest);
  let actions=el("div","",p,"row");button("אף אחת לא מתאימה, אתאר מקרה אחד",()=>{clarifySkipped=true;show(guidedCase)},actions,"text-action");
  button("אין לי עדיין מקרה או ניסיון כזה",()=>show(noExperience),actions,"text-action");
  let original=el("details",undefined,p);el("summary","הטקסט שסיפרתם",original);el("p",input,original,"quote");
