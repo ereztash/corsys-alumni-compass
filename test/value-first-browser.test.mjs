@@ -407,10 +407,22 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector(".five-ai input[value=\\"\\"]").click()');
   assert.equal(await evaluate('document.querySelector(".five-ai input:checked").value'),"");
   await visual("five-activation390");
+  assert.ok(await evaluate('Boolean(document.querySelector(".five-own button"))'));
+  await click("לנסות עם הניסיון שלי");
+  assert.equal(await evaluate('document.querySelector("#input").value'),"");
+  await click("לנסות עם דוגמה");
+
   await click("זה מתאים לי, לבדוק הצעה");
   await click("זה כיוון שאני רוצה לבדוק");
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.ok(await evaluate('document.querySelector(".five-next button").getBoundingClientRect().height>=44'));
+  assert.equal(await evaluate('document.querySelector(".five-plan button").disabled'),true);
+  await fill("five-day","2099-01-02");
+  await fill("five-time","10:30");
+  assert.equal(await evaluate('document.querySelector(".five-plan button").disabled'),false);
+  assert.match(await evaluate('document.querySelector(".five-share-preview").textContent'),/כלי חינמי/);
+  assert.match(await evaluate('document.querySelector(".five-handoff h3").textContent'),/לתרגל/);
+
   assert.ok(await evaluate('document.querySelector(".five-share button").getBoundingClientRect().height>=44'));
   assert.ok(await evaluate('document.querySelector(".five-contact").href.startsWith("https://wa.me/")'));
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
@@ -419,6 +431,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await visual("five-retention390");
   await evaluate('document.querySelector(".five-share").scrollIntoView({block:"start"})');
   await visual("five-referral-revenue390");
+  await send("Page.navigate",{url:url+"?demo=resume&aarrr=1"});
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-bridge"))'))break;await delay(100)}
+  assert.ok(await evaluate('document.querySelector(".quiet-bridge").getBoundingClientRect().height>0'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   await send("Page.navigate",{url});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   assert.equal(await evaluate('Boolean(document.querySelector(".example-try"))'),false);
