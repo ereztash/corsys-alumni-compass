@@ -885,3 +885,16 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 @media(min-width:761px){.guided-question.easy-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.easy-choice-grid .easy-choice{padding:12px;gap:10px}.easy-direction{padding:14px}}
 @media(prefers-reduced-motion:reduce){.easy-choice,.easy-choice-mark{transition:none!important}.easy-choice:hover .easy-choice-mark{transform:none}}
+
+/* Calibration: consistent progressive disclosure and compact comparison. */
+.calibration-cues{margin-block:12px;color:var(--muted)}
+.calibration-cues .row{gap:6px;flex-wrap:wrap}
+.calibration-cues button{min-height:44px;border-radius:999px;font-size:14px;padding:6px 14px}
+.calibration-compare{border-block-start:1px solid var(--rule);margin-block:10px;padding-block:8px}
+.calibration-compare .fact{padding-block:5px;border:0;font-size:14px}
+.calibration-compare .fact strong{color:var(--muted);font-size:13px}
+.calibrated-card{background:var(--sheet);border-radius:12px}
+.calibrated-card>button{width:100%;min-height:48px;border-color:var(--teal);color:var(--teal)}
+.calibrated-card>button:hover{background:var(--teal);color:white}
+.support-options .easy-choice-grid{margin-block:3px}
+.support-options .easy-choice-grid[hidden]{display:none}

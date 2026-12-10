@@ -717,6 +717,28 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לנסח הצעה בהמשך");
   assert.equal(await evaluate('document.querySelector("#j-pain").value'),"אנשים מבזבזים זמן על שאלות חוזרות");
   assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),"");
+  // Calibrated preview, retained constraints, no-contact branch, first-result feedback.
+  await send("Page.navigate",{url:url+"?guided=1&portfolio=1&ease=1&calibrate=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete"&&location.search==="?guided=1&portfolio=1&ease=1&calibrate=1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  assert.match(await evaluate('document.querySelector("#hero-title").textContent'),/הניסיון שכבר יש לכם/);
+  await evaluate('document.querySelector("#route-discover").click()');
+  await evaluate('[...document.querySelectorAll(".easy-choice")].find(b=>b.querySelector("strong").textContent==="הכנסה נוספת").click()');
+  await fill("guide-answer","עבדתי במוקד שירות");await click("להמשיך");
+  await fill("guide-answer","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים.");await click("להמשיך");
+  await fill("guide-answer","למדתי ChatGPT");await click("להמשיך");
+  assert.equal(await evaluate('document.querySelector(".guided-question").dataset.guide'),"constraints");
+  await evaluate('[...document.querySelectorAll(".easy-choice")].find(b=>b.querySelector("strong").textContent==="לא רוצה לפנות לאנשים כרגע").click()');
+  assert.ok(await evaluate('document.querySelectorAll(".calibration-compare").length>0'));
+  await evaluate('document.querySelector(".portfolio-card > button").click()');
+  assert.equal(await evaluate('document.querySelectorAll(".easy-choice").length'),1);
+  await evaluate('document.querySelector(".easy-choice").click()');
+  assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
+  await evaluate('document.querySelector(".field-report").open=true');
+  await click("בדקתי דוגמה קטנה בעצמי");
+  assert.match(await evaluate('document.querySelector(".next-focus").textContent'),/כבר דיווחתם שהכנתם דוגמה/);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await click("לחזור לאפשרויות אחרות");
+  assert.match(await evaluate('document.querySelector("#panel").textContent'),/לא רוצה לפנות לאנשים כרגע/);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
