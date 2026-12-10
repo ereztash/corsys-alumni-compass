@@ -30,3 +30,20 @@ test("profile uses only user reports; missing outcome or AI remains missing",()=
  assert.equal(f.guideHasCase(g),false);assert.match(f.guideExternalText(g),/בלי שבת/);
  assert.doesNotMatch(f.guideExternalText(g),/ניסיון מוכח/);
 });
+
+test("skip action suppresses irrelevant follow-ups; later correction restores them",()=>{
+ const g=f.guideState({goal:"extra",role:"תפעול",before:"מצב"});
+ f.guideSet(g,"action","");assert.equal(f.guideNext(g),"ai");f.guideSet(g,"ai","");assert.equal(f.guideNext(g),"constraints");
+ f.guideSet(g,"action","אספתי תשובות");assert.equal(f.guideNext(g),"after");assert.equal(f.guideHasCase(g),true);assert.equal(f.guideCase(g).after,"");
+});
+
+test("guided gate uses real action context, not title or an invented outcome",()=>{
+ const slice=(a,b)=>app.slice(app.indexOf(a),app.indexOf(b,app.indexOf(a)+a.length));
+ const cc=vm.createContext({});vm.runInContext(slice("const G=","const M=")+slice("const VREL=","const valueSeed=")+slice("function ownershipConcern(","const discoveryRoute=")+slice("const AI_METHODS=","// Visual reveal only:")+src+";globalThis.f={guideEvidenceEligible,deriveCaseValues}",cc);
+ const d={guided:true,role:"מוקד שירות",before:"עובדים חדשים היו שואלים שוב ושוב אותן שאלות.",action:"אספתי תשובות.",after:"נוצר מדריך לעובדים."};
+ assert.equal(cc.f.guideEvidenceEligible(d),true);assert.ok(cc.f.deriveCaseValues(d).length>0);
+ assert.equal(cc.f.guideEvidenceEligible({...d,after:"בסוף הבנתי שלא אני אספתי אותם."}),false);
+ assert.equal(cc.f.guideEvidenceEligible({...d,action:"המנהל שלי כתב לי: אספתי תשובות."}),false);
+ assert.equal(cc.f.guideEvidenceEligible({...d,after:""}),true);
+ assert.equal(cc.f.guideEvidenceEligible({...d,action:"למדתי בקורס איך להכין מדריך"}),false);
+});

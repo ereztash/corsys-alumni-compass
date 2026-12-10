@@ -229,7 +229,7 @@ const fromCase=function fromCase(d,f){
  let stage={offer:"בדקו שהכיוון מתאים לכם",support:"מה תוכלו לספר ללקוח על מה שכבר עשיתם?",buyer:"למי אפשר להציע את זה?",demand:"מה ידוע לכם על הצורך?",ability:"מה כבר תוכלו לספק?",access:"למי אפשר לפנות?",ready:J.supportMode==="practice"?"בדיקה קטנה לפני פנייה":"הכיוון שלכם מוכן לבדיקה"};
  el("h2",stage[g]);
  clarityLens(g,J);
- let summary=el("details","",p,"journey-summary clarity-secondary");el("summary",g==="offer"?"מקור הכיוון שאתם בודקים":"השירות שאתם בודקים",summary);el("strong",J.title||J.deliverable||"שירות שאתם מגדירים בעצמכם",summary);if(g!=="offer"){fact("תוצר לבדיקה",J.deliverable,summary);if(J.buyer)fact("קהל אפשרי",J.buyer,summary);fact("מצב שהשירות אמור לשפר",J.pain,summary);}
+ let summary=el("details","",p,"journey-summary clarity-secondary");el("summary",g==="offer"?"מקור הכיוון שאתם בודקים":"השירות שאתם בודקים",summary);el("strong",J.title||J.deliverable||"שירות שאתם מגדירים בעצמכם",summary);if(g!=="offer"){fact("תוצר לבדיקה",J.deliverable,summary);if(J.buyer)fact(J.guidedProfile?"קונה אפשרי":"קהל אפשרי",J.buyer,summary);if(J.guidedProfile&&J.beneficiary)fact("נהנה אפשרי",J.beneficiary,summary);fact("מצב שהשירות אמור לשפר",J.pain,summary);}
  if(J.source){let d=el("details",undefined,summary);el("summary","מה מקור הכיוון?",d);el("p",J.source,d,"quote");el("p","ניסיון מדווח או בחירה שלכם. לא אימות עצמאי.",d,"small");}
  let q=el("section","",p,"journey-question");p.insertBefore(q,summary);q.dataset.gap=g;
  if(J.guidedProfile){const profile=el("details",undefined,q,"clarity-secondary");el("summary","המטרה והמשאבים שכבר תיארתם",profile);const gp=J.guidedProfile;if(gp.goal)fact("מטרה",GUIDE_GOALS[gp.goal]||"",profile);if(gp.constraints)fact("מגבלות והעדפות",gp.constraints,profile);if(gp.role)fact("ניסיון מדווח",gp.role,profile);if(gp.ai)fact("ידע או ניסיון ב-AI לפי הדיווח שלכם",gp.ai,profile);el("p","בחרו רק כיוון שמתאים לתנאים שלכם. אין צורך להתחייב להצעה בתשלום.",q,"small");}
@@ -263,7 +263,7 @@ const fromCase=function fromCase(d,f){
   button("להגדיר בעצמי",()=>{J.remapOptions=[];researchEvent("remap","manual");show(journey)},suggestions,"text-action");
  }
  field("deliverable","מה הלקוח יקבל?");field("pain","באיזה מצב זה יכול לעזור?");field("buyer",J.guidedProfile?"מי עשוי לאשר רכישה? (אפשר להשאיר ריק)":"למי זה עשוי להתאים? (אפשר להשאיר ריק ולבחור בהמשך)");
- if(J.guidedProfile){const l=el("label","מי ייהנה מהפתרון? (אם זה אדם אחר, לא חובה)",q);l.htmlFor="j-beneficiary";const t=el("textarea",undefined,q);t.id="j-beneficiary";t.maxLength=500;t.value=J.beneficiary||"";t.oninput=()=>{J.beneficiary=t.value;};el("p","הנהנה והקונה עשויים להיות אנשים שונים. אין להסיק תקציב או ביקוש מתועלת בלבד.",q,"small");}
+ if(J.guidedProfile){const l=el("label","מי ייהנה מהפתרון? (אם זה אדם אחר, לא חובה)",q);l.htmlFor="j-beneficiary";const t=el("textarea",undefined,q);t.id="j-beneficiary";t.maxLength=500;t.value=J.beneficiary||"";t.oninput=()=>{if(J.beneficiary!==t.value)invalidateOfferContext(J);J.beneficiary=t.value;};el("p","הנהנה והקונה עשויים להיות אנשים שונים. אין להסיק תקציב או ביקוש מתועלת בלבד.",q,"small");}
  if(earlyAccessEnabled()){
   const box=el("details",undefined,q,"early-access clarity-secondary");
   el("summary","האם כבר יש לכם דרך להגיע לקונה כזה? (לא חובה)",box);
@@ -469,7 +469,8 @@ function caseEvidenceText(d){return [d.before,d.action,d.after].map(x=>String(x|
 function deriveCaseValues(d){
  const action=String(d.action||"").trim(),raw=caseEvidenceText(d);
  if(!action||!everydayEpisode(action,[])||/(?:^|[\s,])(?:אם|אילו|לו)\s/.test(action)||!/(?:תי(?=$|[\s,.!?;])|הייתי\s)/.test(action))return [];
- const direct=deriveValueRules(action,d.buyer||"");
+ const domainHint=d.guided?d.role||"":d.buyer||"";
+ const direct=deriveValueRules(action,domainHint);
  const out=[...direct];
  for(const m of VREL){
   if(out.some(x=>x.id===m.id))continue;
@@ -478,7 +479,7 @@ function deriveCaseValues(d){
   const actionMatches=everydayEpisode(action,[patterns[0]])||everydayEpisode(action,[roles[0]]);
   if(!actionMatches)continue;
   if(!((patterns[1].test(raw)&&patterns[2].test(raw))||(roles[1].test(raw)&&roles[2].test(raw))))continue;
-  const domain=VDOM.find(x=>new RegExp(x.cue).test(raw))||VDOM.find(x=>new RegExp(x.cue).test(d.buyer||""));
+  const domain=VDOM.find(x=>new RegExp(x.cue).test(raw))||VDOM.find(x=>new RegExp(x.cue).test(domainHint));
   out.push({id:m.id,title:m.label,span:action,buyer:domain?.buyer||m.buyer,pain:m.pain,deliverable:m.output+(domain?.name?" בהקשר של "+domain.name:""),metric:m.metric,loss:m.loss,context:domain?.name||"",type:"single",evidence:[d.before,action,d.after].map(x=>String(x||"").trim()).filter(Boolean),inference:"structured_case"});
  }
  return out;
@@ -749,7 +750,7 @@ const valueSection=function valueSection(raw,context=null){
    setupBranch(original,"first");setupBranch(alternate,"other");showBranchInspection(null);
    bridge.addEventListener("keydown",e=>{if(e.key==="Escape"){pinnedBranch=null;showBranchInspection(null)}});
   }
-  if(v.inference==="structured_case")el("p","הכיוון מחבר בין המצב, הפעולה והתוצאה שתיארתם. הקשר ביניהם והערך ללקוח הם השערה לבדיקה.",bridge,"small");
+  if(v.inference==="structured_case")el("p",context?.guided&&!context.after?"הכיוון נשען על המצב והפעולה שתיארתם. התוצאה עדיין לא ידועה.":"הכיוון מחבר בין המצב, הפעולה והתוצאה שתיארתם. הקשר ביניהם והערך ללקוח הם השערה לבדיקה.",bridge,"small");
   el("p","בדקו אם זה באמת מתאר את מה שעשיתם. אפשר לתקן או לבחור כיוון אחר.",bridge,"small");
   const lossBlock=el("div",undefined,card,"atlas-loss");
   fact("מה תוכלו לעזור להם לחסוך או לשפר",v.loss,lossBlock);
@@ -810,13 +811,13 @@ const valueSection=function valueSection(raw,context=null){
    const v=entry.v;
    const card=el("article",undefined,wrap,"value-card portfolio-card");
    el("h3",v.deliverable,card);
-   el("p","קונה אפשרי: "+v.buyer,card);if(context?.guided)el("p","מי נהנה ומי מאשר תקציב? טרם נבדק.",card,"small");
+   el("p",(context?.guided?"קונה אפשרי: ":"למי: ")+v.buyer,card);if(context?.guided){el("p",entry.transfer?"העברה להקשר אחר · דורשת בירור נוסף":"כיוון קרוב לניסיון שתיארתם",card,"small");el("p","מי נהנה ומי מאשר תקציב? טרם נבדק.",card,"small");}
    el("p","ערך אפשרי: "+v.loss,card,"small");
    const more=el("details",undefined,card,"portfolio-economics");
    el("summary","קראו עוד: התאמה וכדאיות",more);
    fact("מה בתיאור שלכם תומך בכיוון",v.evidence.join(" · "),more);
    fact("בעיה לבדיקה",v.pain,more);
-   fact("מדד אפשרי",v.metric,more);if(context?.guided){fact("מה חשוב לשמור",context.constraints||"טרם תוארו",more);fact("גישה לקונה ועלות ניסוי","לא ידוע; בדקו מול אדם מתאים לפני התחייבות.",more);fact("יתרון מול AI גנרי","בדקו אם שיקול הדעת שלכם משפר תוצאה מעבר לכלי AI זמין.",more);}
+   fact("מדד אפשרי",v.metric,more);if(context?.guided){fact("מה חשוב לשמור",context.constraints||"טרם תוארו",more);fact("גישה לקונה ועלות ניסוי","לא ידוע; בדקו מול אדם מתאים לפני התחייבות.",more);fact("יתרון מול AI גנרי","בדקו אם שיקול הדעת שלכם משפר תוצאה מעבר לכלי AI זמין.",more);fact("הניסוי הראשון",v.firstTest||(entry.transfer?"בדקו עם אדם אחד בהקשר החדש אם המנגנון מתאים למצב שלו.":"בדקו מקרה אחד עם אדם מהקהל המשוער, לפני בנייה או הצעת מחיר."),more);}
    if(v.transferBoundary)fact("מה צריך לבדוק בהקשר החדש",v.transferBoundary,more);
    fact("איך לבחון תועלת מול עלות","בררו איך הקונה מטפל בבעיה כיום, מה עולה לו הזמן או הטעות, מה עולה החלופה, ומה יידרש כדי לספק שיפור מדיד.",more);
    el("p","אין כאן נתון מאומת על גודל שוק, תחרות, תשלום או רווחיות.",more,"small");
@@ -1372,7 +1373,7 @@ function guideState(seed={}){
  const answers={};for(const {id} of GUIDE_FIELDS){const v=String(seed[id]??"").trim().slice(0,1500);if(v&&(id!=="goal"||Object.hasOwn(GUIDE_GOALS,v)))answers[id]=v;}
  return {answers,skipped:[],original:String(seed.original||"").slice(0,6000)};
 }
-function guideNext(g){return GUIDE_FIELDS.find(f=>!g.answers[f.id]&&!g.skipped.includes(f.id))?.id||null;}
+function guideNext(g){return GUIDE_FIELDS.find(f=>!g.answers[f.id]&&!g.skipped.includes(f.id)&&(!["after","judgment"].includes(f.id)||!!g.answers.action||!g.skipped.includes("action")))?.id||null;}
 function guideSet(g,id,value){
  if(!GUIDE_FIELDS.some(f=>f.id===id))return false;
  const v=String(value??"").trim().slice(0,1500);
@@ -1384,7 +1385,16 @@ function guideSet(g,id,value){
 function guideCase(g){
  const a=g.answers;return {before:a.before||"",action:a.action||"",after:a.after||"",buyer:"",own:"",guided:true,goal:a.goal||"",role:a.role||"",ai:a.ai||"",judgment:a.judgment||"",constraints:a.constraints||""};
 }
-function guideHasCase(g){const d=guideCase(g);return Boolean(d.before&&d.action&&d.after);}
+function guideHasCase(g){const d=guideCase(g);return Boolean(d.before&&d.action);}
+function guideEvidenceEligible(d){
+ // Use only the actor's report, never the role, goal, AI lesson or a third-party quote as action evidence.
+ if(!d.action||!everydayEpisode(d.action,[])||!/(?:תי(?=$|[\s,.!?;])|הייתי\s)/.test(d.action))return false;
+ const episode=[d.before,d.action,d.after].join("\n");
+ if(explicitSpeechRepair(episode)||illustrativeSpeech(d.before))return false;
+ if(/(?:^|[\s,:])(?:ש)?לא\s+אני\s+(?:כתבתי|הכנתי|עשיתי|בניתי|אספתי|פיתחתי|יצרתי|ביצעתי|הדרכתי)/.test(episode))return false;
+ if(/(?:^|[\s,])(?:הלקוח(?:ה)?|המנהל(?:ת)?|השות[ףפ](?:ה)?|המורה)\s+(?:שלי\s+)?(?:אמר(?:ה)?|כתב(?:ה)?|סיפר(?:ה)?)\s*(?:לי\s*)?:/.test(d.action))return false;
+ return true;
+}
 function guideCommercial(g){return !["work","practice"].includes(g.answers.goal);}
 function guideProfile(d){
  return {goal:d.goal||"",role:d.role||"",ai:d.ai||"",constraints:d.constraints||"",judgment:d.judgment||""};
@@ -1405,7 +1415,7 @@ function guideExternalText(g){
  return ["עזרו לי למצוא כיוון שמתאים למשאבים ולמטרה שלי. אל תייחסו לי יכולות שלא תיארתי; הפרידו בין ניסיון מדווח, השערה וראיית שוק.",...rows.map(([k,v])=>k+"\n"+v),"הציעו עד שלושה כיוונים שונים או שאלת הבהרה אחת. לכל כיוון: מה מתוך הניסיון שלי תומך בו, מי נהנה ומי עשוי לאשר תקציב, איזו חלופה כבר קיימת, מה AI יכול לעשות ומה עדיין מחייב את שיקול דעתי. כבדו את המטרה והמגבלות. הציעו ניסוי קטן והפיך בלי התחייבות. אל תמציאו ביקוש, מחיר או הכנסה. אם המטרה היא שיפור בעבודה או תרגול בלבד, אל תציעו מכירה."].join("\n\n");
 }
 function guideExperimentText(d){
- return d.goal==="work"?"בחרו משימה אחת מתוך העבודה שלכם. נסו שיפור קטן על מידע לא חסוי, השוו לתהליך הרגיל ובדקו עם בעל התהליך אם השיפור שימושי.":d.goal==="practice"?"בחרו חלק קטן מהפעולה שתיארתם והכינו דוגמה על מידע מדומה. בדקו מה הצלחתם לבצע ומה עוד דורש למידה. אין צורך לפנות ללקוח.":"בדקו מקרה אחד עם אדם שמכיר את התחום ומוכן לשיחה. בררו איך מטפלים במצב כיום ומה עדיין חסר. אין צורך לבנות מוצר, לקבוע מחיר או להתחייב.";
+ return d.goal==="work"?"בחרו משימה אחת מתוך העבודה שלכם. נסו שיפור קטן על מידע לא חסוי, השוו לתהליך הרגיל ובדקו עם בעל התהליך אם השיפור שימושי.":d.goal==="practice"?(d.action?"בחרו חלק קטן מהפעולה שתיארתם והכינו דוגמה על מידע מדומה. בדקו מה הצלחתם לבצע ומה עוד דורש למידה. אין צורך לפנות ללקוח.":"בחרו משימה קטנה מתוך כלי שלמדתם, או פעולה יומיומית שתרצו לשפר. נסו אותה על מידע מדומה. אין צורך לפנות ללקוח."):"בדקו מקרה אחד עם אדם שמכיר את התחום ומוכן לשיחה. בררו איך מטפלים במצב כיום ומה עדיין חסר. אין צורך לבנות מוצר, לקבוע מחיר או להתחייב.";
 }
 function guideEnabled(){return new URLSearchParams(location.search).get("guided")==="1";}
 let guide=null,guidePage=null;
@@ -1418,7 +1428,14 @@ function beginGuide(fromCase=false){
  guidePage=guideNext(guide);show(guideScreen);
 }
 function guideAdvance(id,value){
- guideSet(guide,id,value);guidePage=guideNext(guide);show(guidePage?guideScreen:guideResults);
+ const prior=guide.answers[id]||"";
+ guideSet(guide,id,value);
+ if(prior!==(guide.answers[id]||"")){
+  rejectedValue=[];
+  // A changed episode may invalidate the old judgment. Preserve other answers as user-owned reports.
+  if(["before","action","after"].includes(id)){delete guide.answers.judgment;guide.skipped=guide.skipped.filter(x=>x!=="judgment");}
+ }
+ guidePage=guideNext(guide);show(guidePage?guideScreen:guideResults);
 }
 function guideScreen(){
  if(!guide){beginGuide();return;}
@@ -1437,13 +1454,14 @@ function guideScreen(){
   if(f.id!=="role"&&guide.answers.role)fact("הרקע שכבר תיארתם",guide.answers.role,box);
   if(["action","after","judgment"].includes(f.id)&&guide.answers.before)fact("המקרה שבחרתם",guide.answers.before,box);
   if(["after","judgment"].includes(f.id)&&guide.answers.action)fact("הפעולה שכבר תיארתם",guide.answers.action,box);
+  if(f.id==="before"&&guide.answers.goal==="work")el("p","בחרו משהו בעבודה הנוכחית שהייתם רוצים לשפר.",box,"small");if(f.id==="action"&&guide.answers.before)el("p","אפשר להתחיל במשפט: במקרה הזה אני...",box,"small");
   const b=button("להמשיך",()=>guideAdvance(f.id,t.value),box,"primary");b.disabled=!t.value.trim();t.oninput=()=>b.disabled=!t.value.trim();
  }
  const row=el("div",undefined,p,"row");
  button("לא יודע/ת או לדלג",()=>guideAdvance(f.id,""),row,"secondary");
  const i=GUIDE_FIELDS.indexOf(f);
  if(i>0)button("לחזור לשאלה הקודמת",()=>{guidePage=GUIDE_FIELDS[i-1].id;show(guideScreen)},row,"text-action");
- if(guideHasCase(guide))button("לראות מה מצאנו עד עכשיו",()=>show(guideResults),row,"secondary");
+ if(guideHasCase(guide)||guideEvidenceEligible(guideCase(guide)))button("לראות מה מצאנו עד עכשיו",()=>show(guideResults),row,"secondary");
  if(guide.original){const more=el("details",undefined,p,"case-original");el("summary","התיאור שכבר כתבתם",more);el("p",guide.original,more,"quote");}
  const d=el("details",undefined,p,"clarity-secondary");el("summary","התשובות שכבר נתתי",d);
  for(const [k,v] of guideSummaryRows(guide))fact(k,v,d);
@@ -1457,21 +1475,25 @@ function guideResults(){
  intro.hidden=true;p.classList.add("results");p.replaceChildren();delete p.dataset.designView;
  const d=guideCase(guide),commercial=guideCommercial(guide);
  el("p","מפת המשאבים שלכם · דיווח עצמי",p,"kicker");el("h2",commercial?"מה אפשר לבדוק מתוך מה שכבר סיפרתם?":"מה אפשר לשפר או לתרגל מתוך הניסיון שלכם?",p);
- if(d.goal)fact("המטרה שלכם",GUIDE_GOALS[d.goal],p);
+ if(d.goal)fact("המטרה שלכם",GUIDE_GOALS[d.goal],p);if(!d.after&&d.action)el("p","תיארתם פעולה, אבל התוצאה עדיין אינה ידועה. אפשר לבדוק כיוון בלי לטעון שהושג שיפור.",p,"small");
  if(d.constraints)fact("מה חשוב לשמור",d.constraints,p);
  const summary=el("details",undefined,p,"journey-summary");el("summary","מה כבר ידוע מהתשובות שלכם",summary);
  for(const [k,v] of guideSummaryRows(guide))fact(k,v,summary);
  el("p","אלה הדברים שסיפרתם, לא כישורים או תוצאות שאומתו.",summary,"small");
- const safe=guideHasCase(guide)&&!ownershipConcern(d.action)&&everydayEpisode(d.action,[]);
+ const safe=guideEvidenceEligible(d);
  let found=false;
  if(commercial&&safe){found=valueSection(d.action,d);}
  if(!found){
   const c=el("section",undefined,p,"next");
   el("h3",commercial?"הצעד הבא שאפשר לבדוק":"ניסוי קטן שמתאים למטרה",c);
-  if(commercial&&!safe)el("p","עדיין אין מקרה שלם שאפשר לייחס בביטחון לתיאור שלכם. לא נציע שירות על בסיס תואר, כלי שנלמד או פעולה של מישהו אחר.",c);
+  if(commercial&&!safe)el("p","עדיין אין פעולה מסוימת שאפשר לייחס לכם מתוך התיאור. לא נציע שירות על בסיס תואר, כלי שנלמד או פעולה של מישהו אחר.",c);
   else if(commercial)el("p","הכללים המקומיים עדיין לא זיהו כיוון מסוים. זה לא אומר שאין ערך בניסיון שלכם.",c);
-  if(commercial&&!safe)el("p",guideQuestionFor(guide),c);
+  if(commercial&&!safe){el("p",guideQuestionFor(guide),c);if(d.ai)el("p","אפשר גם להכין דוגמה קטנה בכלי שכבר למדתם, בלי להבטיח יכולת אספקה.",c,"small");}
   else el("p",guideExperimentText(d),c);
+  if(!commercial&&safe){
+   const ideas=deriveCaseValues(d).slice(0,2);
+   if(ideas.length){el("h4","מה אפשר לנסות על בסיס המקרה שתיארתם",c);for(const v of ideas){fact("כיוון לתרגול או שיפור",v.deliverable,c);fact("מה אפשר לבדוק",v.metric,c);}el("p","בדקו את ההתאמה למשימה שלכם. אלה טיוטות, לא המלצה למכור.",c,"small");}
+  }
   el("p","אפשר לבדוק כיוון בלי להתחייב לעסק או למכירה. אין כאן אימות ביקוש.",c,"small");
  }
  const more=el("details",undefined,p,"portfolio-external");

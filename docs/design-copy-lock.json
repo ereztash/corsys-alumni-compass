@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "c7092084b695d964849338465a6d26f138b387e2",
+    "app.js": "a3e0a17db105c41637e16ce8b6107d6eb6789d29",
     "api/_lib/engine.js": "584fe748c9c76a1280bd8bc200c86faa71582946"
   },
   "experiment": {
@@ -63,5 +63,9 @@
     "parentApp": "5c5bb6ccb9c4c8437123a88692966f2629750208",
     "parentEngine": "251f3453b4fb8155c1110850027cda8fce0c4383",
     "scope": "Owner-requested semantic/logic pilot guided=1; reuse existing case, portfolio and journey; correct prior evidence guard lock after functional regression; no default release, provider, privacy, index or network change."
+  },
+  "guidedResourceDiscoveryFollowup": {
+    "parentApp": "c7092084b695d964849338465a6d26f138b387e2",
+    "scope": "Refine guided question suppression, missing result handling, local evidence checks and bounded comparisons; correct browser selector; no network or production change."
   }
 }

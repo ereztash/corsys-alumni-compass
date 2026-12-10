@@ -671,7 +671,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await fill("guide-answer","ארבע שעות בשבוע");await click("להמשיך");
   assert.ok(await evaluate('document.querySelectorAll(".portfolio-card").length>0'));
   assert.match(await evaluate('document.querySelector("#panel").textContent'),/ארבע שעות בשבוע/);
-  await evaluate('document.querySelector(".portfolio-card button").click()');
+  await evaluate('document.querySelector(".portfolio-card > button").click()');
   await click("זה מתאים לי, לבדוק הצעה");
   assert.ok(await evaluate('Boolean(document.querySelector("#j-beneficiary"))'));
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
@@ -679,7 +679,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await send("Page.navigate",{url:url+"?guided=1"});
   for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete" && location.search==="?guided=1" && Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');await click("שיפור בעבודה הנוכחית");
-  for(let i=0;i<7;i++)await click("לא יודע/ת או לדלג");
+  for(let i=0;i<7&&await evaluate('Boolean(document.querySelector(".guided-question"))');i++)await click("לא יודע/ת או לדלג");
   assert.equal(await evaluate('document.querySelectorAll(".portfolio-card").length'),0);
   assert.match(await evaluate('document.querySelector("#panel h2").textContent'),/לשפר או לתרגל/);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
