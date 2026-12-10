@@ -152,6 +152,12 @@ function evidenceContextConflict(sentence, next = "") {
   const watched = /(?:^|[\s,:"'])(?:רק\s+)?(?:ראיתי|צפיתי|שמעתי)\s+(?:איך|כיצד|את\s+(?:המנהל|המדריך|השותף|החבר))|(?:^|[\s,])(?:למדתי|לומד(?:ת)?)\s+(?:איך|כיצד)\s+/;
   const negated = /(?:^|[\s,])(?:עוד\s+|עדיין\s+)?לא\s+(?:עשיתי|בניתי|הכנתי|כתבתי|אספתי|איחדתי|יצרתי|סימנתי|פיתחתי|הדרכתי|ביצעתי|ניסיתי|התנסיתי|הפקתי|ניהלתי|עבדתי)(?:[\s,.!?]|$)/;
   const correction = /(?:^|[\s,])(?:אבל\s+)?(?:בעצם|למעשה)\s+(?:זה|הוא|היא|הם|הן|המנהל|השותף|השותפה)|(?:^|[\s,])(?:אני\s+)?רק\s+(?:ראיתי|צפיתי|הייתי\s+בפגישה)|(?:^|[\s,])(?:זה\s+)?לא\s+משהו\s+שעשיתי|(?:^|[\s,])לא\s+אני\s+(?:עשיתי|בניתי|כתבתי|הכנתי)/;
+  // Explicit rehearsal, hypothetical action and retraction are not workplace evidence.
+  const rehearsal = /(?:רק\s+(?:משפט\s+לדוגמה|בתרגיל\s+בקורס)|משפט\s+לדוגמה\s+ש|דוגמה\s+בלבד)/;
+  const hypothetical = /(?:^|[\s,:])(?:אם\s+הייתי|אילו\s+הייתי|לו\s+הייתי)\s+/;
+  const retraction = /(?:^|[\s,:])(?:ש)?לא\s+אני\s+(?:כתבתי|הכנתי|עשיתי|בניתי|אספתי|פיתחתי|יצרתי|ביצעתי|הדרכתי)/;
+  if (rehearsal.test(x) || hypothetical.test(x) || retraction.test(x) ||
+      retraction.test(following) || rehearsal.test(following)) return true;
   return thirdParty.test(x) || proposed.test(x) || watched.test(x) || negated.test(x) || correction.test(x) ||
     correction.test(following);
 }
@@ -170,6 +176,11 @@ export function groundedQuote(quote, text) {
     const sentence = sentences[i];
     if (!normalize(sentence).includes(q)) continue;
     if (sentence.trim().endsWith("?") || evidenceContextConflict(sentence, sentences[i + 1] || "")) return null;
+    // Explicitly attributed third-party speech cannot establish the writer's action.
+    const n = normalize(sentence);
+    const speech = /(?:^|[\s,])(?:הלקוח(?:ה)?|המנהל(?:ת)?|השות[ףפ](?:ה)?|העמית(?:ה)?|החבר(?:ה)?|המורה)\s+(?:שלי\s+)?(?:אמר(?:ה)?|כתב(?:ה)?|סיפר(?:ה)?)\s*(?:לי\s*)?:/;
+    const attribution = speech.exec(n);
+    if (attribution && attribution.index < n.indexOf(q) + q.length) return null;
     contexts.push(sentence.trim());
   }
   if (!contexts.length) return null;
