@@ -819,15 +819,16 @@ const valueSection=function valueSection(raw,context=null){
    fact("איך לבחון תועלת מול עלות","בררו איך הקונה מטפל בבעיה כיום, מה עולה לו הזמן או הטעות, מה עולה החלופה, ומה יידרש כדי לספק שיפור מדיד.",more);
    el("p","אין כאן נתון מאומת על גודל שוק, תחרות, תשלום או רווחיות.",more,"small");
    portfolioExternal(more,v);
-   button("להעמיק בכיוון הזה",()=>{
-    stage.hidden=false;stage.replaceChildren();
-    const original=entry.transfer?valid.find(x=>x.id===v.id):v;
-    if(!original)return;
-    const h=el("h3","בדיקת הכיוון שבחרתם",stage);h.tabIndex=-1;
-    add(original,stage,false,entry.transfer);wrap.append(stage);h.focus({preventScroll:true});stage.scrollIntoView({block:"start"});
-   },card,"secondary");
+   button("להעמיק בכיוון הזה",()=>openDirection(v,entry.transfer),card,"secondary");
   }
-  if(valid.length>opts.filter(x=>!x.transfer).length){const rest=el("details",undefined,wrap,"additional-directions");el("summary","כל הכיוונים הקיימים",rest);for(const v of valid)add(v,rest);}
+  function openDirection(v,transfer=false){
+   const original=transfer?valid.find(x=>x.id===v.id):v;if(!original)return;
+   stage.hidden=false;stage.replaceChildren();
+   const h=el("h3","בדיקת הכיוון שבחרתם",stage);h.tabIndex=-1;
+   add(original,stage,false,transfer);wrap.append(stage);h.focus({preventScroll:true});stage.scrollIntoView({block:"start"});
+  }
+  const remaining=valid.filter(v=>!opts.some(o=>!o.transfer&&o.v.id===v.id));
+  if(remaining.length){const rest=el("details",undefined,wrap,"additional-directions");el("summary","עוד כיוונים אפשריים ("+remaining.length+")",rest);for(const v of remaining)button(v.deliverable,()=>openDirection(v),rest,"text-action");}
   return true;
  }
  const resumeItems=valid.filter(v=>v.inference==="resume");

@@ -653,7 +653,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector("#panel button.primary").click()');
   assert.equal(await evaluate('document.querySelectorAll(".portfolio-card").length'),2);
   assert.equal(await evaluate('[...document.querySelectorAll(".portfolio-economics")].every(x=>!x.open)'),true);
-  await evaluate('document.querySelectorAll(".portfolio-card button")[1].click()');
+  await evaluate('document.querySelectorAll(".portfolio-card")[1].querySelector(":scope > button").click()');
   assert.equal(await evaluate('document.querySelector(".portfolio-selected .atlas-direction input[value=other]").checked'),true);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
