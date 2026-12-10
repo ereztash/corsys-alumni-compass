@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "90456490512e6de6a33cc2d23dea5f832f0f2a10",
+    "app.js": "7465e6988a58363b7885ecafdbba0c900dc56fb1",
     "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
   },
   "experiment": {
@@ -54,5 +54,9 @@
   "decisionReview": {
     "parentApp": "d03d0824112a80d7f1a2456a893a496a8cccc35b",
     "scope": "Owner requested telos-adaptive decision review. Opt-in review=1 local user-owned evidence/decision journal and scoped invalidation; no external transfer, no new demand inference, no release."
+  },
+  "opportunityPortfolio": {
+    "parentApp": "90456490512e6de6a33cc2d23dea5f832f0f2a10",
+    "scope": "Owner-authorized opt-in portfolio=1 intent/compact overview and editable research prompt; no provider, market inference, default flow, network or production changes."
   }
 }

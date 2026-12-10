@@ -645,6 +645,17 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".decision-review-history").textContent'),/קונה אמר שהחלופה מספיקה/);
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await send("Page.navigate",{url:url+"?portfolio=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete" && location.search==="?portfolio=1" && Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  assert.match(await evaluate('document.querySelector("#route-discover").textContent'),/כיוונים נוספים/);
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
+  await evaluate('document.querySelector("#panel button.primary").click()');
+  assert.equal(await evaluate('document.querySelectorAll(".portfolio-card").length'),2);
+  assert.equal(await evaluate('[...document.querySelectorAll(".portfolio-economics")].every(x=>!x.open)'),true);
+  await evaluate('document.querySelectorAll(".portfolio-card button")[1].click()');
+  assert.equal(await evaluate('document.querySelector(".portfolio-selected .atlas-direction input[value=other]").checked'),true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
