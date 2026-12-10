@@ -656,6 +656,32 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelectorAll(".portfolio-card")[1].querySelector(":scope > button").click()');
   assert.equal(await evaluate('document.querySelector(".portfolio-selected .atlas-direction input[value=other]").checked'),true);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  // Guided route: goal, one question at a time, real case, local evidence, skip and revision.
+  await send("Page.navigate",{url:url+"?guided=1&portfolio=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete" && location.search==="?guided=1&portfolio=1" && Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await click("הכנסה נוספת");
+  await fill("guide-answer","עבדתי במוקד שירות");await click("להמשיך");
+  await fill("guide-answer","עובדים חדשים היו שואלים שוב ושוב אותן שאלות.");await click("להמשיך");
+  await fill("guide-answer","אספתי תשובות.");await click("להמשיך");
+  await fill("guide-answer","נוצר מדריך לעובדים.");await click("להמשיך");
+  assert.equal(await evaluate('document.querySelector(".guided-question").dataset.guide'),"ai");
+  await fill("guide-answer","למדתי ChatGPT");await click("להמשיך");
+  await click("לא יודע/ת או לדלג");
+  await fill("guide-answer","ארבע שעות בשבוע");await click("להמשיך");
+  assert.ok(await evaluate('document.querySelectorAll(".portfolio-card").length>0'));
+  assert.match(await evaluate('document.querySelector("#panel").textContent'),/ארבע שעות בשבוע/);
+  await evaluate('document.querySelector(".portfolio-card button").click()');
+  await click("זה מתאים לי, לבדוק הצעה");
+  assert.ok(await evaluate('Boolean(document.querySelector("#j-beneficiary"))'));
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await send("Page.navigate",{url:url+"?guided=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete" && location.search==="?guided=1" && Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');await click("שיפור בעבודה הנוכחית");
+  for(let i=0;i<7;i++)await click("לא יודע/ת או לדלג");
+  assert.equal(await evaluate('document.querySelectorAll(".portfolio-card").length'),0);
+  assert.match(await evaluate('document.querySelector("#panel h2").textContent'),/לשפר או לתרגל/);
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
