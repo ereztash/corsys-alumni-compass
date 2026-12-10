@@ -898,3 +898,13 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .calibrated-card>button:hover{background:var(--teal);color:white}
 .support-options .easy-choice-grid{margin-block:3px}
 .support-options .easy-choice-grid[hidden]{display:none}
+
+/* Synthetic walkthrough uses actual screens; no fake buttons or personal data. */
+.pilot-examples{grid-column:1/-1;margin-block:24px 8px;min-width:0}
+.pilot-examples h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
+.pilot-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pilot-nav{border:1px solid var(--rule);border-inline-start:3px solid var(--teal);border-radius:10px;padding:14px 16px;margin-bottom:20px;background:var(--sheet);min-width:0}
+.pilot-nav .row{gap:8px;flex-wrap:wrap}
+.pilot-nav select{display:block;max-width:100%;margin-block:8px}
+.pilot-nav button:disabled{opacity:.5;cursor:default}
+@media(max-width:600px){.pilot-cards{grid-template-columns:1fr}.pilot-nav{padding:12px}}

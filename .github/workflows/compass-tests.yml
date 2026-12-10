@@ -21,4 +21,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
         env:
+          COMPASS_REVIEW_SCREENSHOTS: /tmp/compass-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compass-review-synthetic
+          path: /tmp/compass-review
+          if-no-files-found: ignore
+        env:
           COMPASS_REQUIRE_BROWSER: "1"

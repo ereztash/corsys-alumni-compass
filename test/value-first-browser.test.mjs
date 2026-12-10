@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync,existsSync,mkdtempSync,rmSync,statSync} from "node:fs";
+import {readFileSync,existsSync,mkdtempSync,rmSync,statSync,mkdirSync,writeFileSync} from "node:fs";
 import {spawn,spawnSync} from "node:child_process";
 import {createServer} from "node:http";
 import {tmpdir} from "node:os";
@@ -739,6 +739,34 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   await click("לחזור לאפשרויות אחרות");
   assert.match(await evaluate('document.querySelector("#panel").textContent'),/לא רוצה לפנות לאנשים כרגע/);
+  // Fixed synthetic review states, real rendering, no fake submission.
+  const pilotURL=url+"?guided=1&portfolio=1&ease=1&calibrate=1&pilot=1";
+  await send("Page.navigate",{url:pilotURL});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete"&&Boolean(document.querySelector("#pilot-examples"))'))break;await delay(100)}
+  assert.equal(await evaluate('document.querySelectorAll("#pilot-examples button").length'),4);
+  await evaluate('document.querySelector("#pilot-examples button").click()');
+  assert.equal(await evaluate('document.querySelector(".pilot-nav").dataset.pilotStep'),"goal");
+  await click("הבא");
+  assert.equal(await evaluate('document.querySelector(".pilot-nav").dataset.pilotStep'),"role");
+  assert.equal(await evaluate('document.querySelector("#guide-answer").disabled'),true);
+  await click("לנסות עם הניסיון שלי");
+  assert.equal(await evaluate('!!document.querySelector(".pilot-nav")'),false);
+  assert.equal(await evaluate('document.querySelector(".guided-question").dataset.guide'),"goal");
+  const shotdir=process.env.COMPASS_REVIEW_SCREENSHOTS;if(shotdir)mkdirSync(shotdir,{recursive:true});
+  for(const width of [390,1280]){
+   await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
+   await send("Page.navigate",{url:pilotURL+"&inspect=1"});
+   for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete"&&Boolean(document.querySelector(".pilot-nav select"))'))break;await delay(100)}
+   const count=await evaluate('document.querySelector(".pilot-nav select").options.length');assert.ok(count>=19);
+   for(let i=0;i<count;i++){
+    const step=await evaluate('(()=>{const s=document.querySelector(".pilot-nav select");s.value="'+i+'";s.dispatchEvent(new Event("change"));return document.querySelector(".pilot-nav").dataset.pilotStep})()');
+    assert.ok(await evaluate('document.querySelector("#panel h2").textContent.length>0'),step);
+    assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),step+" overflow at "+width);
+    if(shotdir){const r=await send("Page.captureScreenshot",{format:"jpeg",quality:70,captureBeyondViewport:false});writeFileSync(join(shotdir,width+"-"+step+".jpg"),Buffer.from(r.data,"base64"));}
+   }
+   await evaluate('(()=>{const s=document.querySelectorAll(".pilot-nav select")[1];s.value="cooling";s.dispatchEvent(new Event("change"));const step=document.querySelector(".pilot-nav select");step.value=String(step.options.length-1);step.dispatchEvent(new Event("change"));})()');
+   assert.match(await evaluate('document.querySelector("#panel").textContent'),/הכללים המקומיים עדיין לא זיהו/);
+  }
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });

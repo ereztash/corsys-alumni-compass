@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "ee877a0854be75d818789d20bef68810b2e5659e",
+    "app.js": "a70df5619150dcec4a332e0d9a00066a18d8b75b",
     "api/_lib/engine.js": "584fe748c9c76a1280bd8bc200c86faa71582946"
   },
   "experiment": {
@@ -75,5 +75,9 @@
   "productCalibration": {
     "parentApp": "708e19937b584a39629f358a132d2f5d79d7c097",
     "scope": "Owner-authorized whole product calibration, opt-in calibrate=1, scoped state/UX and evidence changes, no engine/index/network/production changes."
+  },
+  "pilotReadiness": {
+    "parentApp": "ee877a0854be75d818789d20bef68810b2e5659e",
+    "scope": "Owner-approved bounded readiness: synthetic walkthrough and reviewer; local comparison packet; opt-in pilot=1; no API or index or production change."
   }
 }
