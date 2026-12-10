@@ -225,7 +225,7 @@ const fromCase=function fromCase(d,f){
 };const journey=function journey(){
  if(!J){show(results);return}
  intro.hidden=true;p.classList.add("results");p.replaceChildren();
- const g=nextGap(J);el("p",g==="ready"?"פעולה לבדיקה":"בירור ממוקד",p,"kicker");
+ const g=nextGap(J);if(easeEnabled()&&g==="offer"&&!J.easeEdit&&!J.decisionReviewHold){easyOffer();return;}el("p",g==="ready"?"פעולה לבדיקה":"בירור ממוקד",p,"kicker");
  let stage={offer:"בדקו שהכיוון מתאים לכם",support:"מה תוכלו לספר ללקוח על מה שכבר עשיתם?",buyer:"למי אפשר להציע את זה?",demand:"מה ידוע לכם על הצורך?",ability:"מה כבר תוכלו לספק?",access:"למי אפשר לפנות?",ready:J.supportMode==="practice"?"בדיקה קטנה לפני פנייה":"הכיוון שלכם מוכן לבדיקה"};
  el("h2",stage[g]);
  clarityLens(g,J);
@@ -236,7 +236,7 @@ const fromCase=function fromCase(d,f){
  if(J.ownCapability){fact("ההבחנה שניסחתם בתחילת הדרך",J.ownCapability,q);if(J.remapSource){const d=el("details",undefined,q);el("summary","מקור נוסף שנבחר לבדיקה",d);el("p",J.remapSource,d,"quote");el("p","דיווח עצמי, לא אימות של ההתאמה להצעה.",d,"small");}if(J.ownershipStatus==="reframed"&&g==="offer")el("p","הכיוון הקודם לא הועבר. הגדירו תוצר ומצב לבדיקה לפי ההבחנה החדשה; אין עדיין ראיה שהיא מתאימה לקונה.",q,"small");}
  if(g!=="ready"){let reason=el("details",undefined,q,"stage-reason stage-focus clarity-reason");el("summary","למה השאלה הזאת?",reason);el("p",stageReason(g,J),reason);}
  function field(k,label,max=500){let l=el("label",label,q);l.htmlFor="j-"+k;let t=el("textarea",undefined,q);t.id="j-"+k;t.maxLength=max;t.value=J[k];t.oninput=()=>{if(J[k]!==t.value&&["deliverable","buyer","pain"].includes(k)&&g!=="buyer")invalidateOfferContext(J);J[k]=t.value;if(g==="offer"){ok.disabled=!J.pain.trim()||!J.deliverable.trim();if(draftOnly)draftOnly.disabled=ok.disabled;if(!J.judgmentAnswer)q.querySelector(".judgment-review")?.remove();}if(g==="buyer")ok.disabled=!J.buyer.trim();refreshJourneyLens(g,J);if(earlyAccessRefresh)earlyAccessRefresh();};return t;}
- function opts(items,key){for(const [val,label,desc] of items){let c=el("div","",q,"journey-choice");let b=button(label,()=>{J[key]=val;J.outreach=null;J.fieldStatus="";show(journey)},c,"secondary");b.setAttribute("aria-pressed",String(J[key]===val));if(desc)el("p",desc,c,"small");inspectJourneyChoice(c,key,val,J);}}
+ function opts(items,key){if(easeEnabled()){const grid=el("div",undefined,q,"easy-choice-grid");for(const [val,label,desc] of items)easyChoice(grid,label,desc,()=>{J[key]=val;J.outreach=null;J.fieldStatus="";show(journey)},J[key]===val);return;}for(const [val,label,desc] of items){let c=el("div","",q,"journey-choice");let b=button(label,()=>{J[key]=val;J.outreach=null;J.fieldStatus="";show(journey)},c,"secondary");b.setAttribute("aria-pressed",String(J[key]===val));if(desc)el("p",desc,c,"small");inspectJourneyChoice(c,key,val,J);}}
  let ok,draftOnly,earlyAccessRefresh;
  if(g==="offer"){
  el("p",J.origin==="existing"?"כתבו את הכיוון שכבר יש לכם, גם אם עוד אינו שירות מוגדר. אין צורך לעבור שוב גילוי ניסיון.":"הטיוטה היא נקודת התחלה. שנו אותה אם היא לא מתארת את מה שתרצו לבדוק.",q);
@@ -325,7 +325,7 @@ const fromCase=function fromCase(d,f){
  button("העתקת טיוטה",async()=>{try{await navigator.clipboard.writeText(t.value);status.textContent="הטיוטה הועתקה."}catch{t.select();status.textContent="סמנו והעתיקו את הטקסט ידנית."}},q,"primary");let status=el("p","לא תישלח הודעה באופן אוטומטי.",q,"small");status.setAttribute("aria-live","polite");}else el("p",o.review?"לא נציע פנייה חוזרת לפני שנבין מה קרה בפנייה שכבר ביצעתם.":o.mode==="practice"?"בחרתם לתרגל קודם. אין צורך לשלוח הודעה כדי להשלים את השלב הזה.":"לא נכין פנייה לקהל שטרם הוגדר. אפשר לשמור את המפה ולחזור לעדכן את הכיוון.",q,"small");
  button(o.msg?"שמירת מפת ההזדמנות והפנייה":"שמירת מפת ההזדמנות",()=>{let u=URL.createObjectURL(new Blob([exportJourney(J)],{type:"text/plain;charset=utf-8"}));let a=document.createElement("a");a.href=u;a.download="הצעה-ופנייה-ראשונה.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),500)},q,o.msg?"secondary":"primary");
  q.append(footing);
- if(advantageEnabled()&&!J.decisionReviewHold)advantageCard(J,q);
+ if(advantageEnabled()&&!J.decisionReviewHold){if(easeEnabled()){const more=el("details",undefined,q,"easy-source");el("summary","לבדוק מה מבדל אתכם (לא חובה)",more);advantageCard(J,more);}else advantageCard(J,q);}
  if(decisionReviewEnabled())decisionReviewCard(J,q);
  }
  if(g!=="ready"){const why=q.querySelector(".clarity-reason");if(why)q.append(why);}
@@ -357,7 +357,7 @@ const fromCase=function fromCase(d,f){
  let row=el("div","",p,"row");
  if(g!=="offer"){button("לערוך את הכיוון",()=>{if(J.decisionReviewHold)restartDecisionReview(J);J.confirmed=false;J.supportMode=null;J.supportEvidence="";J.fieldStatus="";J.lossOwner="";J.alternative="";J.valueEvidence="";J.alternativeA="";J.alternativeB="";J.demand=null;J.ability=null;J.access=null;J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary")}
  if(g==="ready")button("לעדכן את מצב הבדיקה",()=>{if(J.decisionReviewHold){restartDecisionReview(J);show(journey);return;}J.supportMode=null;J.fieldStatus="";J.demand=null;J.ability=null;J.access=buyerSpecified(J)?null:"none";J.outreach=null;J.price="";J.priorAction=null;show(journey)},row,"secondary");
- button("לחזור לאפשרויות אחרות",()=>show(J.origin==="existing"?start:J.origin==="case"?openFromCase:results),row,"secondary");
+ button("לחזור לאפשרויות אחרות",()=>{if(easeEnabled())easyBack();else show(J.origin==="existing"?start:J.origin==="case"?openFromCase:results)},row,"secondary");
  if(g==="ready"){if(fiveWins()){const share=el("section",undefined,p,"five-share");el("h3","מכירים מישהו שהכלי יכול לעזור לו?",share);el("p","הודעה מוכנה עם קישור לכלי, בלי התשובות שלכם.",share,"small");el("p","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI.",share,"five-share-preview");copySmallWin(share,"להעתיק הודעה לחבר או לעמית","חשבתי שזה יכול לעניין אותך: כלי חינמי לבדיקת מה אפשר להציע ללקוחות על בסיס ניסיון מקצועי וידע ב-AI. https://corsys-alumni-compass.vercel.app/?utm_source=compass&utm_medium=referral&utm_campaign=peer_share","ההודעה הועתקה. אתם מחליטים אם ולמי לשלוח.","five-share-action");if(J.helpFocus!=="technical"&&!J.decisionReviewHold){const hand=el("section",undefined,p,"five-handoff");const n=nextIntervention(J,false);const h=J.supportMode==="practice"?{title:"לבדוק יחד מה כדאי לתרגל",why:"אם קשה להגדיר דוגמה שתאפשר לבדוק את השירות, אפשר לברר יחד מה כדאי להכין ואיך לדעת אם זה מספיק.",msg:"היי ארז, הגעתי דרך הכלי. אשמח לבדוק איך להגדיר דוגמה קטנה שתאפשר לבחון את השירות."}:n.msg?n:nextIntervention(J,true);el("h3",h.title,hand);el("p",h.why,hand,"small");const c=link("לבדוק את זה עם ארז",LINKS.whatsapp+"?text="+encodeURIComponent(h.msg),hand);c.className="five-contact";el("p","לא חובה. התיאור והתשובות שלכם אינם נשלחים.",hand,"small");}}let help=el("details",undefined,p,"optional-help");el("summary","עזרה בהמשך הדרך (לא חובה)",help);if(J.helpFocus!=="technical")interventionCard(J,false,help);if(new URLSearchParams(location.search).get("service")==="1"){serviceBridge(J,help);}else handoffChoice(J,help);let more=el("details",undefined,p,"optional-help");el("summary","כלים נוספים להמשך עצמאי",more);for(const key of ["pain","contact","read","proof"])link(names[key][0],LINKS[key],more);researchBasis();}else optionalHelp();
 };const nextIntervention=function nextIntervention(j,help=false){
  if(j?.decisionReviewHold)return {kind:"self",title:"לבחון מחדש את ההכרעה",why:"הפעולה הקודמת מושהית. חזרו לבירור לפני פנייה או מחיר."};
@@ -822,10 +822,11 @@ const valueSection=function valueSection(raw,context=null){
    fact("איך לבחון תועלת מול עלות","בררו איך הקונה מטפל בבעיה כיום, מה עולה לו הזמן או הטעות, מה עולה החלופה, ומה יידרש כדי לספק שיפור מדיד.",more);
    el("p","אין כאן נתון מאומת על גודל שוק, תחרות, תשלום או רווחיות.",more,"small");
    portfolioExternal(more,v);
-   button("להעמיק בכיוון הזה",()=>openDirection(v,entry.transfer),card,"secondary");
+   button(easeEnabled()?"לבדוק את הכיוון הזה":"להעמיק בכיוון הזה",()=>openDirection(v,entry.transfer),card,"secondary");
   }
   function openDirection(v,transfer=false){
    const original=transfer?valid.find(x=>x.id===v.id):v;if(!original)return;
+   if(easeEnabled()){const selected=transfer?transferCandidate(original):original;if(!selected)return;J=valueSeed(selected,transfer?null:context);guideAttach(J,context,transfer);if(transfer)J.transferBoundary=selected.transferBoundary;show(journey);return;}
    stage.hidden=false;stage.replaceChildren();
    const h=el("h3","בדיקת הכיוון שבחרתם",stage);h.tabIndex=-1;
    add(original,stage,false,transfer);wrap.append(stage);h.focus({preventScroll:true});stage.scrollIntoView({block:"start"});
@@ -1357,6 +1358,93 @@ function commitOwnership(control,candidates=[]){
  if(plan.kind==="reframe"){const prior=J;const updated=applyOwnership(J,plan);J=journeyState(updated);J.ownCapability=updated.ownCapability;J.ownershipStatus=updated.ownershipStatus;if(remapEnabled())J.remapOptions=remapOptions(plan.wording,candidates,VREL,prior.family,prior.deliverable); }
  else if(plan.kind==="same"){J.ownCapability=plan.wording;J.ownershipStatus="same_meaning";}
 }
+// BEGIN low-friction decision pilot. Same evidence gates; no demand inferred from a choice.
+function easeEnabled(){return new URLSearchParams(location.search).get("ease")==="1";}
+function easyGuideNext(g,hasCandidate){
+ const available=id=>!g.answers[id]&&!g.skipped.includes(id);
+ for(const id of ["goal","role","action"])if(available(id))return id;
+ if(g.answers.action&&!hasCandidate){for(const id of ["before","after"])if(available(id))return id;}
+ if(available("ai"))return "ai";
+ // Judgment, outcome and constraints are refinements, not entry requirements.
+ return null;
+}
+function activeGuideNext(g){
+ if(!easeEnabled())return guideNext(g);
+ const d=guideCase(g);
+ return easyGuideNext(g,guideEvidenceEligible(d)&&deriveCaseValues(d).length>0);
+}
+function easyChoice(parent,label,desc,fn,pressed=false){
+ const b=button("",fn,parent,"easy-choice");b.setAttribute("aria-pressed",String(pressed));
+ const body=el("span",undefined,b,"easy-choice-body");el("strong",label,body);
+ if(desc)el("span",desc,body,"easy-choice-hint");
+ const mark=el("span","←",b,"easy-choice-mark");mark.setAttribute("aria-hidden","true");return b;
+}
+function easyApply(j,mode){
+ if(j.decisionReviewHold||!String(j.deliverable||"").trim()||!String(j.pain||"").trim()||!["explore","practice"].includes(mode))return false;
+ if(mode==="explore"&&["work","practice"].includes(j.guidedProfile?.goal))return false;
+ j.confirmed=true;j.supportMode=mode;
+ // No promise of delivery, no inferred commercial readiness or permission to contact.
+ if(mode==="explore"&&!buyerSpecified(j)){j.buyer=UNSPECIFIED_BUYER;j.access="none";}
+ j.outreach=null;j.fieldStatus="";return true;
+}
+function easyBack(){
+ if(J?.guidedProfile&&guide){show(guideResults);return;}
+ if(J?.origin==="existing"){show(()=>start(true));return;}
+ if(J?.origin==="case"||J?.origin==="value"&&J.before){show(openFromCase);return;}
+ show(results);
+}
+function easyOffer(){
+ intro.hidden=true;p.classList.add("results");p.replaceChildren();delete p.dataset.designView;
+ const j=J;
+ const complete=Boolean(j.deliverable.trim()&&j.pain.trim());
+ el("p",complete?"כיוון שאפשר לבדוק":"אפשר להתחיל מרעיון לא מגובש",p,"kicker");
+ el("h2",complete?"מה הייתם רוצים לבדוק קודם?":"איזה מצב הייתם רוצים לשפר?",p);
+ if(!complete){
+  el("p","משפט אחד מספיק. למשל: בעלי עסקים מבזבזים זמן על אותן שאלות. אין צורך לדעת עדיין מה למכור.",p);
+  const q=el("section",undefined,p,"easy-situation");
+  const l=el("label","מה הייתם רוצים לעזור למישהו לעשות או לשפר?",q);l.htmlFor="easy-situation";
+  const t=el("textarea",undefined,q);t.id="easy-situation";t.rows=2;t.maxLength=500;t.value=j.pain;t.placeholder="במילים שלכם";
+  const b=button("לבדוק אם באמת יש צורך",()=>{const next=t.value.trim();if(next!==j.pain){invalidateOfferContext(j);j.pain=next;}show(easyProblemTest)},q,"primary");
+  b.disabled=!t.value.trim();t.oninput=()=>b.disabled=!t.value.trim();
+  button("עוד אין לי כיוון, עזרו לי לגלות",()=>beginGuide(),p,"secondary");
+ }else{
+  const card=el("section",undefined,p,"easy-direction");
+  el("h3",j.deliverable,card);
+  el("p",j.pain,card);
+  if(buyerSpecified(j))el("p","קהל אפשרי לבדיקה: "+j.buyer,card,"small");
+  if(j.guidedProfile?.constraints)fact("מה חשוב לכם לשמור",j.guidedProfile.constraints,card);
+  el("p","טיוטה שנגזרה מהניסיון שלכם. עדיין לא ידוע אם מישהו צריך אותה או ישלם עליה.",card,"small");
+  const choices=el("div",undefined,p,"easy-choice-grid");
+  if(!["work","practice"].includes(j.guidedProfile?.goal))easyChoice(choices,"לבדוק אם יש לזה ביקוש","שיחה קצרה לפני בנייה או הצעת מחיר.",()=>{if(easyApply(j,"explore")){researchEvent("gate","confirmed");show(journey)}});
+  easyChoice(choices,"לנסות להכין דוגמה","לבדוק מה אפשר לעשות בעצמכם, בלי לפנות ללקוח.",()=>{if(easyApply(j,"practice")){researchEvent("gate","confirmed");show(journey)}});
+  const d=el("details",undefined,p,"easy-source");el("summary","למה הכיוון הזה? מה עדיין לא ידוע?",d);
+  if(j.source)fact("מתוך מה שסיפרתם",j.source,d);
+  if(j.transferBoundary)fact("בהקשר החדש צריך לבדוק",j.transferBoundary,d);
+  if(j.judgmentAnswer)fact("שיקול דעת שתיארתם",j.judgmentAnswer,d);
+  if(j.guidedProfile?.ai)fact("ידע ב-AI לפי התיאור שלכם",j.guidedProfile.ai,d);
+  el("p","מי נהנה ומי מאשר תקציב, יכולת אספקה, חלופות והערך הכלכלי עדיין דורשים בירור. אין צורך לענות על כולם כדי לערוך ניסוי ראשון.",d,"small");
+ }
+ const row=el("div",undefined,p,"row easy-back");
+ button("לחדד או לערוך את הכיוון",()=>{j.easeEdit=true;show(journey)},row,"text-action");
+ button(complete?"לראות כיוונים אחרים":"לחזור לבחירת מסלול",easyBack,row,"text-action");
+}
+function easyProblemTest(){
+ const j=J;if(!j?.pain.trim()){show(easyOffer);return;}
+ intro.hidden=true;p.classList.add("results");p.replaceChildren();delete p.dataset.designView;
+ el("p","ניסוי ראשון · בלי להגדיר מוצר",p,"kicker");el("h2","בואו נבדוק אם הבעיה קיימת",p);
+ fact("המצב שבחרתם",j.pain,p);
+ const c=el("section",undefined,p,"next easy-direction");el("h3","שאלה אחת לאדם שמכיר את המצב",c);
+ el("p","מתי בפעם האחרונה נתקלתם במצב הזה? איך התמודדתם איתו, ומה עדיין לא עובד?",c);
+ el("p","חפשו מקרה ממשי, לא מחמאה על הרעיון. אם מתברר שאין צורך, אפשר לעצור או לשנות כיוון.",c,"small");
+ const d=el("details",undefined,p,"easy-source");el("summary","איך אפשר להציע שיחה בלי למכור?",d);
+ el("p","היי, אני בודק/ת רעיון שקשור למצב הזה: "+j.pain+". אשמח להבין איך מתמודדים איתו היום. מתאים לך לדבר כמה דקות?",d,"quote");
+ el("p","השתמשו רק אם השיחה מתאימה לקשר ויש הסכמה. לא נשלחת הודעה אוטומטית.",d,"small");
+ button("לשמור את הניסוי",()=>saveLocalText(["המצב לבדיקה: "+j.pain,"שאלת בדיקה: מתי בפעם האחרונה נתקלתם במצב הזה? איך התמודדתם ומה עדיין לא עובד?","אין עדיין שירות מוגדר או ביקוש מאומת."].join("\n\n"),"ניסוי-ראשון.txt"),p,"primary");
+ button("לנסח הצעה בהמשך",()=>{j.easeEdit=true;show(journey)},p,"secondary");
+ button("לשנות את המצב שבחרתי",()=>show(easyOffer),p,"text-action");
+}
+// END low-friction decision pilot
+
 // BEGIN guided discovery: local, user-owned reports; never infer missing data from a label.
 const GUIDE_GOALS={extra:"הכנסה נוספת",independent:"עסק עצמאי",business:"שיפור עסק קיים",work:"שיפור בעבודה הנוכחית",practice:"לבדוק מה אני מסוגל/ת לעשות",explore:"לגלות אפשרויות, עוד אין לי כיוון"};
 const GUIDE_FIELDS=[
@@ -1425,7 +1513,7 @@ function beginGuide(fromCase=false){
  const seed=fromCase?{before:caseData.before,action:caseData.action,after:caseData.after}:exact||{};
  guide=guideState({...seed,original});rejectedValue=[];
  if(seed.before&&seed.action&&seed.after){guide.skipped.push("role");}
- guidePage=guideNext(guide);show(guideScreen);
+ guide.trail=[];guidePage=activeGuideNext(guide);show(guideScreen);
 }
 function guideAdvance(id,value){
  const prior=guide.answers[id]||"";
@@ -1435,32 +1523,35 @@ function guideAdvance(id,value){
   // A changed episode may invalidate the old judgment. Preserve other answers as user-owned reports.
   if(["before","action","after"].includes(id)){delete guide.answers.judgment;guide.skipped=guide.skipped.filter(x=>x!=="judgment");}
  }
- guidePage=guideNext(guide);show(guidePage?guideScreen:guideResults);
+ if(easeEnabled()){(guide.trail??=[]).push(id);}guidePage=activeGuideNext(guide);show(guidePage?guideScreen:guideResults);
 }
 function guideScreen(){
  if(!guide){beginGuide();return;}
- if(!guidePage){guidePage=guideNext(guide);if(!guidePage){guideResults();return;}}
+ if(!guidePage){guidePage=activeGuideNext(guide);if(!guidePage){guideResults();return;}}
  intro.hidden=true;p.classList.add("results");p.replaceChildren();
  delete p.dataset.designView;
  const f=GUIDE_FIELDS.find(x=>x.id===guidePage);
- el("p","גילוי מונחה · שאלה "+(GUIDE_FIELDS.indexOf(f)+1)+" מתוך "+GUIDE_FIELDS.length,p,"kicker");
- el("h2",f.title,p);el("p",f.hint,p);
+ el("p",easeEnabled()?"מגלים מה כבר יש לכם":"גילוי מונחה · שאלה "+(GUIDE_FIELDS.indexOf(f)+1)+" מתוך "+GUIDE_FIELDS.length,p,"kicker");
+ const simpleTitle={goal:"מה הייתם רוצים שיקרה?",role:"במה עבדתם עד היום?",action:"מה יצא לכם לעשות בעבודה?",before:"מה גרם לכם לעשות את זה?",after:"מה קרה אחר כך?",ai:"מה כבר ניסיתם עם AI?",judgment:"מה ידעתם לזהות שאחרים אולי פספסו?",constraints:"מה חשוב לכם לשמור?"};
+ el("h2",easeEnabled()?simpleTitle[f.id]:f.title,p);el("p",easeEnabled()&&f.id==="action"?"אפשר לספר על משימה אחת שעשיתם בעצמכם. משהו שסידרתם, בדקתם, הסברתם או תיקנתם. גם דבר שגרתי מתאים.":f.hint,p);
  const box=el("section",undefined,p,"journey-question guided-question");box.dataset.guide=f.id;
  if(f.id==="goal"){
-  for(const [id,label] of Object.entries(GUIDE_GOALS)){const b=button(label,()=>guideAdvance("goal",id),box,"secondary");b.setAttribute("aria-pressed",String(guide.answers.goal===id));}
+  if(easeEnabled()){box.classList.add("easy-choice-grid");const hints={extra:"משהו לצד העבודה הקיימת",independent:"לבנות דרך עבודה עצמאית",business:"לייעל או להרחיב מה שכבר קיים",work:"להשתמש בניסיון בתוך התפקיד",practice:"להתנסות לפני שמציעים משהו",explore:"עוד לא צריך לבחור כיוון"};for(const [id,label] of Object.entries(GUIDE_GOALS))easyChoice(box,label,hints[id],()=>guideAdvance("goal",id),guide.answers.goal===id);}else for(const [id,label] of Object.entries(GUIDE_GOALS)){const b=button(label,()=>guideAdvance("goal",id),box,"secondary");b.setAttribute("aria-pressed",String(guide.answers.goal===id));}
  }else{
   const l=el("label","התשובה שלכם",box);l.htmlFor="guide-answer";
-  const t=el("textarea",undefined,box);t.id="guide-answer";t.maxLength=1500;t.rows=4;t.value=guide.answers[f.id]||"";t.placeholder=f.example;
+  const t=el("textarea",undefined,box);t.id="guide-answer";t.maxLength=1500;t.rows=easeEnabled()?2:4;t.value=guide.answers[f.id]||"";t.placeholder=f.example;
   if(f.id!=="role"&&guide.answers.role)fact("הרקע שכבר תיארתם",guide.answers.role,box);
   if(["action","after","judgment"].includes(f.id)&&guide.answers.before)fact("המקרה שבחרתם",guide.answers.before,box);
   if(["after","judgment"].includes(f.id)&&guide.answers.action)fact("הפעולה שכבר תיארתם",guide.answers.action,box);
   if(f.id==="before"&&guide.answers.goal==="work")el("p","בחרו משהו בעבודה הנוכחית שהייתם רוצים לשפר.",box,"small");if(f.id==="action"&&guide.answers.before)el("p","אפשר להתחיל במשפט: במקרה הזה אני...",box,"small");
   const b=button("להמשיך",()=>guideAdvance(f.id,t.value),box,"primary");b.disabled=!t.value.trim();t.oninput=()=>b.disabled=!t.value.trim();
+ if(easeEnabled()&&f.id==="ai")button("עדיין לא התנסיתי",()=>guideAdvance("ai","עדיין לא התנסיתי ב-AI"),box,"text-action");
+ if(easeEnabled()&&f.id==="after")button("אני לא יודע/ת מה השתנה",()=>guideAdvance("after","לא ידוע לי מה השתנה"),box,"text-action");
  }
  const row=el("div",undefined,p,"row");
  button("לא יודע/ת או לדלג",()=>guideAdvance(f.id,""),row,"secondary");
  const i=GUIDE_FIELDS.indexOf(f);
- if(i>0)button("לחזור לשאלה הקודמת",()=>{guidePage=GUIDE_FIELDS[i-1].id;show(guideScreen)},row,"text-action");
+ if(easeEnabled()){if(guide.trail?.length)button("לחזור לשאלה הקודמת",()=>{guidePage=guide.trail.pop();show(guideScreen)},row,"text-action");}else if(i>0)button("לחזור לשאלה הקודמת",()=>{guidePage=GUIDE_FIELDS[i-1].id;show(guideScreen)},row,"text-action");
  if(guideHasCase(guide)||guideEvidenceEligible(guideCase(guide)))button("לראות מה מצאנו עד עכשיו",()=>show(guideResults),row,"secondary");
  if(guide.original){const more=el("details",undefined,p,"case-original");el("summary","התיאור שכבר כתבתם",more);el("p",guide.original,more,"quote");}
  const d=el("details",undefined,p,"clarity-secondary");el("summary","התשובות שכבר נתתי",d);
@@ -1506,7 +1597,7 @@ function guideResults(){
  const pending=guideNext(guide);
  if(pending)button("לחדד עוד פרט",()=>{guidePage=pending;show(guideScreen)},p,"secondary");
  button("לערוך תשובות",()=>{guidePage="goal";show(guideScreen)},p,"secondary");
- button("לתאר מקרה נוסף",()=>{rejectedValue=[];guide=guideState({goal:d.goal,role:d.role,ai:d.ai,constraints:d.constraints,original:guide.original});guidePage=guideNext(guide);show(guideScreen)},p,"text-action");
+ button("לתאר מקרה נוסף",()=>{rejectedValue=[];guide=guideState({goal:d.goal,role:d.role,ai:d.ai,constraints:d.constraints,original:guide.original});guide.trail=[];guidePage=activeGuideNext(guide);show(guideScreen)},p,"text-action");
  button("לשמור את מפת המשאבים",()=>saveLocalText(guideSummaryRows(guide).map(([k,v])=>k+"\n"+v).join("\n\n")+"\n\n"+guideExperimentText(d)+"\n\nדיווח עצמי, לא אימות ביקוש או יכולת.","מפת-משאבים.txt"),p,"secondary");
  button("לחזור לתיאור חופשי",()=>show(start),p,"text-action");
 }

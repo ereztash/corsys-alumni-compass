@@ -682,6 +682,41 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   for(let i=0;i<7&&await evaluate('Boolean(document.querySelector(".guided-question"))');i++)await click("לא יודע/ת או לדלג");
   assert.equal(await evaluate('document.querySelectorAll(".portfolio-card").length'),0);
   assert.match(await evaluate('document.querySelector("#panel h2").textContent'),/לשפר או לתרגל/);
+  // Opt-in low-friction path: no repeated offer fields, demand test is not readiness.
+  await send("Page.navigate",{url:url+"?guided=1&portfolio=1&ease=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete"&&location.search==="?guided=1&portfolio=1&ease=1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await evaluate('[...document.querySelectorAll(".easy-choice")].find(b=>b.querySelector("strong").textContent==="הכנסה נוספת").click()');
+  await fill("guide-answer","עבדתי במוקד שירות");await click("להמשיך");
+  assert.equal(await evaluate('document.querySelector(".guided-question").dataset.guide'),"action");
+  await fill("guide-answer","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים.");await click("להמשיך");
+  assert.equal(await evaluate('document.querySelector(".guided-question").dataset.guide'),"ai");
+  await fill("guide-answer","למדתי ChatGPT");await click("להמשיך");
+  assert.ok(await evaluate('document.querySelectorAll(".portfolio-card").length>0'));
+  await evaluate('document.querySelector(".portfolio-card > button").click()');
+  assert.match(await evaluate('document.querySelector("#panel h2").textContent'),/מה הייתם רוצים לבדוק קודם/);
+  assert.equal(await evaluate('document.querySelectorAll("#j-deliverable,#j-pain,#j-buyer,#j-aiUse,#j-beneficiary").length'),0);
+  assert.equal(await evaluate('document.querySelectorAll(".easy-choice").length'),2);
+  await evaluate('[...document.querySelectorAll(".easy-choice")].find(b=>b.querySelector("strong").textContent==="לנסות להכין דוגמה").click()');
+  assert.match(await evaluate('document.querySelector(".next-focus").textContent'),/הצעד הבא שלכם/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  await click("לחזור לאפשרויות אחרות");
+  assert.ok(await evaluate('document.querySelectorAll(".portfolio-card").length>0'));
+  await evaluate('document.querySelector(".portfolio-card > button").click()');
+  await evaluate('[...document.querySelectorAll(".easy-choice")].find(b=>b.querySelector("strong").textContent==="לבדוק אם יש לזה ביקוש").click()');
+  assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"access");
+  await evaluate('[...document.querySelectorAll(".easy-choice")].find(b=>b.querySelector("strong").textContent==="עדיין אין לי אדם מתאים").click()');
+  assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
+  await send("Page.navigate",{url:url+"?ease=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete"&&location.search==="?ease=1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("easy-situation","אנשים מבזבזים זמן על שאלות חוזרות");await click("לבדוק אם באמת יש צורך");
+  assert.match(await evaluate('document.querySelector("#panel h2").textContent'),/נבדוק אם הבעיה קיימת/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
+  await click("לנסח הצעה בהמשך");
+  assert.equal(await evaluate('document.querySelector("#j-pain").value'),"אנשים מבזבזים זמן על שאלות חוזרות");
+  assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),"");
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });

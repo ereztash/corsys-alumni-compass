@@ -865,3 +865,23 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .early-access{margin-block:.65rem;}
 .early-access fieldset{border:0;padding:0;margin:.5rem 0;min-width:0;}
 .early-access[hidden]{display:none;}
+
+/* Low-friction decision pilot: real clickable choices, not a form or a score. */
+.easy-choice-grid{display:grid;gap:10px;margin-block:14px 18px;min-width:0}
+.easy-choice-grid .easy-choice{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:start;width:100%;min-height:64px;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);color:var(--ink);box-shadow:none;cursor:pointer;white-space:normal;line-height:1.45;transition:border-color 140ms ease,background-color 140ms ease,transform 140ms ease}
+.easy-choice-body{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.easy-choice-body strong{font-size:17px;font-weight:600}
+.easy-choice-hint{font-size:14px;color:var(--muted);font-weight:400}
+.easy-choice-mark{font-size:21px;color:var(--teal);flex:0 0 auto;transition:transform 140ms ease}
+.easy-choice-grid .easy-choice:hover{background:var(--paper);border-color:var(--teal)}
+.easy-choice:hover .easy-choice-mark{transform:translateX(-3px)}
+.easy-choice-grid .easy-choice:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.easy-choice-grid .easy-choice[aria-pressed="true"]{border-color:var(--teal)}
+.easy-direction{background:var(--sheet);border-inline-start:3px solid var(--teal);padding:18px 20px;margin-block:12px 20px;border-radius:8px;overflow-wrap:anywhere}
+.easy-direction h3{font-size:clamp(21px,3vw,28px);margin-block-end:8px}
+.easy-source{margin-block:16px 10px}
+.easy-back{margin-block-start:16px}
+.easy-situation textarea{min-height:76px}
+@media(min-width:761px){.guided-question.easy-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.easy-choice-grid .easy-choice{padding:12px;gap:10px}.easy-direction{padding:14px}}
+@media(prefers-reduced-motion:reduce){.easy-choice,.easy-choice-mark{transition:none!important}.easy-choice:hover .easy-choice-mark{transform:none}}

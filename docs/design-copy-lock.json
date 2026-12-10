@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "a3e0a17db105c41637e16ce8b6107d6eb6789d29",
+    "app.js": "708e19937b584a39629f358a132d2f5d79d7c097",
     "api/_lib/engine.js": "584fe748c9c76a1280bd8bc200c86faa71582946"
   },
   "experiment": {
@@ -67,5 +67,9 @@
   "guidedResourceDiscoveryFollowup": {
     "parentApp": "c7092084b695d964849338465a6d26f138b387e2",
     "scope": "Refine guided question suppression, missing result handling, local evidence checks and bounded comparisons; correct browser selector; no network or production change."
+  },
+  "lowFrictionDecisions": {
+    "parentApp": "a3e0a17db105c41637e16ce8b6107d6eb6789d29",
+    "scope": "Owner feedback on question burden and choice UX; opt-in ease=1; defer business formulation to explicit edit, preserve evidence and commercial gates. No index/engine/network/production change."
   }
 }
