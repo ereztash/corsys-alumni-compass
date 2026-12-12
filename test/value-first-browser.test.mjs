@@ -637,6 +637,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לגלות כיוונים מהניסיון שלי");
   assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
   assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.phase'),"1");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".ux-provenance")).display'),"block");
+  assert.match(await evaluate('document.querySelector(".ux-provenance").textContent'),/כללים מקומיים/);
   assert.match(await evaluate('document.querySelector(".quiet-source").textContent'),/מדריך/);
   assert.equal(await evaluate('document.querySelector(".quiet-correction").open'),false);
   await visual("UX3_DISCOVERY");t.diagnostic("UX3 discovery primary bottom="+await evaluate('Math.round(document.querySelector(".quiet-actions button").getBoundingClientRect().bottom)'));

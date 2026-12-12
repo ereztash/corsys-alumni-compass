@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "2f4e7261eea57c6f7eb27ebfd6b10c039887afc1",
+    "app.js": "f06dfcbac034e8958e1de46ac01ee211a9c4164b",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -66,6 +66,7 @@
   },
   "attentionCompression": {
     "parentApp": "9b378ba75d41a7d2a5c3ce835fddfb7da6b84b2e",
-    "scope": "Owner-authorized UX iteration: compact orientation, prioritized routes and actions, optional details, aligned example; no inference or release."
+    "scope": "Owner-authorized UX iteration: compact orientation, prioritized routes and actions, optional details, aligned example; no inference or release.",
+    "followup": "Keep model/local/example provenance visible and expose next action in the collapsed orientation."
   }
 }

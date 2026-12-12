@@ -969,7 +969,8 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .hero-copy .lead{margin-block:8px 12px}
 [data-ux-pilot="1"] .hero-copy .route-label{margin-block:8px 4px}
 [data-ux-pilot="1"] .hero-copy .entry-routes{margin-block:4px 8px}
-[data-ux-pilot="1"] .panel[data-design-view] > .kicker{display:none}
+[data-ux-pilot="1"] .panel[data-design-view] > .kicker:not(.ux-provenance){display:none}
+[data-ux-pilot="1"] .panel[data-design-view] > .ux-provenance{display:block;font-size:13px;line-height:1.4;margin:0 0 4px;color:var(--muted)}
 [data-ux-pilot="1"] .panel[data-design-view="resume"] > h2{margin-block:0 4px}
 [data-ux-pilot="1"] .quiet-stage .quiet-eyebrow{display:none}
 [data-ux-pilot="1"] .quiet-stage .quiet-actions{margin-block:8px 0}
