@@ -1120,3 +1120,6 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .panel[data-design-view="decision"] .ux-completed-recap>summary{font-size:var(--ux-support);color:var(--ux-utility);text-decoration:underline;text-underline-offset:3px}
 [data-ux-pilot="1"] .panel[data-decision-complete="true"] .decision-actions>button.secondary:not([hidden]){border-color:var(--ux-control-line)}
 [data-ux-pilot="1"] .panel[data-decision-complete="true"] .decision-actions>button.text-action:not([hidden]){text-align:start}
+
+/* Closed recap must have no rendered descendants, including fieldset layout boxes. */
+[data-ux-pilot="1"] .ux-completed-recap:not([open]) > :not(summary){display:none!important}
