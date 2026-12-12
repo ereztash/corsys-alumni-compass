@@ -5,7 +5,7 @@
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
     "app.js": "cca07d9452d07d33a74d01f2a7806ccbc025a2f9",
-    "api/_lib/engine.js": "feba1c07fb4105333d479654bf0298b7fe7ddce8"
+    "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
     "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
@@ -50,5 +50,9 @@
   "modelPathAiReason": {
     "parentApp": "80075a48a07bba66bf6566a92f2997c33a8049e7",
     "scope": "Pilot E2E fix: model directions showed 'no AI tool identified' even when the description named one, because model ids have no local method mapping. Now the reason states the named AI use without inventing a method; status logic unchanged. No engine/index change or production merge."
+  },
+  "quoteAcrossSentences": {
+    "parentEngine": "feba1c07fb4105333d479654bf0298b7fe7ddce8",
+    "scope": "Pilot comparison fix: a verbatim model quote spanning two sentences was always rejected, dropping a grounded direction and asking the visitor to describe an action they had described. Each sentence must now pass the existing checks on its own and the literal must appear as is. No prompt, schema or index change; no production merge."
   }
 }

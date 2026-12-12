@@ -173,7 +173,14 @@ export function groundedQuote(quote, text) {
     if (sentence.trim().endsWith("?") || evidenceContextConflict(sentence, sentences[i + 1] || "")) return null;
     contexts.push(sentence.trim());
   }
-  if (!contexts.length) return null;
+  if (!contexts.length) {
+    // A verbatim quote that crosses a sentence boundary passes only if every sentence in it
+    // passes the same checks on its own; the literal must still appear in the source as is.
+    const parts = q.split(/(?<=[.!?;])\s+/).filter(Boolean);
+    if (parts.length < 2 || !parts.every((p) => groundedQuote(p, text))) return null;
+    const literal = quote.trim();
+    return text.includes(literal) ? literal : null;
+  }
   // Preserve the source's spelling, not the model's normalized rewrite.
   const literal = quote.trim();
   const sentence = contexts[0];
