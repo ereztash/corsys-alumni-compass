@@ -983,3 +983,15 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .decision-choice{margin-block:5px;padding:9px 12px}
 [data-ux-pilot="1"] .decision-scope{margin-block-end:12px}
 @media(max-width:420px){[data-ux-pilot="1"] .journey-shell{margin-block-end:14px;padding-block-end:8px}[data-ux-pilot="1"] .journey-stations li{font-size:12px;gap:3px}[data-ux-pilot="1"] .journey-station-number{width:20px;height:20px}[data-ux-pilot="1"] .hero-copy h1{font-size:30px}[data-ux-pilot="1"] .panel .entry-label{margin-block:8px}[data-ux-pilot="1"] .quiet-title{font-size:30px}}
+
+/* Atomic semantic roles. Keep the existing brand; no decorative new palette. */
+[data-ux-pilot="1"] .ux-origin-note,[data-ux-pilot="1"] .ux-role-label{font-size:var(--ux-meta);font-weight:500;line-height:1.45;color:var(--muted);margin-block:0 4px}
+[data-ux-pilot="1"] .ux-next-question{font-size:var(--ux-body);line-height:1.5;color:var(--ink);font-weight:500;margin-block:6px 8px}
+[data-ux-pilot="1"] .decision-title{overflow-wrap:anywhere}
+[data-ux-pilot="1"] .decision-basis .fact{display:block;padding-block:4px;margin:0}
+[data-ux-pilot="1"] .decision-basis .fact strong{font-size:var(--ux-meta);font-weight:500;line-height:1.4}
+[data-ux-pilot="1"] .decision-basis .fact span{font-size:var(--ux-body);line-height:1.5;overflow-wrap:anywhere}
+[data-ux-pilot="1"] .decision-actions [role="status"]:empty{display:none}
+[data-ux-pilot="1"] .decision-actions [role="status"]:not(:empty){padding-block:8px;font-size:var(--ux-body);color:var(--ink)}
+[data-ux-pilot="1"] :is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+[data-ux-pilot="1"] .journey-station-label{overflow-wrap:normal}

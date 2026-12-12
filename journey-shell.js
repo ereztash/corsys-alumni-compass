@@ -1,6 +1,6 @@
 // The four stations are a map, not a completion score. Optional field work is separate.
-export const journeyStations=Object.freeze(["ניסיון","כיוון","בדיקה","הכרעה"]);
-export function journeyOrientation(view,{existing=false,editing=false,followup=false,decision=false,saved=false}={}){
+export const journeyStations=Object.freeze(["ניסיון","כיוון","בסיס","הכרעה"]);
+export function journeyOrientation(view,{existing=false,editing=false,followup=false,decision=false,saved=false,completed=false}={}){
  const data={
   input:[0,"נתחיל ממה שכבר עשיתם.","אחר כך נחפש שימוש מסחרי אפשרי בניסיון הזה."],
   case:[0,"עוד מעט יהיה לנו מקרה קונקרטי.","התיאור יעזור להבחין בין מה שעשיתם לבין מה שאנחנו מסיקים."],
@@ -19,7 +19,7 @@ export function journeyOrientation(view,{existing=false,editing=false,followup=f
   demand:[2,"יש כיוון וקהל אפשרי.","נפריד בין צורך מדווח, בקשת עזרה ותשלום."],
   ability:[2,"דווח סימן אפשרי לצורך.","נבדוק מה כבר עשיתם ומה עדיין צריך לנסות."],
   ready:[3,"יש צעד מוצע המתאים למה שסיפרתם.","אפשר לשמור אותו, לבצע אם תרצו או לחזור לסיכום."],
-  decision:decision?[3,saved?"הבחירה שלכם נשמרה בקובץ שהוכן להורדה.":"בחרתם כיצד להתייחס לכיוון.","אפשר לסיים כאן. המשך לבדיקת מציאות אינו חובה."]:[2,existing?"ריכזנו את הכיוון שהבאתם ואת המידע שמסרתם.":"יש כיוון אפשרי וראיה מתוך התיאור.","בדקו מה ידוע ומה חסר, ואז בחרו אם להמשיך, לתקן או לעצור."],
+  decision:decision?[3,saved?"הוכן קובץ להורדה.":completed?"סיימתם עם הכרעה משלכם.":"בחרתם כיצד להתייחס לכיוון.","אפשר לסיים כאן. המשך לבדיקת מציאות אינו חובה."]:[2,existing?"ריכזנו את הכיוון שהבאתם ואת המידע שמסרתם.":"יש כיוון אפשרי וראיה מתוך התיאור.","בדקו מה ידוע ומה חסר, ואז בחרו אם להמשיך, לתקן או לעצור."],
   other:[1,"אנחנו מבררים כיוון אפשרי.","אפשר לבדוק את המידע ולבחור מה נכון לכם."]
  };
  let [phase,context,next]=data[view]||data.other;

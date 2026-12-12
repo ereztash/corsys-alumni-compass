@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "f06dfcbac034e8958e1de46ac01ee211a9c4164b",
+    "app.js": "6be4da3c60f95cbfb4f3b989b59490bcd9d1389b",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -68,5 +68,9 @@
     "parentApp": "9b378ba75d41a7d2a5c3ce835fddfb7da6b84b2e",
     "scope": "Owner-authorized UX iteration: compact orientation, prioritized routes and actions, optional details, aligned example; no inference or release.",
     "followup": "Keep model/local/example provenance visible and expose next action in the collapsed orientation."
+  },
+  "atomicCalibration": {
+    "parentApp": "f06dfcbac034e8958e1de46ac01ee211a9c4164b",
+    "scope": "Owner-authorized cross-cutting semantic and dependency calibration, isolated UX pilot; no model/API change or production promotion."
   }
 }
