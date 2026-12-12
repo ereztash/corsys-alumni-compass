@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "6be4da3c60f95cbfb4f3b989b59490bcd9d1389b",
+    "app.js": "f1420848f33f2fd446a0a9046cba1e34fec7e527",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -72,5 +72,9 @@
   "atomicCalibration": {
     "parentApp": "f06dfcbac034e8958e1de46ac01ee211a9c4164b",
     "scope": "Owner-authorized cross-cutting semantic and dependency calibration, isolated UX pilot; no model/API change or production promotion."
+  },
+  "atomicComposition": {
+    "parentApp": "6be4da3c60f95cbfb4f3b989b59490bcd9d1389b",
+    "scope": "Owner-authorized opt-in composition and runtime inspection; fix hidden leakage and hierarchy; no engine or production change."
   }
 }
