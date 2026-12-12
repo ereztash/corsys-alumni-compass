@@ -640,7 +640,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-choice")].every(x=>x.getBoundingClientRect().height>=44)'),true);
-    if(width===390){await inventory("decision-hold");await visual("UX3_DECISION");t.diagnostic("ATOMIC decision last choice bottom="+await evaluate('Math.round(document.querySelector(".decision-choice:last-child").getBoundingClientRect().bottom)'));}
+    if(width===390){const composition=await inventory("decision-hold");assert.ok(composition.primaryBottom<1105,"Decision action must be closer than previous baseline");assert.equal(await evaluate('document.querySelector(".decision-basis .decision-context")===null'),true);assert.equal(await evaluate('document.querySelector(".ux-hypotheses").getAttribute("aria-label")'),"השערות על קהל וערך אפשריים");await visual("UX3_DECISION");t.diagnostic("ATOMIC decision last choice bottom="+await evaluate('Math.round(document.querySelector(".decision-choice:last-child").getBoundingClientRect().bottom)'));}
   }
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:820,deviceScaleFactor:1,mobile:false});
   await navigateUx(uxUrl+"&case=discover");
@@ -660,8 +660,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-reveal")).backgroundColor'),"rgb(225, 243, 240)");
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source")).backgroundColor'),"rgb(233, 243, 247)");
   assert.equal(await evaluate('getComputedStyle(document.body).backgroundColor'),"rgb(246, 246, 249)");
-  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source .fact span")).fontSize'),"17px");
-  await inventory("discovery");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source .ux-source-text")).fontSize'),"17px");
+  const discoveryComposition=await inventory("discovery");assert.ok(discoveryComposition.primaryBottom<789,"Discovery action must be closer than previous baseline");await evaluate('document.querySelector(".ux-source-jump").click()');assert.equal(await evaluate('document.activeElement.id'),"ux-discovery-source");await evaluate('document.querySelector("#panel").scrollIntoView({block:"start"})');
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".ux-context-heading")).fontSize'),"13px");
   await visual("UX3_DISCOVERY");t.diagnostic("UX3 discovery primary bottom="+await evaluate('Math.round(document.querySelector(".quiet-actions button").getBoundingClientRect().bottom)'));
   await click("לסכם את הכיוון");
@@ -671,7 +671,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
   assert.match(await evaluate('document.querySelector(".ux-origin-note").textContent'),/כללים מקומיים/);
   await click("לסיים עם ההכרעה");
-  assert.match(await evaluate('document.querySelector(".decision-actions [role=status]").textContent'),/סיימתם/);
+  assert.match(await evaluate('document.querySelector("#decision-completion").textContent'),/סיימתם/);
   assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").hidden'),true);
   await inventory("completed-stop");
   await navigateUx(uxUrl+"&model=1");
