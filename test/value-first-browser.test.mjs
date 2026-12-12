@@ -726,6 +726,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await inventory("privacy");
   assert.equal(await evaluate('getComputedStyle(document.querySelector("#panel>button.primary")).backgroundColor===getComputedStyle(document.querySelector("#panel>button.secondary")).backgroundColor'),true);
   assert.equal(await evaluate('getComputedStyle(document.querySelector("#panel>button.primary")).borderColor===getComputedStyle(document.querySelector("#panel>button.secondary")).borderColor'),true);
+  assert.equal(await evaluate('Math.abs(document.querySelector("#panel>button.primary").getBoundingClientRect().width-document.querySelector("#panel>button.secondary").getBoundingClientRect().width)<1'),true);
   await visual("ATOM_PRIVACY");
   await fill("review-text","");
   assert.equal(await evaluate('document.querySelector("#panel button.primary").disabled'),true);

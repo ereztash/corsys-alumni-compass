@@ -1094,3 +1094,9 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .panel[data-design-view="decision"]:has(.decision-choice input:checked) .decision-limit:has(details[open]){background:var(--ux-gap-bg)}
 [data-ux-pilot="1"] .panel[data-design-view="decision"] #decision-completion:not(:empty){background:var(--ux-direction-bg);border-inline-start:3px solid var(--ux-accent);padding:var(--ux-12);border-radius:var(--ux-radius);font-weight:600}
 [data-ux-pilot="1"] .panel[data-design-view="decision"] #decision-completion:focus{outline:2px solid var(--ux-focus);outline-offset:3px}
+
+/* Privacy choices need equal geometry as well as equal color. */
+[data-ux-pilot="1"] .panel[data-design-view="privacy"]>a{display:table;margin-block:var(--ux-8);color:var(--ux-utility);text-decoration:underline;text-underline-offset:3px}
+[data-ux-pilot="1"] .panel[data-design-view="privacy"]>label{display:block;margin-block:var(--ux-8) var(--ux-4)}
+[data-ux-pilot="1"] .panel[data-design-view="privacy"]>button:is(.primary,.secondary){display:block;width:100%;margin-block:var(--ux-8);text-align:center}
+[data-ux-pilot="1"] .panel[data-design-view="privacy"]>button.text-action{display:block;margin-block:var(--ux-4)}
