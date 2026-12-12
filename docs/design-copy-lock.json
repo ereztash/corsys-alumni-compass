@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "cca07d9452d07d33a74d01f2a7806ccbc025a2f9",
+    "app.js": "36d599371357a1bd377ce6d29d41cf164a1e5234",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -54,5 +54,9 @@
   "quoteAcrossSentences": {
     "parentEngine": "feba1c07fb4105333d479654bf0298b7fe7ddce8",
     "scope": "Pilot comparison fix: a verbatim model quote spanning two sentences was always rejected, dropping a grounded direction and asking the visitor to describe an action they had described. Each sentence must now pass the existing checks on its own and the literal must appear as is. No prompt, schema or index change; no production merge."
+  },
+  "decisionUxPilot": {
+    "parentApp": "cca07d9452d07d33a74d01f2a7806ccbc025a2f9",
+    "scope": "Owner-authorized separate opt-in copy/logic and UX experiment, no engine change or production merge."
   }
 }
