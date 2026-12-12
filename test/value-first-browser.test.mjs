@@ -619,6 +619,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.ok(await evaluate('document.querySelector(".journey-shell").getBoundingClientRect().height<=180'));
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#j-deliverable")).fontSize'),"17px");
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#j-deliverable")).borderRadius'),"8px");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("#j-deliverable")).borderColor'),"rgb(23, 108, 100)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".ux-footer-legal a")).color'),"rgb(69, 69, 90)");
     await fill("j-deliverable","מדריך קליטה לנציגים");
     await fill("ux-existing-evidence","הכנתי מדריך לעובדים חדשים");
     await click("לסכם מה ידוע על הכיוון");
@@ -626,6 +628,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/הכנתי מדריך/);
     assert.match(await evaluate('document.querySelector(".decision-limit").textContent'),/חסר מידע/);
     assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),true);
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".decision-limit")).backgroundColor'),"rgb(255, 241, 217)");
     await evaluate('document.querySelector("input[name=ux-decision][value=check]").click()');
     assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
@@ -640,7 +643,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('document.querySelector(".journey-transition").open'),true);
     await evaluate('document.querySelector(".journey-transition").open=false');
     assert.match(await evaluate('document.querySelector(".decision-actions .ux-input-feedback").textContent'),/לעצור/);
-    assert.equal(await evaluate('getComputedStyle(document.querySelector(".decision-limit")).backgroundColor'),"rgb(255, 241, 217)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".decision-limit")).backgroundColor'),"rgba(0, 0, 0, 0)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".decision-basis")).backgroundColor'),"rgba(0, 0, 0, 0)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".decision-choice:has(input:checked)")).backgroundColor'),"rgb(231, 236, 235)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".decision-actions button.primary")).backgroundColor'),"rgb(23, 108, 100)");
     assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
@@ -667,7 +673,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   const bridgeText=await evaluate('document.querySelector(".quiet-source .ux-mechanism-text")?.textContent||""');
   if(bridgeText){await evaluate('document.querySelector(".quiet-source .ux-inference-bridge").open=true');assert.match(await evaluate('document.querySelector(".quiet-source .ux-inference-bridge").textContent'),/טרם נבדקה/);await evaluate('document.querySelector(".quiet-source .ux-inference-bridge").open=false');}
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-reveal")).backgroundColor'),"rgb(225, 243, 240)");
-  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source")).backgroundColor'),"rgb(233, 243, 247)");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source")).backgroundColor'),"rgba(0, 0, 0, 0)");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source")).borderInlineStartColor'),"rgb(33, 91, 114)");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".journey-back")).color'),"rgb(69, 69, 90)");
   assert.equal(await evaluate('getComputedStyle(document.body).backgroundColor'),"rgb(246, 246, 249)");
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source .ux-source-text")).fontSize'),"17px");
   const discoveryComposition=await inventory("discovery");assert.ok(discoveryComposition.primaryBottom<789,"Discovery action must be closer than previous baseline");await evaluate('document.querySelector(".ux-source-jump").click()');assert.equal(await evaluate('document.activeElement.id'),"ux-discovery-source");await evaluate('document.querySelector("#panel").scrollIntoView({block:"start"})');
@@ -683,6 +691,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".ux-origin-note").textContent'),/כללים מקומיים/);
   await click("לסיים עם ההכרעה");
   assert.match(await evaluate('document.querySelector("#decision-completion").textContent'),/סיימתם/);
+  assert.equal(await evaluate('getComputedStyle(document.querySelector("#decision-completion")).backgroundColor'),"rgb(225, 243, 240)");
+  await visual("COLOR_COMPLETION");
   assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").hidden'),true);
   await inventory("completed-stop");
   await navigateUx(uxUrl+"&case=tool-return");
@@ -713,7 +723,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.ok(await evaluate('Boolean(document.querySelector("#review-text"))'));
   assert.equal(await evaluate('document.querySelector("#review-text").value'),reportedAction);
   assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.view'),"privacy");
-  await inventory("privacy");await visual("ATOM_PRIVACY");
+  await inventory("privacy");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector("#panel>button.primary")).backgroundColor===getComputedStyle(document.querySelector("#panel>button.secondary")).backgroundColor'),true);
+  assert.equal(await evaluate('getComputedStyle(document.querySelector("#panel>button.primary")).borderColor===getComputedStyle(document.querySelector("#panel>button.secondary")).borderColor'),true);
+  await visual("ATOM_PRIVACY");
   await fill("review-text","");
   assert.equal(await evaluate('document.querySelector("#panel button.primary").disabled'),true);
   await fill("review-text",reportedAction+" זהו תיאור ניסיון.");
