@@ -601,15 +601,6 @@ const AI_METHODS={
  visual:{practice:"המחשת תרחיש תרגול אחד ובדיקת הבנה",explain:"המחשת רעיון אחד ובדיקת הבנה עם קורא"},
  search:{choose:"השוואת שתי חלופות ממקורות פתוחים עם אימות מקורות",knowledge:"מדריך קצר ממקורות פתוחים עם אימות מקורות"}
 };
-function aiEvidence(raw){
- const out=[];
- for(const x of extract(String(raw||""),A,true)){
-  const evidence=x.found.find(y=>y.status==="learned"||(y.status==="mentioned"&&y.strength>=3));
-  if(!evidence||/(?:לא למדתי|טרם למדתי|לא יודע|לא יודעת|אין לי|רק צפיתי|רוצה ללמוד|מתכננ|never|no experience)/i.test(evidence.span))continue;
-  out.push({x,evidence});
- }
- return out;
-}
 function aiMethods(v,raw){
  const ids=String(v.id||"").split("+");
  const variants=[];
@@ -619,6 +610,15 @@ function aiMethods(v,raw){
   variants.push({id:x.id,label:x.label,evidence:evidence.span,status:evidence.status,plan:methods.join(" + ")});
  }
  return variants;
+}
+function aiEvidence(raw){
+ const out=[];
+ for(const x of extract(String(raw||""),A,true)){
+  const evidence=x.found.find(y=>y.status==="learned"||(y.status==="mentioned"&&y.strength>=3));
+  if(!evidence||/(?:לא למדתי|טרם למדתי|לא יודע|לא יודעת|אין לי|רק צפיתי|רוצה ללמוד|מתכננ|never|no experience)/i.test(evidence.span))continue;
+  out.push({x,evidence});
+ }
+ return out;
 }
 function assessCandidate(v,raw,capabilities=raw){
  const ev=Array.isArray(v.evidence)?v.evidence:[];
