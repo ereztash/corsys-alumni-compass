@@ -1100,3 +1100,23 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .panel[data-design-view="privacy"]>label{display:block;margin-block:var(--ux-8) var(--ux-4)}
 [data-ux-pilot="1"] .panel[data-design-view="privacy"]>button:is(.primary,.secondary){display:block;width:100%;margin-block:var(--ux-8);text-align:center}
 [data-ux-pilot="1"] .panel[data-design-view="privacy"]>button.text-action{display:block;margin-block:var(--ux-4)}
+
+/* Attention composition — reduce repeated whitespace rather than type size.
+   Completion puts the selected outcome before the optional review. */
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-title{font-size:clamp(28px,3.5vw,38px);margin-block-end:var(--ux-4)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .ux-origin-note{margin-block-end:var(--ux-8)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] :is(.decision-context.ux-hypotheses,.decision-basis){padding-block:var(--ux-4);margin-block:var(--ux-4)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-context .fact strong{margin-block-end:var(--ux-4)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-context .fact span{font-size:var(--ux-body);line-height:1.4}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-limit{padding-block:var(--ux-8);margin-block:var(--ux-8)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-limit>.ux-gap-tool{margin-block:var(--ux-4) 0;padding-block:0}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-limit>.ux-gap-tool>summary{margin:0;padding-block:var(--ux-8);min-height:44px}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-choices{margin-block:var(--ux-8) var(--ux-4)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-choices legend{margin-block-end:var(--ux-4)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-actions{gap:var(--ux-4);margin-block:var(--ux-8)}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .decision-actions [role=status]:not(:empty){padding-block:0}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] #decision-completion:not(:empty){padding:var(--ux-12);font-size:var(--ux-emphasis);line-height:1.45}
+[data-ux-pilot="1"] .ux-completed-recap{margin-block:var(--ux-16);border:0;border-block-start:1px solid var(--ux-line);padding:0;background:transparent;min-width:0}
+[data-ux-pilot="1"] .panel[data-design-view="decision"] .ux-completed-recap>summary{font-size:var(--ux-support);color:var(--ux-utility);text-decoration:underline;text-underline-offset:3px}
+[data-ux-pilot="1"] .panel[data-decision-complete="true"] .decision-actions>button.secondary:not([hidden]){border-color:var(--ux-control-line)}
+[data-ux-pilot="1"] .panel[data-decision-complete="true"] .decision-actions>button.text-action:not([hidden]){text-align:start}

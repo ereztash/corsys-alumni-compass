@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "5fb985b834fd599b27b3003342347c09443e9c45",
+    "app.js": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -96,5 +96,9 @@
   "footerToolRouting": {
     "parentApp": "72514d33f708282e091595bd46aea79f6c47bb5a",
     "scope": "Owner-requested footer information architecture and local-first tool selection; opt-in only."
+  },
+  "attentionCompletion": {
+    "parentApp": "5fb985b834fd599b27b3003342347c09443e9c45",
+    "scope": "Owner-authorized composition, completion and reversible review; opt-in only."
   }
 }

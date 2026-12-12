@@ -651,7 +651,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-choice")].every(x=>x.getBoundingClientRect().height>=44)'),true);
-    if(width===390){const composition=await inventory("decision-hold");assert.ok(composition.primaryBottom<1105,"Decision action must be closer than previous baseline");assert.equal(await evaluate('document.querySelector(".decision-basis .decision-context")===null'),true);assert.equal(await evaluate('document.querySelector(".ux-hypotheses").getAttribute("aria-label")'),"השערות על קהל וערך אפשריים");await visual("UX3_DECISION");t.diagnostic("ATOMIC decision last choice bottom="+await evaluate('Math.round(document.querySelector(".decision-choice:last-child").getBoundingClientRect().bottom)'));}
+    if(width===390){const composition=await inventory("decision-hold");assert.ok(composition.primaryBottom<871,"Decision action must be closer than previous baseline");assert.equal(await evaluate('document.querySelector(".decision-basis .decision-context")===null'),true);assert.equal(await evaluate('document.querySelector(".ux-hypotheses").getAttribute("aria-label")'),"השערות על קהל וערך אפשריים");await visual("UX3_DECISION");t.diagnostic("ATOMIC decision last choice bottom="+await evaluate('Math.round(document.querySelector(".decision-choice:last-child").getBoundingClientRect().bottom)'));}
   }
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:820,deviceScaleFactor:1,mobile:false});
   await navigateUx(uxUrl+"&case=discover");
@@ -694,7 +694,16 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('getComputedStyle(document.querySelector("#decision-completion")).backgroundColor'),"rgb(225, 243, 240)");
   await visual("COLOR_COMPLETION");
   assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").hidden'),true);
+  assert.equal(await evaluate('document.querySelector("#panel").dataset.decisionComplete'),"true");
+  assert.equal(await evaluate('document.querySelector(".ux-completed-recap").open'),false);
+  assert.equal(await evaluate('document.querySelector(".decision-choices").getClientRects().length'),0);
+  assert.equal(await evaluate('Boolean(document.querySelector(".decision-actions").compareDocumentPosition(document.querySelector(".ux-completed-recap"))&Node.DOCUMENT_POSITION_FOLLOWING)'),true);
   await inventory("completed-stop");
+  await evaluate('document.querySelector(".ux-completed-recap").open=true;document.querySelector("input[name=ux-decision][value=hold]").click()');
+  assert.equal(await evaluate('document.querySelector(".ux-completed-recap")===null'),true);
+  assert.equal(await evaluate('document.querySelector("#panel").dataset.decisionComplete'),"false");
+  assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").hidden'),false);
+  assert.equal(await evaluate('document.querySelector(".decision-basis .ux-source-text").textContent'),displayedSource);
   await navigateUx(uxUrl+"&case=tool-return");
   await evaluate('document.querySelector("#route-existing").click()');
   await fill("j-deliverable","מדריך קליטה");
