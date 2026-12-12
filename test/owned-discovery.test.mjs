@@ -1,9 +1,10 @@
+import {resetDecision} from "../decision-ux.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import {readFileSync} from "node:fs";
 const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
-const ctx=vm.createContext({kind:"description",discoveryBaseline:"מדריך"});
+const ctx=vm.createContext({resetDecision,kind:"description",discoveryBaseline:"מדריך"});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,nextGap,commercialReady,journeyOutput,discoveryReflection,invalidateOfferContext}",ctx);
 const f=ctx.f;
 test("reflection is optional, neutral and not a commercial gate",()=>{

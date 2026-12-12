@@ -25,3 +25,14 @@ test("candidate filter, explicit AI capability and uncertainty are independently
  assert.equal(x.f.assessCandidate({...v,evidence:["לא בתיאור"]},span).status,"excluded");
  assert.equal(x.f.rankCandidates([{...v,evidence:["לא בתיאור"]},v],span)[0].assessment.status,"clarify");
 });
+test("model directions keep a stated AI capability visible without inventing a method",()=>{
+ const x=vm.createContext({});
+ const ai=app.match(/A=\[\["text"[\s\S]*?\]\],O=/)[0].slice(0,-3);
+ const extract=app.slice(app.indexOf("function extract("),app.indexOf("const ranks="));
+ const policy=app.slice(app.indexOf("const AI_METHODS="),app.indexOf("const valueSection="));
+ vm.runInContext("const "+ai+";const P={};"+extract+policy+";globalThis.f={assessCandidate}",x);
+ const span="בניתי לוח משמרות לצוות.";const v={id:"m1",evidence:[span],deliverable:"לוח",buyer:"מנהלת",pain:"חוסרים",type:"single"};
+ const used=x.f.assessCandidate(v,span+" השתמשתי ב-Claude כדי לנסח הודעות.");
+ assert.equal(used.status,"clarify");assert.equal(used.variants.length,0);assert.match(used.reason,/ציינתם שימוש ב-AI/);assert.doesNotMatch(used.reason,/טרם זוהה/);
+ for(const raw of [span,span+" לא למדתי ChatGPT."]){const r=x.f.assessCandidate(v,raw);assert.equal(r.status,"clarify");assert.match(r.reason,/טרם זוהה כלי AI/)}
+});
