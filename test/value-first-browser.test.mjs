@@ -589,24 +589,31 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   // New attention pilot: isolated flag, local flow and actual Chromium layout.
   const uxUrl=url+"?ux=1";
+  const navigateUx=async(target)=>{await send("Page.navigate",{url:target});for(let i=0;i<100;i++){if(await evaluate(`location.href===${JSON.stringify(target)}&&document.readyState==="complete"&&document.documentElement?.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))`))return;await delay(100)}throw Error("UX navigation did not complete: "+target);};
   for(const width of [320,390,1280]){
     await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
-    await send("Page.navigate",{url:uxUrl});
-    for(let i=0;i<60;i++){if(await evaluate('document.documentElement.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+    await navigateUx(uxUrl+"&w="+width);
     assert.equal(await evaluate('document.documentElement.dataset.uxPilot'),"1");
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
     assert.match(await evaluate('document.querySelector("#hero-title").textContent'),/בדיקה מסחרית/);
+    assert.equal(await evaluate('document.querySelectorAll(".journey-overview .journey-stations li").length'),4);
     await evaluate('document.querySelector("#route-existing").click()');
+    assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.phase'),"0");
+    assert.equal(await evaluate('document.querySelectorAll(".journey-shell .journey-stations [aria-current=step]").length'),1);
     await fill("j-deliverable","מדריך קליטה לנציגים");
     await fill("ux-existing-evidence","הכנתי מדריך לעובדים חדשים");
     await click("לסכם מה ידוע על הכיוון");
+    assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.phase'),"2");
     assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/הכנתי מדריך/);
     assert.match(await evaluate('document.querySelector(".decision-limit").textContent'),/חסר מידע/);
     assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),true);
     await evaluate('document.querySelector("input[name=ux-decision][value=check]").click()');
     assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
+    assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.phase'),"3");
     await click("להשלים מה הכיוון עשוי לשפר");
+    assert.equal(await evaluate('document.querySelector("#ux-existing-evidence").value'),"הכנתי מדריך לעובדים חדשים");
+    assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),"מדריך קליטה לנציגים");
     await fill("j-pain","לקצר את הזמן הנדרש לקליטה");
     await fill("j-buyer","מנהלי צוותי שירות");
     await click("לסכם מה ידוע על הכיוון");
@@ -615,12 +622,12 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   }
-  await send("Page.navigate",{url:uxUrl});
-  for(let i=0;i<60;i++){if(await evaluate('document.documentElement.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await navigateUx(uxUrl+"&case=discover");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);
   await click("לגלות כיוונים מהניסיון שלי");
   assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
+  assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.phase'),"1");
   assert.match(await evaluate('document.querySelector(".quiet-source").textContent'),/מדריך/);
   assert.equal(await evaluate('document.querySelector(".quiet-correction").open'),false);
   await click("לסכם את הכיוון");
@@ -628,13 +635,18 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector("input[name=ux-decision][value=stop]").click()');
   assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
   assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
-  await send("Page.navigate",{url:url+"?ux=1&model=1"});
-  for(let i=0;i<60;i++){if(await evaluate('document.documentElement.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await navigateUx(uxUrl+"&model=1");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);
   await click("לגלות ערך בניסיון שלי");
   assert.ok(await evaluate('Boolean(document.querySelector("#review-text"))'));
   assert.equal(await evaluate('document.querySelector("#review-text").value'),reportedAction);
+  assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.view'),"privacy");
+  await fill("review-text",reportedAction+" זהו תיאור ניסיון.");
+  await click("חזרה לעריכה");
+  assert.equal(await evaluate('document.querySelector("#input").value'),reportedAction+" זהו תיאור ניסיון.");
+  await fill("input",reportedAction);
+  await click("לגלות ערך בניסיון שלי");
   await click("להמשיך מקומית בלי שליחה");
   assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
   t.diagnostic("UX pilot browser passed: 320/390/1280, both routes, missing evidence, hold/stop, source and consent review, local fallback");

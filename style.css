@@ -926,3 +926,28 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .decision-actions [hidden]{display:none!important}
 [data-ux-pilot="1"] .model-wait{padding:16px 0;max-width:45ch}
 @media(max-width:760px){[data-ux-pilot="1"] main.wrap:has(.hero:not([hidden])){gap:20px;padding-block:16px 24px}[data-ux-pilot="1"] .hero-copy{padding-block:0}[data-ux-pilot="1"] .hero-copy h1{font-size:32px}[data-ux-pilot="1"] .panel[data-design-view]{margin:16px auto 32px;padding-inline:2px}[data-ux-pilot="1"] .quiet-title{font-size:32px}[data-ux-pilot="1"] .quiet-offer{font-size:18px}[data-ux-pilot="1"] .decision-actions button,[data-ux-pilot="1"] .quiet-actions .primary{width:100%}}
+
+/* One orientation layer for every UX pilot state. No fake percentage or completed checks. */
+[data-ux-pilot="1"] .journey-shell{margin:0 0 26px;padding:0 0 16px;border-block-end:1px solid var(--rule);min-width:0}
+[data-ux-pilot="1"] .journey-shell-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-block-end:8px}
+[data-ux-pilot="1"] .journey-route,[data-ux-pilot="1"] .journey-extra{font-size:13px;font-weight:600;color:var(--muted)}
+[data-ux-pilot="1"] .journey-extra{color:var(--teal)}
+[data-ux-pilot="1"] .panel .journey-back{font-size:14px;padding:4px 0;min-height:44px;margin:0;width:auto}
+[data-ux-pilot="1"] .journey-stations{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0;margin:0;isolation:isolate}
+[data-ux-pilot="1"] .journey-stations li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;line-height:1.35;color:var(--muted);font-size:13px;text-align:center}
+[data-ux-pilot="1"] .journey-stations li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(50% + 15px);width:calc(100% - 26px);top:13px;border-block-start:1px solid var(--rule);z-index:-1}
+[data-ux-pilot="1"] .journey-station-number{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--input);border-radius:50%;background:var(--paper);font-size:13px}
+[data-ux-pilot="1"] .journey-stations li[data-position="current"] .journey-station-number{background:var(--teal);border-color:var(--teal);color:white;font-weight:700}
+[data-ux-pilot="1"] .journey-stations li[data-position="current"] .journey-station-label{color:var(--teal);font-weight:700}
+[data-ux-pilot="1"] .journey-stations li[data-position="earlier"] .journey-station-number{border-color:var(--teal);color:var(--teal)}
+[data-ux-pilot="1"] .journey-transition{margin-block:12px 0;padding-inline-start:10px;border-inline-start:2px solid var(--rule)}
+[data-ux-pilot="1"] .journey-context,[data-ux-pilot="1"] .journey-next{font-size:14px;line-height:1.5;margin:0;color:var(--muted)}
+[data-ux-pilot="1"] .journey-context{font-weight:500}
+[data-ux-pilot="1"] .journey-next{margin-block-start:3px}
+[data-ux-pilot="1"] .journey-overview{max-width:480px;margin:16px 0 20px;padding:12px 0;border-block:1px solid var(--rule)}
+[data-ux-pilot="1"] .journey-overview-title{font-size:15px;font-weight:600;margin-block-end:8px}
+[data-ux-pilot="1"] .journey-overview-note{font-size:14px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+[data-ux-pilot="1"] .clarity-lens,[data-ux-pilot="1"] .back-route{display:none!important}
+[data-ux-pilot="1"] .decision-scope{font-size:15px;line-height:1.55;color:var(--muted)}
+[data-ux-pilot="1"] .panel[data-design-view="waiting"] .journey-shell{margin-block-end:12px}
+@media(max-width:420px){[data-ux-pilot="1"] .journey-shell{margin-block-end:18px;padding-block-end:12px}[data-ux-pilot="1"] .journey-stations li{font-size:12px}[data-ux-pilot="1"] .journey-overview{margin-block:12px}}
