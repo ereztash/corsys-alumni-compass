@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {inputReadiness,decisionFeedback,toolForGap} from "../interaction-ux.js";
+test("readiness reflects input constraints",()=>{assert.equal(inputReadiness(" ").ready,false);assert.equal(inputReadiness("a".repeat(12)).ready,true);assert.equal(inputReadiness("a".repeat(6001)).ready,false);});
+test("decision feedback and tools follow the missing evidence, not conversion pressure",()=>{assert.match(decisionFeedback("hold"),/לעצור/);assert.equal(toolForGap({evidence:""}).id,"proof");assert.equal(toolForGap({evidence:"x",buyer:"y",pain:"z",limit:"טרם דווחה בקשת עזרה"}).id,"pain");assert.equal(toolForGap({evidence:"x",buyer:"",pain:"",limit:"חסר מידע"}),null);});

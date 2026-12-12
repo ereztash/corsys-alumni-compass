@@ -631,7 +631,11 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     await fill("j-pain","לקצר את הזמן הנדרש לקליטה");
     await fill("j-buyer","מנהלי צוותי שירות");
     await click("לסכם מה ידוע על הכיוון");
-    await evaluate('document.querySelector("input[name=ux-decision][value=hold]").click()');
+    await evaluate('document.querySelector(".journey-transition").open=true;document.querySelector("input[name=ux-decision][value=hold]").click()');
+    assert.equal(await evaluate('document.querySelector(".journey-transition").open'),true);
+    await evaluate('document.querySelector(".journey-transition").open=false');
+    assert.match(await evaluate('document.querySelector(".decision-actions .ux-input-feedback").textContent'),/לעצור/);
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".decision-limit")).backgroundColor'),"rgb(255, 241, 217)");
     assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
@@ -642,7 +646,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await navigateUx(uxUrl+"&case=discover");
   await evaluate('document.querySelector("#route-discover").click()');
   await inventory("input-empty");
+  assert.match(await evaluate('document.querySelector("#input-feedback").textContent'),/תארו מקרה/);
   await fill("input",reportedAction);
+  assert.equal(await evaluate('document.querySelector("#input-feedback").textContent'),"");
   await click("לגלות כיוונים מהניסיון שלי");
   assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
   assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.phase'),"1");
@@ -650,6 +656,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".ux-provenance").textContent'),/כללים מקומיים/);
   assert.match(await evaluate('document.querySelector(".quiet-source").textContent'),/מדריך/);
   assert.equal(await evaluate('document.querySelector(".quiet-correction").open'),false);
+  assert.equal(await evaluate('document.querySelector(".ux-source-jump").getAttribute("href")'),"#ux-discovery-source");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-reveal")).backgroundColor'),"rgb(225, 243, 240)");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source")).backgroundColor'),"rgb(233, 243, 247)");
   assert.equal(await evaluate('getComputedStyle(document.body).backgroundColor'),"rgb(246, 246, 249)");
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source .fact span")).fontSize'),"17px");
   await inventory("discovery");
@@ -682,6 +691,18 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לנתח עם Claude");
   await click("להמשיך מקומית בלי שליחה");
   assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
+  await navigateUx(uxUrl+"&model=1&case=cancel");
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction);
+  await click("לנתח עם Claude");
+  await evaluate('window.fetch=(url,options)=>new Promise(resolve=>{window.__cancelProbe=0;options.signal.addEventListener("abort",()=>{window.__cancelProbe++;resolve(new Response(JSON.stringify({items:[]}),{headers:{"content-type":"application/json"}}))})})');
+  await click("אישור ושליחה ל-Claude");
+  assert.equal(await evaluate('document.querySelector(".journey-shell").dataset.view'),"waiting");
+  await click("להפסיק להמתין ולהמשיך מקומית");
+  for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-title"))'))break;await delay(100)}
+  assert.equal(await evaluate('window.__cancelProbe'),1);
+  assert.match(await evaluate('document.querySelector("#panel").textContent'),/בחרתם להמשיך מקומית/);
+  assert.match(await evaluate('document.querySelector(".ux-provenance").textContent'),/כללים מקומיים/);
   t.diagnostic("UX pilot browser passed: 320/390/1280, both routes, missing evidence, hold/stop, source and consent review, local fallback");
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
