@@ -597,6 +597,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
     assert.match(await evaluate('document.querySelector("#hero-title").textContent'),/מה אפשר להציע/);
     assert.equal(await evaluate('document.querySelector(".entry-routes button").id'),"route-existing");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-copy strong")).fontSize'),"17px");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-symbol")).display'),"none");
     assert.equal(await evaluate('document.querySelectorAll(".journey-overview .journey-stations li").length'),4);
     assert.equal(await evaluate('document.querySelector(".entry-routes").compareDocumentPosition(document.querySelector(".journey-overview")) & Node.DOCUMENT_POSITION_FOLLOWING'),4);
     assert.match(await evaluate('document.querySelector(".example-output").textContent'),/מה עדיין חסר/);
@@ -608,6 +610,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('document.querySelector(".ux-optional-offer").open'),false);
     if(width===390){await visual("UX3_EXISTING");t.diagnostic("UX3 existing shell height="+await evaluate('Math.round(document.querySelector(".journey-shell").getBoundingClientRect().height)'));}
     assert.ok(await evaluate('document.querySelector(".journey-shell").getBoundingClientRect().height<=180'));
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("#j-deliverable")).fontSize'),"17px");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("#j-deliverable")).borderRadius'),"8px");
     await fill("j-deliverable","מדריך קליטה לנציגים");
     await fill("ux-existing-evidence","הכנתי מדריך לעובדים חדשים");
     await click("לסכם מה ידוע על הכיוון");
@@ -629,7 +633,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
     assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
-    if(width===390)await visual("UX3_DECISION");
+    assert.equal(await evaluate('[...document.querySelectorAll(".decision-choice")].every(x=>x.getBoundingClientRect().height>=44)'),true);
+    if(width===390){await visual("UX3_DECISION");t.diagnostic("ATOMIC decision last choice bottom="+await evaluate('Math.round(document.querySelector(".decision-choice:last-child").getBoundingClientRect().bottom)'));}
   }
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:820,deviceScaleFactor:1,mobile:false});
   await navigateUx(uxUrl+"&case=discover");
@@ -642,6 +647,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".ux-provenance").textContent'),/כללים מקומיים/);
   assert.match(await evaluate('document.querySelector(".quiet-source").textContent'),/מדריך/);
   assert.equal(await evaluate('document.querySelector(".quiet-correction").open'),false);
+  assert.equal(await evaluate('getComputedStyle(document.body).backgroundColor'),"rgb(246, 246, 249)");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source .fact span")).fontSize'),"17px");
   await visual("UX3_DISCOVERY");t.diagnostic("UX3 discovery primary bottom="+await evaluate('Math.round(document.querySelector(".quiet-actions button").getBoundingClientRect().bottom)'));
   await click("לסכם את הכיוון");
   assert.ok(await evaluate('Boolean(document.querySelector(".decision-title"))'));
