@@ -657,6 +657,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".quiet-source").textContent'),/מדריך/);
   assert.equal(await evaluate('document.querySelector(".quiet-correction").open'),false);
   assert.equal(await evaluate('document.querySelector(".ux-source-jump").getAttribute("href")'),"#ux-discovery-source");
+  assert.match(await evaluate('document.querySelector(".ux-capability-to-offer").textContent'),/מהיכולת לתוצר/);
+  const displayedSource=await evaluate('document.querySelector(".quiet-source .ux-source-text").textContent');
+  const bridgeText=await evaluate('document.querySelector(".quiet-source .ux-mechanism-text")?.textContent||""');
+  if(bridgeText){await evaluate('document.querySelector(".quiet-source .ux-inference-bridge").open=true');assert.match(await evaluate('document.querySelector(".quiet-source .ux-inference-bridge").textContent'),/טרם נבדקה/);await evaluate('document.querySelector(".quiet-source .ux-inference-bridge").open=false');}
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-reveal")).backgroundColor'),"rgb(225, 243, 240)");
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".quiet-source")).backgroundColor'),"rgb(233, 243, 247)");
   assert.equal(await evaluate('getComputedStyle(document.body).backgroundColor'),"rgb(246, 246, 249)");
@@ -666,6 +670,8 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await visual("UX3_DISCOVERY");t.diagnostic("UX3 discovery primary bottom="+await evaluate('Math.round(document.querySelector(".quiet-actions button").getBoundingClientRect().bottom)'));
   await click("לסכם את הכיוון");
   assert.ok(await evaluate('Boolean(document.querySelector(".decision-title"))'));
+  assert.equal(await evaluate('document.querySelector(".decision-basis .ux-source-text").textContent'),displayedSource);
+  assert.equal(await evaluate('document.querySelector(".decision-basis .ux-mechanism-text")?.textContent||""'),bridgeText);
   await evaluate('document.querySelector("input[name=ux-decision][value=stop]").click()');
   assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
   assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);

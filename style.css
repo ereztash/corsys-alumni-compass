@@ -1039,3 +1039,12 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
  [data-ux-pilot="1"] .decision-choices .decision-choice{margin:0;min-height:56px;padding:var(--ux-8);gap:var(--ux-8);font-size:var(--ux-support);line-height:1.4;align-items:center}
 }
 @media(max-width:359px){[data-ux-pilot="1"] .journey-stations li{flex-direction:column}}
+
+/* The same visual grammar identifies the transformation, without inventing rationale. */
+[data-ux-pilot="1"] .ux-capability-to-offer{display:flex;align-items:center;gap:var(--ux-8);font:500 var(--ux-meta)/1.4 var(--ux-sans);color:var(--ux-accent);margin:var(--ux-4) 0}
+[data-ux-pilot="1"] .ux-capability-to-offer .ux-icon{transform:rotate(90deg);width:16px;height:16px}
+[data-ux-pilot="1"] .ux-inference-bridge{border-block-start:1px solid #B9D2DB;margin-block-start:var(--ux-8);padding:0;background:transparent}
+[data-ux-pilot="1"] .panel[data-design-view] .ux-inference-bridge summary{color:var(--ux-evidence);font-size:var(--ux-support);min-height:44px;padding-block:var(--ux-8)}
+[data-ux-pilot="1"] .ux-mechanism-text{font:400 var(--ux-body)/1.5 var(--ux-sans);margin-block:0 var(--ux-8);overflow-wrap:anywhere}
+[data-ux-pilot="1"] .quiet-reveal .quiet-title{margin-block-end:var(--ux-4)}
+[data-ux-pilot="1"] .quiet-source .ux-cue{margin-block-end:var(--ux-4)}

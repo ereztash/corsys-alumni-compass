@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "d5f10262971965828789081003ce27a535daa9f9",
+    "app.js": "bcb5a3bb2a71a3103b2590e4fa1ba1606a23dcd8",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -84,5 +84,9 @@
   "attentionComposition": {
     "parentApp": "2625bd6668153c4628ec596f33338ac270d41cb8",
     "scope": "Compact directional hierarchy, correct epistemic grouping and completion selector, preserve existing opt-in boundaries."
+  },
+  "inferenceTrace": {
+    "parentApp": "d5f10262971965828789081003ce27a535daa9f9",
+    "scope": "Owner-requested visual transformation and source continuity, opt-in only; no new inference."
   }
 }
