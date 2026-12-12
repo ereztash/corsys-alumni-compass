@@ -587,6 +587,57 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לגבש הצעה מהניסיון הזה");
   assert.ok(await evaluate('Boolean(document.querySelector(".case-unmatched"))'));
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  // New attention pilot: isolated flag, local flow and actual Chromium layout.
+  const uxUrl=url+"?ux=1";
+  for(const width of [320,390,1280]){
+    await send("Emulation.setDeviceMetricsOverride",{width,height:820,deviceScaleFactor:1,mobile:false});
+    await send("Page.navigate",{url:uxUrl});
+    for(let i=0;i<60;i++){if(await evaluate('document.documentElement.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+    assert.equal(await evaluate('document.documentElement.dataset.uxPilot'),"1");
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+    assert.match(await evaluate('document.querySelector("#hero-title").textContent'),/בדיקה מסחרית/);
+    await evaluate('document.querySelector("#route-existing").click()');
+    await fill("j-deliverable","מדריך קליטה לנציגים");
+    await fill("ux-existing-evidence","הכנתי מדריך לעובדים חדשים");
+    await click("לסכם מה ידוע על הכיוון");
+    assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/הכנתי מדריך/);
+    assert.match(await evaluate('document.querySelector(".decision-limit").textContent'),/חסר מידע/);
+    assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),true);
+    await evaluate('document.querySelector("input[name=ux-decision][value=check]").click()');
+    assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
+    assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
+    await click("להשלים מה הכיוון עשוי לשפר");
+    await fill("j-pain","לקצר את הזמן הנדרש לקליטה");
+    await fill("j-buyer","מנהלי צוותי שירות");
+    await click("לסכם מה ידוע על הכיוון");
+    await evaluate('document.querySelector("input[name=ux-decision][value=hold]").click()');
+    assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
+    assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
+  }
+  await send("Page.navigate",{url:uxUrl});
+  for(let i=0;i<60;i++){if(await evaluate('document.documentElement.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction);
+  await click("לגלות כיוונים מהניסיון שלי");
+  assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
+  assert.match(await evaluate('document.querySelector(".quiet-source").textContent'),/מדריך/);
+  assert.equal(await evaluate('document.querySelector(".quiet-correction").open'),false);
+  await click("לסכם את הכיוון");
+  assert.ok(await evaluate('Boolean(document.querySelector(".decision-title"))'));
+  await evaluate('document.querySelector("input[name=ux-decision][value=stop]").click()');
+  assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").disabled'),false);
+  assert.equal(await evaluate('[...document.querySelectorAll(".decision-actions button")].find(b=>b.textContent==="להמשיך לבדיקה מעשית").hidden'),true);
+  await send("Page.navigate",{url:url+"?ux=1&model=1"});
+  for(let i=0;i<60;i++){if(await evaluate('document.documentElement.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction);
+  await click("לגלות ערך בניסיון שלי");
+  assert.ok(await evaluate('Boolean(document.querySelector("#review-text"))'));
+  assert.equal(await evaluate('document.querySelector("#review-text").value'),reportedAction);
+  await click("להמשיך מקומית בלי שליחה");
+  assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
+  t.diagnostic("UX pilot browser passed: 320/390/1280, both routes, missing evidence, hold/stop, source and consent review, local fallback");
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}
 });
