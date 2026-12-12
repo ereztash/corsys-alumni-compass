@@ -951,3 +951,34 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .decision-scope{font-size:15px;line-height:1.55;color:var(--muted)}
 [data-ux-pilot="1"] .panel[data-design-view="waiting"] .journey-shell{margin-block-end:12px}
 @media(max-width:420px){[data-ux-pilot="1"] .journey-shell{margin-block-end:18px;padding-block-end:12px}[data-ux-pilot="1"] .journey-stations li{font-size:12px}[data-ux-pilot="1"] .journey-overview{margin-block:12px}}
+
+/* Attention compression: the orientation is a subordinate, single-line rail.
+   The explanatory text is available on demand; privacy and uncertainty remain in the body. */
+[data-ux-pilot="1"] .journey-shell{margin-block-end:20px;padding-block-end:10px}
+[data-ux-pilot="1"] .journey-shell-top{margin-block-end:4px}
+[data-ux-pilot="1"] .journey-stations li{flex-direction:row;justify-content:center;gap:5px;font-size:13px}
+[data-ux-pilot="1"] .journey-station-number{width:22px;height:22px;flex:none;font-size:12px}
+[data-ux-pilot="1"] .journey-stations li:not(:last-child)::after{display:none}
+[data-ux-pilot="1"] .journey-transition{margin-block:8px 0;padding:0;border:0;background:none}
+[data-ux-pilot="1"] .journey-transition summary{font-size:14px;line-height:1.45;font-weight:500;padding-block:5px;cursor:pointer;color:var(--muted)}
+[data-ux-pilot="1"] .journey-transition[open] .journey-next{padding-inline-start:12px;border-inline-start:2px solid var(--rule);margin-block-start:6px}
+[data-ux-pilot="1"] .journey-overview{padding-block:8px;margin-block:16px 12px}
+[data-ux-pilot="1"] .journey-overview .journey-stations{margin-block:4px}
+[data-ux-pilot="1"] .journey-overview-note{margin-block-start:7px}
+[data-ux-pilot="1"] .hero-copy .outcome-intro,[data-ux-pilot="1"] .hero-copy .outcome-list{display:none}
+[data-ux-pilot="1"] .hero-copy .lead{margin-block:8px 12px}
+[data-ux-pilot="1"] .hero-copy .route-label{margin-block:8px 4px}
+[data-ux-pilot="1"] .hero-copy .entry-routes{margin-block:4px 8px}
+[data-ux-pilot="1"] .panel[data-design-view] > .kicker{display:none}
+[data-ux-pilot="1"] .panel[data-design-view="resume"] > h2{margin-block:0 4px}
+[data-ux-pilot="1"] .quiet-stage .quiet-eyebrow{display:none}
+[data-ux-pilot="1"] .quiet-stage .quiet-actions{margin-block:8px 0}
+[data-ux-pilot="1"] .quiet-stage .quiet-actions button.primary{width:100%}
+[data-ux-pilot="1"] .ux-optional-offer,[data-ux-pilot="1"] .ux-optional-purpose,[data-ux-pilot="1"] .ux-optional-ai{padding:8px 0;margin:0;border:0;border-block-start:1px solid var(--rule);background:transparent;min-width:0}
+[data-ux-pilot="1"] .ux-optional-offer summary,[data-ux-pilot="1"] .ux-optional-purpose summary,[data-ux-pilot="1"] .ux-optional-ai summary{font-size:15px;min-height:44px;padding-block:10px;color:var(--teal);cursor:pointer}
+[data-ux-pilot="1"] .ux-optional-offer textarea,[data-ux-pilot="1"] .ux-optional-ai textarea{width:100%}
+[data-ux-pilot="1"] .journey-question[data-gap="offer"] textarea{min-height:84px}
+[data-ux-pilot="1"] .decision-basis,[data-ux-pilot="1"] .decision-limit{margin-block:14px}
+[data-ux-pilot="1"] .decision-choice{margin-block:5px;padding:9px 12px}
+[data-ux-pilot="1"] .decision-scope{margin-block-end:12px}
+@media(max-width:420px){[data-ux-pilot="1"] .journey-shell{margin-block-end:14px;padding-block-end:8px}[data-ux-pilot="1"] .journey-stations li{font-size:12px;gap:3px}[data-ux-pilot="1"] .journey-station-number{width:20px;height:20px}[data-ux-pilot="1"] .hero-copy h1{font-size:30px}[data-ux-pilot="1"] .panel .entry-label{margin-block:8px}[data-ux-pilot="1"] .quiet-title{font-size:30px}}
