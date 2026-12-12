@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "80075a48a07bba66bf6566a92f2997c33a8049e7",
+    "app.js": "37a93653a38f3e54a0de45e17e5f10f611cd228f",
     "api/_lib/engine.js": "feba1c07fb4105333d479654bf0298b7fe7ddce8"
   },
   "experiment": {
@@ -46,5 +46,9 @@
   "consentedModelPilot": {
     "parentApp": "c8ca16d0f2f6bf2239f5a808224daf48cb4d6c6e",
     "scope": "Owner-authorized explicit preview-only provider and strengths-based entry; default local, consent required, no production merge."
+  },
+  "modelPathAiReason": {
+    "parentApp": "80075a48a07bba66bf6566a92f2997c33a8049e7",
+    "scope": "Pilot E2E fix: model directions showed 'no AI tool identified' even when the description named one, because model ids have no local method mapping. Now the reason states the named AI use without inventing a method; status logic unchanged. No engine/index change or production merge."
   }
 }

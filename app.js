@@ -601,13 +601,19 @@ const AI_METHODS={
  visual:{practice:"המחשת תרחיש תרגול אחד ובדיקת הבנה",explain:"המחשת רעיון אחד ובדיקת הבנה עם קורא"},
  search:{choose:"השוואת שתי חלופות ממקורות פתוחים עם אימות מקורות",knowledge:"מדריך קצר ממקורות פתוחים עם אימות מקורות"}
 };
-function aiMethods(v,raw){
- const ids=String(v.id||"").split("+");
- const found=extract(String(raw||""),A,true);
- const variants=[];
- for(const x of found){
+function aiEvidence(raw){
+ const out=[];
+ for(const x of extract(String(raw||""),A,true)){
   const evidence=x.found.find(y=>y.status==="learned"||(y.status==="mentioned"&&y.strength>=3));
   if(!evidence||/(?:לא למדתי|טרם למדתי|לא יודע|לא יודעת|אין לי|רק צפיתי|רוצה ללמוד|מתכננ|never|no experience)/i.test(evidence.span))continue;
+  out.push({x,evidence});
+ }
+ return out;
+}
+function aiMethods(v,raw){
+ const ids=String(v.id||"").split("+");
+ const variants=[];
+ for(const {x,evidence} of aiEvidence(raw)){
   const methods=ids.map(id=>AI_METHODS[x.id]?.[id]).filter(Boolean);
   if(methods.length!==ids.length)continue;
   variants.push({id:x.id,label:x.label,evidence:evidence.span,status:evidence.status,plan:methods.join(" + ")});
@@ -622,7 +628,8 @@ function assessCandidate(v,raw,capabilities=raw){
  const variants=aiMethods(v,capabilities);
  const combined=v.type==="combined";
  const status=combined||!variants.length?"clarify":"test";
- return {status,reason:combined?"החיבור בין הפעולות דורש בדיקת התאמה משותפת.":!variants.length?"טרם זוהה כלי AI רלוונטי שתיארתם; אפשר לבחור בעצמכם.":"יש מקור בתיאור ושימוש אפשרי ביכולת AI שציינתם. הביקוש והאספקה עדיין לא אומתו.",variants,priority:(combined?0:2)+(variants.length?2:0)+(v.context?1:0)};
+ const named=!variants.length&&aiEvidence(capabilities).length>0;
+ return {status,reason:combined?"החיבור בין הפעולות דורש בדיקת התאמה משותפת.":!variants.length?(named?"ציינתם שימוש ב-AI. איך לשלב אותו בכיוון הזה עוד לא נקבע, ואפשר לבחור בעצמכם.":"טרם זוהה כלי AI רלוונטי שתיארתם; אפשר לבחור בעצמכם."):"יש מקור בתיאור ושימוש אפשרי ביכולת AI שציינתם. הביקוש והאספקה עדיין לא אומתו.",variants,priority:(combined?0:2)+(variants.length?2:0)+(v.context?1:0)};
 }
 function rankCandidates(items,raw,capabilities=raw){
  return items.map((v,i)=>({...v,assessment:assessCandidate(v,raw,capabilities),originalOrder:i}))
