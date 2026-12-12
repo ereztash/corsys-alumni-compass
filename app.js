@@ -116,6 +116,7 @@ function discoveryReflection(j){
 const UNSPECIFIED_BUYER="אנשים או עסקים שנתקלים במצב שתיארתי";
 function buyerSpecified(j){return !!j.buyer.trim()&&j.buyer!==UNSPECIFIED_BUYER}
 function invalidateOfferContext(j){
+ j.uxDecision="";
  for(const key of ["title","ai","aiUse","supportEvidence","judgmentQuestion","judgmentAnswer","ownDiscovery","discoveryStatus","discoveryLimit","transferBoundary","fieldStatus","valueMetric","valueLoss","combination","mechanism","firstTest","testSignal","lossOwner","alternative","valueEvidence","alternativeA","alternativeB","price","remapSource"])j[key]="";
  for(const key of ["market","marketContext","painMap","supportMode","demand","ability","access","outreach"])j[key]=null;
  j.helpFocus="none";j.priorAction=null;
@@ -1035,18 +1036,18 @@ const uxPilot=()=>new URLSearchParams(location.search).get("ux")==="1";
 function openDecision(){if(!uxPilot()||!J||!J.deliverable.trim()){show(journey);return;}show(decisionCheckpoint)}
 function decisionCheckpoint(){
  intro.hidden=true;p.hidden=false;p.classList.add("results");p.replaceChildren();p.dataset.designView="decision";
- const j=J;let selection=j.uxDecision||"";const snapshot=decisionSnapshot(j,supportBasis(j),buyerSpecified(j));
+ const j=J;let selection=j.uxDecision||"";const snapshot=decisionSnapshot(j,supportBasis(j)||(j.origin==="resume"?j.source:""),buyerSpecified(j));
  el("p","הכיוון שלכם",p,"kicker");el("h2",snapshot.direction,p,"decision-title");
  if(j.title&&j.title!==snapshot.direction)fact("יכולת אפשרית מתוך התיאור",j.title,p);
- const basis=el("section",undefined,p,"decision-basis");fact("מה כבר יש לכם",snapshot.evidence||"עדיין לא תואר מקרה רלוונטי.",basis);if(snapshot.buyer)fact("למי זה עשוי לעזור",snapshot.buyer,basis);if(snapshot.pain)fact("מה זה עשוי לשפר",snapshot.pain,basis);
+ const basis=el("section",undefined,p,"decision-basis");fact("מה סיפרתם שעשיתם (דיווח עצמי)",snapshot.evidence||"עדיין לא תואר מקרה רלוונטי.",basis);if(snapshot.buyer)fact("למי זה עשוי לעזור",snapshot.buyer,basis);if(snapshot.pain)fact("מה זה עשוי לשפר",snapshot.pain,basis);
  const limit=el("section",undefined,p,"decision-limit");el("h3","מה עדיין לא ידוע",limit);el("p",snapshot.limit,limit);el("p","הכיוון הוא השערה. אין כאן אימות ביקוש, יכולת אספקה או הכנסה.",limit,"small");
  const fieldset=el("fieldset",undefined,p,"decision-choices");el("legend","מה נכון לכם כרגע?",fieldset);
  for(const [id,label] of Object.entries(decisionChoices)){const l=el("label",undefined,fieldset,"decision-choice");const r=el("input",undefined,l);r.type="radio";r.name="ux-decision";r.value=id;r.checked=selection===id;el("span",label,l);r.onchange=()=>{if(r.checked){selection=id;j.uxDecision=id;refresh();}};}
- const actions=el("div",undefined,p,"decision-actions");const save=button("לשמור את ההכרעה ולסיים",()=>saveLocalText(decisionText(snapshot,selection),"הכיוון-שלי.txt"),actions,"primary");
+ const actions=el("div",undefined,p,"decision-actions");const saved=el("p","",actions,"small");saved.setAttribute("role","status");const save=button("לשמור את ההכרעה ולסיים",()=>{saveLocalText(decisionText(snapshot,selection),"הכיוון-שלי.txt");saved.textContent="נוצר קובץ להורדה. אפשר לסיים כאן.";},actions,"primary");actions.insertBefore(save,saved);
  const next=button("להמשיך לבדיקה מעשית",()=>{j.confirmed=Boolean(j.deliverable.trim()&&j.pain.trim());show(journey)},actions,"secondary");
  const edit=button("לדייק את הכיוון",()=>{j.confirmed=false;show(journey)},actions,"text-action");
  button("לחזור לנקודת ההתחלה",()=>show(()=>start(true)),actions,"text-action");
- function refresh(){save.disabled=!selection;next.hidden=selection!=="check";edit.hidden=selection!=="revise";}refresh();
+ function refresh(){save.disabled=!selection;const missingPain=!j.pain.trim();next.hidden=selection!=="check"||missingPain;edit.hidden=selection!=="revise"&&!(selection==="check"&&missingPain);edit.textContent=selection==="check"&&missingPain?"להשלים מה הכיוון עשוי לשפר":"לדייק את הכיוון";}refresh();
 }
 
 function privacyReview(audit){
