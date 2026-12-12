@@ -9,9 +9,10 @@ export function resetBuyerContext(j){resetDecision(j);j.uxTrace=null;j.uxToolFin
 export function decisionSnapshot(j,evidence="",hasBuyer=false){
  const clean=v=>String(v??"").trim();
  const direction=clean(j.deliverable),pain=clean(j.pain),buyer=hasBuyer?clean(j.buyer):"";const initial=clean(evidence);const impact=findingImpact(j,initial,buyer,pain,"");const basis=impact.basis;
+ const gapKind=!basis?"experience":!buyer?"buyer":!pain?"value":!["asked","paid"].includes(j.demand)?"demand":j.ability!=="tested"?"ability":"fit";
  let limit=!basis?"חסר מקרה שמראה מה כבר עשיתם בעצמכם.":!buyer||!pain?"חסר מידע על מי עשוי להפיק ערך ומה ישתנה עבורו.":!["asked","paid"].includes(j.demand)?"טרם דווחה בקשת עזרה או רכישה מצד קונה.":"דיווחתם על סימן לצורך בעבר; התאמה ונכונות לשלם על הכיוון הנוכחי עדיין אינן מאומתות.";
  const nextQuestion=!basis?"איזה מקרה אחד יכול להמחיש פעולה שעשיתם בעצמכם?":!buyer?"מי עשוי להפיק תועלת מהכיוון הזה?":!pain?"מה יהיה קל יותר או טוב יותר עבורו?":!["asked","paid"].includes(j.demand)?"האם אדם מהקהל נתקל במצב הזה לאחרונה?":j.ability!=="tested"?"איזה תוצר דומה כבר הצלחתם להכין?":"האם יש צורך בהצעה הנוכחית, בתנאים שמתאימים לכם?";
- const trace=activeInferenceTrace(j);const update=findingImpact(j,initial,buyer,pain,nextQuestion);return {direction,evidence:basis,buyer,pain,limit,nextQuestion:update.nextQuestion,provenance:decisionProvenance(j),capability:clean(j.ownCapability||j.title),mechanism:trace?.mechanism||"",findings:update.findings,proofUsed:update.proofUsed};
+ const trace=activeInferenceTrace(j);const update=findingImpact(j,initial,buyer,pain,nextQuestion);return {direction,evidence:basis,buyer,pain,gapKind,limit,nextQuestion:update.nextQuestion,provenance:decisionProvenance(j),capability:clean(j.ownCapability||j.title),mechanism:trace?.mechanism||"",findings:update.findings,proofUsed:update.proofUsed};
 }
 export function decisionText(s,choice){
  if(!Object.hasOwn(decisionChoices,choice))throw new Error("Choose a decision before saving");

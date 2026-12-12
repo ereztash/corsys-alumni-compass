@@ -1057,3 +1057,17 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .ux-return-form input[type=url]{direction:ltr;text-align:start}
 [data-ux-pilot="1"] .ux-return-result{padding:var(--ux-12);background:var(--ux-evidence-bg);border-inline-start:2px solid var(--ux-evidence);border-radius:var(--ux-radius);margin-block-end:var(--ux-8);overflow-wrap:anywhere}
 [data-ux-pilot="1"] .ux-return-status{font:500 var(--ux-support)/1.45 var(--ux-sans);color:var(--ux-gap);margin:var(--ux-8) 0}
+
+/* Footer is an accessible utility layer, not another conversion surface. */
+[data-ux-pilot="1"] footer.ux-footer{background:var(--ux-surface);color:var(--ux-secondary);border-block-start:1px solid var(--ux-line);padding-block:var(--ux-16);font:400 var(--ux-meta)/1.5 var(--ux-sans)}
+[data-ux-pilot="1"] .ux-footer .wrap{display:grid;gap:var(--ux-8)}
+[data-ux-pilot="1"] .ux-footer .ux-footer-notice{margin:0;max-width:76ch}
+[data-ux-pilot="1"] .ux-footer a{color:var(--ux-accent);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;font-size:var(--ux-support);font-weight:500}
+[data-ux-pilot="1"] .ux-footer-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--ux-16)}
+[data-ux-pilot="1"] .ux-footer-legal{gap:0 var(--ux-16)}
+[data-ux-pilot="1"] .ux-footer-more{border:0;border-block-start:1px solid var(--ux-line);padding:0;margin:0;background:transparent}
+[data-ux-pilot="1"] .ux-footer-more summary{color:var(--ux-secondary);min-height:44px;padding-block:var(--ux-12);font-size:var(--ux-support);cursor:pointer}
+[data-ux-pilot="1"] .ux-footer-group{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--ux-16);padding-block:var(--ux-8)}
+[data-ux-pilot="1"] .ux-footer-group h2{flex-basis:100%;font:600 var(--ux-support)/1.4 var(--ux-sans);margin:0;color:var(--ux-text)}
+[data-ux-pilot="1"] .ux-local-finding{display:grid;gap:var(--ux-8);padding-block:var(--ux-8);border-block-end:1px solid #DBC7A4;margin-block-end:var(--ux-8)}
+[data-ux-pilot="1"] .ux-local-finding label{font-size:var(--ux-support)}

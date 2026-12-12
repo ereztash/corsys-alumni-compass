@@ -597,6 +597,11 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('document.documentElement.dataset.uxPilot'),"1");
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
     assert.match(await evaluate('document.querySelector("#hero-title").textContent'),/מה אפשר להציע/);
+    assert.equal(await evaluate('document.querySelectorAll("footer.ux-footer a").length'),11);
+    assert.equal(await evaluate('document.querySelectorAll(".ux-footer-legal a").length'),3);
+    assert.equal(await evaluate('document.querySelector(".ux-footer-more").open'),false);
+    assert.equal(await evaluate('[...document.querySelectorAll(".ux-footer-legal a")].every(a=>a.target==="_blank"&&a.getBoundingClientRect().height>=44)'),true);
+    if(width===390){await evaluate('document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_COLLAPSED");await evaluate('document.querySelector(".ux-footer-more").open=true;document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_EXPANDED");await evaluate('document.querySelector(".ux-footer-more").open=false;window.scrollTo(0,0)');}
     assert.equal(await evaluate('document.querySelector(".entry-routes button").id'),"route-existing");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-copy strong")).fontSize'),"17px");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-symbol")).display'),"none");
@@ -692,6 +697,15 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/לא אימות/);
   assert.match(await evaluate('document.querySelector("#ux-return-status").textContent'),/הבסיס עודכן/);
   assert.equal(await evaluate('document.querySelector("input[name=ux-decision]:checked")===null'),true);
+  await navigateUx(uxUrl+"&case=local-evidence");
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","מדריך קליטה");
+  await click("לסכם מה ידוע על הכיוון");
+  await evaluate('document.querySelector(".ux-return-tool[data-tool=proof]").open=true');
+  await fill("ux-local-evidence","הכנתי מדריך לצוות העובדים החדשים");
+  await click("להוסיף את המקרה");
+  assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/הכנתי מדריך/);
+  assert.equal(await evaluate('document.querySelector(".ux-return-tool[data-tool=proof]")===null'),true);
   await navigateUx(uxUrl+"&model=1");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);
