@@ -680,6 +680,18 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector("#decision-completion").textContent'),/סיימתם/);
   assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").hidden'),true);
   await inventory("completed-stop");
+  await navigateUx(uxUrl+"&case=tool-return");
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","מדריך קליטה");
+  await click("לסכם מה ידוע על הכיוון");
+  await evaluate('document.querySelector(".ux-return-tool[data-tool=proof]").open=true');
+  await fill("return-text-proof","הכנתי מדריך לעובדים חדשים בצוות");
+  await evaluate('const s=document.querySelector("#return-relation-proof");s.value="relevant";s.dispatchEvent(new Event("input",{bubbles:true}))');
+  await click("לעדכן את הבסיס להכרעה");
+  assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/הכנתי מדריך/);
+  assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/לא אימות/);
+  assert.match(await evaluate('document.querySelector("#ux-return-status").textContent'),/הבסיס עודכן/);
+  assert.equal(await evaluate('document.querySelector("input[name=ux-decision]:checked")===null'),true);
   await navigateUx(uxUrl+"&model=1");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);

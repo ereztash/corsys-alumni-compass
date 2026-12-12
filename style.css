@@ -1048,3 +1048,12 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .ux-mechanism-text{font:400 var(--ux-body)/1.5 var(--ux-sans);margin-block:0 var(--ux-8);overflow-wrap:anywhere}
 [data-ux-pilot="1"] .quiet-reveal .quiet-title{margin-block-end:var(--ux-4)}
 [data-ux-pilot="1"] .quiet-source .ux-cue{margin-block-end:var(--ux-4)}
+
+/* Contextual return loop: the gap is still the primary question. */
+[data-ux-pilot="1"] .ux-return-form{display:grid;gap:var(--ux-8);margin-block:var(--ux-12);padding-block-start:var(--ux-12);border-block-start:1px solid #DBC7A4}
+[data-ux-pilot="1"] .ux-return-form h3{font-size:var(--ux-body)}
+[data-ux-pilot="1"] .ux-return-form label{font-size:var(--ux-support)}
+[data-ux-pilot="1"] .ux-return-form :is(textarea,input,select){width:100%;min-width:0}
+[data-ux-pilot="1"] .ux-return-form input[type=url]{direction:ltr;text-align:start}
+[data-ux-pilot="1"] .ux-return-result{padding:var(--ux-12);background:var(--ux-evidence-bg);border-inline-start:2px solid var(--ux-evidence);border-radius:var(--ux-radius);margin-block-end:var(--ux-8);overflow-wrap:anywhere}
+[data-ux-pilot="1"] .ux-return-status{font:500 var(--ux-support)/1.45 var(--ux-sans);color:var(--ux-gap);margin:var(--ux-8) 0}
