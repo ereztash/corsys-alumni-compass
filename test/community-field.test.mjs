@@ -1,6 +1,7 @@
+import {resetDecision} from "../decision-ux.js";
 import test from "node:test";import assert from "node:assert/strict";import vm from "node:vm";import {readFileSync} from "node:fs";
 const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
-const ctx=vm.createContext({});
+const ctx=vm.createContext({resetDecision});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,fieldStage,fieldChoices,fieldReport,UNSPECIFIED_BUYER,commercialReady,invalidateOfferContext}",ctx);
 const f=ctx.f;
 test("three stages distinguish blocked, contact found, draft and real outreach; example never reported",()=>{
