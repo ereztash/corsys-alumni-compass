@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "4eb1c204eef3cbc612c69f5ed5bda9c935c46ce7",
+    "app.js": "cb6f2689e66cb6da58f2d5a3f2c36579b1e6c156",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -116,5 +116,9 @@
   "disclosureMotion": {
     "parentApp": "c703258af5bb53a3c4ad486857f4c532cd5243c1",
     "scope": "Owner-authorized opt-in UI initialization for native disclosure motion. No inference or engine change."
+  },
+  "sharedDecisionTransition": {
+    "parentApp": "4eb1c204eef3cbc612c69f5ed5bda9c935c46ce7",
+    "scope": "Owner-authorized opt-in shared-element UI motion on discovery-to-decision only. No inference or engine change."
   }
 }
