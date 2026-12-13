@@ -1128,7 +1128,7 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
    The two contiguous decorative surfaces group the existing label and route group. */
 [data-ux-pilot="1"] .hero-copy{isolation:isolate;}
 [data-ux-pilot="1"] .hero-copy .route-label{position:relative;margin-block:var(--ux-4) var(--ux-4);padding-block-start:var(--ux-8);}
-[data-ux-pilot="1"] .entry-routes{position:relative;max-width:none;margin-block:0 var(--ux-12);}
+[data-ux-pilot="1"] .entry-routes{position:relative;max-width:none;margin-block:0 var(--ux-12);grid-auto-rows:1fr;}
 [data-ux-pilot="1"] .hero-copy .route-label::before,[data-ux-pilot="1"] .entry-routes::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset-inline:calc(-1 * var(--ux-8));background:var(--ux-direction-bg);border-inline:1px solid var(--structure-light);}
 [data-ux-pilot="1"] .hero-copy .route-label::before{inset-block:0 calc(-1 * var(--ux-4));border-block-start:1px solid var(--structure-light);border-start-start-radius:var(--ux-radius);border-start-end-radius:var(--ux-radius);}
 [data-ux-pilot="1"] .entry-routes::before{inset-block:0 calc(-1 * var(--ux-8));border-block-end:1px solid var(--structure-light);border-end-start-radius:var(--ux-radius);border-end-end-radius:var(--ux-radius);}

@@ -607,7 +607,14 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-label"),"::before").backgroundColor'),"rgb(225, 243, 240)");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".entry-routes"),"::before").backgroundColor'),"rgb(225, 243, 240)");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".example-sheet")).backgroundColor'),"rgb(235, 234, 240)");
-    assert.equal(await evaluate('(()=>{const rs=[...document.querySelectorAll(".entry-routes .route-option")].map(e=>e.getBoundingClientRect());return rs.length===2&&rs.every(r=>r.height>=44)&&Math.abs(rs[0].width-rs[1].width)<1&&Math.abs(rs[0].height-rs[1].height)<1&&rs[1].bottom<=innerHeight})()'),true);
+    const routeGeometry=await evaluate('(()=>{const rs=[...document.querySelectorAll(".entry-routes .route-option")].map(e=>e.getBoundingClientRect());return {viewport:innerHeight,width:innerWidth,rows:rs.map(r=>({width:r.width,height:r.height,bottom:r.bottom}))}})()');
+    t.diagnostic("ATTENTION_ROUTE_GEOMETRY "+JSON.stringify(routeGeometry));
+    const rows=routeGeometry.rows;
+    assert.equal(rows.length,2);
+    assert.ok(rows.every(r=>r.height>=44),JSON.stringify(routeGeometry));
+    assert.ok(Math.abs(rows[0].width-rows[1].width)<1,JSON.stringify(routeGeometry));
+    assert.ok(Math.abs(rows[0].height-rows[1].height)<1,JSON.stringify(routeGeometry));
+    assert.ok(rows[1].bottom<=routeGeometry.viewport,JSON.stringify(routeGeometry));
 
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-copy strong")).fontSize'),"17px");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-symbol")).display'),"none");
