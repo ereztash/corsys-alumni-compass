@@ -51,3 +51,14 @@ test("reported cues are bounded to explicit utterances, not inferred WTP or trai
  assert.deepEqual(reportedCues("אני פשוט מכין מדריכים.",{example:true}),[]);
  assert.deepEqual(reportedCues("אני רוצה דרך פרקטית. אין לי תקציב לליווי כרגע."),["practical","selfBudget"]);
 });
+
+test("questions do not become preferences and explicit cost questions stay answerable",()=>{
+ for(const raw of ["אני רוצה להמשיך מאוחר יותר?","אני רוצה שמישהו אחר ינהל את השיווק?","אני רוצה לשפר את העבודה שלי?","אין לי אפשרות לפנות ללקוחות כרגע?"])assert.equal(contextMode(readProfile(raw)),"commercial",raw);
+ assert.deepEqual(reportedCues("אני פשוט לא רוצה לעבוד עכשיו."),[]);
+ assert.deepEqual(reportedCues("אני פשוט לא יודע מה לכתוב."),["example"]);
+ assert.deepEqual(reportedCues("אני פשוט מכין מדריכים."),["expert"]);
+ assert.deepEqual(reportedCues("כמה זה עולה? אין לי תקציב לליווי כרגע."),["price","selfBudget"]);
+ assert.deepEqual(reportedCues("אין לי תקציב לליווי כרגע?"),[]);
+ assert.equal(readProfile("מטרה: להבין מה אפשר להציע").goal.reason,"unmapped");
+ assert.equal(readProfile("אני רוצה הכנסה נוספת. אני רוצה לשפר את העבודה שלי.").goal.reason,"conflict");
+});

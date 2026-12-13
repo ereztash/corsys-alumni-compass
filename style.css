@@ -1242,7 +1242,7 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
  border-radius:12px;box-shadow:none;
 }
 [data-ux-pilot="1"] .panel[data-design-view] .journey-shell{
- background:transparent;border-radius:0;box-shadow:none;
+ background:var(--ux-canvas,#f6f6f9);border-radius:0;box-shadow:none;
  border-block-end:1px solid var(--ux-line);padding:0 0 8px;margin-block-end:20px;
 }
 [data-ux-pilot="1"] .panel[data-design-view] .journey-shell-top{margin-block-end:0}
@@ -1255,7 +1255,7 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .panel[data-design-view="input"] #input-hint{max-width:62ch;margin-block-end:8px}
 [data-ux-pilot="1"] .panel[data-design-view="input"] #input{min-height:104px}
 @media(max-width:760px){
- [data-ux-pilot="1"] .panel[data-design-view]{padding:0 2px;margin-block:16px 32px;border:0;border-radius:0;background:transparent}
+ [data-ux-pilot="1"] .panel[data-design-view]{padding:0 2px;margin-block:16px 32px;border:0;border-radius:0;background:#fff}
  [data-ux-pilot="1"] .panel[data-design-view] .journey-shell{margin-block-end:12px}
  [data-ux-pilot="1"] .panel[data-design-view="input"] #input{min-height:96px}
 }
