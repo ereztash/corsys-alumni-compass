@@ -9,6 +9,9 @@ export function selectIntervention(j,{phase="journey",evidence="",hasBuyer=false
  const context=profile?contextMode(profile):"commercial";
  if(!offer||!pain)return !basis&&summary?question("offer","experience","איזה מקרה אחד יכול להמחיש פעולה שעשיתם בעצמכם?","חסר מקרה רלוונטי."):question("offer","value","מה הכיוון הזה יכול לשפר?","חסר תוצר או מצב לבדיקה.");
  if(!summary&&!j.confirmed)return question("offer","value","האם זה הכיוון שאתם רוצים לבדוק?","הכיוון טרם נבחר.");
+ if(context==="pause")return action("internal","fit","אפשר לשמור סיכום ולעצור כאן.","ציינתם רצון להמשיך מאוחר יותר.","pause");
+ if(context==="delegate")return action("internal","fit","איזה תוצר תרצו שאדם אחר יבצע?","ציינתם העדפה להאצלה; אין להסיק תקציב או מוכנות לרכישה.","delegate");
+ if(context==="clarify")return question("internal","fit","איזו מטרה או דרך ביצוע מתאימה כרגע?","נמסר מידע שאינו חד-משמעי.");
  if(context!=="commercial")return action("internal","fit","מה אפשר לבדוק במשימה אחת בלי לפנות לקונים?","בהתאם למטרה או לאילוץ שהגדרתם.","internal");
  const prior=priorActionPlan({...j,confirmed:summary?true:j.confirmed});
  if(prior)return action("ready","review",prior.next,prior.reason,"review");
