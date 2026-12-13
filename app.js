@@ -819,16 +819,22 @@ const valueSection=function valueSection(raw,context=null){
    summary.textContent="להשוות כיוונים אפשריים ("+choices.length+")";
    list.replaceChildren();
    if(nav.hidden)return;
-   const rationale=el("p",comparison.reason,list,"small comparison-reason");
-   el("p","ההשוואה מבוססת על מה שסיפרתם. עוד לא ידוע איזה כיוון יכניס יותר כסף.",list,"small");
-   for(const o of choices){
-    const selected=!o.transfer&&o.v.id===active.id;
-    const row=el("article",undefined,list,"comparison-option");row.dataset.selected=String(selected);
-    el("p",selected?"הכיוון המוצג כעת":o.key===comparison.recommended.key?"נקודת פתיחה מוצעת":o.proximity,row,"comparison-label");
-    el("strong",o.v.deliverable,row);fact("למי",o.v.buyer,row);if(o.matchedBuyer)el("p","תואם לקהל שציינתם",row,"small");
-    fact("בדיקה ראשונה",o.test,row);fact("מה עדיין צריך לברר",o.unknown,row);
-    if(!selected)button(o.transfer?"לבחון את ההקשר הנוסף":"להציג את הכיוון הזה",()=>{nav.open=false;if(o.transfer){chooseTransfer(o.base);return;}render(o.v,true)},row,"secondary");
-   }
+    el("p",comparison.reason+" עוד לא ידוע איזה כיוון יכניס יותר כסף.",list,"small comparison-reason");
+    const tests=new Map();
+    const commonUnknown=choices.length>1&&choices.every(o=>o.unknown===choices[0].unknown);
+    if(commonUnknown)fact("מה עדיין צריך לברר בכל הכיוונים",choices[0].unknown,list);
+    for(const [i,o] of choices.entries()){
+     const selected=!o.transfer&&o.v.id===active.id;
+     const row=el("article",undefined,list,"comparison-option");row.dataset.selected=String(selected);
+     el("p",(i+1)+". "+(selected?"הכיוון המוצג כעת · ":"")+o.proximity,row,"comparison-label");
+     el("strong",o.v.deliverable,row);fact("למי ובאיזה מצב",o.v.buyer+" · "+o.v.pain,row);if(o.matchedBuyer)el("p","תואם לקהל שציינתם",row,"small");
+     if(!commonUnknown)fact("מה עדיין צריך לברר",o.unknown,row);
+     if(!tests.has(o.test))tests.set(o.test,[]);tests.get(o.test).push(i+1);
+     if(!selected)button(o.transfer?"לעבור לסיכום ההקשר הנוסף":"להציג את הכיוון הזה",()=>{nav.open=false;if(o.transfer){chooseTransfer(o.base);return;}render(o.v,true)},row,"secondary");
+    }
+    const testGroup=el("details",undefined,list,"clarity-secondary comparison-tests");
+    el("summary","איך לבדוק את הכיוונים? (הבדיקה הראשונה)",testGroup);
+    for(const [test,indices] of tests)fact(indices.length===choices.length?"כל הכיוונים":indices.length===1?"כיוון "+indices[0]:"כיוונים "+indices.join(", "),test,testGroup);
    if(comparison.remaining.length){const extra=el("details",undefined,list,"comparison-remaining");el("summary","כיוונים נוספים ("+comparison.remaining.length+")",extra);for(const v of comparison.remaining)if(v.id!==active.id)button(v.title,()=>{nav.open=false;render(v,true)},extra,"text-action");}
   }
   function render(v,focus=false){
