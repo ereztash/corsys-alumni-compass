@@ -1,4 +1,4 @@
-import test from "node:test";import assert from "node:assert/strict";import {readProfile,profileRows,contextMode,journeyProfile,internalTest} from "../journey-profile.js";import {PILOT_CASES,pilotInput} from "../pilot-cases.js";
+import test from "node:test";import assert from "node:assert/strict";import {readProfile,profileRows,contextMode,journeyProfile,internalTest,reportedCues} from "../journey-profile.js";import {PILOT_CASES,pilotInput} from "../pilot-cases.js";
 test("all ten existing structured profiles reuse explicitly supplied goals, constraints and AI",()=>{for(const c of PILOT_CASES){const p=readProfile(pilotInput(c));assert.equal(p.goal.value,c.goal,c.id);assert.equal(p.role.value,c.role,c.id);assert.equal(p.ai.value,c.ai,c.id);assert.deepEqual(p.constraints.value,[c.constraints],c.id);assert.equal(contextMode(p),c.expected==="internal"?"internal":"commercial");}});
 test("goal and outreach constraints are not invented from title, hypothetical, quotes or absence",()=>{for(const raw of ['מורה לכימיה','הלקוח אמר: אני רוצה לשפר את העבודה שלי','אם הייתי רוצה הכנסה נוספת','אני לא רוצה להקים עסק עצמאי','מטרה: אולי הכנסה נוספת'])assert.notEqual(readProfile(raw).goal.status,"reported",raw);assert.equal(readProfile("").contact.status,"unknown");assert.equal(readProfile("מגבלה: ארבע שעות בשבוע").contact.status,"unknown");assert.equal(contextMode(readProfile("מגבלה: לא רוצה לפנות ללקוחות כרגע")),"no-contact");});
 test("contradictory goals remain unclear; examples never become personal context",()=>{assert.equal(readProfile("מטרה: הכנסה נוספת\nמטרה: שיפור בעבודה הנוכחית").goal.status,"unclear");assert.equal(profileRows(readProfile("מטרה: הכנסה נוספת",{example:true})).length,0);});
@@ -42,4 +42,12 @@ test("pause and delegation do not assert outcome, budget or buyer and are remova
  assert.equal(contextMode(journeyProfile(j,"")),"delegate");
  j.supportEvidence="הכנתי מדריך";
  assert.equal(contextMode(journeyProfile(j,"")),"commercial");
+});
+
+test("reported cues are bounded to explicit utterances, not inferred WTP or traits",()=>{
+ const cases=[["אני פשוט מכין מדריכים.","expert"],["אני לא יודע מה לכתוב.","example"],["כמה זה עולה?","price"],["על מה הכלי מבוסס?","evidence"],["אני רוצה דרך פרקטית.","practical"],["יש לי כבר תהליך מסודר.","method"],["אין לי תקציב לליווי כרגע.","selfBudget"],["אני רוצה פתרון נקודתי.","scope"],["איך מתחילים?","start"]];
+ for(const [raw,id] of cases){assert.deepEqual(reportedCues(raw),[id]);assert.equal(contextMode(readProfile(raw)),"commercial");}
+ for(const raw of ["אם אני רוצה דרך פרקטית.","הלקוח אמר: אני פשוט מכין מדריכים.","אני אולי מחפש רק דרך חינמית","אני לא רוצה לפרסם בלינקדאין."])assert.deepEqual(reportedCues(raw),[]);
+ assert.deepEqual(reportedCues("אני פשוט מכין מדריכים.",{example:true}),[]);
+ assert.deepEqual(reportedCues("אני רוצה דרך פרקטית. אין לי תקציב לליווי כרגע."),["practical","selfBudget"]);
 });
