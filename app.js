@@ -796,7 +796,7 @@ const valueSection=function valueSection(raw,context=null){
   const list=el("div",undefined,nav,"quiet-alternative-list");
   let current=uxPilot()?valid[0]:resumeItems[0],drafts=new Map();
   function render(v,focus=false){
-   current=v;stage.replaceChildren();stage.dataset.candidate=v.id;const trace=uxPilot()?captureInferenceTrace(v):null;
+   const fresh=stage.dataset.candidate!==v.id;current=v;stage.replaceChildren();stage.dataset.candidate=v.id;const trace=uxPilot()?captureInferenceTrace(v):null;
    const top=el("p","כיוון אפשרי מתוך הניסיון שלכם",stage,"quiet-eyebrow");
    const source=el("div",undefined,stage,"quiet-source");if(uxPilot()){source.id="ux-discovery-source";uxCue(source,"מתוך מה שסיפרתם · דיווח עצמי","evidence","source");}
    if(uxPilot())el("p",trace.evidence||"לא זוהה קטע מקור מפורש.",source,"ux-source-text");else fact("מקור בתיאור שלכם (דיווח עצמי)",v.evidence?.join(" · ")||v.span,source);
@@ -809,7 +809,9 @@ const valueSection=function valueSection(raw,context=null){
    if(uxPilot()){const transition=el("div",undefined,reveal,"ux-capability-to-offer");uxIcon(transition,"direction");el("span","מהיכולת לתוצר אפשרי",transition);}el("p",v.deliverable,reveal,"quiet-offer");
    el("p",(uxPilot()?"למי זה עשוי לעזור: ":"למי אפשר לבדוק: ")+v.buyer,reveal,"quiet-buyer");
    el("p","השערה לבדיקה, לא ביקוש או יכולת שאומתו.",reveal,"quiet-boundary");
-   if(uxPilot()){stage.insertBefore(reveal,source);source.dataset.connected="true";const jump=el("a","על סמך מה הצענו את הכיוון?",reveal,"ux-source-jump");jump.href="#ux-discovery-source";jump.onclick=e=>{e.preventDefault();source.tabIndex=-1;source.focus({preventScroll:true});source.scrollIntoView({block:"nearest"});};stage.append(ownPanel);renderInferenceBridge(source,trace);}
+   if(uxPilot()){stage.insertBefore(reveal,source);source.dataset.connected="true";const jump=el("a","על סמך מה הצענו את הכיוון?",reveal,"ux-source-jump");jump.href="#ux-discovery-source";jump.onclick=e=>{e.preventDefault();source.tabIndex=-1;source.focus({preventScroll:true});source.scrollIntoView({block:"nearest"});};stage.append(ownPanel);renderInferenceBridge(source,trace);
+    if(traceViewPilot()&&trace.evidence){const group=el("section",undefined,stage,"trace-linked");group.setAttribute("aria-label","הכיוון האפשרי והמקור שממנו נגזר");stage.insertBefore(group,reveal);group.append(reveal,source);const proposal=el("div",undefined,reveal,"trace-proposal");const step=reveal.querySelector(".ux-capability-to-offer");reveal.insertBefore(proposal,step);proposal.append(step,reveal.querySelector(".quiet-offer"),reveal.querySelector(".quiet-buyer"));if(fresh)proposal.classList.add("trace-arrive");}
+   }
    const probe=el(uxPilot()?"details":"div",undefined,stage,"quiet-question");if(uxPilot())el("summary","שאלה נוספת שיכולה לדייק את הכיוון (לא חובה)",probe);
    const question=v.judgmentPrompt||judgmentQuestion(v.id);
    let l=el("label",question,probe);l.htmlFor="quiet-answer";
@@ -1045,6 +1047,7 @@ const modelPilot=()=>new URLSearchParams(location.search).get("model")==="1";
 const uxPilot=()=>new URLSearchParams(location.search).get("ux")==="1";
 const bizPilot=()=>uxPilot()&&new URLSearchParams(location.search).get("biz")==="1";
 const transitionPilot=()=>uxPilot()&&new URLSearchParams(location.search).get("transition")==="1";
+const traceViewPilot=()=>uxPilot()&&new URLSearchParams(location.search).get("traceview")==="1";
 let lastTransitionKey="";
 let uxRoute="discover";
 let modelCancelled=false;
@@ -1128,6 +1131,7 @@ function decisionCheckpoint(){
  el("p","הכיוון שלכם",p,"kicker");const title=el("h2",snapshot.direction,p,"decision-title");const originNote=el("p",snapshot.provenance+(j.origin==="existing"?" · סיכום מידע":" · כיוון אפשרי"),p,"ux-origin-note");
  if(j.ownCapability)fact("היכולת במילים שלכם",j.ownCapability,p);else if(j.title&&j.title!==snapshot.direction)fact("יכולת אפשרית מתוך התיאור",j.title,p);
  if(snapshot.buyer||snapshot.pain){const context=el("div",undefined,p,"decision-context ux-hypotheses");context.setAttribute("aria-label","השערות על קהל וערך אפשריים");if(snapshot.buyer)fact("קהל אפשרי",snapshot.buyer,context);if(snapshot.pain)fact("ערך אפשרי",snapshot.pain,context);}const basis=el("section",undefined,p,"decision-basis");basis.id="ux-decision-source";basis.dataset.hasEvidence=String(!!snapshot.evidence);uxCue(basis,snapshot.evidence?"מה תיארתם שעשיתם · דיווח עצמי":"אין עדיין מקרה מהניסיון",snapshot.evidence?"evidence":"gap",snapshot.evidence?"source":"gap");el("p",snapshot.evidence||"לא תואר מקרה רלוונטי.",basis,"ux-source-text");if(snapshot.proofUsed)el("p","מקרה שתיארתם לאחר שימוש ב-ProofMiner; דיווח עצמי, לא אימות.",basis,"small");renderInferenceBridge(basis,trace);
+ if(traceViewPilot()&&trace?.evidence&&snapshot.evidence===trace.evidence){const group=el("section",undefined,p,"trace-decision");group.setAttribute("aria-label","ההשערה העסקית והמקור שלה");const first=originNote.nextElementSibling;const nodes=[];for(let n=first;n;n=n.nextElementSibling){nodes.push(n);if(n===basis)break;}p.insertBefore(group,first);group.append(...nodes);}
  if(bizPilot()&&businessSuggestionActive(j)){el("p","הקהל והערך נוסחו לפי הניסיון שלכם ונבחרו על ידיכם כהשערה לבדיקה.",p,"small biz-provenance");}
  renderBusinessSuggestion(j,p);
  const limit=el("section",undefined,p,"decision-limit");const gapHeading=uxCue(limit,"מה עדיין צריך לברר","gap","gap");gapHeading.setAttribute("role","heading");gapHeading.setAttribute("aria-level","3");el("p",snapshot.nextQuestion,limit,"ux-next-question");el("p",snapshot.limit,limit,"ux-gap-explanation");el("p","אין כאן אימות ביקוש, יכולת אספקה או הכנסה.",limit,"small decision-boundary");if(snapshot.findings.length){const status=el("p","הבסיס עודכן בממצא מדווח. בחנו שוב את ההכרעה.",limit,"ux-return-status");status.id="ux-return-status";status.tabIndex=-1;status.setAttribute("role","status");}uxTool(limit,snapshot,j);
