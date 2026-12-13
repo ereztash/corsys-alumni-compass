@@ -1159,3 +1159,16 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .biz-suggestion .fact{margin-block:var(--ux-4)}
 [data-ux-pilot="1"] .biz-suggestion button{display:block;width:100%;margin-block:var(--ux-4);min-height:44px}
 [data-ux-pilot="1"] .biz-suggestion button.secondary{background:var(--ux-field)}
+
+/* Transition feedback: reuse existing orientation, not a synthetic interstitial. */
+[data-ux-pilot="1"] .journey-context .transition-cue{display:inline-flex;align-items:center;gap:var(--ux-8);vertical-align:middle;max-width:calc(100% - 16px);color:var(--ux-text);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+[data-ux-pilot="1"] .transition-cue .ux-icon{width:18px;height:18px;color:var(--ux-accent)}
+[data-ux-pilot="1"] .transition-cue[data-kind="review"] .ux-icon{color:var(--ux-utility)}
+[data-ux-pilot="1"] .journey-shell[data-transition-kind="transform"] .journey-station-number,[data-ux-pilot="1"] .journey-shell[data-transition-kind="complete"] .journey-station-number{transition:none}
+[data-ux-pilot="1"] .transition-next{border:0;padding-inline-start:var(--ux-12)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes transition-arrival{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes transition-processing{to{transform:rotate(360deg)}}
+ [data-ux-pilot="1"] .transition-arrive{animation:transition-arrival 160ms ease-out both}
+ [data-ux-pilot="1"] .panel[data-design-view="waiting"]:has(.model-wait[data-processing="true"]) .transition-cue[data-kind="processing"] .ux-icon{animation:transition-processing 1.1s linear infinite}
+}
