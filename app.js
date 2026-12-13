@@ -1,7 +1,7 @@
 import {inspectText,INPUT_LIMIT} from "./privacy.js";
 import {readProfile,journeyProfile,profileRows,contextMode,internalTest} from "./journey-profile.js";
 import {selectIntervention} from "./next-intervention.js";
-import {compareOpportunities} from "./opportunity-comparison.js";
+import {compareOpportunities,boundFirstTest} from "./opportunity-comparison.js";
 import {existingBusinessSuggestion,applyBusinessSuggestion,clearBusinessSuggestion,businessSuggestionActive} from "./business-responsibility.js";
 import {decisionSnapshot,decisionText,decisionChoices,decisionProvenance,resetDecision,resetBuyerContext} from "./decision-ux.js";
 import {journeyStations,journeyOrientation} from "./journey-shell.js";
@@ -144,6 +144,7 @@ const commercialReady=function commercialReady(j){return j.confirmed&&j.supportM
  else if(ready){mode="pilot";next="בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. קבעו מחיר רק אם היקף העבודה ברור.";msg="היי, רציתי לחזור לנושא של "+j.pain+". אני בוחן/ת פיילוט קטן: "+j.deliverable+". מתאים לדבר על מקרה אחד כדי לבדוק מה יהיה שימושי, מה כלול ומה העלות?";}
  else {mode="discovery";next=j.ability==="tested"?"בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.":"בררו צורך אמיתי בשיחה; אם יש התאמה, התנסו בתוצר מצומצם על מידע לא חסוי לפני התחייבות.";msg="היי, אני בוחן/ת איך אפשר לעזור במצב הזה: "+j.pain+". אשמח להבין מתי נתקלתם בזה לאחרונה, איך אתם מתמודדים היום ומה עדיין לא עובד. מתאים לדבר עשר דקות?";}
  if(j.outreach!==null&&buyerSpecified(j)&&mode!=="practice")msg=j.outreach;
+ if(typeof comparisonPilot==="function"&&comparisonPilot())next=boundFirstTest(next,j.profile);
  return {offer,next,mode,msg,ready};
 };function fieldStage(g){
  return g==="offer"||g==="support"?1:g==="buyer"||g==="demand"||g==="ability"||g==="access"?2:3;
@@ -1086,7 +1087,7 @@ function renderInternalProfile(profile,j=null){
  const trace=j?activeInferenceTrace(j):null;
  const candidate=!ownershipConcern(raw)?rankCandidates(deriveValue(raw),raw).find(v=>v.assessment.status!=="excluded"):null;
  const source=trace?.evidence&&raw.includes(trace.evidence)?trace.evidence:candidate?.span||"";
- const plan=internalTest(profile,{candidate,direction:j?.deliverable||"",evidence:source});
+ const plan=internalTest(profile,{candidate,direction:j?.deliverable||"",evidence:source});if(comparisonPilot()&&plan.source)plan.next=boundFirstTest(plan.next,profile);
  el("p",plan.mode==="internal"?"בדיקה בהתאם למטרה שלכם":"בדיקה בלי פנייה לקונים כרגע",p,"kicker");
  el("h2",plan.mode==="internal"?"מה אפשר לשפר בעבודה שלכם?":"מה אפשר לבדוק בעצמכם לפני שפונים?",p);
  if(plan.subject)fact("הכיוון שבחרתם לבדוק",plan.subject,p);

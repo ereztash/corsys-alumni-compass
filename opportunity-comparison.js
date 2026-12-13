@@ -21,7 +21,7 @@ export function compareOpportunities(valid,profile,{reportedBuyer="",transferFor
  if(!first)return {recommended:null,options:[],remaining:[],constraints,reason:""};
  const matched=sameBuyer(first)&&sorted.some(v=>!sameBuyer(v));
  const simpler=preferSimple&&!isCombined(first)&&sorted.some(isCombined);
- const reason=preferredId&&first.id===preferredId?"שמרנו את הכיוון שכבר בחנתם.":matched?"הכיוון תואם לקהל שכבר ציינתם במפורש.":simpler?"התחלנו בכיוון שנשען על פעולה אחת, כדי לצמצם את מספר ההנחות בבדיקה הראשונה.": "נקודת פתיחה לפי עיגון בניסיון, לא דירוג של פוטנציאל הכנסה.";
+ const reason=preferredId&&first.id===preferredId?"שמרנו את הכיוון שכבר בחנתם.":matched?"הכיוון תואם לקהל שכבר ציינתם במפורש.":simpler?"התחלנו בכיוון שאינו דורש שילוב של שתי יכולות שונות, כדי לצמצם את מספר ההנחות בבדיקה הראשונה.": "נקודת פתיחה לפי עיגון בניסיון, לא דירוג של פוטנציאל הכנסה.";
  const option=(v,transfer=false,base=null)=>{
   const bounded=constraints.hour?"הגבילו את הבדיקה לעד שעה. ":"";
   const noBuild=constraints.noBuild?"בלי לבנות מוצר מלא או להתחייב לפיתוח. ":"";
@@ -32,4 +32,10 @@ export function compareOpportunities(valid,profile,{reportedBuyer="",transferFor
  // The original transfer hypothesis remains optional. A new context cannot outrank an existing direct source.
  for(const v of sorted){if(options.length>=3)break;const x=transferFor(v);if(!x||!clean(x.buyer)||!clean(x.deliverable)||!clean(x.pain)||seen.has(key(x))||!Array.isArray(x.evidence)||JSON.stringify(x.evidence)!==JSON.stringify(v.evidence))continue;seen.add(key(x));options.push(option(x,true,v));}
  return {recommended:options[0],options,remaining:sorted.slice(3),constraints,reason};
+}
+
+// Preserve explicit first-test constraints through the existing action/export path.
+export function boundFirstTest(next,profile){
+ const c=comparisonConstraints(profile);const n=clean(next);if(!n)return n;
+ return (c.hour?"הגבילו את הבדיקה הראשונה לעד שעה. ":"")+(c.noBuild?"בשלב הבדיקה אין צורך לבנות מוצר חדש. ":"")+n;
 }
