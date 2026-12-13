@@ -4,8 +4,8 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "e4335338d5224eb70d895a52125cc3cf29b015df",
-    "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
+    "app.js": "35c1e92003d559e5485ce0d56138b24b31038502",
+    "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
     "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
@@ -124,5 +124,29 @@
   "pageContinuity": {
     "parentApp": "cb6f2689e66cb6da58f2d5a3f2c36579b1e6c156",
     "scope": "Owner-authorized opt-in general workspace entrance motion; no engine or inference change."
+  },
+  "integrationEvidenceGuard": {
+    "parentEngine": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4",
+    "scope": "Owner-authorized integration of #31 explicit contextual guards, preserves current multi-sentence quote behavior; no provider/consent or production change."
+  },
+  "integrationProfile": {
+    "parentApp": "e4335338d5224eb70d895a52125cc3cf29b015df",
+    "scope": "Owner-authorized integration of explicit user context, local profile snapshot and internal/no-contact route. No model, consent, API, storage or production change. Retain original missing-problem decision gate."
+  },
+  "integrationIntervention": {
+    "parentApp": "a6428069f7d345eb869c130de2ee9ac5528ac2eb",
+    "scope": "Owner-authorized opt-in unified next-intervention selector, explicit low-risk continuation, unchanged consent and production."
+  },
+  "integrationComparison": {
+    "parentApp": "ec7626b6d1eb0f2a7fb6fac093a570f92f7e60ff",
+    "scope": "Owner-authorized opt-in bounded grounded opportunity comparison and explicit first-test constraints, no inference API, storage, consent or production change."
+  },
+  "integrationAssets": {
+    "parentApp": "6d95ad2fd254d4351ef1181b3ba6c7e951612674",
+    "scope": "Owner-authorized opt-in local asset assistance; scoped proof reuse, no-access route, editable public research brief. No external engine, storage, consent or production change."
+  },
+  "integrationOutcome": {
+    "parentApp": "61e1fc6e8a955377eea0cbffe99dcfa57a9bb7a1",
+    "scope": "Owner-authorized opt-in session-local outcome loop; no readiness upgrade, durable storage, provider, consent or production changes."
   }
 }
