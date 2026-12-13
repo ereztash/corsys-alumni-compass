@@ -4,6 +4,15 @@ const clean=s=>String(s??"").trim();
 const goalMap=new Map(Object.entries(profileGoals).map(([id,label])=>[label,id]));
 const directGoals=new Map([["אני רוצה הכנסה נוספת","extra"],["אני רוצה להקים עסק עצמאי","independent"],["אני רוצה לשפר את העבודה שלי","work"],["אני רוצה לשפר את העבודה הנוכחית שלי","work"],["אני רוצה רק לבדוק מה אני מסוגל לעשות","practice"],["אני רוצה רק לבדוק מה אני מסוגלת לעשות","practice"]]);
 const labels={ "רקע":"role","תפקיד":"role","AI":"ai","מטרה":"goal","מגבלה":"constraints","אילוצים":"constraints" };
+// Recognize explicit self-reports in ordinary prose, not inferred intent.
+const blockedContact=/^(?:אני )?(?:לא רוצה לפנות|לא מעוניי[ננת]+ לפנות|אין לי אפשרות לפנות|לא יכול(?:ה)? לפנות) ל(?:אנשים|לקוחות) כרגע$|^(?:ללא|בלי) פנייה ל(?:אנשים|לקוחות)$/;
+const workGoal=/^(?:אני )?רוצה לשפר (?:את )?(?:העבודה (?:הנוכחית )?שלי|תהליך פנימי בעבודה)$/;
+const joinedWorkGoal=/^אני (?:עובד(?:ת)?|שכיר(?:ה)?) [^,;:!?״"]{1,100} ו(?:אני )?רוצה לשפר (?:את )?(?:העבודה (?:הנוכחית )?שלי|תהליך פנימי בעבודה)$/;
+function explicitClauses(s){
+ // Do not reinterpret quoted, hypothetical or third-party lines as personal context.
+ if(/[״“”"]/.test(s)||/(?:^|[\s,;])(?:אם|אילו|אולי|נניח|למשל|לדוגמה|הלקוח אמר|הלקוחה אמרה)(?:[\s,:]|$)/.test(s)||s.includes(":"))return [];
+ return s.split(/[.!?;]+/).map(x=>x.trim()).filter(Boolean);
+}
 const none=()=>({status:"unknown",value:null,source:""});
 function entry(reports,normalize=x=>x){
  if(!reports.length)return none();
@@ -17,17 +26,19 @@ export function readProfile(raw,{example=false}={}){
   const s=line.trim();if(!s||s.length>500)continue;
   const m=/^(רקע|תפקיד|AI|מטרה|מגבלה|אילוצים)\s*[:：]\s*(.{1,400})$/.exec(s);
   if(m){const v=clean(m[2]);if(v)groups[labels[m[1]]].push({value:v,source:s});continue;}
-  const exact=s.replace(/[.!]$/,"").trim();
-  if(directGoals.has(exact))groups.goal.push({value:profileGoals[directGoals.get(exact)],source:s});
-  if(/^(?:אני )?(?:לא רוצה לפנות לאנשים כרגע|לא מעוניי[ננת]+ לפנות לאנשים כרגע|לא רוצה לפנות ללקוחות כרגע)$/.test(exact))groups.constraints.push({value:exact,source:s});
+  for(const exact of explicitClauses(s)){
+   const goal=directGoals.get(exact)||(workGoal.test(exact)||joinedWorkGoal.test(exact)?"work":null);
+   if(goal)groups.goal.push({value:profileGoals[goal],source:exact});
+   if(blockedContact.test(exact))groups.constraints.push({value:exact,source:exact});
+  }
  }
  const goal=entry(groups.goal,v=>goalMap.get(v.replace(/[.!]$/,""))??null);
  const role=entry(groups.role),ai=entry(groups.ai);
  // Multiple constraints are additive; preserve their exact wording, not inferred availability.
  const unique=[...new Map(groups.constraints.map(x=>[x.value,x])).values()];
  const constraints=unique.length?{status:"reported",value:unique.map(x=>x.value),source:unique.map(x=>x.source).join("\n")}:none();
- const noContact=unique.some(x=>/^(?:אני )?(?:לא רוצה לפנות לאנשים כרגע|לא רוצה לפנות ללקוחות כרגע|ללא פנייה לאנשים|בלי פנייה ללקוחות|בלי פנייה לאנשים)[.!]?$/.test(x.value));
- return {goal,role,ai,constraints,contact:noContact?{status:"reported",value:"blocked",source:unique.find(x=>/^(?:אני )?(?:לא רוצה לפנות לאנשים כרגע|לא רוצה לפנות ללקוחות כרגע|ללא פנייה לאנשים|בלי פנייה ללקוחות|בלי פנייה לאנשים)[.!]?$/.test(x.value)).source}:none()};
+ const noContact=unique.some(x=>blockedContact.test(x.value.replace(/[.!]?$/,"")));
+ return {goal,role,ai,constraints,contact:noContact?{status:"reported",value:"blocked",source:unique.find(x=>blockedContact.test(x.value.replace(/[.!]?$/,""))).source}:none()};
 }
 export function contextMode(p){return p?.goal?.status==="reported"&&["work","practice"].includes(p.goal.value)?"internal":p?.contact?.value==="blocked"?"no-contact":"commercial";}
 export function journeyProfile(j,raw,{example=false}={}){
