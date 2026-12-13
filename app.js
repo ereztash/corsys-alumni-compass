@@ -1,6 +1,7 @@
 import {inspectText,INPUT_LIMIT} from "./privacy.js";
 import {readProfile,journeyProfile,profileRows,contextMode,internalTest} from "./journey-profile.js";
 import {selectIntervention} from "./next-intervention.js";
+import {compareOpportunities} from "./opportunity-comparison.js";
 import {existingBusinessSuggestion,applyBusinessSuggestion,clearBusinessSuggestion,businessSuggestionActive} from "./business-responsibility.js";
 import {decisionSnapshot,decisionText,decisionChoices,decisionProvenance,resetDecision,resetBuyerContext} from "./decision-ux.js";
 import {journeyStations,journeyOrientation} from "./journey-shell.js";
@@ -798,7 +799,27 @@ const valueSection=function valueSection(raw,context=null){
   const stage=el("section",undefined,wrap,"quiet-stage"),nav=el("details",undefined,wrap,"quiet-alternatives");
   const summary=el("summary","לראות עוד כיוונים ("+(valid.length-1)+")",nav);
   const list=el("div",undefined,nav,"quiet-alternative-list");
-  let current=uxPilot()?valid[0]:resumeItems[0],drafts=new Map();
+  const comparison=comparisonPilot()?compareOpportunities(valid,readProfile(input,{example:kind==="example"}),{reportedBuyer:context?.buyer||"",transferFor:transferCandidate,preferredId:!context?recallAnchor:""}):null;
+  let current=comparison?.recommended?.v||(uxPilot()?valid[0]:resumeItems[0]),drafts=new Map();
+  function chooseTransfer(v){const candidate=transferCandidate(v);if(!candidate)return;J=valueSeed(candidate);J.transferBoundary=candidate.transferBoundary;J.uxProvenance=kind==="example"?"example":"local";J.uxTrace=captureInferenceTrace(candidate);openDecision();}
+  function compareDirections(active){
+   const choices=comparison.options;
+   nav.hidden=choices.length<2&&comparison.remaining.length===0;
+   summary.textContent="להשוות כיוונים אפשריים ("+choices.length+")";
+   list.replaceChildren();
+   if(nav.hidden)return;
+   const rationale=el("p",comparison.reason,list,"small comparison-reason");
+   el("p","ההשוואה מבוססת על מה שסיפרתם. עוד לא ידוע איזה כיוון יכניס יותר כסף.",list,"small");
+   for(const o of choices){
+    const selected=!o.transfer&&o.v.id===active.id;
+    const row=el("article",undefined,list,"comparison-option");row.dataset.selected=String(selected);
+    el("p",selected?"הכיוון המוצג כעת":o.key===comparison.recommended.key?"נקודת פתיחה מוצעת":o.proximity,row,"comparison-label");
+    el("strong",o.v.deliverable,row);fact("למי",o.v.buyer,row);if(o.matchedBuyer)el("p","תואם לקהל שציינתם",row,"small");
+    fact("בדיקה ראשונה",o.test,row);fact("מה עדיין צריך לברר",o.unknown,row);
+    if(!selected)button(o.transfer?"לבחון את ההקשר הנוסף":"להציג את הכיוון הזה",()=>{nav.open=false;if(o.transfer){chooseTransfer(o.base);return;}render(o.v,true)},row,"secondary");
+   }
+   if(comparison.remaining.length){const extra=el("details",undefined,list,"comparison-remaining");el("summary","כיוונים נוספים ("+comparison.remaining.length+")",extra);for(const v of comparison.remaining)if(v.id!==active.id)button(v.title,()=>{nav.open=false;render(v,true)},extra,"text-action");}
+  }
   function render(v,focus=false){
    const fresh=stage.dataset.candidate!==v.id;current=v;stage.replaceChildren();stage.dataset.candidate=v.id;const trace=uxPilot()?captureInferenceTrace(v):null;
    const top=el("p","כיוון אפשרי מתוך הניסיון שלכם",stage,"quiet-eyebrow");
@@ -837,13 +858,14 @@ const valueSection=function valueSection(raw,context=null){
     select.value=drafts.get(v.id)?.ai?.id||"";
     select.onchange=()=>{const d=drafts.get(v.id)||{};d.ai=v.assessment.variants.find(x=>x.id===select.value)||null;drafts.set(v.id,d);};}
    }
-   fact("מה לבדוק לפני בנייה",v.firstTest||"בררו אם המצב חוזר אצל אדם אחד מהקהל.",more);
-   if(uxPilot()){const transfer=transferHypothesis(v);if(transfer){const extra=el("details",undefined,stage,"quiet-evidence");el("summary","לבדוק את אותה יכולת בהקשר נוסף",extra);fact("תוצר אפשרי",transfer.deliverable,extra);fact("קהל אפשרי",transfer.buyer,extra);fact("מה צריך לברר",transfer.boundary,extra);button("לבחון את ההקשר הנוסף",()=>{const candidate=transferCandidate(v);if(!candidate)return;J=valueSeed(candidate);J.transferBoundary=candidate.transferBoundary;J.uxProvenance=kind==="example"?"example":"local";J.uxTrace=captureInferenceTrace(candidate);openDecision()},extra,"secondary");}}
+   const compared=comparison?.options.find(o=>!o.transfer&&o.v.id===v.id);
+   fact("מה לבדוק לפני בנייה",compared?.test||v.firstTest||"בררו אם המצב חוזר אצל אדם אחד מהקהל.",more);
+   if(uxPilot()){const transfer=transferHypothesis(v);if(transfer&&!comparison?.options.some(o=>o.transfer&&o.base?.id===v.id)){const extra=el("details",undefined,stage,"quiet-evidence");el("summary","לבדוק את אותה יכולת בהקשר נוסף",extra);fact("תוצר אפשרי",transfer.deliverable,extra);fact("קהל אפשרי",transfer.buyer,extra);fact("מה צריך לברר",transfer.boundary,extra);button("לבחון את ההקשר הנוסף",()=>chooseTransfer(v),extra,"secondary");}}
    if(v.metric)fact("מדד אפשרי",v.metric,more);
    button("זה לא מתאר את מה שעשיתי",()=>{researchEvent("ownership","reject");rejectedValue.push(v.id);show(context?openFromCase:results)},stage,"text-action quiet-reject");
-   list.replaceChildren();
+   if(comparison)compareDirections(v);else{list.replaceChildren();
    for(const other of valid.filter(x=>x.id!==v.id))button(other.title,()=>{nav.open=false;render(other,true)},list,"text-action");
-   nav.hidden=valid.length<2;
+   nav.hidden=valid.length<2;}
    if(focus){h.focus({preventScroll:true});stage.scrollIntoView({block:"start"});}
   }
   render(current);
@@ -1051,6 +1073,7 @@ let pageMotionGeneration=0,pageMotionAnimations=[];
 const pageMotionPilot=()=>uxPilot()&&new URLSearchParams(location.search).get("pageflow")==="1";
 const profilePilot=()=>uxPilot()&&new URLSearchParams(location.search).get("profile")==="1";
 function interventionPilot(){return profilePilot()&&new URLSearchParams(location.search).get("intervention")==="1";}
+function comparisonPilot(){return profilePilot()&&new URLSearchParams(location.search).get("compare")==="1";}
 function renderReportedProfile(profile,parent){
  const rows=profileRows(profile);if(!rows.length)return;
  const d=el("details",undefined,parent,"entry-more profile-context");el("summary","מה כבר ידוע על המטרה והאילוצים שלכם",d);for(const [key,value] of rows)fact(key,value,d);

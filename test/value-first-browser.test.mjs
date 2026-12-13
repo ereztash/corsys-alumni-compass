@@ -950,6 +950,27 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    assert.equal(await evaluate('Boolean(document.querySelector("#j-price"))'),false);
    await inventory("intervention-ready-"+enabled);
   }
+  await navigateUx(uxUrl+"&model=1&profile=1&intervention=1&compare=1&case=compare");
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction+"\nמטרה: הכנסה נוספת\nמגבלה: עד שעה לניסוי הראשון");
+  await click("לנתח מקומית, ללא שליחה");
+  const initialOffer=await evaluate('document.querySelector(".quiet-offer").textContent');
+  assert.equal(await evaluate('document.querySelector(".quiet-alternatives").open'),false);
+  assert.equal(await evaluate('document.querySelectorAll(".comparison-option").length'),2);
+  await evaluate('document.querySelector(".quiet-alternatives").open=true');
+  assert.match(await evaluate('document.querySelector(".comparison-option").textContent'),/עד שעה/);
+  await inventory("comparison-open");
+  await click("לבחון את ההקשר הנוסף");
+  assert.equal(await evaluate('document.querySelector("#panel").dataset.designView'),"decision");
+  assert.notEqual(await evaluate('document.querySelector(".decision-title").textContent'),initialOffer);
+  assert.match(await evaluate('document.querySelector(".ux-source-text").textContent'),/אספתי תשובות/);
+  await navigateUx(uxUrl+"&model=1&profile=1&compare=1&case=compare-primary");
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction+"\nמטרה: הכנסה נוספת");
+  await click("לנתח מקומית, ללא שליחה");
+  await click("לסכם את הכיוון");
+  assert.equal(await evaluate('document.querySelector(".decision-title").textContent'),initialOffer);
+
   await navigateUx(uxUrl+"&model=1&case=cancel");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);

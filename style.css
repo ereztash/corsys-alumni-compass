@@ -1226,3 +1226,11 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
  [data-pageflow="1"]::view-transition-old(root),
  [data-pageflow="1"]::view-transition-new(root){animation-duration:130ms}
 }
+
+/* Optional bounded comparison; no additional primary action or rank score. */
+[data-ux-pilot="1"] .comparison-option{min-width:0;border:1px solid var(--ux-line);border-radius:var(--ux-radius);padding:12px;margin-block:6px;background:var(--ux-field);display:grid;gap:8px;overflow-wrap:anywhere}
+[data-ux-pilot="1"] .comparison-option[data-selected="true"]{border-inline-start:3px solid var(--ux-accent);background:var(--ux-direction-bg)}
+[data-ux-pilot="1"] .comparison-option .comparison-label{font-size:13px;margin:0;color:var(--muted)}
+[data-ux-pilot="1"] .comparison-option .fact{margin:0;padding:0;background:transparent;border:0}
+[data-ux-pilot="1"] .comparison-option button{min-height:44px;justify-self:start;max-width:100%;white-space:normal}
+[data-ux-pilot="1"] .comparison-reason{margin-block:4px 0}
