@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "61e1fc6e8a955377eea0cbffe99dcfa57a9bb7a1",
+    "app.js": "0c4998979f035e1770ceb2cb057e816f15447225",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -144,5 +144,9 @@
   "integrationAssets": {
     "parentApp": "6d95ad2fd254d4351ef1181b3ba6c7e951612674",
     "scope": "Owner-authorized opt-in local asset assistance; scoped proof reuse, no-access route, editable public research brief. No external engine, storage, consent or production change."
+  },
+  "integrationOutcome": {
+    "parentApp": "61e1fc6e8a955377eea0cbffe99dcfa57a9bb7a1",
+    "scope": "Owner-authorized opt-in session-local outcome loop; no readiness upgrade, durable storage, provider, consent or production changes."
   }
 }
