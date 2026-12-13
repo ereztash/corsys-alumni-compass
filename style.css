@@ -1165,7 +1165,10 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .transition-cue .ux-icon{width:18px;height:18px;color:var(--ux-accent)}
 [data-ux-pilot="1"] .transition-cue[data-kind="review"] .ux-icon{color:var(--ux-utility)}
 [data-ux-pilot="1"] .journey-shell[data-transition-kind="transform"] .journey-station-number,[data-ux-pilot="1"] .journey-shell[data-transition-kind="complete"] .journey-station-number{transition:none}
-[data-ux-pilot="1"] .transition-next{border:0;padding-inline-start:var(--ux-12)}
+[data-ux-pilot="1"] .journey-transition:has(.transition-cue)>summary{padding-block:var(--ux-4)}
+[data-ux-pilot="1"] .transition-copy{display:grid;gap:2px;min-width:0}
+[data-ux-pilot="1"] .transition-next-visible{font-weight:400;color:var(--ux-secondary)}
+[dir="rtl"] .transition-cue:is([data-kind="navigate"],[data-kind="transform"]) .ux-icon{transform:scaleX(-1)}
 @media(prefers-reduced-motion:no-preference){
  @keyframes transition-arrival{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
  @keyframes transition-processing{to{transform:rotate(360deg)}}
