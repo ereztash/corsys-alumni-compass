@@ -24,6 +24,29 @@ function entry(reports,normalize=x=>x){
  if(vals.some(x=>x===null)||new Set(vals).size!==1)return {status:"unclear",value:null,source:""};
  return {status:"reported",value:vals[0],source:reports[0].source};
 }
+
+ // These are explicit language cues, not inferred traits or validated diagnoses.
+export function reportedCues(raw,{example=false}={}){
+ if(example)return [];
+ const rules=[
+ ["price",/^(?:כמה (?:עולה|זה עולה|עולה הכלי|עולה הליווי|עולה הייעוץ)|מה המחיר(?: של (?:הכלי|הליווי|הייעוץ))?)$/],
+ ["start",/^(?:איך מתחילים|אני רוצה להתחיל עכשיו|אני רוצה להתקדם עכשיו)$/],
+ ["selfBudget",/^(?:אין לי תקציב (?:לליווי|לייעוץ|לשירות בתשלום)(?: כרגע)?|אני רוצה להמשיך בלי לשלם|אני מחפש(?:ת)? רק דרך חינמית)$/],
+ ["evidence",/^(?:על סמך מה (?:הכלי|אתם|אתה) (?:מציע|מציעים|אומר|אומרים) (?:את )?זה|על מה הכלי מבוסס|איך יודעים שזה עובד|איזו הכשרה יש לכם)$/],
+ ["expert",/^(?:אני פשוט .{2,180}|זה בסיסי מבחינתי|כל אחד עם AI עושה את זה|אני לא רואה מה מיוחד במה שאני עושה)$/i],
+ ["practical",/^(?:אני רוצה דרך פרקטית|אני רוצה להתחיל לפעול במקום ללמוד עוד|אני לא רוצה עוד תיאוריה|יש לי ערך[,，] אין לי שוק|אני יורה לכל הכיוונים)$/],
+ ["method",/^(?:כבר ניסיתי (?:ייעוץ|קורס|שיטה) וזה לא התאים לי|כבר ניסיתי (?:ייעוץ|קורס) שלא התאים לי|יש לי כבר תהליך מסודר|אני כבר עובד(?:ת)? עם לידים)$/],
+ ["example",/^(?:אני לא מבין(?:ה)? מה הכוונה|אני לא מבין(?:ה)? מה להציע|אני לא יודע(?:ת)? מה לכתוב|אני צריך(?:ה)? דוגמה|אפשר דוגמה)$/],
+ ["scope",/^(?:אני לא רוצה ליווי|אני לא רוצה ייעוץ|אני רוצה פתרון נקודתי|אני מחפש(?:ת)? עזרה נקודתית)$/]
+ ];
+ const found=[];
+ for(const line of clean(raw).split(/\r?\n/)){
+  if(line.length>500)continue;
+  for(const clause of explicitClauses(line))for(const [id,re] of rules)if(re.test(clause)&&!found.includes(id))found.push(id);
+ }
+ return found;
+}
+
 export function readProfile(raw,{example=false}={}){
  const groups={role:[],ai:[],goal:[],constraints:[],execution:[],availability:[]};
  if(!example)for(const line of clean(raw).split(/\r?\n/)){
