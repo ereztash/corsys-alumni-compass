@@ -5,7 +5,7 @@
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
     "app.js": "e4335338d5224eb70d895a52125cc3cf29b015df",
-    "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
+    "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
     "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
@@ -124,5 +124,9 @@
   "pageContinuity": {
     "parentApp": "cb6f2689e66cb6da58f2d5a3f2c36579b1e6c156",
     "scope": "Owner-authorized opt-in general workspace entrance motion; no engine or inference change."
+  },
+  "integrationEvidenceGuard": {
+    "parentEngine": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4",
+    "scope": "Owner-authorized integration of #31 explicit contextual guards, preserves current multi-sentence quote behavior; no provider/consent or production change."
   }
 }
