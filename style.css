@@ -1124,13 +1124,16 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 /* Closed recap must have no rendered descendants, including fieldset layout boxes. */
 [data-ux-pilot="1"] .ux-completed-recap:not([open]) > :not(summary){display:none!important}
 
-/* Landing attention zones: group equally valid choices; keep the illustrative result secondary.
-   Preserve available inline width at 320px and the existing 4px spacing grid. */
-[data-ux-pilot="1"] .entry-choice-zone{background:var(--ux-direction-bg);border:0;box-shadow:inset 0 0 0 1px var(--structure-light);border-radius:var(--ux-radius);padding:var(--ux-8);margin:var(--ux-4) calc(-1 * var(--ux-8));}
-[data-ux-pilot="1"] .entry-choice-zone .route-label{margin:0 0 var(--ux-4);}
-[data-ux-pilot="1"] .entry-choice-zone .entry-routes{margin:0;max-width:none;}
-[data-ux-pilot="1"] .entry-choice-zone .route-option{background:var(--ux-field);}
-@media(hover:hover){[data-ux-pilot="1"] .entry-choice-zone .route-option:hover{background:var(--ux-selection-bg);}}
+/* Landing attention zones: CSS only, preserve the frozen markup and logic.
+   The two contiguous decorative surfaces group the existing label and route group. */
+[data-ux-pilot="1"] .hero-copy{isolation:isolate;}
+[data-ux-pilot="1"] .hero-copy .route-label{position:relative;margin-block:var(--ux-4) var(--ux-4);padding-block-start:var(--ux-8);}
+[data-ux-pilot="1"] .entry-routes{position:relative;max-width:none;margin-block:0 var(--ux-12);}
+[data-ux-pilot="1"] .hero-copy .route-label::before,[data-ux-pilot="1"] .entry-routes::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset-inline:calc(-1 * var(--ux-8));background:var(--ux-direction-bg);border-inline:1px solid var(--structure-light);}
+[data-ux-pilot="1"] .hero-copy .route-label::before{inset-block:0 calc(-1 * var(--ux-4));border-block-start:1px solid var(--structure-light);border-start-start-radius:var(--ux-radius);border-start-end-radius:var(--ux-radius);}
+[data-ux-pilot="1"] .entry-routes::before{inset-block:0 calc(-1 * var(--ux-8));border-block-end:1px solid var(--structure-light);border-end-start-radius:var(--ux-radius);border-end-end-radius:var(--ux-radius);}
+[data-ux-pilot="1"] .entry-routes .route-option{background:var(--ux-field);}
+@media(hover:hover){[data-ux-pilot="1"] .entry-routes .route-option:hover{background:var(--ux-selection-bg);}}
 [data-ux-pilot="1"] .example-sheet{background:var(--paper);}
 [data-ux-pilot="1"] .journey-overview{margin-block:var(--ux-12) var(--ux-8);padding-block:var(--ux-8);}
 /* Input: reclaim redundant spacing without hiding disclosure, feedback or consent context. */
