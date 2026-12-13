@@ -1218,3 +1218,11 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
   animation-duration:240ms;animation-timing-function:cubic-bezier(.2,0,0,1)
  }
 }
+
+/* Page continuity: one motion layer per workspace; keep the navigation anchor steady. */
+@media(prefers-reduced-motion:no-preference){
+ [data-pageflow="1"] .transition-arrive,[data-pageflow="1"] .trace-arrive{animation:none}
+ [data-pageflow="1"]::view-transition-group(root),
+ [data-pageflow="1"]::view-transition-old(root),
+ [data-pageflow="1"]::view-transition-new(root){animation-duration:130ms}
+}
