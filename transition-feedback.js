@@ -10,6 +10,7 @@ export function transitionFeedback(view,{existing=false,editing=false,followup=f
  if(view==="clarify"||view==="noExperience")return {kind:"review",label:"נדרש דיוק נוסף בתיאור"};
  if(view==="case")return {kind:"navigate",label:"עוברים לתיאור מקרה אחד"};
  if(view==="confirmed")return {kind:"choice",label:"נבחר סוג פעולה לבדיקה"};
+ if(view==="internal")return {kind:"choice",label:"הבדיקה מותאמת למטרה ולאילוצים שתיארתם"};
  if(view==="ready")return {kind:"choice",label:"יש צעד אפשרי לבדיקה"};
  if(view==="input")return {kind:"navigate",label:"מתחילים מהניסיון שלכם"};
  if(["support","buyer","access","demand","ability"].includes(view))return {kind:"review",label:({support:"בודקים את הבסיס מהניסיון",buyer:"מבררים למי הכיוון עשוי להתאים",access:"בודקים דרך להגיע לאדם מתאים",demand:"מבררים מה קרה בפועל מול קונה",ability:"מבררים מה כבר הצלחתם לספק"})[view]};
