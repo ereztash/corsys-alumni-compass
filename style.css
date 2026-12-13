@@ -1192,3 +1192,16 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .panel[data-design-view="decision"] .trace-decision .decision-context.ux-hypotheses{background:var(--ux-field);margin:0 var(--ux-8) var(--ux-4);padding:var(--ux-4) var(--ux-8);border-radius:var(--ux-radius)}
 [data-ux-pilot="1"] .panel[data-design-view="decision"] .trace-decision .decision-basis{background:var(--ux-evidence-bg);margin:0;max-width:none;padding:var(--ux-8) var(--ux-12);border-block-start:1px solid var(--ux-line);border-end-start-radius:var(--ux-radius);border-end-end-radius:var(--ux-radius)}
 @media(prefers-reduced-motion:no-preference){@keyframes trace-arrival{from{opacity:.75;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}[data-ux-pilot="1"] .trace-arrive{animation:trace-arrival 160ms ease-out both}}
+
+/* Motion architecture pilot: native disclosure semantics, progressive enhancement.
+   Explicit calc-size avoids the opening jump observed with auto interpolation.
+   Keep recap's special hidden-child contract; it is not animated in this slice. */
+@media(prefers-reduced-motion:no-preference){
+ @supports selector(details::details-content) and (block-size:calc-size(auto,size)){
+  [data-ux-pilot="1"][data-motion-pilot="1"] :is(.panel[data-design-view],.example-sheet,footer.ux-footer) details:not(.ux-completed-recap)::details-content{
+   block-size:0;overflow:clip;
+   transition:block-size 260ms ease-out,content-visibility 260ms allow-discrete;
+  }
+  [data-ux-pilot="1"][data-motion-pilot="1"] :is(.panel[data-design-view],.example-sheet,footer.ux-footer) details:not(.ux-completed-recap)[open]::details-content{block-size:calc-size(auto,size)}
+ }
+}
