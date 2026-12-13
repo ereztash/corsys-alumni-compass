@@ -818,7 +818,7 @@ const valueSection=function valueSection(raw,context=null){
    const t=el("textarea",undefined,probe);t.id="quiet-answer";t.maxLength=500;t.value=drafts.get(v.id)?.answer||"";t.placeholder="אפשר לענות בקצרה או להמשיך בלי תשובה.";t.rows=3;
    t.oninput=()=>{const d=drafts.get(v.id)||{};d.answer=t.value;drafts.set(v.id,d);};
    const row=el("div",undefined,stage,"quiet-actions");if(uxPilot())stage.insertBefore(row,ownPanel);
-   const next=button(uxPilot()?"לסכם את הכיוון":"לבדוק את הכיוון הזה",()=>{J=valueSeed(v,uxPilot()?context:null);if(uxPilot())J.uxProvenance=kind==="example"?"example":context?"local":modelFor(input)?"model":"local";const d=drafts.get(v.id)||{};if(t.value.trim()){J.judgmentQuestion=question;J.judgmentAnswer=t.value.trim().slice(0,500);}if(d.ai){J.aiUse=d.ai.plan;J.ai=d.ai.label;}const provenance=J.uxProvenance;commitOwnership(ownership,valid);if(uxPilot()){J.uxProvenance=J.ownershipStatus==="reframed"?"revised":provenance;J.uxTrace=J.ownershipStatus==="reframed"?null:trace;}openDecision()},row,"primary");
+   const next=button(uxPilot()?"לסכם את הכיוון":"לבדוק את הכיוון הזה",()=>sharedDecisionTransition(next,()=>{J=valueSeed(v,uxPilot()?context:null);if(uxPilot())J.uxProvenance=kind==="example"?"example":context?"local":modelFor(input)?"model":"local";const d=drafts.get(v.id)||{};if(t.value.trim()){J.judgmentQuestion=question;J.judgmentAnswer=t.value.trim().slice(0,500);}if(d.ai){J.aiUse=d.ai.plan;J.ai=d.ai.label;}const provenance=J.uxProvenance;commitOwnership(ownership,valid);if(uxPilot()){J.uxProvenance=J.ownershipStatus==="reframed"?"revised":provenance;J.uxTrace=J.ownershipStatus==="reframed"?null:trace;}openDecision()},{offer:v.deliverable,source:trace?.evidence,eligible:traceViewPilot()&&!!trace?.evidence&&ownership?.plan()?.kind!=="reframe"}),row,"primary");
    if(ownership)ownership.bind(next);
    const more=el("details",undefined,stage,"quiet-evidence");
    el("summary",uxPilot()?"איך AI יכול לעזור ומה עוד כדאי לבדוק?":"למה הצענו את זה, ואיך AI יכול לעזור?",more);
@@ -1109,6 +1109,21 @@ function uxTool(parent,snapshot,j){
 }
 function inputFeedback(parent,field,id){const note=el("p","",parent,"ux-input-feedback");note.id=id;note.setAttribute("role","status");field.setAttribute("aria-describedby",[field.getAttribute("aria-describedby"),id].filter(Boolean).join(" "));return message=>{if(note.textContent!==message)note.textContent=message;};}
 function renderInferenceBridge(parent,trace){if(!trace?.mechanism)return null;const detail=el("details",undefined,parent,"ux-inference-bridge");el("summary","איך היכולת הופכת לתוצר?",detail);el("p",trace.mechanism,detail,"ux-mechanism-text");el("p","דרך עבודה אפשרית שהוצעה בניתוח. טרם נבדקה בהקשר החדש.",detail,"small");return detail;}
+// Share only visible, unchanged content during an explicit discovery-to-decision action.
+let sharedDecisionPending=false;
+function sharedDecisionTransition(trigger,commit,{offer,source,eligible}){
+ if(sharedDecisionPending)return;
+ if(!uxPilot()||new URLSearchParams(location.search).get("shared")!=="1"||!eligible||typeof document.startViewTransition!=="function"||document.visibilityState!=="visible"||matchMedia("(prefers-reduced-motion: reduce)").matches)return commit();
+ const visible=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0;};
+ const oldRail=p.querySelector(".journey-shell .journey-stations"),oldOffer=p.querySelector(".quiet-offer"),oldSource=p.querySelector(".quiet-source .ux-source-text");
+ if(oldOffer?.textContent!==offer||!visible(oldOffer)||!visible(oldRail))return commit();
+ const named=[];const mark=(e,key)=>{if(!e)return;e.dataset.sharedElement=key;named.push(e);};
+ mark(oldRail,"rail");mark(oldOffer,"offer");const shareSource=oldSource?.textContent===source&&!!source&&visible(oldSource);if(shareSource)mark(oldSource,"source");
+ sharedDecisionPending=true;let invoked=false;
+ const update=()=>{if(invoked)return;invoked=true;if(!trigger.isConnected||trigger.disabled)return;commit();const title=p.querySelector(".decision-title"),basis=p.querySelector(".trace-decision .ux-source-text");if(title?.textContent===offer){mark(title,"offer");mark(p.querySelector(".journey-shell .journey-stations"),"rail");if(shareSource&&basis?.textContent===source)mark(basis,"source");}};
+ const clean=()=>{for(const e of named)delete e.dataset.sharedElement;sharedDecisionPending=false;};
+ try{const vt=document.startViewTransition(update);vt.ready.catch(()=>{});vt.updateCallbackDone.catch(()=>{});vt.finished.then(clean,clean);}catch(error){clean();if(!invoked)update();}
+}
 function openDecision(){if(!uxPilot()||!J||!J.deliverable.trim()){show(journey);return;}if(!J.uxProvenance)J.uxProvenance=J.origin==="existing"?"self":J.origin==="confirmed"?"selection":J.origin==="case"?"local":kind==="example"?"example":"local";J.uxFollowup=false;J.uxEditing=false;show(decisionCheckpoint)}
 function renderBusinessSuggestion(j,parent){
  if(!bizPilot()||j.origin!=="existing"||j.uxCompleted)return;

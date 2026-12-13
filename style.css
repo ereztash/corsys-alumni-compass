@@ -1205,3 +1205,16 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
   [data-ux-pilot="1"][data-motion-pilot="1"] :is(.panel[data-design-view],.example-sheet,footer.ux-footer) details:not(.ux-completed-recap)[open]::details-content{block-size:calc-size(auto,size)}
  }
 }
+
+/* Shared-element pilot: semantic identity only, progressive enhancement. */
+@media(prefers-reduced-motion:no-preference){
+ [data-ux-pilot="1"] [data-shared-element="rail"]{view-transition-name:compass-rail}
+ [data-ux-pilot="1"] [data-shared-element="offer"]{view-transition-name:compass-offer}
+ [data-ux-pilot="1"] [data-shared-element="source"]{view-transition-name:compass-source}
+ ::view-transition{pointer-events:none}
+ ::view-transition-group(root){animation-duration:160ms}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
+ ::view-transition-group(compass-rail),::view-transition-group(compass-offer),::view-transition-group(compass-source){
+  animation-duration:240ms;animation-timing-function:cubic-bezier(.2,0,0,1)
+ }
+}
