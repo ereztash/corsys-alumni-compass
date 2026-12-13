@@ -1153,3 +1153,9 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .panel[data-design-view] .journey-transition[open]{background:var(--paper)}
 [data-ux-pilot="1"] .panel[data-design-view] .entry-secondary{background:var(--ux-surface);border-radius:var(--ux-radius);padding-inline:var(--ux-8)}
 @media print{[data-ux-pilot="1"] .panel[data-design-view]{box-shadow:none}}
+
+/* Business responsibility pilot: one hypothesis, neutral choices, no promotion to evidence. */
+[data-ux-pilot="1"] .biz-suggestion{background:var(--ux-direction-bg);border-inline-start:2px solid var(--ux-accent);border-radius:var(--ux-radius);padding:var(--ux-12);margin-block:var(--ux-8);min-width:0;overflow-wrap:anywhere}
+[data-ux-pilot="1"] .biz-suggestion .fact{margin-block:var(--ux-4)}
+[data-ux-pilot="1"] .biz-suggestion button{display:block;width:100%;margin-block:var(--ux-4);min-height:44px}
+[data-ux-pilot="1"] .biz-suggestion button.secondary{background:var(--ux-field)}
