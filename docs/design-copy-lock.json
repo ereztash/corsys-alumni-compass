@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "9d72da740060df249ca99785272c62c447207447",
+    "app.js": "928b43e9863da45ae405faf65516ef70d501a093",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -104,5 +104,9 @@
   "businessResponsibility": {
     "parentApp": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
     "scope": "Owner explicitly authorized separate opt-in business logic experiment; no design-only rebaseline. Local suggestions, explicit acceptance, no provider/engine/index changes or production release."
+  },
+  "transitionFeedback": {
+    "parentApp": "9d72da740060df249ca99785272c62c447207447",
+    "scope": "Owner-authorized separate opt-in transition UI logic and status feedback; no engine/index/provider or production change. Keep source freeze for subsequent design-only work."
   }
 }
