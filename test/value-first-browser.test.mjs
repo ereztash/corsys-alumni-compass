@@ -999,6 +999,31 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector("#asset-research-brief").value.includes("אספתי תשובות")'),false);
   await inventory("assets-no-access");
 
+  await navigateUx(uxUrl+"&model=1&profile=1&intervention=1&assets=1&outcome=1&case=outcome");
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction);
+  await click("לנתח מקומית, ללא שליחה");
+  await click("לסכם את הכיוון");
+  await evaluate('document.querySelector("input[name=ux-decision][value=check]").click()');
+  await click("להכין בדיקת צורך בלי להתחייב לאספקה");
+  await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  await click("כבר ביקשו ממני עזרה בעניין");
+  assert.ok(await evaluate('Boolean(document.querySelector("#j-outreach"))'));
+  await evaluate('document.querySelector(".action-outcome").open=true');
+  await click("האדם אמר שזה לא רלוונטי");
+  assert.equal(await evaluate('Boolean(document.querySelector("#j-outreach"))'),false);
+  assert.match(await evaluate('document.querySelector(".stage-focus").textContent'),/כבדו את התשובה/);
+  await click("פניתי, עדיין אין תשובה");
+  assert.match(await evaluate('document.querySelector(".stage-focus").textContent'),/שתיקה אינה דחייה/);
+  await inventory("outcome-review");
+  await click("לבטל את דיווח התוצאה");
+  assert.ok(await evaluate('Boolean(document.querySelector("#j-outreach"))'));
+  await evaluate('document.querySelector(".action-outcome").open=true');
+  await click("האדם תיאר מקרה שבו הבעיה קיימת");
+  await click("לסכם את הכיוון ולעצור כאן");
+  assert.match(await evaluate('document.querySelector(".ux-next-question").textContent'),/מה עושים היום/);
+  assert.equal(await evaluate('document.querySelector("input[name=ux-decision]:checked")===null'),true);
+
   await navigateUx(uxUrl+"&model=1&case=cancel");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);
