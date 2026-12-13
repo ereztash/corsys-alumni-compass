@@ -603,6 +603,12 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('[...document.querySelectorAll(".ux-footer-legal a")].every(a=>a.target==="_blank"&&a.getBoundingClientRect().height>=44)'),true);
     if(width===390){await evaluate('document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_COLLAPSED");await evaluate('document.querySelector(".ux-footer-more").open=true;document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_EXPANDED");await evaluate('document.querySelector(".ux-footer-more").open=false;window.scrollTo(0,0)');}
     assert.equal(await evaluate('document.querySelector(".entry-routes button").id'),"route-existing");
+    assert.equal(await evaluate('document.querySelector(".entry-choice-zone .route-label").id'),"route-label");
+    assert.equal(await evaluate('document.querySelector(".entry-choice-zone .entry-routes").getAttribute("aria-labelledby")'),"route-label");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".entry-choice-zone")).backgroundColor'),"rgb(225, 243, 240)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".example-sheet")).backgroundColor'),"rgb(235, 234, 240)");
+    assert.equal(await evaluate('(()=>{const rs=[...document.querySelectorAll(".entry-routes .route-option")].map(e=>e.getBoundingClientRect());return rs.length===2&&rs.every(r=>r.height>=44)&&Math.abs(rs[0].width-rs[1].width)<1&&Math.abs(rs[0].height-rs[1].height)<1&&rs[1].bottom<=innerHeight})()'),true);
+
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-copy strong")).fontSize'),"17px");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-symbol")).display'),"none");
     assert.equal(await evaluate('document.querySelectorAll(".journey-overview .journey-stations li").length'),4);

@@ -1123,3 +1123,17 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 
 /* Closed recap must have no rendered descendants, including fieldset layout boxes. */
 [data-ux-pilot="1"] .ux-completed-recap:not([open]) > :not(summary){display:none!important}
+
+/* Landing attention zones: group equally valid choices; keep the illustrative result secondary.
+   Preserve available inline width at 320px and the existing 4px spacing grid. */
+[data-ux-pilot="1"] .entry-choice-zone{background:var(--ux-direction-bg);border:0;box-shadow:inset 0 0 0 1px var(--structure-light);border-radius:var(--ux-radius);padding:var(--ux-8);margin:var(--ux-4) calc(-1 * var(--ux-8));}
+[data-ux-pilot="1"] .entry-choice-zone .route-label{margin:0 0 var(--ux-4);}
+[data-ux-pilot="1"] .entry-choice-zone .entry-routes{margin:0;max-width:none;}
+[data-ux-pilot="1"] .entry-choice-zone .route-option{background:var(--ux-field);}
+@media(hover:hover){[data-ux-pilot="1"] .entry-choice-zone .route-option:hover{background:var(--ux-selection-bg);}}
+[data-ux-pilot="1"] .example-sheet{background:var(--paper);}
+[data-ux-pilot="1"] .journey-overview{margin-block:var(--ux-12) var(--ux-8);padding-block:var(--ux-8);}
+/* Input: reclaim redundant spacing without hiding disclosure, feedback or consent context. */
+[data-ux-pilot="1"] .panel[data-design-view="input"]>.entry-more{margin-block:var(--ux-8) 0;padding-block-start:var(--ux-4);}
+[data-ux-pilot="1"] .panel[data-design-view="input"] .entry-actions{margin-block:var(--ux-8) var(--ux-12);gap:var(--ux-8);}
+[data-ux-pilot="1"] .panel[data-design-view="input"] #privacy-notice{margin-block:0;}
