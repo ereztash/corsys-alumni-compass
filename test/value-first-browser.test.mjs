@@ -971,6 +971,34 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לסכם את הכיוון");
   assert.equal(await evaluate('document.querySelector(".decision-title").textContent'),initialOffer);
 
+  await navigateUx(uxUrl+"&model=1&profile=1&intervention=1&assets=1&case=assets-proof");
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","מדריך קליטה");
+  await click("לסכם מה ידוע על הכיוון");
+  await evaluate('document.querySelector(".ux-return-tool[data-tool=proof]").open=true');
+  await fill("ux-local-evidence","נניח הכנתי מדריך לעובדים חדשים");
+  assert.ok(await evaluate('[...document.querySelectorAll(".ux-local-finding button")].find(b=>b.textContent==="להוסיף את המקרה").disabled'));
+  await fill("return-text-proof","הכנתי מדריך לעובדים חדשים בצוות");
+  await evaluate('const s=document.querySelector("#return-relation-proof");s.value="relevant";s.dispatchEvent(new Event("input",{bubbles:true}))');
+  await click("לעדכן את הבסיס להכרעה");
+  assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/הכנתי מדריך/);
+  assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/לא אימות/);
+  await navigateUx(uxUrl+"&model=1&profile=1&intervention=1&assets=1&case=assets-no-access");
+  await evaluate('document.querySelector("#route-discover").click()');
+  await fill("input",reportedAction);
+  await click("לנתח מקומית, ללא שליחה");
+  await click("לסכם את הכיוון");
+  await evaluate('document.querySelector("input[name=ux-decision][value=check]").click()');
+  await click("להכין בדיקת צורך בלי להתחייב לאספקה");
+  await click("עדיין אין לי אדם מתאים");
+  assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
+  assert.equal(await evaluate('Boolean(document.querySelector("#j-outreach"))'),false);
+  assert.match(await evaluate('document.querySelector(".stage-focus").textContent'),/שיחה מקצועית אחת/);
+  await evaluate('document.querySelector(".ux-return-tool[data-tool=pain]").open=true;document.querySelector(".asset-research-brief").open=true');
+  assert.match(await evaluate('document.querySelector("#asset-research-brief").value'),/קהל לבדיקה/);
+  assert.equal(await evaluate('document.querySelector("#asset-research-brief").value.includes("אספתי תשובות")'),false);
+  await inventory("assets-no-access");
+
   await navigateUx(uxUrl+"&model=1&case=cancel");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);
