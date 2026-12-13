@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "ec7626b6d1eb0f2a7fb6fac093a570f92f7e60ff",
+    "app.js": "6d95ad2fd254d4351ef1181b3ba6c7e951612674",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -136,5 +136,9 @@
   "integrationIntervention": {
     "parentApp": "a6428069f7d345eb869c130de2ee9ac5528ac2eb",
     "scope": "Owner-authorized opt-in unified next-intervention selector, explicit low-risk continuation, unchanged consent and production."
+  },
+  "integrationComparison": {
+    "parentApp": "ec7626b6d1eb0f2a7fb6fac093a570f92f7e60ff",
+    "scope": "Owner-authorized opt-in bounded grounded opportunity comparison and explicit first-test constraints, no inference API, storage, consent or production change."
   }
 }
