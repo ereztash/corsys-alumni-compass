@@ -1,0 +1,353 @@
+source	line	nearest_top_level_function	kind	label_or_expression	assessment
+app.js	21	module	link	names[id][0]+""	not individually evaluated; inspect rendered state
+app.js	21	module	link	stage==="results"?"לבדוק כיוון עם ארז":"לדבר עם ארז על ההצעה"	not individually evaluated; inspect rendered state
+app.js	21	module	link	"להכיר את דרך העבודה באתר"	not individually evaluated; inspect rendered state
+app.js	21	module	link	"LinkedIn"	not individually evaluated; inspect rendered state
+app.js	21	module	link	m[0]	not individually evaluated; inspect rendered state
+app.js	21	module	link	"סקר שימוש עסקי ב-AI בישראל"	not individually evaluated; inspect rendered state
+app.js	39	module	label	title	not individually evaluated; inspect rendered state
+app.js	41	module	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	54	module	button	"לראות את מבנה הניסיון שלי"	not individually evaluated; inspect rendered state
+app.js	55	module	summary	"התיאור המקורי שלכם (אפשר להיעזר בו)"	not individually evaluated; inspect rendered state
+app.js	57	module	button	"לחזור לכיוונים שהמערכת הציעה"	not individually evaluated; inspect rendered state
+app.js	63	module	fact	"לפני"	not individually evaluated; inspect rendered state
+app.js	63	module	fact	"מה עשיתם"	not individually evaluated; inspect rendered state
+app.js	63	module	fact	"מה השתנה לפי התיאור שלכם"	not individually evaluated; inspect rendered state
+app.js	66	module	label	"למי הייתם רוצים לבדוק את זה? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	66	module	input	undefined	not individually evaluated; inspect rendered state
+app.js	68	module	label	"הצעה ראשונית במילים שלכם (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	68	module	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	71	module	button	"לגבש הצעה מהניסיון הזה"	not individually evaluated; inspect rendered state
+app.js	71	module	button	"לשמור את מפת ההזדמנות"	not individually evaluated; inspect rendered state
+app.js	71	module	button	"לתקן את התיאור"	not individually evaluated; inspect rendered state
+app.js	71	module	button	"לחזור לכיוונים נוספים"	not individually evaluated; inspect rendered state
+app.js	77	module	button	"לבנות כיוון מתוך מקרה אמיתי"	not individually evaluated; inspect rendered state
+app.js	164	renderFieldReport	summary	g==="ready"?"התנסות בקהילה: מה קרה בפועל?":"נתקעתם? אפשר לשתף איפה"	not individually evaluated; inspect rendered state
+app.js	169	renderFieldReport	button	"העתקת סטטוס לקהילה"	not individually evaluated; inspect rendered state
+app.js	173	renderFieldReport	button	x.label	not individually evaluated; inspect rendered state
+app.js	212	fromCase	fact	"המצב שתיארתם"	not individually evaluated; inspect rendered state
+app.js	212	fromCase	fact	"מה כבר עשיתם"	not individually evaluated; inspect rendered state
+app.js	212	fromCase	fact	"השינוי לפי התיאור שלכם"	not individually evaluated; inspect rendered state
+app.js	219	fromCase	button	"לתקן את הפעולה שעשיתי בעצמי"	not individually evaluated; inspect rendered state
+app.js	223	fromCase	button	"להגדיר תוצר לפי המקרה שלי"	not individually evaluated; inspect rendered state
+app.js	225	fromCase	button	"לבדוק כיוון זה"	not individually evaluated; inspect rendered state
+app.js	226	fromCase	button	"לתקן את המקרה שלי"	not individually evaluated; inspect rendered state
+app.js	239	fromCase	fact	"תוצר לבדיקה"	not individually evaluated; inspect rendered state
+app.js	239	fromCase	fact	"קהל אפשרי"	not individually evaluated; inspect rendered state
+app.js	239	fromCase	fact	"מצב שהשירות אמור לשפר"	not individually evaluated; inspect rendered state
+app.js	239	fromCase	summary	g==="offer"?"מקור הכיוון שאתם בודקים":"השירות שאתם בודקים"	not individually evaluated; inspect rendered state
+app.js	240	fromCase	summary	"מה מקור הכיוון?"	not individually evaluated; inspect rendered state
+app.js	242	fromCase	fact	"ההבחנה שניסחתם בתחילת הדרך"	not individually evaluated; inspect rendered state
+app.js	242	fromCase	summary	"מקור נוסף שנבחר לבדיקה"	not individually evaluated; inspect rendered state
+app.js	243	fromCase	summary	"למה השאלה הזאת?"	not individually evaluated; inspect rendered state
+app.js	244	fromCase	field	k	not individually evaluated; inspect rendered state
+app.js	244	fromCase	label	label	not individually evaluated; inspect rendered state
+app.js	244	fromCase	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	245	fromCase	button	label	not individually evaluated; inspect rendered state
+app.js	252	fromCase	summary	"מטרה נוספת להמשך (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	253	fromCase	label	"מה תרצו להשיג כרגע? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	254	fromCase	select	undefined	not individually evaluated; inspect rendered state
+app.js	259	fromCase	fact	J.judgmentQuestion	not individually evaluated; inspect rendered state
+app.js	259	fromCase	summary	"דרך השיפוט שתיארתם"	not individually evaluated; inspect rendered state
+app.js	266	fromCase	fact	"בעיה אפשרית"	not individually evaluated; inspect rendered state
+app.js	266	fromCase	fact	"קהל לבדיקה"	not individually evaluated; inspect rendered state
+app.js	267	fromCase	fact	"פעולה נוספת מתוך התיאור שלכם"	not individually evaluated; inspect rendered state
+app.js	269	fromCase	button	"להשתמש בטיוטה הזאת"	not individually evaluated; inspect rendered state
+app.js	271	fromCase	button	"להגדיר בעצמי"	not individually evaluated; inspect rendered state
+app.js	273	fromCase	field	"deliverable"	not individually evaluated; inspect rendered state
+app.js	274	fromCase	label	"איזה מקרה מהניסיון שלכם קשור לכיוון? (אם יש)"	not individually evaluated; inspect rendered state
+app.js	274	fromCase	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	275	fromCase	summary	"קהל וערך אפשרי (אם כבר ידועים)"	not individually evaluated; inspect rendered state
+app.js	276	fromCase	field	"pain"	not individually evaluated; inspect rendered state
+app.js	276	fromCase	field	"buyer"	not individually evaluated; inspect rendered state
+app.js	279	fromCase	summary	"האם כבר יש לכם דרך להגיע לקונה כזה? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	280	fromCase	legend	"גישה לקהל שהגדרתם"	not individually evaluated; inspect rendered state
+app.js	283	fromCase	label	undefined	not individually evaluated; inspect rendered state
+app.js	283	fromCase	input	undefined	not individually evaluated; inspect rendered state
+app.js	289	fromCase	field	"aiUse"	not individually evaluated; inspect rendered state
+app.js	289	fromCase	summary	"שימוש אפשרי ב-AI (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	290	fromCase	button	existingUx?"לסכם מה ידוע על הכיוון":"זה כיוון שאני רוצה לבדוק"	not individually evaluated; inspect rendered state
+app.js	293	fromCase	button	"לשמור טיוטת שירות ולעצור כאן"	not individually evaluated; inspect rendered state
+app.js	297	fromCase	button	"לא מתאים, לחזור לגילוי"	not individually evaluated; inspect rendered state
+app.js	301	fromCase	fact	"משהו שסיפרתם שעשיתם"	not individually evaluated; inspect rendered state
+app.js	303	fromCase	label	basis?"להוסיף מקרה רלוונטי (לא חובה)":"מקרה אחד שכבר עשיתם בעצמכם (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	303	fromCase	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	307	fromCase	button	label	not individually evaluated; inspect rendered state
+app.js	312	fromCase	field	"buyer"	not individually evaluated; inspect rendered state
+app.js	313	fromCase	button	"להמשיך"	not individually evaluated; inspect rendered state
+app.js	314	fromCase	button	"אין לי עדיין קהל"	not individually evaluated; inspect rendered state
+app.js	319	fromCase	link	"מקור שוק קשור לבדיקה"	not individually evaluated; inspect rendered state
+app.js	319	fromCase	summary	"מקורות שוק וערך עסקי (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	329	fromCase	fact	"תנאי אפשרי לבדיקה, לפי מה שסיפרתם"	not individually evaluated; inspect rendered state
+app.js	331	fromCase	fact	"מה בודקים"	not individually evaluated; inspect rendered state
+app.js	331	fromCase	fact	"אם זה קורה – המשיכו"	not individually evaluated; inspect rendered state
+app.js	331	fromCase	fact	"אם זה קורה – שנו או עצרו"	not individually evaluated; inspect rendered state
+app.js	331	fromCase	fact	"אם עדיין לא ברור"	not individually evaluated; inspect rendered state
+app.js	331	fromCase	summary	"איך תדעו אם להמשיך?"	not individually evaluated; inspect rendered state
+app.js	332	fromCase	button	"לשמור מועד ביומן"	not individually evaluated; inspect rendered state
+app.js	332	fromCase	label	"יום"	not individually evaluated; inspect rendered state
+app.js	332	fromCase	input	undefined	not individually evaluated; inspect rendered state
+app.js	332	fromCase	label	"שעה"	not individually evaluated; inspect rendered state
+app.js	332	fromCase	input	undefined	not individually evaluated; inspect rendered state
+app.js	333	fromCase	fact	"ניסיון לפי התיאור שלכם"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	fact	"מה אפשר לומר כרגע"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	fact	"מה עדיין צריך לבדוק בהקשר החדש"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	fact	J.judgmentQuestion	not individually evaluated; inspect rendered state
+app.js	333	fromCase	fact	"מה כתבתם לפני שהוצגו הכיוונים"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	fact	"השימוש ב-AI שאתם מציעים לבדוק"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	summary	o.mode==="practice"?"הבסיס לבדיקה ומה עדיין חסר":"מה תוכלו להביא לשיחה ומה עדיין חסר"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	summary	"דרך השיפוט שתיארתם"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	summary	"האם משהו השתנה בדרך שבה אתם רואים את הניסיון שלכם? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	label	"איך הייתם מתארים את הכיוון הזה?"	not individually evaluated; inspect rendered state
+app.js	333	fromCase	select	undefined	not individually evaluated; inspect rendered state
+app.js	333	fromCase	label	label	not individually evaluated; inspect rendered state
+app.js	333	fromCase	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	334	fromCase	label	"מחיר ראשוני שאתם רוצים לבדוק (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	334	fromCase	input	undefined	not individually evaluated; inspect rendered state
+app.js	335	fromCase	label	"טיוטת פנייה שאפשר לערוך"	not individually evaluated; inspect rendered state
+app.js	335	fromCase	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	336	fromCase	button	"העתקת טיוטה"	not individually evaluated; inspect rendered state
+app.js	337	fromCase	button	o.msg?"שמירת מפת ההזדמנות והפנייה":"שמירת מפת ההזדמנות"	not individually evaluated; inspect rendered state
+app.js	341	fromCase	button	"לסכם את הכיוון ולעצור כאן"	not individually evaluated; inspect rendered state
+app.js	343	fromCase	summary	"מה כבר ידוע ומה עדיין חסר?"	not individually evaluated; inspect rendered state
+app.js	346	fromCase	fact	k	not individually evaluated; inspect rendered state
+app.js	349	fromCase	button	"רשימה"	not individually evaluated; inspect rendered state
+app.js	350	fromCase	button	"מפה חזותית"	not individually evaluated; inspect rendered state
+app.js	355	fromCase	fact	k	not individually evaluated; inspect rendered state
+app.js	361	fromCase	fact	k	not individually evaluated; inspect rendered state
+app.js	367	fromCase	button	"לערוך את הכיוון"	not individually evaluated; inspect rendered state
+app.js	368	fromCase	button	"לעדכן את מצב הבדיקה"	not individually evaluated; inspect rendered state
+app.js	369	fromCase	button	"לחזור לאפשרויות אחרות"	not individually evaluated; inspect rendered state
+app.js	370	fromCase	link	"לבדוק את זה עם ארז"	not individually evaluated; inspect rendered state
+app.js	370	fromCase	link	names[key][0]	not individually evaluated; inspect rendered state
+app.js	370	fromCase	summary	"עזרה בהמשך הדרך (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	370	fromCase	summary	"כלים נוספים להמשך עצמאי"	not individually evaluated; inspect rendered state
+app.js	383	fromCase	link	n.cta+""	not individually evaluated; inspect rendered state
+app.js	384	fromCase	link	n.kind==="human"?n.cta:"אם תרצו עזרה	not individually evaluated; inspect rendered state
+app.js	385	fromCase	link	"להכיר את דרך העבודה באתר"	not individually evaluated; inspect rendered state
+app.js	388	fromCase	summary	"רוצים לבדוק כיוון יחד עם ארז? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	391	fromCase	summary	"על מה הכלי מבוסס?"	not individually evaluated; inspect rendered state
+app.js	393	fromCase	fact	x[0]	not individually evaluated; inspect rendered state
+app.js	394	fromCase	fact	"מודל שפה"	not individually evaluated; inspect rendered state
+app.js	394	fromCase	fact	"CampaignCraft"	not individually evaluated; inspect rendered state
+app.js	394	fromCase	fact	"חילוץ ערך והצטלבות יכולות"	not individually evaluated; inspect rendered state
+app.js	598	renderValueExplanation	fact	"מקור"	not individually evaluated; inspect rendered state
+app.js	599	renderValueExplanation	fact	"דרך עבודה אפשרית שעולה מהתיאור"	not individually evaluated; inspect rendered state
+app.js	607	renderValueExplanation	fact	"מדד אפשרי לבדיקה"	not individually evaluated; inspect rendered state
+app.js	608	renderValueExplanation	fact	"אות אפשרי להמשך"	not individually evaluated; inspect rendered state
+app.js	681	valueSection	fact	label	not individually evaluated; inspect rendered state
+app.js	699	valueSection	fact	"כיוון שאפשר לבדוק"	not individually evaluated; inspect rendered state
+app.js	701	valueSection	fact	"למי לבדוק"	not individually evaluated; inspect rendered state
+app.js	705	valueSection	fact	"כיוון נוסף לבדיקה"	not individually evaluated; inspect rendered state
+app.js	706	valueSection	fact	"למי לבדוק"	not individually evaluated; inspect rendered state
+app.js	710	valueSection	label	undefined	not individually evaluated; inspect rendered state
+app.js	711	valueSection	input	undefined	not individually evaluated; inspect rendered state
+app.js	722	valueSection	button	"מה צריך לברר?"	not individually evaluated; inspect rendered state
+app.js	741	valueSection	fact	"מה תוכלו לעזור להם לחסוך או לשפר"	not individually evaluated; inspect rendered state
+app.js	745	valueSection	summary	"למה אותה יכולת עשויה להתאים גם להקשר נוסף?"	not individually evaluated; inspect rendered state
+app.js	747	valueSection	fact	"מצב נוסף שאפשר לבדוק"	not individually evaluated; inspect rendered state
+app.js	747	valueSection	fact	"מה משותף"	not individually evaluated; inspect rendered state
+app.js	747	valueSection	fact	"מה צריך לברר מחדש"	not individually evaluated; inspect rendered state
+app.js	759	valueSection	summary	"הבחנה מקצועית שמאחורי הכיוון"	not individually evaluated; inspect rendered state
+app.js	765	valueSection	legend	"בחרו שימוש אפשרי ב-AI (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	765	valueSection	label	undefined	not individually evaluated; inspect rendered state
+app.js	765	valueSection	input	undefined	not individually evaluated; inspect rendered state
+app.js	765	valueSection	label	"בחרו שימוש אפשרי ב-AI (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	766	valueSection	select	undefined	not individually evaluated; inspect rendered state
+app.js	776	valueSection	summary	"לחדד את דרך השיפוט שלי (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	778	valueSection	label	question	not individually evaluated; inspect rendered state
+app.js	779	valueSection	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	784	valueSection	button	"זה מתאים לי, לבדוק הצעה"	not individually evaluated; inspect rendered state
+app.js	786	valueSection	summary	"איך הגענו לזה?"	not individually evaluated; inspect rendered state
+app.js	787	valueSection	button	"זה לא מתאר את מה שעשיתי"	not individually evaluated; inspect rendered state
+app.js	795	valueSection	summary	"לראות עוד כיוונים ("+(valid.length-1)+")"	not individually evaluated; inspect rendered state
+app.js	802	valueSection	fact	"מקור בתיאור שלכם (דיווח עצמי)"	not individually evaluated; inspect rendered state
+app.js	804	valueSection	fact	"דרך עבודה אפשרית"	not individually evaluated; inspect rendered state
+app.js	805	valueSection	summary	"לדייק את ההבחנה במילים שלי"	not individually evaluated; inspect rendered state
+app.js	815	valueSection	summary	"שאלה נוספת שיכולה לדייק את הכיוון (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	817	valueSection	label	question	not individually evaluated; inspect rendered state
+app.js	818	valueSection	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	821	valueSection	button	uxPilot()?"לסכם את הכיוון":"לבדוק את הכיוון הזה"	not individually evaluated; inspect rendered state
+app.js	824	valueSection	summary	uxPilot()?"איך AI יכול לעזור ומה עוד כדאי לבדוק?":"למה הצענו את זה	not individually evaluated; inspect rendered state
+app.js	825	valueSection	fact	"דרך עבודה אפשרית"	not individually evaluated; inspect rendered state
+app.js	826	valueSection	fact	"הבחנה מקצועית"	not individually evaluated; inspect rendered state
+app.js	828	valueSection	fact	"שימוש אפשרי ב-AI"	not individually evaluated; inspect rendered state
+app.js	830	valueSection	legend	"שימוש אפשרי ב-AI (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	830	valueSection	label	undefined	not individually evaluated; inspect rendered state
+app.js	830	valueSection	input	undefined	not individually evaluated; inspect rendered state
+app.js	830	valueSection	label	"שימוש אפשרי ב-AI (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	830	valueSection	select	undefined	not individually evaluated; inspect rendered state
+app.js	836	valueSection	fact	"מה לבדוק לפני בנייה"	not individually evaluated; inspect rendered state
+app.js	837	valueSection	fact	"תוצר אפשרי"	not individually evaluated; inspect rendered state
+app.js	837	valueSection	fact	"קהל אפשרי"	not individually evaluated; inspect rendered state
+app.js	837	valueSection	fact	"מה צריך לברר"	not individually evaluated; inspect rendered state
+app.js	837	valueSection	button	"לבחון את ההקשר הנוסף"	not individually evaluated; inspect rendered state
+app.js	837	valueSection	summary	"לבדוק את אותה יכולת בהקשר נוסף"	not individually evaluated; inspect rendered state
+app.js	838	valueSection	fact	"מדד אפשרי"	not individually evaluated; inspect rendered state
+app.js	839	valueSection	button	"זה לא מתאר את מה שעשיתי"	not individually evaluated; inspect rendered state
+app.js	841	valueSection	button	other.title	not individually evaluated; inspect rendered state
+app.js	847	valueSection	fact	"פעולה שעדיין לא קיבלה כיוון"	not individually evaluated; inspect rendered state
+app.js	847	valueSection	button	"לתאר מקרה אחד"	not individually evaluated; inspect rendered state
+app.js	847	valueSection	summary	"לדייק פעולה נוספת מהניסיון"	not individually evaluated; inspect rendered state
+app.js	851	valueSection	button	"לבדוק אם זה מוסיף כיוון"	not individually evaluated; inspect rendered state
+app.js	851	valueSection	summary	"נזכרתם בעוד משהו שעשיתם?"	not individually evaluated; inspect rendered state
+app.js	851	valueSection	label	"מקרה נוסף, אם עולה לכם (לא חובה, ללא פרטים מזהים)"	not individually evaluated; inspect rendered state
+app.js	851	valueSection	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	852	valueSection	summary	"עוד כיוונים לבדיקה ("+(valid.length-1)+")"	not individually evaluated; inspect rendered state
+app.js	854	valueSection	fact	"מה מופיע בתיאור"	not individually evaluated; inspect rendered state
+app.js	854	valueSection	button	"לתאר מקרה מהפעולה"	not individually evaluated; inspect rendered state
+app.js	854	valueSection	summary	"פעולה נוספת שעוד לא קיבלה כיוון"	not individually evaluated; inspect rendered state
+app.js	858	valueSection	summary	"לחדד את הערך העסקי (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	861	valueSection	label	label	not individually evaluated; inspect rendered state
+app.js	861	valueSection	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	865	valueSection	label	lbl	not individually evaluated; inspect rendered state
+app.js	865	valueSection	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	940	discoveryRoute	fact	review.clipped?"קטע מהתיאור המקורי":"מתוך התיאור שלכם"	not individually evaluated; inspect rendered state
+app.js	945	discoveryRoute	fact	"פעולה שדורשת בירור"	not individually evaluated; inspect rendered state
+app.js	945	discoveryRoute	button	"לתאר מקרה אחד מהפעולה"	not individually evaluated; inspect rendered state
+app.js	948	discoveryRoute	button	o.label	not individually evaluated; inspect rendered state
+app.js	950	discoveryRoute	summary	"אפשרויות נוספות"	not individually evaluated; inspect rendered state
+app.js	951	discoveryRoute	button	"אף אחת לא מתאימה, אתאר מקרה אחד"	not individually evaluated; inspect rendered state
+app.js	952	discoveryRoute	button	"אין לי עדיין מקרה או ניסיון כזה"	not individually evaluated; inspect rendered state
+app.js	953	discoveryRoute	summary	"הטקסט שסיפרתם"	not individually evaluated; inspect rendered state
+app.js	954	discoveryRoute	button	"לחזור לעריכת התיאור"	not individually evaluated; inspect rendered state
+app.js	959	discoveryRoute	fact	"מה אפשר להציע"	not individually evaluated; inspect rendered state
+app.js	959	discoveryRoute	fact	"למי לבדוק"	not individually evaluated; inspect rendered state
+app.js	959	discoveryRoute	fact	"מה עשוי להיות הערך"	not individually evaluated; inspect rendered state
+app.js	959	discoveryRoute	fact	"מה אפשר למדוד"	not individually evaluated; inspect rendered state
+app.js	960	discoveryRoute	button	"להמשיך עם הכיוון הזה"	not individually evaluated; inspect rendered state
+app.js	960	discoveryRoute	button	"לבחור פעולה אחרת"	not individually evaluated; inspect rendered state
+app.js	961	discoveryRoute	button	"לדייק עם מקרה אמיתי"	not individually evaluated; inspect rendered state
+app.js	965	discoveryRoute	button	"לתאר משימה אחת שעשיתי"	not individually evaluated; inspect rendered state
+app.js	965	discoveryRoute	button	"לחזור לבחירה"	not individually evaluated; inspect rendered state
+app.js	966	discoveryRoute	button	t	not individually evaluated; inspect rendered state
+app.js	966	discoveryRoute	link	t	not individually evaluated; inspect rendered state
+app.js	999	clarityLens	summary	"מה כבר ידוע?"	not individually evaluated; inspect rendered state
+app.js	1076	show	fact	k	not individually evaluated; inspect rendered state
+app.js	1076	show	button	t	not individually evaluated; inspect rendered state
+app.js	1099	renderJourneyShell	summary	state.next	not individually evaluated; inspect rendered state
+app.js	1113	renderJourneyShell	button	label	not individually evaluated; inspect rendered state
+app.js	1127	organizePilotFooter	summary	"עוד על COR-SYS וכלי המשך"	not individually evaluated; inspect rendered state
+app.js	1133	uxTool	summary	prior?"ממצא שחזר מ-"+name:isProof?"להוסיף מקרה מהניסיון":"איך לברר את הצורך?"	not individually evaluated; inspect rendered state
+app.js	1134	uxTool	link	"למקור שהוספתם"	not individually evaluated; inspect rendered state
+app.js	1134	uxTool	button	"להסיר את הממצא"	not individually evaluated; inspect rendered state
+app.js	1135	uxTool	button	"להוסיף את המקרה"	not individually evaluated; inspect rendered state
+app.js	1135	uxTool	label	"אם אתם זוכרים מקרה, אפשר להוסיף אותו כאן."	not individually evaluated; inspect rendered state
+app.js	1135	uxTool	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	1136	uxTool	link	"פתיחת "+name+" בלשונית נפרדת"	not individually evaluated; inspect rendered state
+app.js	1137	uxTool	label	isProof?"פעולה שעשיתם בעצמכם (בלי פרטים מזהים)":"ממצא או ציטוט מהמקור הציבורי"	not individually evaluated; inspect rendered state
+app.js	1137	uxTool	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	1137	uxTool	label	isProof?"קישור ציבורי למקור (לא חובה)":"קישור למקור הציבורי"	not individually evaluated; inspect rendered state
+app.js	1137	uxTool	input	undefined	not individually evaluated; inspect rendered state
+app.js	1137	uxTool	label	"מה המשמעות מבחינת הכיוון?"	not individually evaluated; inspect rendered state
+app.js	1137	uxTool	select	undefined	not individually evaluated; inspect rendered state
+app.js	1138	uxTool	button	"לעדכן את הבסיס להכרעה"	not individually evaluated; inspect rendered state
+app.js	1142	renderInferenceBridge	summary	"איך היכולת הופכת לתוצר?"	not individually evaluated; inspect rendered state
+app.js	1167	renderBusinessSuggestion	fact	"קהל אפשרי"	not individually evaluated; inspect rendered state
+app.js	1167	renderBusinessSuggestion	fact	"מצב שאפשר לשפר"	not individually evaluated; inspect rendered state
+app.js	1168	renderBusinessSuggestion	summary	"איך אפשר להיעזר ב-AI?"	not individually evaluated; inspect rendered state
+app.js	1169	renderBusinessSuggestion	summary	"על מה ההשערה נשענת?"	not individually evaluated; inspect rendered state
+app.js	1171	renderBusinessSuggestion	button	"להשתמש בהשערה לבדיקה"	not individually evaluated; inspect rendered state
+app.js	1172	renderBusinessSuggestion	button	"להמשיך בלי ההשערה"	not individually evaluated; inspect rendered state
+app.js	1178	decisionCheckpoint	fact	"היכולת במילים שלכם"	not individually evaluated; inspect rendered state
+app.js	1178	decisionCheckpoint	fact	"יכולת אפשרית מתוך התיאור"	not individually evaluated; inspect rendered state
+app.js	1179	decisionCheckpoint	fact	"קהל אפשרי"	not individually evaluated; inspect rendered state
+app.js	1179	decisionCheckpoint	fact	"ערך אפשרי"	not individually evaluated; inspect rendered state
+app.js	1184	decisionCheckpoint	legend	"מה נכון לכם כרגע?"	not individually evaluated; inspect rendered state
+app.js	1185	decisionCheckpoint	label	undefined	not individually evaluated; inspect rendered state
+app.js	1185	decisionCheckpoint	input	undefined	not individually evaluated; inspect rendered state
+app.js	1186	decisionCheckpoint	button	"לסיים עם ההכרעה"	not individually evaluated; inspect rendered state
+app.js	1186	decisionCheckpoint	button	"להוריד עותק של ההכרעה"	not individually evaluated; inspect rendered state
+app.js	1187	decisionCheckpoint	button	"להמשיך לבדיקה מעשית"	not individually evaluated; inspect rendered state
+app.js	1188	decisionCheckpoint	button	"לדייק את הכיוון"	not individually evaluated; inspect rendered state
+app.js	1189	decisionCheckpoint	button	"להתחיל מחדש"	not individually evaluated; inspect rendered state
+app.js	1191	decisionCheckpoint	summary	"בסיס ההכרעה ואפשרות לשנות אותה"	not individually evaluated; inspect rendered state
+app.js	1196	privacyReview	link	"מדיניות פרטיות"	not individually evaluated; inspect rendered state
+app.js	1197	privacyReview	label	"בדקו וערכו את הטקסט שיישלח"	not individually evaluated; inspect rendered state
+app.js	1197	privacyReview	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	1198	privacyReview	button	"אישור ושליחה ל-Claude"	not individually evaluated; inspect rendered state
+app.js	1199	privacyReview	button	"להמשיך מקומית בלי שליחה"	not individually evaluated; inspect rendered state
+app.js	1201	privacyReview	button	"חזרה לעריכה"	not individually evaluated; inspect rendered state
+app.js	1207	marketContextCard	fact	"הקשר ענפי משוער לפי הכיוון"	not individually evaluated; inspect rendered state
+app.js	1207	marketContextCard	fact	"שימוש ב-AI בסקר הלמ״ס"	not individually evaluated; inspect rendered state
+app.js	1207	marketContextCard	link	"מקור: הלמ״ס, פרסום 28.4.2026"	not individually evaluated; inspect rendered state
+app.js	1209	marketContextCard	fact	"ראיה לביקוש לשירות שלכם"	not individually evaluated; inspect rendered state
+app.js	1210	marketContextCard	fact	"הקהל שנבדק"	not individually evaluated; inspect rendered state
+app.js	1210	marketContextCard	fact	"מגבלת הראיות"	not individually evaluated; inspect rendered state
+app.js	1210	marketContextCard	link	"מפת הכאב השמורה עם מקורות"	not individually evaluated; inspect rendered state
+app.js	1210	marketContextCard	link	"פתיחת כלי מפת הכאב"	not individually evaluated; inspect rendered state
+app.js	1210	marketContextCard	summary	"מפת כאב קיימת שעשויה להתאים לקהל שלכם"	not individually evaluated; inspect rendered state
+app.js	1211	marketContextCard	fact	"בדיקה מוצעת לכיוון המקורי"	not individually evaluated; inspect rendered state
+app.js	1211	marketContextCard	fact	"מה לחפש"	not individually evaluated; inspect rendered state
+app.js	1212	marketContextCard	link	"לבדוק מה הקהל כותב ברשת"	not individually evaluated; inspect rendered state
+app.js	1228	handoffChoice	button	HUMAN_HELP[k][0]	not individually evaluated; inspect rendered state
+app.js	1228	handoffChoice	link	"לדבר עם ארז על ההכרעה הזאת"	not individually evaluated; inspect rendered state
+app.js	1228	handoffChoice	link	"לקרוא על הליווי"	not individually evaluated; inspect rendered state
+app.js	1232	askModel	button	"להפסיק להמתין ולהמשיך מקומית"	not individually evaluated; inspect rendered state
+app.js	1236	copySmallWin	button	label	not individually evaluated; inspect rendered state
+app.js	1236	copySmallWin	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	1240	renderPriorAction	summary	"כבר פניתם לאדם מהקהל הזה לגבי ההצעה הזאת? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	1242	renderPriorAction	label	label	not individually evaluated; inspect rendered state
+app.js	1242	renderPriorAction	select	undefined	not individually evaluated; inspect rendered state
+app.js	1245	renderPriorAction	button	"לעדכן לפי הפנייה שכבר ביצעתי"	not individually evaluated; inspect rendered state
+app.js	1246	renderPriorAction	button	"לבטל את הדיווח ולחזור לבדיקה הרגילה"	not individually evaluated; inspect rendered state
+app.js	1258	researchPanel	summary	"מחקר שימוש מקומי (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	1260	researchPanel	label	undefined	not individually evaluated; inspect rendered state
+app.js	1260	researchPanel	input	undefined	not individually evaluated; inspect rendered state
+app.js	1262	researchPanel	button	"להוריד יומן מחקר מקומי"	not individually evaluated; inspect rendered state
+app.js	1268	ownershipControl	label	"איך הייתם מתארים את היכולת הזאת במילים שלכם? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	1269	ownershipControl	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	1271	ownershipControl	legend	"מה השתנה?"	not individually evaluated; inspect rendered state
+app.js	1274	ownershipControl	label	undefined	not individually evaluated; inspect rendered state
+app.js	1274	ownershipControl	input	undefined	not individually evaluated; inspect rendered state
+app.js	1286	start	button	"לנסות את הדוגמה"	not individually evaluated; inspect rendered state
+app.js	1286	start	button	"לבחירת מסלול"	not individually evaluated; inspect rendered state
+app.js	1286	start	button	modelPilot()?"לנתח מקומית	not individually evaluated; inspect rendered state
+app.js	1286	start	button	uxPilot()?"לנתח עם Claude":"לבדוק את הערך שכבר יצרתי בעזרת Claude"	not individually evaluated; inspect rendered state
+app.js	1286	start	link	"מדיניות פרטיות וזכויות עיון ותיקון"	not individually evaluated; inspect rendered state
+app.js	1286	start	button	"לנסות עם דוגמה"	not individually evaluated; inspect rendered state
+app.js	1286	start	button	"לנסות דוגמת ניסיון מקצועי"	not individually evaluated; inspect rendered state
+app.js	1286	start	button	"קשה להיזכר? תארו מקרה אחד"	not individually evaluated; inspect rendered state
+app.js	1286	start	link	"ProofMiner"	not individually evaluated; inspect rendered state
+app.js	1286	start	label	uxPilot()?"מתי בפעם האחרונה מישהו נעזר בניסיון שלכם?":modelPilot(	not individually evaluated; inspect rendered state
+app.js	1286	start	summary	"מה כבר שקלתם להציע? (לא חובה)"	not individually evaluated; inspect rendered state
+app.js	1286	start	label	"אילו שירותים אתם חושבים שאתם יכולים להציע כרגע? אפשר גם לציין שאין לכם כיוון."	not individually evaluated; inspect rendered state
+app.js	1286	start	textarea	undefined	not individually evaluated; inspect rendered state
+app.js	1286	start	summary	"פרטיות ומידע על התיאור"	not individually evaluated; inspect rendered state
+app.js	1286	start	summary	"קורות חיים או ניסיון נוסף (לא חובה, TXT)"	not individually evaluated; inspect rendered state
+app.js	1286	start	input	undefined	not individually evaluated; inspect rendered state
+app.js	1286	start	summary	"כלים נוספים לגילוי ניסיון"	not individually evaluated; inspect rendered state
+app.js	1287	results	button	'לנסות עם הניסיון שלי'	not individually evaluated; inspect rendered state
+app.js	1287	results	button	'לבחור פעולה אחרת'	not individually evaluated; inspect rendered state
+app.js	1287	results	button	'לבחור פעולה אחרת שעשיתי'	not individually evaluated; inspect rendered state
+app.js	1287	results	button	'לחזור ולערוך את התיאור'	not individually evaluated; inspect rendered state
+app.js	1287	results	summary	'עזרה או חזרה לעריכה'	not individually evaluated; inspect rendered state
+app.js	1288	detail	fact	'מה תציעו'	not individually evaluated; inspect rendered state
+app.js	1288	detail	fact	'למי'	not individually evaluated; inspect rendered state
+app.js	1288	detail	button	t	not individually evaluated; inspect rendered state
+app.js	1288	detail	link	'דוחות הסוכנות לעסקים קטנים ובינוניים בישראל'	not individually evaluated; inspect rendered state
+app.js	1288	detail	button	'לשמור את הכיוון שלי'	not individually evaluated; inspect rendered state
+app.js	1288	detail	button	'לחזור לכיוונים האחרים'	not individually evaluated; inspect rendered state
+app.js	1288	detail	summary	'מה ידוע על הביקוש?'	not individually evaluated; inspect rendered state
+app.js	1288	detail	label	'איך הייתם מתארים במילים שלכם את מה שתרצו להציע? (לא חובה)'	not individually evaluated; inspect rendered state
+app.js	1288	detail	textarea	undefined	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a class="skip-link" href="#main-content">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys.co.il/?utm_source=alumni_compass&utm_medium=referral&utm_campaign=launch" class="brand" aria-label="COR-SYS, האתר של ארז טל-שיר">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys.co.il/?utm_source=alumni_compass&utm_medium=referral&utm_campaign=launch" target="_blank" rel="noopener noreferrer">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a class="header-contact" href="https://wa.me/972524545963?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A8%D7%96%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%9B%D7%9	not individually evaluated; inspect rendered state
+index.html	1	static	button	<button id="route-discover" type="button" class="route-option">	not individually evaluated; inspect rendered state
+index.html	1	static	button	<button id="route-existing" type="button" class="route-option">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys.co.il/?utm_source=alumni_compass&utm_medium=referral&utm_campaign=launch">	not individually evaluated; inspect rendered state
+index.html	1	static	details	<details class="example-status">	not individually evaluated; inspect rendered state
+index.html	1	static	summary	<summary>	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="/privacy.html">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="/accessibility.html">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="/terms.html">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys.co.il/?utm_source=alumni_compass&utm_medium=referral&utm_campaign=launch">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys.co.il/insights/how-to-get-clients-after-going-freelance/?utm_source=alumni_compass&amp;utm_medium=referral&amp;utm_campaign=field_pilot">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://www.linkedin.com/in/erez-tal-shir/">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://wa.me/972524545963">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys-pain-map.vercel.app/">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys-first-contact.vercel.app/">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://corsys-first-read.vercel.app/">	not individually evaluated; inspect rendered state
+index.html	1	static	a	<a href="https://proofminer-gamma.vercel.app/">	not individually evaluated; inspect rendered state
