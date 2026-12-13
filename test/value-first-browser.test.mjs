@@ -924,6 +924,32 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לסכם את הכיוון");
   assert.ok(await evaluate('document.querySelector(".profile-context").textContent.includes("עד שעה לניסוי הראשון")'));
   await inventory("profile-commercial");
+  // Same case, same explicit preference: compare one less mandatory support-screen operation.
+  for(const enabled of [false,true]){
+   await navigateUx(uxUrl+"&model=1&profile=1"+(enabled?"&intervention=1":"")+"&case=intervention-"+enabled);
+   await evaluate('document.querySelector("#route-discover").click()');
+   await fill("input",reportedAction);
+   await click("לנתח מקומית, ללא שליחה");
+   await click("לסכם את הכיוון");
+   await evaluate('document.querySelector("input[name=ux-decision][value=check]").click()');
+   if(enabled){
+    assert.match(await evaluate('document.querySelector(".ux-next-question").textContent'),/מכיר/);
+    await click("להכין בדיקת צורך בלי להתחייב לאספקה");
+   }else{
+    await click("להמשיך לבדיקה מעשית");
+    assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"support");
+    await click("אני רוצה קודם להבין מה הלקוח צריך");
+   }
+   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"access");
+   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"demand");
+   await click("כבר ביקשו ממני עזרה בעניין");
+   if(!enabled){assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ability");await click("יש לי ניסיון מקצועי, אך התוצר החדש עוד לא נוסה");}
+   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
+   assert.ok(await evaluate('Boolean(document.querySelector("#j-outreach"))'));
+   assert.equal(await evaluate('Boolean(document.querySelector("#j-price"))'),false);
+   await inventory("intervention-ready-"+enabled);
+  }
   await navigateUx(uxUrl+"&model=1&case=cancel");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);

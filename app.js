@@ -1,5 +1,6 @@
 import {inspectText,INPUT_LIMIT} from "./privacy.js";
 import {readProfile,journeyProfile,profileRows,contextMode,internalTest} from "./journey-profile.js";
+import {selectIntervention} from "./next-intervention.js";
 import {existingBusinessSuggestion,applyBusinessSuggestion,clearBusinessSuggestion,businessSuggestionActive} from "./business-responsibility.js";
 import {decisionSnapshot,decisionText,decisionChoices,decisionProvenance,resetDecision,resetBuyerContext} from "./decision-ux.js";
 import {journeyStations,journeyOrientation} from "./journey-shell.js";
@@ -82,6 +83,7 @@ if(best)out.push({id:"struct_"+m.id,label:m.label,status:"mentioned",strength:be
 };const journeyState=function journeyState(seed){
  return {origin:seed.origin||"graph",title:seed.title||"",source:seed.source||"",before:seed.before||"",action:seed.action||"",after:seed.after||"",buyer:seed.buyer||"",pain:seed.pain||"",deliverable:seed.deliverable||"",family:seed.family||"",market:seed.market||null,ai:seed.ai||"",confirmed:false,purpose:seed.purpose||"",judgmentQuestion:"",judgmentAnswer:"",supportMode:null,supportEvidence:"",ownDiscovery:"",discoveryStatus:"",discoveryLimit:"",beforeDiscovery:seed.origin==="existing"||typeof kind==="undefined"||kind==="example"||typeof discoveryBaseline==="undefined"?"":(discoveryBaseline??""),transferBoundary:seed.transferBoundary||"",demand:null,ability:null,access:null,aiUse:seed.aiUse||"",fieldStatus:"",price:"",priceMode:"",outreach:null,valueMetric:seed.valueMetric||"",valueLoss:seed.valueLoss||"",combination:seed.combination||"",lossOwner:"",alternative:"",valueEvidence:"",alternativeA:"",alternativeB:"",mechanism:seed.mechanism||"",firstTest:seed.firstTest||"",testSignal:seed.testSignal||"",marketContext:seed.marketContext||null,helpFocus:seed.helpFocus||"none",painMap:seed.painMap||null};
 };const nextGap=function nextGap(j){
+ if(typeof interventionPilot==="function"&&interventionPilot()){const plan=selectIntervention(j,{evidence:supportBasis(j),hasBuyer:buyerSpecified(j),profile:j.profile});return plan.screen==="internal"?"ready":plan.screen;}
  if(!j.confirmed||!j.pain.trim()||!j.deliverable.trim())return "offer";
  if(!j.supportMode)return "support";
  if(j.supportMode==="practice")return "ready";
@@ -1048,6 +1050,7 @@ function markInputReady(lens,value){const node=lens.querySelector(".clarity-node
 let pageMotionGeneration=0,pageMotionAnimations=[];
 const pageMotionPilot=()=>uxPilot()&&new URLSearchParams(location.search).get("pageflow")==="1";
 const profilePilot=()=>uxPilot()&&new URLSearchParams(location.search).get("profile")==="1";
+function interventionPilot(){return profilePilot()&&new URLSearchParams(location.search).get("intervention")==="1";}
 function renderReportedProfile(profile,parent){
  const rows=profileRows(profile);if(!rows.length)return;
  const d=el("details",undefined,parent,"entry-more profile-context");el("summary","מה כבר ידוע על המטרה והאילוצים שלכם",d);for(const [key,value] of rows)fact(key,value,d);
@@ -1202,6 +1205,10 @@ function renderBusinessSuggestion(j,parent){
 function decisionCheckpoint(){
  intro.hidden=true;p.hidden=false;p.classList.add("results");p.replaceChildren();p.dataset.designView="decision";
  const j=J;if(profilePilot())j.profile=journeyProfile(j,input,{example:kind==="example"});let selection=j.uxDecision||"";const trace=activeInferenceTrace(j);const snapshot=decisionSnapshot(j,String(j.supportEvidence||"").trim()||trace?.evidence||supportBasis(j)||(j.origin==="resume"&&!j.uxNeedsEvidenceReview?j.source:""),buyerSpecified(j));
+ const intervention=interventionPilot()?selectIntervention(j,{phase:"summary",evidence:snapshot.evidence,hasBuyer:buyerSpecified(j),profile:j.profile}):null;
+ // Tool-return evidence that contradicts a proposal still needs review; do not overwrite its question.
+ if(intervention&&!snapshot.findings.length){snapshot.gapKind=intervention.gapKind;snapshot.nextQuestion=intervention.nextQuestion;}
+ const suggestedMode=intervention?.proposedSupport&&!snapshot.findings.some(f=>f.relation==="contrary"||f.relation==="unclear")?intervention.proposedSupport:null;
  el("p","הכיוון שלכם",p,"kicker");const title=el("h2",snapshot.direction,p,"decision-title");const originNote=el("p",snapshot.provenance+(j.origin==="existing"?" · סיכום מידע":" · כיוון אפשרי"),p,"ux-origin-note");
  if(j.ownCapability)fact("היכולת במילים שלכם",j.ownCapability,p);else if(j.title&&j.title!==snapshot.direction)fact("יכולת אפשרית מתוך התיאור",j.title,p);
  if(snapshot.buyer||snapshot.pain){const context=el("div",undefined,p,"decision-context ux-hypotheses");context.setAttribute("aria-label","השערות על קהל וערך אפשריים");if(snapshot.buyer)fact("קהל אפשרי",snapshot.buyer,context);if(snapshot.pain)fact("ערך אפשרי",snapshot.pain,context);}const basis=el("section",undefined,p,"decision-basis");basis.id="ux-decision-source";basis.dataset.hasEvidence=String(!!snapshot.evidence);uxCue(basis,snapshot.evidence?"מה תיארתם שעשיתם · דיווח עצמי":"אין עדיין מקרה מהניסיון",snapshot.evidence?"evidence":"gap",snapshot.evidence?"source":"gap");el("p",snapshot.evidence||"לא תואר מקרה רלוונטי.",basis,"ux-source-text");if(snapshot.proofUsed)el("p","מקרה שתיארתם לאחר שימוש ב-ProofMiner; דיווח עצמי, לא אימות.",basis,"small");renderInferenceBridge(basis,trace);
@@ -1213,12 +1220,14 @@ function decisionCheckpoint(){
  const fieldset=el("fieldset",undefined,p,"decision-choices");el("legend","מה נכון לכם כרגע?",fieldset);
  for(const [id,label] of Object.entries(decisionChoices)){const l=el("label",undefined,fieldset,"decision-choice");const r=el("input",undefined,l);r.type="radio";r.name="ux-decision";r.value=id;r.checked=selection===id;el("span",label,l);r.onchange=()=>{if(r.checked){selection=id;j.uxDecision=id;j.uxSaved=false;j.uxCompleted=false;refresh();renderJourneyShell();}};}
  const actions=el("div",undefined,p,"decision-actions");const feedback=el("p","",actions,"ux-input-feedback");feedback.setAttribute("role","status");const saved=el("p","",actions,"small");saved.id="decision-completion";saved.setAttribute("role","status");const save=button("לסיים עם ההכרעה",()=>{j.uxCompleted=true;refresh();renderJourneyShell();saved.focus({preventScroll:true});saved.scrollIntoView({block:"nearest"});},actions,"primary");saved.tabIndex=-1;actions.insertBefore(save,saved);const download=button("להוריד עותק של ההכרעה",()=>{saveLocalText(decisionText(snapshot,selection)+(bizPilot()&&businessSuggestionActive(j)?"\n\nקהל וערך: השערה שהוצעה לפי כללים מקומיים ונבחרה לבדיקה.":""),"הכיוון-שלי.txt");j.uxSaved=true;saved.textContent="סיימתם. ההכרעה שלכם: "+decisionChoices[selection]+". הוכן עותק להורדה. אפשר לסגור את הדף.";renderJourneyShell();},actions,"text-action");
- const next=button("להמשיך לבדיקה מעשית",()=>{if(profilePilot()&&contextMode(j.profile)==="no-contact"){show(()=>renderInternalProfile(j.profile,j));return;}j.confirmed=Boolean(j.deliverable.trim()&&j.pain.trim());j.uxFollowup=true;j.uxEditing=false;show(journey)},actions,"secondary");
+ const proceed=(mode=null)=>{if(profilePilot()&&contextMode(j.profile)==="no-contact"){show(()=>renderInternalProfile(j.profile,j));return;}if(mode&&!j.supportMode)j.supportMode=mode;j.confirmed=Boolean(j.deliverable.trim()&&j.pain.trim());j.uxFollowup=true;j.uxEditing=false;show(journey)};
+ const next=button(suggestedMode==="explore"?"להכין בדיקת צורך בלי להתחייב לאספקה":suggestedMode==="practice"?"להכין בדיקת יכולת קטנה":"להמשיך לבדיקה מעשית",()=>proceed(suggestedMode),actions,"secondary");
+ const alternativeSupport=suggestedMode?button("לבחור דרך אחרת לבדיקה",()=>proceed(),actions,"text-action"):null;
  const edit=button("לדייק את הכיוון",editCurrentDirection,actions,"text-action");
  const restart=button("להתחיל מחדש",returnToRoutes,actions,"text-action");
  const reviewNodes=[...p.children].filter(node=>node!==title&&node!==originNote&&node!==actions&&!node.classList.contains("kicker"));let recap=null;
  function layoutCompletion(){const completed=!!j.uxCompleted;p.dataset.decisionComplete=String(completed);if(completed&&!recap){recap=el("details",undefined,p,"ux-completed-recap");el("summary","בסיס ההכרעה ואפשרות לשנות אותה",recap);for(const node of reviewNodes)recap.append(node);p.insertBefore(actions,recap);}else if(!completed&&recap){for(const node of reviewNodes)p.insertBefore(node,actions);recap.remove();recap=null;}}
- function refresh(){save.disabled=!selection;save.textContent=selection?"לסיים עם ההכרעה":"בחרו מה נכון לכם כדי לסיים";save.hidden=!!j.uxCompleted;download.hidden=!j.uxCompleted;restart.hidden=!j.uxCompleted;const message=j.uxCompleted?"":decisionFeedback(selection,!!j.pain.trim());if(feedback.textContent!==message)feedback.textContent=message;saved.textContent=j.uxCompleted?"סיימתם. ההכרעה שלכם: "+decisionChoices[selection]+". אפשר להוריד עותק או לסגור את הדף.":"";const missingPain=!j.pain.trim();next.hidden=selection!=="check"||missingPain;edit.hidden=selection!=="revise"&&!(selection==="check"&&missingPain);edit.textContent=selection==="check"&&missingPain?"להשלים מה הכיוון עשוי לשפר":"לדייק את הכיוון";layoutCompletion();}refresh();
+ function refresh(){save.disabled=!selection;save.textContent=selection?"לסיים עם ההכרעה":"בחרו מה נכון לכם כדי לסיים";save.hidden=!!j.uxCompleted;download.hidden=!j.uxCompleted;restart.hidden=!j.uxCompleted;const message=j.uxCompleted?"":decisionFeedback(selection,!!j.pain.trim());if(feedback.textContent!==message)feedback.textContent=message;saved.textContent=j.uxCompleted?"סיימתם. ההכרעה שלכם: "+decisionChoices[selection]+". אפשר להוריד עותק או לסגור את הדף.":"";const missingPain=!j.pain.trim();next.hidden=selection!=="check"||missingPain;if(alternativeSupport)alternativeSupport.hidden=next.hidden;edit.hidden=selection!=="revise"&&!(selection==="check"&&missingPain);edit.textContent=selection==="check"&&missingPain?"להשלים מה הכיוון עשוי לשפר":"לדייק את הכיוון";layoutCompletion();}refresh();
 }
 
 function privacyReview(audit){
@@ -1263,7 +1272,7 @@ let discoveryBaseline=null,discoveryBaselineDraft="";function captureDiscoveryBa
 const RESUME_DEMO="EXPERIENCE\nHealthcare service coordinator\nIdentified service gaps in an administrative referral workflow.\nEstablished service centers for administrative support.\nLed implementation of a new nonclinical onboarding workflow across service departments.\nTrained staff on approved onboarding materials.\nDelivered lectures for professional forums.\nDeveloped professional speakers for internal learning events.\nManaged regional awareness campaigns.\nSKILLS\nCommunication and teamwork.";
 const fiveWins=()=>new URLSearchParams(location.search).get("aarrr")==="1";
 function copySmallWin(parent,label,value,success,cls){const row=el("div",undefined,parent,cls);const note=el("p","",row,"small");note.setAttribute("role","status");const b=button(label,async()=>{try{await navigator.clipboard.writeText(value);note.textContent=success;}catch{note.textContent="אפשר לסמן ולהעתיק את הטקסט.";if(!row.querySelector("textarea")){const t=el("textarea",undefined,row);t.readOnly=true;t.value=value;t.setAttribute("aria-label",label);t.select();}}},row,"secondary");row.insertBefore(b,note);return row;}
-const actionContextEnabled=()=>new URLSearchParams(location.search).get("history")==="1";
+const actionContextEnabled=()=>new URLSearchParams(location.search).get("history")==="1"||interventionPilot();
 function renderPriorAction(parent,j){
  const active=j.priorAction?priorActionPlan(j):null;
  const d=el("details",undefined,parent,"prior-action clarity-secondary");d.open=Boolean(active);el("summary","כבר פניתם לאדם מהקהל הזה לגבי ההצעה הזאת? (לא חובה)",d);
