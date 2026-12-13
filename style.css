@@ -1123,3 +1123,33 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 
 /* Closed recap must have no rendered descendants, including fieldset layout boxes. */
 [data-ux-pilot="1"] .ux-completed-recap:not([open]) > :not(summary){display:none!important}
+
+/* Landing attention zones: CSS only, preserve the frozen markup and logic.
+   The two contiguous decorative surfaces group the existing label and route group. */
+[data-ux-pilot="1"] .hero-copy{isolation:isolate;}
+[data-ux-pilot="1"] .hero-copy .route-label{position:relative;margin-block:var(--ux-4) var(--ux-4);padding-block-start:var(--ux-8);}
+[data-ux-pilot="1"] .entry-routes{position:relative;max-width:none;margin-block:0 var(--ux-12);grid-auto-rows:1fr;}
+[data-ux-pilot="1"] .hero-copy .route-label::before,[data-ux-pilot="1"] .entry-routes::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset-inline:calc(-1 * var(--ux-8));background:var(--ux-direction-bg);border-inline:1px solid var(--structure-light);}
+[data-ux-pilot="1"] .hero-copy .route-label::before{inset-block:0 calc(-1 * var(--ux-4));border-block-start:1px solid var(--structure-light);border-start-start-radius:var(--ux-radius);border-start-end-radius:var(--ux-radius);}
+[data-ux-pilot="1"] .entry-routes::before{inset-block:0 calc(-1 * var(--ux-8));border-block-end:1px solid var(--structure-light);border-end-start-radius:var(--ux-radius);border-end-end-radius:var(--ux-radius);}
+[data-ux-pilot="1"] .entry-routes .route-option{background:var(--ux-field);}
+@media(hover:hover){[data-ux-pilot="1"] .entry-routes .route-option:hover{background:var(--ux-selection-bg);}}
+[data-ux-pilot="1"] .example-sheet{background:var(--paper);}
+[data-ux-pilot="1"] .journey-overview{margin-block:var(--ux-12) var(--ux-8);padding-block:var(--ux-8);}
+/* Input: reclaim redundant spacing without hiding disclosure, feedback or consent context. */
+[data-ux-pilot="1"] .panel[data-design-view="input"]>.entry-more{margin-block:var(--ux-8) 0;padding-block-start:var(--ux-4);}
+[data-ux-pilot="1"] .panel[data-design-view="input"] .entry-actions{margin-block:var(--ux-8) var(--ux-12);gap:var(--ux-8);}
+[data-ux-pilot="1"] .panel[data-design-view="input"] #privacy-notice{margin-block:0;}
+
+/* Surface ownership: workspace vs orientation vs user-expanded content.
+   Neutral surfaces mark containment, never validation or a recommended choice. */
+[data-ux-pilot="1"] .panel[data-design-view]{background:var(--ux-field);border-radius:var(--ux-radius);box-shadow:0 0 0 8px var(--ux-field),0 0 0 9px var(--ux-line)}
+[data-ux-pilot="1"] .journey-shell{background:var(--ux-surface);border-radius:var(--ux-radius);border-block-end:1px solid transparent;box-shadow:0 0 0 4px var(--ux-surface),0 0 0 5px var(--ux-line)}
+[data-ux-pilot="1"] .panel[data-design-view] details[open],[data-ux-pilot="1"] .example-sheet details[open],[data-ux-pilot="1"] footer.ux-footer details[open]{background:var(--paper);border:0;border-inline-start:2px solid var(--ux-control-line);border-radius:var(--ux-radius);padding:0 var(--ux-8) var(--ux-8);min-width:0;overflow-wrap:anywhere}
+[data-ux-pilot="1"] .panel[data-design-view] details[open]>summary,[data-ux-pilot="1"] .example-sheet details[open]>summary,[data-ux-pilot="1"] footer.ux-footer details[open]>summary{font-weight:600;border-block-end:1px solid var(--ux-line);margin-block-end:var(--ux-8);color:var(--ux-text)}
+[data-ux-pilot="1"] .panel[data-design-view] details[open] details[open],[data-ux-pilot="1"] .example-sheet details[open]{background:var(--ux-field)}
+[data-ux-pilot="1"] .panel[data-design-view] .decision-limit details[open]{background:var(--ux-field);border-inline-start-color:var(--ux-gap)}
+[data-ux-pilot="1"] .panel[data-design-view] .quiet-source details[open],[data-ux-pilot="1"] .panel[data-design-view] .decision-basis details[open]{border-inline-start-color:var(--ux-evidence)}
+[data-ux-pilot="1"] .panel[data-design-view] .journey-transition[open]{background:var(--paper)}
+[data-ux-pilot="1"] .panel[data-design-view] .entry-secondary{background:var(--ux-surface);border-radius:var(--ux-radius);padding-inline:var(--ux-8)}
+@media print{[data-ux-pilot="1"] .panel[data-design-view]{box-shadow:none}}

@@ -603,6 +603,20 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('[...document.querySelectorAll(".ux-footer-legal a")].every(a=>a.target==="_blank"&&a.getBoundingClientRect().height>=44)'),true);
     if(width===390){await evaluate('document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_COLLAPSED");await evaluate('document.querySelector(".ux-footer-more").open=true;document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_EXPANDED");await evaluate('document.querySelector(".ux-footer-more").open=false;window.scrollTo(0,0)');}
     assert.equal(await evaluate('document.querySelector(".entry-routes button").id'),"route-existing");
+    assert.equal(await evaluate('document.querySelector(".entry-routes").getAttribute("aria-labelledby")'),"route-label");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-label"),"::before").backgroundColor'),"rgb(225, 243, 240)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".entry-routes"),"::before").backgroundColor'),"rgb(225, 243, 240)");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".example-sheet")).backgroundColor'),"rgb(235, 234, 240)");
+    assert.equal(await evaluate('(()=>{const d=document.querySelector(".example-status");d.open=true;const ok=getComputedStyle(d).backgroundColor==="rgb(255, 255, 255)"&&getComputedStyle(d).borderInlineStartWidth==="2px";d.open=false;return ok})()'),true);
+    const routeGeometry=await evaluate('(()=>{const rs=[...document.querySelectorAll(".entry-routes .route-option")].map(e=>e.getBoundingClientRect());return {viewport:innerHeight,width:innerWidth,rows:rs.map(r=>({width:r.width,height:r.height,bottom:r.bottom}))}})()');
+    t.diagnostic("ATTENTION_ROUTE_GEOMETRY "+JSON.stringify(routeGeometry));
+    const rows=routeGeometry.rows;
+    assert.equal(rows.length,2);
+    assert.ok(rows.every(r=>r.height>=44),JSON.stringify(routeGeometry));
+    assert.ok(Math.abs(rows[0].width-rows[1].width)<1,JSON.stringify(routeGeometry));
+    assert.ok(Math.abs(rows[0].height-rows[1].height)<1,JSON.stringify(routeGeometry));
+    assert.ok(rows[1].bottom<=routeGeometry.viewport,JSON.stringify(routeGeometry));
+
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-copy strong")).fontSize'),"17px");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-symbol")).display'),"none");
     assert.equal(await evaluate('document.querySelectorAll(".journey-overview .journey-stations li").length'),4);
@@ -657,6 +671,17 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await navigateUx(uxUrl+"&case=discover");
   await evaluate('document.querySelector("#route-discover").click()');
   await inventory("input-empty");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector("#panel")).backgroundColor'),"rgb(255, 255, 255)");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".journey-shell")).backgroundColor'),"rgb(246, 246, 249)");
+  const disclosureCheck=await evaluate('(()=>{const d=[...document.querySelectorAll("#panel details")].find(e=>e.querySelector("summary")?.textContent==="כלים נוספים לגילוי ניסיון");const s=d.querySelector("summary"),c=getComputedStyle(d);const before=c.backgroundColor;s.click();const opened={open:d.open,bg:c.backgroundColor,weight:getComputedStyle(s).fontWeight,border:c.borderInlineStartWidth,overflow:document.documentElement.scrollWidth>innerWidth+1};s.click();return {before,opened,closed:!d.open,restored:c.backgroundColor}})()');
+  assert.equal(disclosureCheck.opened.open,true);
+  assert.equal(disclosureCheck.opened.bg,"rgb(235, 234, 240)");
+  assert.notEqual(disclosureCheck.opened.bg,disclosureCheck.before);
+  assert.equal(disclosureCheck.opened.weight,"600");
+  assert.equal(disclosureCheck.opened.border,"2px");
+  assert.equal(disclosureCheck.opened.overflow,false);
+  assert.equal(disclosureCheck.closed,true);
+  assert.equal(disclosureCheck.restored,disclosureCheck.before);
   assert.match(await evaluate('document.querySelector("#input-feedback").textContent'),/תארו מקרה/);
   await fill("input",reportedAction);
   assert.equal(await evaluate('document.querySelector("#input-feedback").textContent'),"");
@@ -696,6 +721,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector(".decision-actions button.primary").hidden'),true);
   assert.equal(await evaluate('document.querySelector("#panel").dataset.decisionComplete'),"true");
   assert.equal(await evaluate('document.querySelector(".ux-completed-recap").open'),false);
+  assert.equal(await evaluate('(()=>{const d=document.querySelector(".ux-completed-recap");d.open=true;const ok=getComputedStyle(d).backgroundColor==="rgb(235, 234, 240)";d.open=false;return ok})()'),true);
   assert.equal(await evaluate('document.querySelector(".decision-choices").getClientRects().length'),0);
   assert.equal(await evaluate('Boolean(document.querySelector(".decision-actions").compareDocumentPosition(document.querySelector(".ux-completed-recap"))&Node.DOCUMENT_POSITION_FOLLOWING)'),true);
   await inventory("completed-stop");
@@ -709,6 +735,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await fill("j-deliverable","מדריך קליטה");
   await click("לסכם מה ידוע על הכיוון");
   await evaluate('document.querySelector(".ux-return-tool[data-tool=proof]").open=true');
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".ux-return-tool[data-tool=proof]")).backgroundColor'),"rgb(255, 255, 255)");
   await fill("return-text-proof","הכנתי מדריך לעובדים חדשים בצוות");
   await evaluate('const s=document.querySelector("#return-relation-proof");s.value="relevant";s.dispatchEvent(new Event("input",{bubbles:true}))');
   await click("לעדכן את הבסיס להכרעה");
