@@ -960,7 +960,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector(".quiet-alternatives").open=true');
   assert.match(await evaluate('document.querySelector(".comparison-option").textContent'),/עד שעה/);
   await inventory("comparison-open");
-  await click("לבחון את ההקשר הנוסף");
+  await click("לעבור לסיכום ההקשר הנוסף");
   assert.equal(await evaluate('document.querySelector("#panel").dataset.designView'),"decision");
   assert.notEqual(await evaluate('document.querySelector(".decision-title").textContent'),initialOffer);
   assert.match(await evaluate('document.querySelector(".ux-source-text").textContent'),/אספתי תשובות/);
