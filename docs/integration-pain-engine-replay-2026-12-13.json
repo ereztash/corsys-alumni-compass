@@ -1,0 +1,106 @@
+{
+  "method": "Retrospective analyst-selected one-finding replay on archived runs 2026-12-03; not blind, not prospectively registered, not matched budget, not new live search. Criteria: archive verified, direct requested audience/problem, decision-changing plausible next check. Explicit = role and situation in quote; plausible = role/situation contextual or incomplete; adjacent = different stage/context; abstain = no eligible record. No demand inferred. Original page content not archived in runs; verification status reused, not rerun. Candidate indices zero-based. No raw quotes copied.",
+  "source": "ereztash/pain-intelligence",
+  "results": [
+    {
+      "slug": "bookkeeping",
+      "baseline": {
+        "blob": "bffbf1e733eb60272369509b04da5affbb955d68",
+        "row": 26,
+        "status": "verified",
+        "url": "https://www.hasolidit.com/kehila/threads/%D7%A2%D7%96%D7%A8%D7%94-%D7%91%D7%A0%D7%95%D7%A9%D7%90-%D7%A4%D7%AA%D7%99%D7%97%D7%AA-%D7%AA%D7%99%D7%A7-%D7%A2%D7%95%D7%A1%D7%A7-%D7%A4%D7%98%D7%95%D7%A8.30627/",
+        "fit": "plausible",
+        "note": "שאלה על הוצאת קבלות בזמן פתיחת עסק: תהליך התחלה ממשי; שלב העסק משתמע, לא אומת עצמאית.",
+        "seconds": 278,
+        "cost": 1.0103963999999999
+      },
+      "engine": {
+        "blob": "44ae602bd10e00fe04ca91e7f0f484faa0f9e45a",
+        "row": [
+          0,
+          1
+        ],
+        "source": "S4",
+        "url": "https://www.tapuz.co.il/threads/%D7%A4%D7%AA%D7%99%D7%97%D7%AA-%D7%AA%D7%99%D7%A7-%D7%91%D7%9E%D7%A1-%D7%94%D7%9B%D7%A0%D7%A1%D7%94-%D7%95%D7%A9%D7%90%D7%9C%D7%95%D7%AA-%D7%A0%D7%95%D7%A1%D7%A4%D7%95%D7%AA.14671050/",
+        "reportedFit": "fits",
+        "fit": "plausible",
+        "note": "חיפוש מדריך לחובות עוסק פטור: שאלה שמסייעת לתחום שירות התחלה; שלב העסק לא מפורש בציטוט עצמו.",
+        "seconds": 85,
+        "cost": 0.2761
+      },
+      "decision": "לבדוק צורך בליווי בשלבי פתיחת עסק מול מדריך עצמאי; אין הוכחת נכונות לשלם.",
+      "counts": {
+        "baseline": 38,
+        "engine": 9,
+        "engineFits": 6,
+        "engineFitsFirstPerson": 4
+      }
+    },
+    {
+      "slug": "math-tutor",
+      "baseline": {
+        "blob": "081f3b3bf6813116e3df04db1fc1abaef38c711b",
+        "row": 5,
+        "status": "verified",
+        "url": "https://www.tapuz.co.il/threads/%D7%A9%D7%90%D7%9C%D7%94-%D7%91%D7%A2%D7%A0%D7%99%D7%99%D7%9F-%D7%94%D7%A7%D7%91%D7%A6%D7%95%D7%AA-%D7%91%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94.11482697/",
+        "fit": "explicit",
+        "note": "דיווח הורה על הורדת בתו לארבע יחידות: דובר ומצב היעד מופיעים במילים עצמן.",
+        "seconds": 302,
+        "cost": 1.1539959
+      },
+      "engine": {
+        "blob": "94aa5fc9a4604e7192afc34d63749c813dc9b9c5",
+        "row": null,
+        "source": null,
+        "url": null,
+        "reportedFit": null,
+        "fit": "abstain",
+        "note": "כל שלושת הנושאים סומנו partial; דוברים תלמידים ובוגרים ולא הורים.",
+        "seconds": 57,
+        "cost": 0.2759
+      },
+      "decision": "לבדוק עם הורים מה נדרש לפני שינוי רמת לימוד; להבדיל בין צורך של תלמיד לבין החלטת הורה.",
+      "counts": {
+        "baseline": 13,
+        "engine": 10,
+        "engineFits": 0,
+        "engineFitsFirstPerson": 0
+      }
+    },
+    {
+      "slug": "web-design",
+      "baseline": {
+        "blob": "4d1fe2b8fc2f85927bcd270bd0b917db375869e5",
+        "row": 1,
+        "status": "verified",
+        "url": "https://www.ukbusinessforums.co.uk/threads/looking-for-web-site-designer.344071/",
+        "fit": "plausible",
+        "note": "השוואת שתי הצעות מחיר: בעיית בחירה ישירה. היות הכותב בעל עסק קטן אינה מפורשת בציטוט לבדו.",
+        "seconds": 162,
+        "cost": 0.5648341
+      },
+      "engine": {
+        "blob": "f23b51cbc79a911545e12e1c4f64b023896ce3ff",
+        "row": [
+          1,
+          0
+        ],
+        "source": "S3",
+        "url": "https://www.midrag.co.il/pages/homeless/Content/FeedbacksIndex/1396860",
+        "reportedFit": "fits",
+        "fit": "adjacent",
+        "note": "משוב על עיכוב בבנייה: לקוח שכבר הזמין אתר. רלוונטי להבטחת תהליך, לא ישירות לבחירת ספק לפני הזמנה.",
+        "seconds": 84,
+        "cost": 0.4472
+      },
+      "decision": "לברר אם הלקוח זקוק להשוואת הצעות ולתיחום היקף, ולא לבניית אתר נוסף.",
+      "counts": {
+        "baseline": 23,
+        "engine": 11,
+        "engineFits": 6,
+        "engineFitsFirstPerson": 6
+      }
+    }
+  ],
+  "decision": "Do not embed full engine. Preserve source checking and audience-role fit as separate gates; optional public research brief remains. For any future live pilot, compare equally bounded search+verify vs engine at one eligible result per case, include cost, latency, no-access only, explicit consent, hard budget, held-out audiences. Source verification is necessary but insufficient. No paid calls, UI changes or production changes."
+}
