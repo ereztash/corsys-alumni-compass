@@ -16,3 +16,30 @@ test("free-text parser abstains on hypothetical, quoted, or conflicting statemen
  for(const raw of ['אם אני רוצה לשפר את העבודה שלי.','הלקוח אמר: אני רוצה לשפר את העבודה שלי.','"אני רוצה לשפר את העבודה שלי".','אני לא רוצה לשפר את העבודה שלי.','אולי אני רוצה לשפר את העבודה שלי.','המטרה של הלקוח היא לשפר את העבודה שלו.'])assert.notEqual(readProfile(raw).goal.status,"reported",raw);
  assert.equal(readProfile("אני רוצה הכנסה נוספת. אני רוצה לשפר את העבודה שלי.").goal.status,"unclear");
 });
+
+test("explicit preferences preserve intent before commercial routing",()=>{
+ for(const [raw,mode] of [
+ ["אני לא רוצה להיות עצמאי, אני רוצה לשפר תהליך פנימי בעבודה.","internal"],
+ ["אין לי אפשרות לפנות ללקוחות כרגע.","no-contact"],
+ ["אני רוצה שמישהו אחר ינהל את השיווק.","delegate"],
+ ["אני רוצה להמשיך מאוחר יותר.","pause"],
+ ["אני רוצה הכנסה נוספת. אני רוצה לשפר את העבודה שלי.","clarify"],
+ ["אני רוצה לעשות את השיווק בעצמי. אני רוצה להאציל את השיווק.","clarify"],
+ ["אני לא רוצה לפרסם בלינקדאין.","commercial"],
+ ["אם אני רוצה שמישהו אחר ינהל את השיווק.","commercial"],
+ ["הלקוח אמר: אני רוצה להמשיך מאוחר יותר.","commercial"],
+ ["אני רוצה הכנסה נוספת.","commercial"]
+ ])assert.equal(contextMode(readProfile(raw)),mode,raw);
+ assert.equal(contextMode(readProfile("אני רוצה להמשיך מאוחר יותר.",{example:true})),"commercial");
+ assert.equal(readProfile("אני לא רוצה לפרסם בלינקדאין.").contact.status,"unknown");
+});
+test("pause and delegation do not assert outcome, budget or buyer and are removable by editing",()=>{
+ const paused=internalTest(readProfile("אני רוצה להמשיך מאוחר יותר."));
+ assert.equal(paused.mode,"pause");assert.ok(paused.signal.includes("אין צורך"));
+ const delegated=internalTest(readProfile("אני רוצה להאציל את השיווק."));
+ assert.equal(delegated.mode,"delegate");assert.ok(delegated.signal.includes("אין הנחה"));
+ const j={origin:"existing",supportEvidence:"אני רוצה להאציל את השיווק."};
+ assert.equal(contextMode(journeyProfile(j,"")),"delegate");
+ j.supportEvidence="הכנתי מדריך";
+ assert.equal(contextMode(journeyProfile(j,"")),"commercial");
+});
