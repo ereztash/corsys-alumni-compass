@@ -841,6 +841,7 @@ const valueSection=function valueSection(raw,context=null){
      el("p",(i+1)+". "+(selected?"הכיוון המוצג כעת · ":"")+o.proximity,row,"comparison-label");
      el("strong",o.v.deliverable,row);fact("למי ובאיזה מצב",o.v.buyer+" · "+o.v.pain,row);if(o.matchedBuyer)el("p","תואם לקהל שציינתם",row,"small");
      if(!commonUnknown)fact("מה עדיין צריך לברר",o.unknown,row);
+     const limits=[comparison.constraints.hour?"עד שעה לניסוי הראשון":"",comparison.constraints.noBuild?"בלי לבנות מוצר חדש":"",comparison.constraints.noContact?"בלי פנייה לקונים":""].filter(Boolean);if(limits.length)fact("אילוצים לבדיקה",limits.join(" · "),row);
      if(!tests.has(o.test))tests.set(o.test,[]);tests.get(o.test).push(i+1);
      if(!selected)button(o.transfer?"לעבור לסיכום ההקשר הנוסף":"להציג את הכיוון הזה",()=>{nav.open=false;if(o.transfer){chooseTransfer(o.base);return;}render(o.v,true)},row,"secondary");
     }

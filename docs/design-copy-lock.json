@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "c3e8a890bb6e6dd0966a7b00a301f99a68dc846f",
+    "app.js": "7e0bb9ee4a4a99eb1792e4ea2e62f572edebcfac",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -154,5 +154,9 @@
     "previousHeadApp": "af179aaf6f9de6aa0f70ed4627ee42d3f2d18722",
     "sourceCommit": "86d2edd0fa24ca822a0e83c42a78d760bcdeb31c",
     "scope": "Owner-authorized state-detection, research-informed interventions and adversarial correctness pass, not design-only work. Preserve old freeze SHA and renew lock only for app.js; engine/index unchanged. Preview only. CI and field validation required."
+  },
+  "comparisonConstraintVisibility": {
+    "parentApp": "c3e8a890bb6e6dd0966a7b00a301f99a68dc846f",
+    "scope": "Owner-authorized correctness iteration: show explicit decision constraints in each comparison option; retain grouped first-test explanations; browser navigation assertion uses current label without changing expected result."
   }
 }
