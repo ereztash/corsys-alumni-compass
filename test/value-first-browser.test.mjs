@@ -830,11 +830,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await navigateUx(uxUrl+"&model=1&motion=1&case=motion");
   assert.equal(await evaluate('document.documentElement.dataset.motionPilot'),"1");
   await evaluate('document.querySelector("#route-discover").click()');
-  const motionSelector='details.entry-more';
   const nativeMotion=await evaluate('CSS.supports("selector(details::details-content)")&&CSS.supports("block-size:calc-size(auto,size)")');
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   await evaluate('document.querySelector("details.entry-more>summary").focus()');
-  const keyMotion=async(key,code,virtual)=>{await send("Input.dispatchKeyEvent",{type:"keyDown",key,code,windowsVirtualKeyCode:virtual,...(key===" "?{text:" "}:{})});await send("Input.dispatchKeyEvent",{type:"keyUp",key,code,windowsVirtualKeyCode:virtual});};
+  const keyMotion=async(key,code,virtual)=>{await send("Input.dispatchKeyEvent",{type:"keyDown",key,code,windowsVirtualKeyCode:virtual,...(key===" "?{text:" ",unmodifiedText:" "}:key==="Enter"?{text:"\r",unmodifiedText:"\r"}:{})});await send("Input.dispatchKeyEvent",{type:"keyUp",key,code,windowsVirtualKeyCode:virtual});};
   await keyMotion(" ","Space",32);
   assert.equal(await evaluate('document.querySelector("details.entry-more").open'),true);
   await delay(55);
