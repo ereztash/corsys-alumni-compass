@@ -3,7 +3,7 @@
   "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
-    "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
     "app.js": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
@@ -100,5 +100,10 @@
   "attentionCompletion": {
     "parentApp": "5fb985b834fd599b27b3003342347c09443e9c45",
     "scope": "Owner-authorized composition, completion and reversible review; opt-in only."
+  },
+  "measuredPilot": {
+    "parentIndex": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "pilotCommit": "e74987a580954fec16a42a8d5951e519121eab75",
+    "scope": "Owner-authorized measurement build (14.12), separate branch only: index.html gains exactly one script tag for measure.js; app.js and engine.js unchanged. Never merged into the pilot branch or Production."
   }
 }
