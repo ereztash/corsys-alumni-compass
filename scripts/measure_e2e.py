@@ -108,10 +108,11 @@ class Run:
 
     def __init__(self, ctx, url, block=None):
         self.page = ctx.new_page()
-        self.events, self.errors, self.trace = [], [], []
+        self.events, self.errors, self.trace, self.statuses = [], [], [], []
         self.before_optout, self.optout_ui = None, None
         self.page.on("pageerror", lambda e: self.errors.append(str(e)[:200]))
         self.page.on("request", self._on_request)
+        self.page.on("response", lambda res: self.statuses.append(res.status) if res.url.split("?")[0].endswith("/api/event") else None)
         if block:
             self.page.route(block, lambda route: route.abort())
         self.page.goto(url)
@@ -221,13 +222,13 @@ def run_synthetic(ctx, base, plans=None, pace=None):
         row = {"code": code, "flags": extra.strip("&"), "steps": steps, "consent": consent, "trace": r.trace,
                "expected_furthest": furthest, "expected_last_screen": last_screen, "expected_reported": reports,
                "expected_route": route, "expected_outcome": outcome,
-               "journey_ids": ids, "requests": len(r.events), "bodies_ok": all(body_ok(b) for b in r.events),
+               "journey_ids": ids, "requests": len(r.events), "blocked_429": r.statuses.count(429), "bodies_ok": all(body_ok(b) for b in r.events),
                "text_leak": any(m in json.dumps(r.events, ensure_ascii=False) for m in FAKE_MARKERS + [MODEL_TEXT[:12]]), "page_errors": r.errors}
         if r.before_optout is not None:
             row["requests_after_optout"] = len(r.events) - r.before_optout
             row["optout_ui"] = r.optout_ui
         out.append(row)
-        sent.append((time.time(), row["requests"]))
+        sent.append((time.time(), row["requests"] + 1))
     return out
 
 
@@ -323,9 +324,9 @@ def local(out_dir):
     return result
 
 
-def preview(out_dir, base, share_file):
+def preview(out_dir, base, share_file, only=None):
     share = Path(share_file).read_text(encoding="utf-8").strip()
-    result = {"mode": "preview"}
+    result = {"mode": "preview", "only": only}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
@@ -334,6 +335,10 @@ def preview(out_dir, base, share_file):
         page.goto(share)  # sets the access cookie for this browser context only
         page.wait_for_selector("#route-discover")
         page.close()
+        if only:  # rerun of named journeys only
+            result["synthetic"] = run_synthetic(ctx, base, [p for p in PLANS + MODEL_PLANS if p[0] in only], pace=28)
+            browser.close()
+            return result
         r = Run(ctx, base + "/?measure=test")
         for s in FULL:
             r.step(s)
@@ -408,7 +413,7 @@ def main():
         mode = "preview"
     else:
         res = local(out_dir) if mode == "local" else access(arg("--share-file")) if mode == "access" \
-            else preview(out_dir, arg("--base").rstrip("/"), arg("--share-file"))
+            else preview(out_dir, arg("--base").rstrip("/"), arg("--share-file"), (arg("--only") or "").split(",") if arg("--only") else None)
     (out_dir / f"e2e_{mode}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k not in ("synthetic", "comparison", "identity")}, ensure_ascii=False)[:1500])
     for row in res.get("synthetic", []):
