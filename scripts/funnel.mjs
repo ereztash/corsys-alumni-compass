@@ -100,6 +100,7 @@ export function renderMarkdown(journeys, source) {
  const f = funnel(journeys);
  lines.push(`# משפך המצפן לפי גרסה (${source})`, "");
  lines.push(`נוצר: ${new Date().toISOString().slice(0, 16)}Z. מקור: אצוות שנשמרו באחסון הפרטי של הפרויקט. ${journeys.length} מסעות.`, "");
+ lines.push(`מי נספר: רק מי שפתח את הכלי עם סימון מדידה ${source === "synthetic" ? "לניסוי (measure=test)" : "(measure=1)"} וסימן את תיבת ההסכמה. מי שלא סימן, או נכנס בלי הסימון, לא נספר כאן בכלל. סינתטי ואמיתי לא מתערבבים.`, "");
  lines.push("שלושה סוגים לא מתערבבים: **נצפה** (מה שהדף ראה שהאדם עשה), **דווח** (מה שהאדם אמר על העולם), **אומת** (תוצאה שנבדקה מחוץ לכלי). הכלי לא מייצר «אומת» אף פעם; זה נרשם רק ב-field_coding_local.csv.", "");
  for (const g of f) {
   lines.push(`## גרסה ${g.version}: ${g.n} מסעות`, "");
