@@ -2,9 +2,15 @@
 // Active only when the address has ?measure=1 (real visitors) or ?measure=test (synthetic runs).
 // Without that flag this file does nothing at all: no element, no listener, no request.
 // Any failure here is swallowed: measurement may stop, the tool must keep working.
+// Consent can be withdrawn at any step (the stop button at the bottom, or the box on the first screen):
+// from then on nothing is kept or sent until the box is ticked again.
 import { FAMILIES, LIMITS, flagsFrom } from "./measure-codes.js";
 
 const CONSENT_TEXT = "מסכים/ה לשליחת סוגי הצעדים בכלי לשיפור שלו: בלי הטקסט שכתבתם, בלי שם ובלי מזהה קבוע.";
+// Shown at the bottom of every screen while measurement is on, so consent can be withdrawn at any step.
+export const ACTIVE_TEXT = "המדידה פעילה.";
+export const STOP_LABEL = "להפסיק את המדידה";
+export const STOPPED_TEXT = "המדידה הופסקה. לא יישלח דבר נוסף.";
 
 // Exact button labels in app.js, mapped to closed codes. test/measure.test.mjs checks every label still exists.
 export const LABELS = new Map([
@@ -70,6 +76,7 @@ function boot(source) {
  const flags = flagsFrom(location.search);
  let consent = false, seq = 0, buffer = [], total = 0, active = 0, last = performance.now(), visible = !document.hidden;
  let lastScreen = null, lastAction = null, lastRoute = null, discoveryKind = null, modelAnswered = false, flushTimer = 0;
+ let optedOut = false, lastFamily = null, box = null, pill = null;
  const seen = new Set();
 
  function clock() {
@@ -80,7 +87,9 @@ function boot(source) {
  }
  function emit(family, value) {
   if (!FAMILIES[family] || !FAMILIES[family].includes(value) || total >= LIMITS.eventsPerJourney) return;
+  if (optedOut && !consent) return; // after a stop, nothing is kept, not even for later
   total++;
+  lastFamily = family;
   buffer.push([family, value, clock()]);
   if (buffer.length >= LIMITS.eventsPerFlush) flush();
  }
@@ -204,7 +213,7 @@ function boot(source) {
   const line = document.createElement("p");
   line.className = "small measure-consent";
   const label = document.createElement("label");
-  const box = document.createElement("input");
+  box = document.createElement("input");
   box.type = "checkbox";
   box.id = "measure-consent";
   const text = document.createElement("span");
@@ -214,11 +223,45 @@ function boot(source) {
   const before = host.querySelector(".route-label");
   if (before) before.before(line); else host.append(line);
   box.addEventListener("change", () => {
-   try {
-    consent = box.checked;
-    if (consent) flush(); else buffer = [];
-   } catch {}
+   try { if (box.checked) startMeasuring(); else stopMeasuring(); } catch {}
   });
+ }
+
+ function startMeasuring() {
+  consent = true;
+  flush();
+  showStop();
+ }
+ function stopMeasuring() {
+  consent = false;
+  optedOut = true;
+  buffer = [];
+  clearTimeout(flushTimer);
+  if (box) box.checked = false;
+  const old = pill;
+  pill = null;
+  if (old) {
+   old.replaceChildren(Object.assign(document.createElement("span"), { textContent: STOPPED_TEXT }));
+   setTimeout(() => { try { old.remove(); if (!pill) document.body.style.paddingBottom = ""; } catch {} }, 8000);
+  }
+ }
+ // Fixed at the bottom of the screen; styled through the style object because the CSP has no inline styles.
+ function showStop() {
+  if (pill) return;
+  pill = document.createElement("div");
+  pill.className = "measure-optout";
+  pill.setAttribute("aria-live", "polite");
+  Object.assign(pill.style, { position: "fixed", left: "12px", bottom: "12px", zIndex: "50", display: "flex", alignItems: "center", gap: "10px", padding: "0 12px", maxWidth: "calc(100vw - 24px)", background: "var(--sheet)", color: "var(--ink)", border: "1px solid var(--input)", borderRadius: "3px", fontSize: "14px", boxShadow: "0 6px 18px -10px rgb(28 28 46/.45)" });
+  const text = document.createElement("span");
+  text.textContent = ACTIVE_TEXT;
+  const stop = document.createElement("button");
+  stop.type = "button";
+  stop.className = "text-action";
+  stop.textContent = STOP_LABEL;
+  stop.addEventListener("click", () => { try { stopMeasuring(); } catch {} });
+  pill.append(text, stop);
+  document.body.append(pill);
+  document.body.style.paddingBottom = "72px"; // the last buttons on the page can still scroll above the bar
  }
 
  document.addEventListener("click", ev => { try { onClick(ev.target); } catch {} }, true);
@@ -234,7 +277,14 @@ function boot(source) {
   try { if (ev.target && ev.target.id === "j-price" && ev.target.value.trim()) once("price_typed", "yes"); } catch {}
  }, true);
  document.addEventListener("visibilitychange", () => {
-  try { clock(); visible = !document.hidden; if (document.hidden) flush(); } catch {}
+  try {
+   clock();
+   visible = !document.hidden;
+   if (document.hidden) {
+    if (lastFamily !== "exit") emit("exit", "hidden"); // the page was hidden or closed; why is not known
+    flush();
+   }
+  } catch {}
  });
  addEventListener("pagehide", () => { try { flush(); } catch {} });
  if (panel) new MutationObserver(() => { try { checkScreen(); } catch {} }).observe(panel, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-gap"] });

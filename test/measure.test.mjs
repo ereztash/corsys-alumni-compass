@@ -2,11 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { FAMILIES, FLAGS, flagsFrom, kindOf, validatePayload } from "../measure-codes.js";
-import { makeHandler, measureEnabled, sameOrigin as eventSameOrigin } from "../api/event.js";
+import { FAMILIES, FLAGS, LIMITS, COLLECTION, flagsFrom, kindOf, validatePayload } from "../measure-codes.js";
+import { makeHandler, measureEnabled, deploymentOf, sameOrigin as eventSameOrigin } from "../api/event.js";
 import { sameOrigin as valueSameOrigin } from "../api/value.js";
 import { LABELS, EXAMPLE_LABELS, PERSONAL_LABELS, REMAP_USE, REMAP_TEMPLATE_MARK, PRIOR_SAVE, NEXT_HEADING, FOCUS_PRACTICE, FOCUS_REVIEW, ACTION_PREFIXES, resultsBucket } from "../measure.js";
-import { buildJourneys, funnel, renderMarkdown } from "../scripts/funnel.mjs";
+import { buildJourneys, funnel, renderMarkdown, outcomeOf, routeOf, measuredFamilies, versionsOf, NOT_MEASURABLE } from "../scripts/funnel.mjs";
+import { makeDeleter, PREFIXES } from "../scripts/measure-delete.mjs";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url));
 const blobSha = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
@@ -25,6 +26,9 @@ test("separation: removing the one measure tag gives the pilot's index.html byte
 
 test("closed list: valid batch passes, anything else is rejected", () => {
  assert.deepEqual(validatePayload(good()), { ...good(), f: ["ux"] });
+ assert.equal(LIMITS.maxSeq, 29, "one journey stores at most 30 batches");
+ assert.ok(validatePayload({ ...good(), q: LIMITS.maxSeq }));
+ assert.ok(validatePayload({ ...good(), e: [["exit", "hidden", 10]] }));
  const bad = [
   { ...good(), extra: 1 },
   { ...good(), j: "user@example" },
@@ -32,6 +36,7 @@ test("closed list: valid batch passes, anything else is rejected", () => {
   { ...good(), s: "prod" },
   { ...good(), q: -1 },
   { ...good(), q: 1000 },
+  { ...good(), q: LIMITS.maxSeq + 1 },
   { ...good(), f: ["unknown"] },
   { ...good(), f: ["ux", "ux"] },
   { ...good(), e: [] },
@@ -54,6 +59,7 @@ test("kinds stay apart: reported values are never counted as observed, nothing i
  assert.equal(kindOf("field", "sent"), "reported");
  assert.equal(kindOf("gate", "support_grounded"), "reported");
  assert.equal(kindOf("gate", "confirmed"), "observed");
+ assert.equal(kindOf("exit", "hidden"), "observed");
  for (const [family, values] of Object.entries(FAMILIES)) for (const v of values) assert.notEqual(kindOf(family, v), "verified");
 });
 
@@ -64,7 +70,7 @@ test("version flags come only from the closed flag list", () => {
 });
 
 const req = (body, headers = {}) => new Request("https://compass.test/api/event", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers: { origin: "https://compass.test", host: "compass.test", "content-type": "application/json", ...headers } });
-const ON = { COMPASS_MEASURE: "1", VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_SHA: "abcdef1234567", VERCEL_GIT_COMMIT_REF: "experiment/measured-pilot-2026-12-14" };
+const ON = { COMPASS_MEASURE: "1", VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_SHA: "abcdef1234567", VERCEL_GIT_COMMIT_REF: "experiment/measured-pilot-2026-12-14", VERCEL_DEPLOYMENT_ID: "dpl_TEST123abc" };
 
 test("server is off unless explicitly enabled outside Production", async () => {
  assert.equal(measureEnabled({}), false);
@@ -88,9 +94,13 @@ test("server stores only code, value, time and version tag; no IP or agent", asy
  const { path, body, opts } = stored[0];
  assert.equal(path, "events/synthetic/abcdef1/2026-12-14/0123456789ab-000.json");
  assert.equal(opts.access, "private");
- assert.deepEqual(Object.keys(body).sort(), ["b", "e", "f", "j", "q", "r", "s", "schema", "v"]);
+ assert.deepEqual(Object.keys(body).sort(), ["b", "d", "e", "f", "j", "q", "r", "s", "schema", "v"]);
  assert.equal(body.r, "2026-12-14T10:11Z");
  assert.equal(body.v, "abcdef1");
+ assert.equal(body.d, "dpl_TEST123abc");
+ assert.equal(body.schema, 2);
+ assert.equal(deploymentOf({ VERCEL_DEPLOYMENT_ID: "dpl_x y" }), "unknown");
+ assert.equal(deploymentOf({}), "unknown");
  const text = JSON.stringify(body);
  assert.ok(!text.includes("203.0.113.9") && !text.includes("Test/1.0"));
 });
@@ -108,6 +118,19 @@ test("server rejects cross-origin, oversized and invalid bodies, and survives a 
  assert.equal(dup.headers.get("x-measure"), "duplicate");
  const down = await makeHandler({ env: ON, put: async () => { throw new Error("service unavailable"); } })(req(good()));
  assert.equal(down.status, 503);
+});
+
+test("server stops storing at the collection end date", async () => {
+ assert.equal(COLLECTION.endsAt, "2027-01-31T22:00:00Z");
+ assert.equal(COLLECTION.deleteBy, "2027-02-07");
+ let calls = 0;
+ const at = iso => makeHandler({ env: ON, now: () => new Date(iso), put: async () => { calls++; } })(req(good()));
+ const before = await at("2027-01-31T21:59:59Z");
+ assert.equal(before.headers.get("x-measure"), "stored");
+ const after = await at("2027-01-31T22:00:00Z");
+ assert.equal(after.status, 204);
+ assert.equal(after.headers.get("x-measure"), "ended");
+ assert.equal(calls, 1);
 });
 
 test("the copied origin rule matches api/value.js", () => {
@@ -171,9 +194,74 @@ test("funnel: furthest stage, stop point, lost batches, and reported kept apart"
  assert.equal(g.seen[3], 1, "results seen only by the journey whose batch arrived");
  assert.equal(g.seen[6], 0, "the audience screen was skipped on this path");
  assert.equal(g.reached[6], 1, "but one journey got past it");
- assert.equal(g.stoppedAt.results, 1);
- assert.equal(g.stoppedAt.copy, 1);
+ assert.equal(g.lastMeasured.results, 1);
+ assert.equal(g.lastMeasured.copy, 1);
  assert.equal(g.lostBatches, 1);
- const md = renderMarkdown(js, "synthetic");
+ assert.equal(g.capped, 0);
+ const capped = buildJourneys([rec("dddddddddddd", LIMITS.maxSeq, [["arrive", "new", 0]])]);
+ assert.equal(capped[0].capped, true, "a journey at the batch cap is flagged, its tail may be missing");
+ assert.equal(funnel(capped)[0].capped, 1);
+ assert.equal(a.route, "local");
+ assert.equal(b.route, "none", "no directions screen: came with an existing direction");
+ assert.deepEqual(g.routes.map(r => [r.route, r.n]), [["local", 1], ["none", 1]]);
+ const md = renderMarkdown(js, "synthetic", { versions: () => ({ engine: "e1", interface: "i1", measurement: "m1" }) });
  assert.ok(!md.includes("—") && !md.includes("!"));
+ assert.ok(!md.includes("נעצרו") && !md.includes("נתקע ב"), "never says where someone stopped or got stuck");
+ assert.ok(md.includes("התחנה האחרונה שנמדדה"));
+ assert.ok(md.includes("מנוע e1 · ממשק i1 · מדידה m1"));
+ assert.ok(md.includes("לא נרשם"), "records without a deployment id say so");
+ assert.ok(md.includes("אין השוואה בין הטבלאות"));
+ for (const line of NOT_MEASURABLE) assert.ok(md.includes(line));
+});
+
+test("endings come only from signals that were sent; silence is unknown", () => {
+ const j = (events, furthest) => ({ events, last: events[events.length - 1] || null, furthest });
+ assert.equal(outcomeOf(j([["screen", "ready", 60], ["copy", "draft", 70], ["exit", "hidden", 75]], "copy")), "task");
+ assert.equal(outcomeOf(j([["screen", "results", 30], ["route", "local", 30], ["exit", "hidden", 40]], "results")), "left_after_value");
+ assert.equal(outcomeOf(j([["arrive", "new", 0], ["screen", "input", 5], ["exit", "hidden", 20]], "input")), "left_before_value");
+ assert.equal(outcomeOf(j([["screen", "results", 30], ["route", "model", 30]], "results")), "unknown");
+ assert.equal(outcomeOf(j([["arrive", "new", 0], ["screen", "input", 5]], "input")), "unknown", "no exit signal is not abandonment");
+ assert.equal(routeOf([["route", "local", 10], ["method_switch", "to_model", 30]]), "mixed");
+ assert.equal(routeOf([["route", "model", 10]]), "model");
+ assert.equal(routeOf([["screen", "offer", 10]]), "none");
+});
+
+test("measured list: what appeared, what is defined but absent", () => {
+ const m = measuredFamilies([{ events: [["arrive", "new", 0], ["screen", "input", 5], ["screen", "results", 10]] }]);
+ assert.deepEqual(m.counts.screen, { events: 2, journeys: 1 });
+ assert.ok(m.absent.includes("copy") && m.absent.includes("exit") && !m.absent.includes("arrive"));
+ assert.deepEqual(versionsOf("local00"), { engine: "לא ידוע", interface: "לא ידוע", measurement: "לא ידוע" });
+ const calls = [];
+ const v = versionsOf("abcdef1", args => { calls.push(args); return "1234567\n"; });
+ assert.deepEqual(v, { engine: "1234567", interface: "1234567", measurement: "1234567" });
+ assert.ok(calls.every(a => a[0] === "log" && a[3] === "abcdef1" && a[4] === "--"));
+});
+
+test("deletion: deletes everything under the prefix, then proves none are left", async () => {
+ const fakeStore = (n, stuck = 0) => {
+  let urls = Array.from({ length: n }, (_, i) => "https://x.test/events/synthetic/" + i);
+  const deleted = [];
+  return {
+   deleted,
+   list: async ({ prefix, cursor }) => {
+    const all = urls.filter(u => u.includes(prefix));
+    const start = cursor ? Number(cursor) : 0;
+    return { blobs: all.slice(start, start + 1000).map(url => ({ url })), hasMore: start + 1000 < all.length, cursor: String(start + 1000) };
+   },
+   del: async batch => { deleted.push(batch.length); urls = urls.filter(u => !batch.includes(u) || stuck-- > 0); },
+  };
+ };
+ const s1 = fakeStore(250);
+ const r1 = await makeDeleter({ ...s1, wait: async () => {} })({ source: "synthetic" });
+ assert.deepEqual([r1.found, r1.deleted, r1.remaining], [250, 250, 0]);
+ assert.deepEqual(s1.deleted, [100, 100, 50]);
+ assert.ok(!JSON.stringify(r1).includes("x.test"), "the receipt holds counts, not ids");
+ const s2 = fakeStore(5, 1);
+ const r2 = await makeDeleter({ ...s2, wait: async () => {} })({ source: "synthetic" });
+ assert.equal(r2.remaining, 1, "a record that was not deleted is reported");
+ const s3 = fakeStore(5);
+ const r3 = await makeDeleter({ ...s3, wait: async () => {} })({ source: "synthetic", dryRun: true });
+ assert.deepEqual([r3.found, r3.remaining, s3.deleted.length], [5, 5, 0]);
+ await assert.rejects(makeDeleter(s3)({ source: "events/../" }));
+ assert.deepEqual(Object.values(PREFIXES), ["events/real/", "events/synthetic/", "events/"]);
 });

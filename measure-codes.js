@@ -23,6 +23,8 @@ export const FAMILIES = Object.freeze({
  prior_purpose: ["feedback", "need", "offer", "price", "other"],
  prior_response: ["unknown", "pending", "no_reply", "declined", "received"],
  prior_action: ["cleared"],
+ // The page was hidden or closed (tab switch, app switch, close). Sent once until something else happens.
+ exit: ["hidden"],
 });
 
 // Three kinds that must never be mixed in one count:
@@ -47,7 +49,13 @@ export function flagsFrom(search) {
  return out;
 }
 
-export const LIMITS = Object.freeze({ bodyBytes: 4096, eventsPerFlush: 50, maxSeq: 999, maxSeconds: 86400, eventsPerJourney: 400 });
+// maxSeq caps one journey at 30 stored batches, so one journey cannot use more than 30 of the
+// plan's 2,000 monthly write operations (Vercel Hobby, shared by every project in the account).
+export const LIMITS = Object.freeze({ bodyBytes: 4096, eventsPerFlush: 50, maxSeq: 29, maxSeconds: 86400, eventsPerJourney: 400 });
+
+// The server stops storing at endsAt (00:00 on 1.2.2027, Israel time). Every stored record is deleted by
+// deleteBy with scripts/measure-delete.mjs, which is run by hand and checks that nothing is left.
+export const COLLECTION = Object.freeze({ endsAt: "2027-01-31T22:00:00Z", deleteBy: "2027-02-07" });
 export const JOURNEY_ID = /^[0-9a-f]{12}$/;
 export const SOURCES = Object.freeze(["real", "synthetic"]);
 
