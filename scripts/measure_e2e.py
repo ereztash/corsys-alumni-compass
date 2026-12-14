@@ -2,6 +2,8 @@
 
   python -X utf8 scripts/measure_e2e.py local   --out <folder>
   python -X utf8 scripts/measure_e2e.py preview --base <https://...> --share-file <file holding the share URL> --out <folder>
+  node scripts/funnel.mjs --blob --source synthetic --save <folder>/store_preview --json <folder>/funnel_preview.json
+  python -X utf8 scripts/measure_e2e.py compare --out <folder>
 
 local:   serves the pilot commit and this branch side by side and checks screen identity, zero sends before
          consent, body shape, failure isolation, and a synthetic funnel stored in a local folder.
@@ -303,7 +305,12 @@ def main():
     arg = lambda n: a[a.index(n) + 1] if n in a else None
     out_dir = Path(arg("--out"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    res = local(out_dir) if mode == "local" else preview(out_dir, arg("--base").rstrip("/"), arg("--share-file"))
+    if mode == "compare":  # after preview: compare its plan with the funnel read from the private store
+        res = json.loads((out_dir / "e2e_preview.json").read_text(encoding="utf-8"))
+        res["comparison"] = compare(res["synthetic"], json.loads((out_dir / "funnel_preview.json").read_text(encoding="utf-8")))
+        mode = "preview"
+    else:
+        res = local(out_dir) if mode == "local" else preview(out_dir, arg("--base").rstrip("/"), arg("--share-file"))
     (out_dir / f"e2e_{mode}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k not in ("synthetic", "comparison", "identity")}, ensure_ascii=False)[:1500])
     if "comparison" in res:

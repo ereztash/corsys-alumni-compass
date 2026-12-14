@@ -58,6 +58,8 @@ Per version and flag set: how many saw each screen, how many got at least that f
 - `npm test` includes `test/measure.test.mjs`.
 - `python -X utf8 scripts/measure_e2e.py local --out <folder>`: pilot against measured in Chromium, zero requests before consent, failure isolation, body shape, invented personal details never stored, and 13 planned synthetic journeys compared with the funnel.
 - `python -X utf8 scripts/measure_e2e.py preview --base <deployment url> --share-file <file> --out <folder>`: the same against the deployed Preview.
+- Then `node scripts/funnel.mjs --blob --source synthetic --save <folder>/store_preview --json <folder>/funnel_preview.json` and `python -X utf8 scripts/measure_e2e.py compare --out <folder>`: planned journey against what the private store holds.
+- First run, 14.12, commit d569b97: 13 of 13 journeys matched locally and on the Preview; zero requests before consent; cross-origin 403, free text and unknown values 400.
 
 ## Removing it
 
