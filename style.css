@@ -1262,3 +1262,10 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
  [data-ux-pilot="1"] .panel[data-design-view="input"] #input{min-height:96px}
 }
 @media print{[data-ux-pilot="1"] .panel[data-design-view]{border:0;padding:0}}
+
+/* DELIBERATE DEFECT (probe only): the route-choice frame split into two halves that step 4px, as in PR #45 before the fix. */
+[data-ux-pilot="1"] .route-choice{border-color:transparent;background:none;position:relative}
+[data-ux-pilot="1"] .route-choice>.route-label{position:relative}
+[data-ux-pilot="1"] .route-choice>.route-label::before{content:"";position:absolute;inset:calc(-1 * var(--ux-8)) calc(-1 * var(--ux-8)) 0 calc(-1 * var(--ux-8));background:var(--ux-direction-bg);border:1px solid var(--structure-light);border-block-end:0;z-index:-1}
+[data-ux-pilot="1"] .entry-routes{position:relative}
+[data-ux-pilot="1"] .entry-routes::before{content:"";position:absolute;inset:0 calc(-1 * var(--ux-8)) calc(-1 * var(--ux-8)) calc(-1 * var(--ux-8) + 4px);background:var(--ux-direction-bg);border:1px solid var(--structure-light);border-block-start:0;z-index:-1}
