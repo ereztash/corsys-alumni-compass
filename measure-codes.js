@@ -21,7 +21,7 @@ export const FAMILIES = Object.freeze({
  field: ["blocked", "practice_done", "contact_found", "intro_sent", "draft", "sent"],
  price_typed: ["yes"],
  prior_purpose: ["feedback", "need", "offer", "price", "other"],
- prior_response: ["unknown", "pending", "no_reply", "declined", "received"],
+ prior_response: ["unknown", "pending", "no_reply", "declined", "received", "meeting", "price_said"],
  prior_action: ["cleared"],
  // The page was hidden or closed (tab switch, app switch, close). Sent once until something else happens.
  exit: ["hidden"],
