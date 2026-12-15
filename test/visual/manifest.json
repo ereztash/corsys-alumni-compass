@@ -47,6 +47,53 @@
      "ownerApproved": false
     }
    }
+  },
+  "linux-chrome159": {
+   "chrome": "Google Chrome for Testing 159.0.8154.59",
+   "shots": {
+    "ux-route-choice-390": {
+     "sha256": "6d0749b67afa3fb7d894f01e201eecb6c6c71b42725057f2ae1bfc7b0c131f62",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "Linux reference from CI run 49505845562 (Chrome for Testing 159.0.8154.59, ubuntu-24.04), same commit as the win32 set. Reviewed by eye: route-choice frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair; approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "ux-route-choice-1280": {
+     "sha256": "ba2851215a151ce0d3440e2b24b2a0ff1db788962227fae7659279088915e2c0",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "Linux reference from CI run 49505845562 (Chrome for Testing 159.0.8154.59, ubuntu-24.04), same commit as the win32 set. Reviewed by eye: route-choice frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair; approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "landing-intro-390": {
+     "sha256": "6dd9230c9f4320984f124ff06f9952d6411748338dc8273dc8d713d636accb20",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "Linux reference from CI run 49505845562 (Chrome for Testing 159.0.8154.59, ubuntu-24.04), same commit as the win32 set. Reviewed by eye: route-choice frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair; approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "landing-intro-1280": {
+     "sha256": "5869ad0c4233ad6a5a59d7b04842177d916ef4c86f2b63a1625fed0af9b4a902",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "Linux reference from CI run 49505845562 (Chrome for Testing 159.0.8154.59, ubuntu-24.04), same commit as the win32 set. Reviewed by eye: route-choice frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair; approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "ux-decision-390": {
+     "sha256": "92ed7d1571ef5968fe6bfa32ae15c8600270e15cb45d05cc1e83db240a54f97c",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "Linux reference from CI run 49505845562 (Chrome for Testing 159.0.8154.59, ubuntu-24.04), same commit as the win32 set. Reviewed by eye: route-choice frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair; approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "ready-390": {
+     "sha256": "352fdcd13b6be2414889e3a4e6b389bc40b7881e778773e9f546b06eec116008",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "Linux reference from CI run 49505845562 (Chrome for Testing 159.0.8154.59, ubuntu-24.04), same commit as the win32 set. Reviewed by eye: route-choice frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair; approved as current, not as correct.",
+     "ownerApproved": false
+    }
+   }
   }
  }
 }
