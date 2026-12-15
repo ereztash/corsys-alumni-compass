@@ -13,8 +13,24 @@ import {fileURLToPath} from "node:url";
 if(process.env.CI||process.env.GITHUB_ACTIONS){console.error("Refused: baselines are approved by a person, not in CI.");process.exit(2)}
 const arg=n=>{const i=process.argv.indexOf("--"+n);return i>0?process.argv[i+1]:undefined};
 const from=arg("from"),by=arg("by"),reason=arg("reason"),only=arg("shots")?.split(","),owner=process.argv.includes("--owner");
-if(!from||!by||!reason){console.error("Usage: --from <candidate folder> --by <name> --reason <text> [--shots a,b] [--owner]");process.exit(2)}
 const root=fileURLToPath(new URL("../",import.meta.url));
+// --existing <set> --owner: the owner approves baselines already in the repo, exactly as they are. Each file must still
+// match the hash in the manifest, so this cannot approve a picture nobody looked at. The first approval is kept.
+const existing=arg("existing");
+if(existing){
+ if(!owner||!by||!reason){console.error("Usage: --existing <set> --owner --by <name> --reason <text> [--shots a,b]");process.exit(2)}
+ const manifestPath=root+"test/visual/manifest.json",manifest=JSON.parse(readFileSync(manifestPath,"utf8")),set=manifest.baselines[existing];
+ if(!set){console.error("no baseline set "+existing);process.exit(1)}
+ for(const [name,e] of Object.entries(set.shots)){
+  if(only&&!only.includes(name))continue;
+  const hash=createHash("sha256").update(readFileSync(root+"test/visual/"+existing+"/"+name+".png")).digest("hex");
+  if(hash!==e.sha256){console.error(existing+"/"+name+": file differs from the approved hash");process.exit(1)}
+  Object.assign(e,{ownerApproved:true,ownerApprovedBy:by,ownerApprovedAt:new Date().toISOString().slice(0,10),ownerReason:reason});
+  console.log("owner approved "+existing+"/"+name+" "+hash.slice(0,12));
+ }
+ writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+"\n");process.exit(0);
+}
+if(!from||!by||!reason){console.error("Usage: --from <candidate folder> --by <name> --reason <text> [--shots a,b] [--owner]");process.exit(2)}
 const meta=JSON.parse(readFileSync(from+"/meta.json","utf8"));
 const manifestPath=root+"test/visual/manifest.json";
 const manifest=JSON.parse(readFileSync(manifestPath,"utf8"));
