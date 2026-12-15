@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {chrome,openBrowser} from "./_browser.mjs";
-import {frames,frameContinuity,enclosingFrame} from "./_geometry.mjs";
+import {frames,frameContinuity,enclosingFrame,report} from "./_geometry.mjs";
 
 const require=process.env.COMPASS_REQUIRE_BROWSER==="1";
 if(require)test("geometry gate has a browser",()=>assert.ok(chrome,"No Chrome binary available"));
@@ -30,9 +30,3 @@ test("route choice: label and both routes sit in one continuous frame, at every 
  }finally{await b.close()}
  assert.deepEqual(failures,[],report(failures));
 });
-
-// One line per rule with its count, then the first three cases of each: readable in a CI log.
-export function report(list){
- const by=new Map();for(const f of list){if(!by.has(f.rule))by.set(f.rule,[]);by.get(f.rule).push(f)}
- return "\n"+[...by].map(([rule,xs])=>rule+": "+xs.length+" case(s)\n"+xs.slice(0,3).map(f=>`  [${f.state||f.q||"default"} @${f.width}${f.zoom?" zoom "+f.zoom:""}] ${f.where} (${f.detail})`).join("\n")).join("\n");
-}

@@ -1,0 +1,24 @@
+{
+  "policy": "Geometric defects that exist today and were seen by a person. Edited by hand only, in a reviewed commit; no script writes this file. A violation not listed here fails the gate. An entry that no longer reproduces also fails the gate, so it cannot linger after a fix and hide a regression later.",
+  "issues": [
+    {
+      "id": "KI-2026-12-15-secondary-pair",
+      "rule": "align",
+      "where": "^div\\.row > BUTTON\\.secondary$",
+      "states": ["support", "access", "demand", "ready"],
+      "maxWidth": 560,
+      "spacing": true,
+      "seen": "2026-12-15, screenshot at 320px; at every width up to 560 (the pair wraps below 561), so also at 390; also in production a5c3e3f and the measured pilot 8b2634a",
+      "what": "When the two secondary buttons wrap to two lines they keep their own widths, so their left edges are 63px apart."
+    },
+    {
+      "id": "KI-2026-12-15-example-sheet-zoom",
+      "rule": "containment",
+      "where": "^dd in aside\\.example-sheet$",
+      "states": ["landing", "ux-landing", "ux-model-landing"],
+      "zoom": "200%@390",
+      "seen": "2026-12-15, screenshot at 195 CSS px (a 390px phone at 200% page zoom)",
+      "what": "Long words in the example sheet's right column run 4-13px past the sheet's edge. At 320 CSS px (the WCAG reflow floor) it does not happen."
+    }
+  ]
+}
