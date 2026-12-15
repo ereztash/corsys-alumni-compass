@@ -603,9 +603,9 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
     assert.equal(await evaluate('[...document.querySelectorAll(".ux-footer-legal a")].every(a=>a.target==="_blank"&&a.getBoundingClientRect().height>=44)'),true);
     if(width===390){await evaluate('document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_COLLAPSED");await evaluate('document.querySelector(".ux-footer-more").open=true;document.querySelector("footer").scrollIntoView({block:"end"})');await visual("FOOTER_EXPANDED");await evaluate('document.querySelector(".ux-footer-more").open=false;window.scrollTo(0,0)');}
     assert.equal(await evaluate('document.querySelector(".entry-routes button").id'),"route-existing");
-    assert.equal(await evaluate('document.querySelector(".entry-routes").getAttribute("aria-labelledby")'),"route-label");
-    assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-label"),"::before").backgroundColor'),"rgb(225, 243, 240)");
-    assert.equal(await evaluate('getComputedStyle(document.querySelector(".entry-routes"),"::before").backgroundColor'),"rgb(225, 243, 240)");
+    // One native group: the fieldset is named by its legend and paints the whole zone itself.
+    assert.equal(await evaluate('(()=>{const f=document.querySelector(".route-choice");return f.tagName+"/"+f.querySelector(":scope>legend").id+"/"+f.contains(document.querySelector("#route-existing"))+"/"+f.contains(document.querySelector("#route-discover"))})()'),"FIELDSET/route-label/true/true");
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-choice")).backgroundColor'),"rgb(225, 243, 240)");
     assert.equal(await evaluate('getComputedStyle(document.querySelector(".example-sheet")).backgroundColor'),"rgb(235, 234, 240)");
     assert.equal(await evaluate('(()=>{const d=document.querySelector(".example-status");d.open=true;const ok=getComputedStyle(d).backgroundColor==="rgb(255, 255, 255)"&&getComputedStyle(d).borderInlineStartWidth==="2px";d.open=false;return ok})()'),true);
     const routeGeometry=await evaluate('(()=>{const rs=[...document.querySelectorAll(".entry-routes .route-option")].map(e=>e.getBoundingClientRect());return {viewport:innerHeight,width:innerWidth,rows:rs.map(r=>({width:r.width,height:r.height,bottom:r.bottom}))}})()');

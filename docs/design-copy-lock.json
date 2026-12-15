@@ -3,7 +3,7 @@
   "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
-    "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "index.html": "d4114b7e0197c51f1ef3223652683771b387708a",
     "app.js": "7e0bb9ee4a4a99eb1792e4ea2e62f572edebcfac",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
@@ -158,5 +158,10 @@
   "comparisonConstraintVisibility": {
     "parentApp": "c3e8a890bb6e6dd0966a7b00a301f99a68dc846f",
     "scope": "Owner-authorized correctness iteration: show explicit decision constraints in each comparison option; retain grouped first-test explanations; browser navigation assertion uses current label without changing expected result."
+  },
+  "routeChoiceContainer": {
+    "parentIndex": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "indexTextSha": "fc8a6498ec811a10f5cd30e4e242d4e9e26f04aa",
+    "scope": "Owner-requested 15.12: replace the two ::before halves of the route-choice frame with one semantic container (fieldset + legend). Markup only: visible text unchanged (indexTextSha), app.js and engine unchanged. Not merged without owner approval."
   }
 }

@@ -215,7 +215,10 @@ main.wrap:has(.hero:not([hidden])){grid-template-columns:minmax(0,1.16fr) minmax
 .hero-copy .lead{font-size:18px;font-weight:400;line-height:1.65;max-width:44ch}
 .entry-time{margin-block:8px 24px;font-size:14px}
 .route-label{font-weight:600;font-size:15px;margin-block:0 8px}
-.entry-routes{max-width:420px;gap:8px;margin-block:0 16px}
+.route-choice{border:0;padding:0;margin:0 0 16px;min-inline-size:0}
+.route-choice>.route-label{float:inline-start;inline-size:100%;padding:0}
+.route-choice>.route-label+*{clear:both}
+.entry-routes{max-width:420px;gap:8px;margin-block:0}
 .entry-routes button{min-height:52px;text-align:start;justify-content:flex-start;padding:12px 16px;font-weight:600}
 .entry-routes .secondary{border-color:var(--input);background:transparent}
 button.primary,.contact-button{box-shadow:none}
@@ -278,7 +281,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,
  .hero-copy .lead{font-size:16px;line-height:1.55}
  .entry-time{font-size:14px;margin-block:8px 12px}
  .route-label{margin-block-end:4px}
- .entry-routes{gap:6px;margin-block-end:8px;max-width:none}
+ .route-choice{margin-block-end:8px}
+ .entry-routes{gap:6px;max-width:none}
  .entry-routes button{min-height:44px;font-size:15px;padding:8px 12px}
  .author-credit{font-size:12px;margin-block:4px 0}
  .example-sheet{padding:16px;box-shadow:none}
@@ -889,7 +893,7 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .hero-copy .entry-time{font-size:var(--ux-meta);margin-block:var(--ux-8)}
 [data-ux-pilot="1"] .hero-copy .outcome-intro,[data-ux-pilot="1"] .hero-copy .outcome-list{display:none}
 [data-ux-pilot="1"] .hero-copy .route-label{font:600 var(--ux-support)/1.4 var(--ux-sans);margin-block:var(--ux-12) var(--ux-4)}
-[data-ux-pilot="1"] .entry-routes{max-width:480px;gap:var(--ux-8);margin-block:0 var(--ux-12)}
+[data-ux-pilot="1"] .entry-routes{max-width:480px;gap:var(--ux-8)}
 [data-ux-pilot="1"] .entry-routes .route-option{min-height:64px;border:1px solid var(--ux-control-line);border-radius:var(--ux-radius);padding:var(--ux-12);box-shadow:none;background:var(--ux-surface);gap:var(--ux-12);text-align:start}
 [data-ux-pilot="1"] .route-copy{gap:var(--ux-4)}
 [data-ux-pilot="1"] .route-copy strong{font:600 var(--ux-body)/1.35 var(--ux-sans);color:var(--ux-text)}
@@ -1124,14 +1128,12 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 /* Closed recap must have no rendered descendants, including fieldset layout boxes. */
 [data-ux-pilot="1"] .ux-completed-recap:not([open]) > :not(summary){display:none!important}
 
-/* Landing attention zones: CSS only, preserve the frozen markup and logic.
-   The two contiguous decorative surfaces group the existing label and route group. */
+/* Landing attention zone: one fieldset owns the label, both routes and the frame.
+   (Until 15.12 two ::before pieces faked this container and stepped 4.4px at 1280px.) */
 [data-ux-pilot="1"] .hero-copy{isolation:isolate;}
-[data-ux-pilot="1"] .hero-copy .route-label{position:relative;margin-block:var(--ux-4) var(--ux-4);padding-block-start:var(--ux-8);}
-[data-ux-pilot="1"] .entry-routes{position:relative;max-width:none;margin-block:0 var(--ux-12);grid-auto-rows:1fr;}
-[data-ux-pilot="1"] .hero-copy .route-label::before,[data-ux-pilot="1"] .entry-routes::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset-inline:calc(-1 * var(--ux-8));background:var(--ux-direction-bg);border-inline:1px solid var(--structure-light);}
-[data-ux-pilot="1"] .hero-copy .route-label::before{inset-block:0 calc(-1 * var(--ux-4));border-block-start:1px solid var(--structure-light);border-start-start-radius:var(--ux-radius);border-start-end-radius:var(--ux-radius);}
-[data-ux-pilot="1"] .entry-routes::before{inset-block:0 calc(-1 * var(--ux-8));border-block-end:1px solid var(--structure-light);border-end-start-radius:var(--ux-radius);border-end-end-radius:var(--ux-radius);}
+[data-ux-pilot="1"] .route-choice{margin-block:var(--ux-4) var(--ux-12);margin-inline:calc(-1 * var(--ux-8));padding:var(--ux-8);background:var(--ux-direction-bg);border:1px solid var(--structure-light);border-radius:var(--ux-radius);}
+[data-ux-pilot="1"] .hero-copy .route-label{margin-block:0 var(--ux-4);padding:0;}
+[data-ux-pilot="1"] .entry-routes{max-width:none;grid-auto-rows:1fr;}
 [data-ux-pilot="1"] .entry-routes .route-option{background:var(--ux-field);}
 @media(hover:hover){[data-ux-pilot="1"] .entry-routes .route-option:hover{background:var(--ux-selection-bg);}}
 [data-ux-pilot="1"] .example-sheet{background:var(--paper);}
