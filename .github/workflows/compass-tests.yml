@@ -8,17 +8,47 @@ on:
       - main
 permissions:
   contents: read
+env:
+  # Visual baselines are keyed by platform and Chrome major (test/visual/<platform>-chrome<major>).
+  # Chrome and the runner image are pinned so a monthly Chrome release cannot turn the check red
+  # and teach anyone to approve new screenshots without looking. Raising this version means
+  # reviewing and approving a new linux baseline set by hand.
+  CFT_VERSION: 159.0.8154.59
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - name: Restore pinned Chrome for Testing
+        id: cft
+        uses: actions/cache@v4
+        with:
+          path: ~/cft
+          key: cft-linux64-${{ env.CFT_VERSION }}
+      - name: Download pinned Chrome for Testing
+        if: steps.cft.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/cft
+          curl -fsSL -o /tmp/chrome.zip "https://storage.googleapis.com/chrome-for-testing-public/${CFT_VERSION}/linux64/chrome-linux64.zip"
+          unzip -q /tmp/chrome.zip -d ~/cft
+      - run: |
+          echo "CHROME_BIN=$HOME/cft/chrome-linux64/chrome" >> "$GITHUB_ENV"
+          "$HOME/cft/chrome-linux64/chrome" --version
       - run: npm ci --ignore-scripts
       - run: npm test
         env:
           COMPASS_REQUIRE_BROWSER: "1"
+          COMPASS_REQUIRE_VISUAL: "1"
+      - name: Keep screenshots and diffs of a failed run for review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-candidates
+          path: test-results/visual
+          if-no-files-found: ignore
+          retention-days: 14

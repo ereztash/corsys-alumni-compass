@@ -1,0 +1,52 @@
+{
+ "policy": "Approved reference screenshots, per platform and Chrome major. Written only by scripts/visual-approve.mjs on a workstation, after a person looked at the candidate and its diff. CI never writes here.",
+ "baselines": {
+  "win32-chrome159": {
+   "chrome": "Google Chrome 159.0.8154.58",
+   "shots": {
+    "ux-route-choice-390": {
+     "sha256": "ce6bb125ef8b95d1ab75d949630d8050ff944d26216fb5f08a0d710dfda463fb",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "First reference after the one-fieldset route-choice fix (5de65d4). Reviewed by eye: frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair (wrapped secondary buttons differ in width); it is approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "ux-route-choice-1280": {
+     "sha256": "d66f12d880eed6f21b7cdefdd68de0a88fc85761b67f31dcaed1c9d4984ef43d",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "First reference after the one-fieldset route-choice fix (5de65d4). Reviewed by eye: frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair (wrapped secondary buttons differ in width); it is approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "landing-intro-390": {
+     "sha256": "6fabef40a7a59f8a1ec9ea40e3bdeaa51c34b847705be6df7a95b5c485e4bd7a",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "First reference after the one-fieldset route-choice fix (5de65d4). Reviewed by eye: frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair (wrapped secondary buttons differ in width); it is approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "landing-intro-1280": {
+     "sha256": "23cde1168a9161d548c1f7bfc866457a4b9ce165d1229f4d59ed1506539b2591",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "First reference after the one-fieldset route-choice fix (5de65d4). Reviewed by eye: frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair (wrapped secondary buttons differ in width); it is approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "ux-decision-390": {
+     "sha256": "e618a42f85dd321eb9e054c0121cb0646974075623a47b756c5779183be15741",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "First reference after the one-fieldset route-choice fix (5de65d4). Reviewed by eye: frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair (wrapped secondary buttons differ in width); it is approved as current, not as correct.",
+     "ownerApproved": false
+    },
+    "ready-390": {
+     "sha256": "146a59fa86d14e2dc9cc582f180a41446f2f7e9f66538a8e2c803f86ae268802",
+     "approvedBy": "Claude (visual review)",
+     "approvedAt": "2026-12-15",
+     "reason": "First reference after the one-fieldset route-choice fix (5de65d4). Reviewed by eye: frame continuous at 390 and 1280. ready-390 still shows known issue KI-2026-12-15-secondary-pair (wrapped secondary buttons differ in width); it is approved as current, not as correct.",
+     "ownerApproved": false
+    }
+   }
+  }
+ }
+}

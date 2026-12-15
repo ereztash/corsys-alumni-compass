@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync,mkdtempSync,rmSync,statSync} from "node:fs";
-import {spawn,spawnSync} from "node:child_process";
+import {spawn} from "node:child_process";
 import {createServer} from "node:http";
 import {tmpdir} from "node:os";
 import {join,resolve,extname,sep} from "node:path";
 import {fileURLToPath} from "node:url";
+import {chrome} from "./_browser.mjs";
 import {setTimeout as delay} from "node:timers/promises";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const css=readFileSync(join(root,"style.css"),"utf8");
@@ -14,7 +15,7 @@ test("mobile visual order agrees with source: value example before input",()=>{
  assert.ok(html.indexOf('class="example-sheet"')<html.indexOf('id="panel"'));
  assert.match(css,/\.hero-copy\{order:0\}\.example-sheet\{order:1;[^}]+\}\.panel\{order:2;/);
 });
-const chrome=[process.env.CHROME_BIN,"google-chrome","google-chrome-stable","chromium","chromium-browser"].filter(Boolean).find(x=>spawnSync(x,["--version"],{stdio:"ignore"}).status===0);
+// One Chrome lookup for every browser test (adds the Windows and macOS paths, so a local run does not skip this silently).
 if(process.env.COMPASS_REQUIRE_BROWSER==="1")test("CI browser binary is available",()=>assert.ok(chrome,"No Chrome binary available"));
 test("actual Chromium mobile and desktop layout: example, next action, input and overflow",{timeout:90000,skip:!chrome?"Chrome unavailable":false},async(t)=>{
  const profile=mkdtempSync(join(tmpdir(),"compass-browser-"));
