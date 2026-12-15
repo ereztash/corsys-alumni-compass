@@ -1,8 +1,6 @@
 name: Compass tests
 on:
   push:
-    branches-ignore:
-      - main
   pull_request:
     branches:
       - main
@@ -52,3 +50,41 @@ jobs:
           path: test-results/visual
           if-no-files-found: ignore
           retention-days: 14
+
+  # Production is deployed only from here. vercel.json turns off Vercel's own Git deploy for main,
+  # so a push to main reaches the live site only after every test above has passed on that commit.
+  # Other branches keep their automatic Vercel previews. Without the VERCEL_TOKEN secret this job
+  # fails and production stays as it was.
+  deploy-production:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: team_Rxdouw4OcW2gGj7RlSuc5KSW
+      VERCEL_PROJECT_ID: prj_YT8QBR4Gb1ln5eDUY0nRYAIXhOLf
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy only the newest tested commit
+        id: newest
+        run: |
+          head=$(git ls-remote origin "$GITHUB_REF" | cut -f1)
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "go=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "The branch has moved on to $head. That commit's own run deploys it once its tests pass."
+            echo "go=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy
+        if: steps.newest.outputs.go == '1'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::The VERCEL_TOKEN secret is missing, so nothing was deployed."
+            exit 1
+          fi
+          npx --yes vercel@56.3.1 deploy --prod --yes --token "$VERCEL_TOKEN"
