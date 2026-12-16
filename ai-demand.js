@@ -9,31 +9,34 @@ import {hiringChecked, hiringCounts} from "./ai-demand-snapshot.js";
 export const RECENT_DAYS = 30;
 const AI_WORD = /בינה מלאכותית|(?<![A-Za-z])AI(?![A-Za-z])|אוטומצי|צ.?אטבוט|פרומפט|GPT/i;
 
-// provider: how the user describes what they did. hiring: titles a business posts for this process.
+// provider: how the user describes what they did, and the words of the compass's own local deliverables
+// and areas (a closed list in app.js; an area is appended last, so it decides only when nothing came earlier).
+// Activities and areas with no single process (choosing, preparing, print shops, event halls) stay unmapped.
+// hiring: titles a business posts for this process.
 // match: the ad title must fit, so a search that drifts to another job is not counted.
 export const families = [
- {key:"appointments",name:"תורים, תזכורות וביטולים",provider:/תזכור|תורים|לתור|ביטול|אי.?הגעה|זימון/,
+ {key:"appointments",name:"תורים, תזכורות וביטולים",provider:/תזכור|תורים|לתור|ביטול|אי.?הגעה|זימון|מרפאות/,
   pain:"תזכורות, ביטולים ותיאום תורים מחדש",offer:"תזכורת ואישור הגעה אוטומטיים לפני כל תור, עם עדכון ביומן",
   hiring:[{q:"מזכירה רפואית",match:/מזכיר.{0,8}רפוא/},{q:"מזכירה לקליניקה",match:/מזכיר.{0,12}(קליניק|מרפא)/},{q:"זימון תורים",match:/זימון/}]},
- {key:"service",name:"מענה ללקוחות ושאלות חוזרות",provider:/שירות לקוחות|מוקד|נציג|שאלות החוזרות|שאלות חוזרות|לקוחות כועסים/,
+ {key:"service",name:"מענה ללקוחות ושאלות חוזרות",provider:/שירות לקוחות|מוקד|נציג|שאלות החוזרות|שאלות חוזרות|לקוחות כועסים|תשובות מאושרות|צוותי שירות/,
   pain:"מענה לפניות שחוזרות על עצמן",offer:"מאגר תשובות שהנציגים או הבוט שולפים ממנו, עם העברה לנציג כשצריך",
   hiring:[{q:"נציג שירות לקוחות",match:/נציג.{0,8}שירות|שירות לקוחות/},{q:"מוקדן",match:/מוקד/},{q:"מנהל מוקד",match:/מנהל.{0,8}מוקד/}]},
  {key:"recruiting",name:"גיוס, סינון וקליטה",provider:/גיוס|מגייס|מועמד|ראיון|השמה|קליטה|משאבי אנוש|עובדים חדשים|שאלון סינון/,
   pain:"סינון מועמדים וקליטת עובדים",offer:"שאלון סינון וסיכום מועמד לפני הראיון, ותוכנית קליטה שנשלחת לבד",
   hiring:[{q:"רכזת גיוס",match:/רכז.{0,8}גיוס|גיוס/},{q:"מגייסת",match:/מגייס/},{q:"משאבי אנוש",match:/משאבי אנוש|HR/i}]},
- {key:"bookkeeping",name:"קבלות, חשבוניות ומסמכים",provider:/קבלות|חשבוני|הנהלת חשבונות|מנהלת חשבונות|מנהל חשבונות|רואה חשבון|רואי חשבון|הדוח השנתי/,
+ {key:"bookkeeping",name:"קבלות, חשבוניות ומסמכים",provider:/קבלות|חשבוני|הנהלת חשבונות|מנהלת חשבונות|מנהל חשבונות|רואה חשבון|רואי חשבון|הדוח השנתי|מנהלים תשלומים/,
   pain:"איסוף ומיון ידני של מסמכים מלקוחות",offer:"קליטת קבלות ומסמכים, מיון אוטומטי ותזכורת למי שעוד לא שלח",
   hiring:[{q:"מנהלת חשבונות",match:/מנהל.{0,8}חשבונות|הנהלת חשבונות|הנה"ח/},{q:"פקידת הנהלת חשבונות",match:/הנהלת חשבונות|הנה"ח|חשבונות/},{q:"משרד רואה חשבון",match:/רואה.?חשבון|רו"ח|רואי חשבון/}]},
- {key:"operations",name:"משמרות, הזמנות ותיאום ספקים",provider:/מחסן|ליקוט|משמרות|קבלני משנה|קבלני המשנה|לוח שבועי|תפעול|לוגיסטיק|סידור עבודה/,
+ {key:"operations",name:"משמרות, הזמנות ותיאום ספקים",provider:/מחסן|ליקוט|משמרות|קבלני משנה|קבלני המשנה|לוח שבועי|תפעול|לוגיסטיק|סידור עבודה|תכנון כמויות|תכנון קיבולת|אחריות ותלויות|עסקים עם מלאי|מאפיות|עסקי מזון/,
   pain:"תיאום ידני של משמרות, הזמנות וספקים",offer:"לוח תיאום אחד שמתעדכן לבד ושולח לכל צד מה עליו לעשות",
   hiring:[{q:"מתאם לוגיסטיקה",match:/לוגיסטיק/},{q:"סדרן",match:/סדרנ|סידור עבודה/},{q:"מתאם פרויקטים",match:/מתא[םמ].{0,8}(פרויקט|תכנון|ביצוע)/}]},
- {key:"reports",name:"דוחות ונתונים מכמה מערכות",provider:/דוח שבועי|דוח אחד|מכמה מערכות|שיטס|אקסל|דשבורד|לוח מחוונים|ניתוח נתונים/,
+ {key:"reports",name:"דוחות ונתונים מכמה מערכות",provider:/דוח שבועי|דוח אחד|מכמה מערכות|שיטס|אקסל|דשבורד|לוח מחוונים|ניתוח נתונים|דוח התאמה|דוח פערים|כללי חריגה/,
   pain:"הכנה ידנית של דוחות מכמה מקורות",offer:"דוח שמתעדכן לבד מכל המערכות ונשלח למי שצריך",
   hiring:[{q:"אנליסט נתונים",match:/אנליסט|נתונים|data|analyst/i},{q:"מפתח BI",match:/BI/},{q:"רכז מידע",match:/רכז.{0,8}(מידע|נתונים)/}]},
  {key:"sales",name:"פניות, לידים ומעקב מכירה",provider:/מכירות|סגירה|לידים|לקוחות קבועים|מנהלי רכש|שיווק/,
   pain:"מענה ראשון לפניות ומעקב אחריהן",offer:"מענה ראשון מהיר לכל פנייה ותזכורת מעקב עד שיש תשובה",
   hiring:[{q:"נציג מכירות",match:/מכירות/},{q:"מנהל לקוחות",match:/מנהל.{0,8}לקוח|Account/i},{q:"מתאמת פגישות",match:/מתא[םמ].{0,8}פגישות/}]},
- {key:"training",name:"הדרכה, הסבר וחומרי לימוד",provider:/לימדתי|הדרכה|בהדרכה|דפי עבודה|דף הסבר|תרגול|הכשרת|חומרי לימוד|לתלמידים/,
+ {key:"training",name:"הדרכה, הסבר וחומרי לימוד",provider:/לימדתי|הדרכה|בהדרכה|דפי עבודה|דף הסבר|תרגול|הכשרת|חומרי לימוד|לתלמידים|המחשה|בדיקת הבנה/,
   pain:"הכנת חומרי הדרכה והסברים שחוזרים על עצמם",offer:"חומרי הדרכה והסבר מותאמים, שנבנים מהידע שכבר קיים בארגון",
   hiring:[{q:"רכז הדרכה",match:/הדרכ/},{q:"מנהל הדרכה",match:/מנהל.{0,8}הדרכ/},{q:"מפתח הדרכה",match:/(מפתח|פיתוח).{0,10}(הדרכ|תוכן|לומדה)/}]},
  {key:"ai",name:"הטמעת כלי AI ואוטומציות בארגון",provider:AI_WORD,
@@ -56,11 +59,12 @@ export function hiringFor(key,counts=hiringCounts){
  const seen=Object.fromEntries((counts[key]||[]).map(([q,...rest])=>[q,rest]));
  return f.hiring.map(t=>{const [fit=null,capped=false,hours=null]=seen[t.q]||[];return {q:t.q,url:searchUrl(t.q),fit,capped,hours};});
 }
-// "לפחות 24 מודעות ב־9 השעות האחרונות": the page holds the newest ads, so a full page in a few hours is volume.
+// "לפחות 24 מודעות ב־9 השעות שלפני הבדיקה": the page holds the newest ads, so a full page in a few hours is volume.
+// Counted from the check, not from now: the snapshot is read days later.
 export function volume({fit,capped,hours}){
  if(fit===null)return "";
  if(!fit)return "לא נמצאו מודעות בבדיקה";
- const span=hours===null?"":hours<24?(hours<=1?" בשעה האחרונה":" ב־"+hours+" השעות האחרונות"):(Math.ceil(hours/24)===1?" ביום האחרון":" ב־"+Math.ceil(hours/24)+" הימים האחרונים");
+ const span=hours===null?"":hours<24?(hours<=1?" בשעה שלפני הבדיקה":" ב־"+hours+" השעות שלפני הבדיקה"):(Math.ceil(hours/24)===1?" ביום שלפני הבדיקה":" ב־"+Math.ceil(hours/24)+" הימים שלפני הבדיקה");
  return (capped?"לפחות ":"")+fit+(fit===1?" מודעה":" מודעות")+span;
 }
 export function opener(f){

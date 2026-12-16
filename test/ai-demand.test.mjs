@@ -42,14 +42,19 @@ test("the deliverable's head picks the process; none or a tie leaves the choice 
  assert.equal(matchFamily("עיצוב מחדש של תפריט"),"");
  assert.equal(matchFamily(""),"");
  assert.equal(matchFamily(undefined),"");
+ // The compass's own local deliverables (a closed list in app.js), with the area appended last.
+ assert.equal(matchFamily("מדריך עבודה קצר עם תשובות מאושרות ודוגמאות בהקשר של צוותי שירות"),"service");
+ assert.equal(matchFamily("דף בירור צרכים ואילוצים, עם חלופות מנומקות בהקשר של מרפאות"),"appointments");
+ assert.equal(matchFamily("דוח התאמה בין מקורות עם רשימת פערים לבדיקה ידנית בהקשר של מרפאות"),"reports");
+ assert.equal(matchFamily("דף בירור צרכים ואילוצים, עם חלופות מנומקות בהקשר של בתי דפוס"),"");
 });
 
 test("volume says what was seen, never more",()=>{
  assert.equal(volume({fit:null,capped:false,hours:null}),"");
  assert.equal(volume({fit:0,capped:false,hours:null}),"לא נמצאו מודעות בבדיקה");
- assert.equal(volume({fit:24,capped:true,hours:10}),"לפחות 24 מודעות ב־10 השעות האחרונות");
- assert.equal(volume({fit:1,capped:false,hours:1}),"1 מודעה בשעה האחרונה");
- assert.equal(volume({fit:5,capped:false,hours:30}),"5 מודעות ב־2 הימים האחרונים");
+ assert.equal(volume({fit:24,capped:true,hours:10}),"לפחות 24 מודעות ב־10 השעות שלפני הבדיקה");
+ assert.equal(volume({fit:1,capped:false,hours:1}),"1 מודעה בשעה שלפני הבדיקה");
+ assert.equal(volume({fit:5,capped:false,hours:30}),"5 מודעות ב־2 הימים שלפני הבדיקה");
  const rows=hiringFor("appointments",{appointments:[["מזכירה רפואית",3,false,4]]});
  assert.deepEqual(rows.map(r=>r.fit),[3,null,null]);
  assert.deepEqual(hiringFor("nope"),[]);
@@ -97,6 +102,34 @@ test("browser: the hiring panel renders above procurement, preselects, links out
    assert.ok(out.overflow<=0,"page overflows at "+width+": "+out.overflow);
    assert.ok(out.right<=1,"panel overflows at "+width+": "+out.right);
   }
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close()}
+});
+
+// The same panel, reached the way a user reaches it in the test version: model off, local analysis,
+// "check" decision, no person yet, then the research brief. Guards the wiring in app.js, not only the module.
+test("browser: the real local flow reaches the hiring panel with a process preselected",{timeout:60000,skip},async()=>{
+ const b=await openBrowser();
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const click=async label=>{for(let i=0;i<40;i++){if(await b.evaluate(`(()=>{const x=[...document.querySelectorAll("#panel button")].find(x=>x.textContent.trim()===${JSON.stringify(label)});if(!x||x.disabled)return false;x.click();return true})()`))return;await wait(100)}assert.fail("missing button: "+label)};
+ try{
+  await b.open("ux=1&profile=1&intervention=1&assets=1&demand=1",{width:390});
+  await b.evaluate('document.querySelector("#route-discover").click()');
+  for(let i=0;i<40&&!await b.evaluate('Boolean(document.querySelector("#input"))');i++)await wait(100);
+  await b.evaluate(`(()=>{const e=document.querySelector("#input");e.value="אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים.";e.dispatchEvent(new Event("input",{bubbles:true}))})()`);
+  await click("לגלות כיוונים מהניסיון שלי");
+  await click("לסכם את הכיוון");
+  await b.evaluate('document.querySelector("input[name=ux-decision][value=check]").click()');
+  await click("להכין בדיקת צורך בלי להתחייב לאספקה");
+  await click("עדיין אין לי אדם מתאים");
+  await b.evaluate('document.querySelector(".ux-return-tool[data-tool=pain]").open=true;document.querySelector(".asset-research-brief").open=true');
+  const out=await b.evaluate(`(()=>{const h=document.querySelector(".demand-hiring");if(!h)return null;h.open=true;h.dispatchEvent(new Event("toggle"));
+   return {select:h.querySelector("select").value,links:h.querySelectorAll("a").length,sources:Boolean(document.querySelector(".demand-sources")),overflow:document.documentElement.scrollWidth-innerWidth}})()`);
+  assert.ok(out,"the hiring panel did not appear in the research brief");
+  assert.equal(out.select,"service");
+  assert.equal(out.links,3);
+  assert.ok(out.sources);
+  assert.ok(out.overflow<=0,"page overflows: "+out.overflow);
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close()}
 });
