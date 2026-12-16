@@ -22,7 +22,8 @@ export const DIRECTION_FIELDS = Object.freeze(["buyer", "before", "deliverable"]
 export const STATUSES = Object.freeze(["one", "several", "other", "none"]);
 export const READ_MIN_CHARS = 2;
 export const READ_MAX_CHARS = 1200;
-export const READ_MAX_TOKENS = 1200;
+/** Thinking counts here too. The longest of the 131 test answers used 1,105, so the cap leaves room and an answer is not cut. */
+export const READ_MAX_TOKENS = 3000;
 
 export const READ_SYSTEM = `You read one short answer that a person typed into a form about a service they might offer. The answer is in Hebrew or in English. You are given the question they were asked and the answer. Say whether the answer answers that question, and copy out the parts. You do not advise, rewrite, translate, or decide what happens next.
 

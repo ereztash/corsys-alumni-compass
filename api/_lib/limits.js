@@ -11,6 +11,8 @@ const localSalt = randomBytes(32);
  */
 
 export const PER_VISITOR_DAILY = Number(process.env.COMPASS_PER_VISITOR || 5);
+/** Short answers are read one at a time, so they have their own count and never use up the visitor's full readings. */
+export const PER_VISITOR_READS = Number(process.env.COMPASS_PER_VISITOR_READS || 20);
 export const DAILY_BUDGET_USD = Number(process.env.COMPASS_DAILY_USD || 3);
 
 const counters = new Map();
@@ -28,12 +30,12 @@ export function hashVisitor(address, now = new Date()) {
 }
 
 /** Counts this attempt and says whether the visitor is still under the daily limit. */
-export function allowVisitor(visitor, now = new Date()) {
+export function allowVisitor(visitor, now = new Date(), limit = PER_VISITOR_DAILY) {
   const day = dayKey(now);
   for (const k of counters.keys()) if (!k.startsWith(day)) counters.delete(k);
   const key = `${day}|${visitor}`;
   const n = counters.get(key) || 0;
-  if (n >= PER_VISITOR_DAILY) return false;
+  if (n >= limit) return false;
   counters.set(key, n + 1);
   return true;
 }

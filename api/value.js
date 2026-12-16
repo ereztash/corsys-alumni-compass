@@ -38,7 +38,7 @@ export function sameOrigin(request) {
 }
 
 /** The address is used only to build a one-way daily hash. It is never stored. */
-function visitorAddress(request) {
+export function visitorAddress(request) {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0].trim();
