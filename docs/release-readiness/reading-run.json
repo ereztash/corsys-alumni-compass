@@ -1,6 +1,6 @@
 {
  "how": "node scripts/reading-test.mjs (Claude Code CLI, effort low)",
- "usd_total": 2.19814,
+ "usd_total": 2.213347,
  "runs": {
   "reading/dev/claude-haiku-5-5": {
    "r032": {
@@ -5838,6 +5838,385 @@
     "usage": {
      "in": 2566,
      "out": 75
+    }
+   }
+  },
+  "reading/long/claude-haiku-5-5": {
+   "r204": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "סיור מודרך של שעתיים בשכונה לקבוצות של עד חמישה עשר איש"
+      },
+      {
+       "field": "deliverable",
+       "quote": "מפה מודפסת עם קודים לסריקה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "ערב סיפורים במרכז הקהילתי"
+      }
+     ]
+    },
+    "usd": 0.0007685799999999999,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2822,
+     "out": 363
+    }
+   },
+   "r203": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "a recording of each voice part"
+      },
+      {
+       "field": "deliverable",
+       "quote": "I come to the rehearsal as a guest and run the warm up for twenty minutes"
+      }
+     ]
+    },
+    "usd": 0.00077318,
+    "seconds": 5.7,
+    "usage": {
+     "in": 2711,
+     "out": 406
+    }
+   },
+   "r201": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "I could offer a one hour call where we go over the balcony together"
+      },
+      {
+       "field": "deliverable",
+       "quote": "prepare a written watering calendar for the whole year"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a small kit that arrives at the door with soil, three pots and a page that explains what to do in the first two weeks"
+      }
+     ]
+    },
+    "usd": 0.00085218,
+    "seconds": 5.8,
+    "usage": {
+     "in": 2719,
+     "out": 514
+    }
+   },
+   "r202": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "For small cafes I can make a set of twenty cups in their own colour"
+      },
+      {
+       "field": "deliverable",
+       "quote": "I run an afternoon workshop at home where each child makes a bowl and takes it a week later after firing"
+      },
+      {
+       "field": "deliverable",
+       "quote": "selling a short video course that shows how to start without a wheel"
+      }
+     ]
+    },
+    "usd": 0.00069528,
+    "seconds": 5.5,
+    "usage": {
+     "in": 2705,
+     "out": 457
+    }
+   },
+   "r205": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "לעבור חדר חדר עם המשפחה, ולסמן מה מסוכן להורה שהתחיל ליפול"
+      },
+      {
+       "field": "deliverable",
+       "quote": "רשימת קניות מסודרת של ידיות, שטיחים נגד החלקה ותאורת לילה, עם קישורים ומחירים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "הדרכה של ארבעים דקות למטפלת בבית, איך עוזרים לקום מהמיטה בלי לפגוע בגב"
+      }
+     ]
+    },
+    "usd": 0.0009831800000000002,
+    "seconds": 7,
+    "usage": {
+     "in": 2819,
+     "out": 724
+    }
+   },
+   "r206": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "owners of small vineyards who sell from the yard on weekends"
+      },
+      {
+       "field": "buyer",
+       "quote": "guest houses in the north that get the same twenty questions from every family before they arrive"
+      }
+     ]
+    },
+    "usd": 0.00051668,
+    "seconds": 2.2,
+    "usage": {
+     "in": 2701,
+     "out": 401
+    }
+   },
+   "r208": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "like ten good pictures with the light fixed"
+      },
+      {
+       "field": "deliverable",
+       "quote": "i can write the text of the ad"
+      }
+     ]
+    },
+    "usd": 0.0007737800000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2704,
+     "out": 358
+    }
+   },
+   "r209": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "one printed folder of about twelve pages"
+      }
+     ]
+    },
+    "usd": 0.0007523800000000001,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2708,
+     "out": 407
+    }
+   },
+   "r207": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מורות לאנגלית שעובדות לבד ומכינות את כל החומרים בערב אחרי שהילדים נרדמים"
+      },
+      {
+       "field": "buyer",
+       "quote": "מדריכי טיולים שצריכים להסביר אותו דבר בשלוש שפות"
+      },
+      {
+       "field": "buyer",
+       "quote": "ספרניות בספריות קטנות, שמפעילות שעת סיפור בלי תקציב ובלי חומרים מוכנים"
+      }
+     ]
+    },
+    "usd": 0.00086218,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2801,
+     "out": 614
+    }
+   },
+   "r210": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מחברת אחת לזוג שמתכנן חתונה קטנה בבית"
+      }
+     ]
+    },
+    "usd": 0.0007869800000000001,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2791,
+     "out": 384
+    }
+   },
+   "r211": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "People who run a small bakery alone and open before five in the morning."
+      }
+     ]
+    },
+    "usd": 0.0007461800000000002,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2716,
+     "out": 270
+    }
+   },
+   "r212": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מנהלות של גני ילדים פרטיים עם שתיים או שלוש כיתות, שמנהלות לבד גם את הצוות וגם את הקשר עם ההורים"
+      }
+     ]
+    },
+    "usd": 0.0007586800000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2770,
+     "out": 378
+    }
+   },
+   "r213": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "Every Thursday the four branches sent their numbers in a different way. One sent a photo of a page, one wrote them in a message, one filled in an old file and the last one called. I was not part of it yet, but I saw that the person in the middle spent most of Friday morning copying everything into one place, and that twice the wrong numbers went to the owner because two branches had used the same column for different things."
+      }
+     ]
+    },
+    "usd": 0.00079188,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2702,
+     "out": 475
+    }
+   },
+   "r215": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I repaired hundreds of guitars"
+      }
+     ]
+    },
+    "usd": 0.0008168800000000001,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2705,
+     "out": 434
+    }
+   },
+   "r214": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "ישבתי עם שלושת הנהגים בנפרד וביקשתי מכל אחד להראות לי את המסלול שלו על המפה. סימנתי איפה הם מחכים הכי הרבה, ובניתי סדר חדש שבו המשלוחים הכבדים יוצאים ראשונים. אחר כך נסעתי יום שלם עם כל אחד מהם, ותיקנתי את הסדר לפי מה שראיתי בדרך. בסוף הדפסתי דף אחד לכל רכב, והם שמרו אותו ליד ההגה."
+      }
+     ]
+    },
+    "usd": 0.0009145799999999999,
+    "seconds": 5.9,
+    "usage": {
+     "in": 2786,
+     "out": 624
+    }
+   },
+   "r216": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "אנשים שעברו לאחרונה לדירה קטנה אחרי שהילדים עזבו את הבית"
+      }
+     ]
+    },
+    "usd": 0.00091138,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2779,
+     "out": 580
+    }
+   },
+   "r217": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "It is a printed box with thirty cards."
+      }
+     ]
+    },
+    "usd": 0.00078388,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2703,
+     "out": 386
+    }
+   },
+   "r218": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00038758,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2713,
+     "out": 138
+    }
+   },
+   "r219": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00061938,
+    "seconds": 3.3,
+    "usage": {
+     "in": 2782,
+     "out": 172
+    }
+   },
+   "r220": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00071208,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2692,
+     "out": 230
     }
    }
   }
