@@ -43,7 +43,7 @@
     },
     {
       "id": "field-language",
-      "observed": "The participant chose to write in English because typing Hebrew is slow for him.",
+      "observed": "The participant chose to write in English because typing Hebrew is slow for them.",
       "expected": "Open: English interface or English input routed to the model path.",
       "change": "none; owner decision",
       "check": "docs/release-readiness/owner-decisions.md"
