@@ -1,4 +1,5 @@
 // Public procurement snapshot. No free text leaves the device. Verify new dates at the issuer.
+import {renderHiring} from "./ai-demand.js";
 export const checked = "2026-12-16";
 export const topics = [
  ["ai","הדרכה והטמעה של כלי AI",/הטמע.{0,20}(?:AI|בינה מלאכותית)|(?:סדנ|הדרכ|הכשר).{0,24}(?:AI|בינה מלאכותית)/iu],
@@ -45,6 +46,7 @@ export function renderDemand(parent,offer,chooseSource,day=localDate()){
   a.rel="noopener noreferrer";
   a.referrerPolicy="no-referrer";
  }
+ renderHiring(parent,offer);
  const panel=add("details","",parent,"clarity-secondary demand-sources");
  add("summary","מי פרסם בקשה לשירות כזה?",panel);
  add("p","פרסומים שנבדקו ידנית ב־"+date(checked)+". בדקו שהשירות והקהל מתאימים לכם. ייתכנו שינויים במועדים ובדרישות.",panel,"small");
