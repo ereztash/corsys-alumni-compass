@@ -3,8 +3,8 @@
   "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
-    "index.html": "d4114b7e0197c51f1ef3223652683771b387708a",
-    "app.js": "7e0bb9ee4a4a99eb1792e4ea2e62f572edebcfac",
+    "index.html": "729e80c6d533b91cc4098d74a30b1b5177123012",
+    "app.js": "ccd97a2adb16387679bce5dc85b3c06827c46a1e",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -163,5 +163,20 @@
     "parentIndex": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
     "indexTextSha": "fc8a6498ec811a10f5cd30e4e242d4e9e26f04aa",
     "scope": "Owner-requested 15.12: replace the two ::before halves of the route-choice frame with one semantic container (fieldset + legend). Markup only: visible text unchanged (indexTextSha), app.js and engine unchanged. Not merged without owner approval."
+  },
+  "measuredPilot": {
+    "parentIndex": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "pilotCommit": "e74987a580954fec16a42a8d5951e519121eab75",
+    "scope": "Owner-authorized measurement build (14.12), separate branch only: index.html gains exactly one script tag for measure.js; app.js and engine.js unchanged. Never merged into the pilot branch or Production."
+  },
+  "behavioralFix": {
+    "parentApp": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
+    "scope": "Owner-authorized behavioral fix (16.12), local branch fix/behavioral-2026-12-16 only: price said in the commercial draft and never asked of the buyer; optional price field once a buyer is named and a need was reported (asked or paid), never before discovery or in practice; meeting and price-said outcomes; outcome step on by default (?history=0 turns it off); continuation file saved and loaded by the person, no browser storage. Pushed for a protected Preview only (16.12); merged into release/readiness-2026-12-16; never merged to main or Production without the owner."
+  },
+  "releaseReadiness": {
+    "parentApp": "7e0bb9ee4a4a99eb1792e4ea2e62f572edebcfac",
+    "parentFix": "b998a9b5415d3c4632fe04042148dd0e897e350f",
+    "scope": "Release-readiness integration (16.12), branch release/readiness-2026-12-16: QA line (#44/#45, geometry and visual gates) + demand-source pilot (#47) + measured pilot and behavioral fix. Statement-level merge only; three conflicts resolved toward the behavioral fix (price after a reported need, outcome step on by default) while keeping opt-in pilot flags. No Production change; PR to main only on the owner's word. The prior-contact question renders after the next step and draft, not above them.",
+    "parentIndex": "d4114b7e0197c51f1ef3223652683771b387708a"
   }
 }

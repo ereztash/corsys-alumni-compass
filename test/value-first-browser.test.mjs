@@ -948,7 +948,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
    if(!enabled){assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ability");await click("יש לי ניסיון מקצועי, אך התוצר החדש עוד לא נוסה");}
    assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
    assert.ok(await evaluate('Boolean(document.querySelector("#j-outreach"))'));
-   assert.equal(await evaluate('Boolean(document.querySelector("#j-price"))'),false);
+   // A buyer is named and asked for help, so the optional price field is available (16.12 behavioral fix), folded away and empty; it is never required.
+   assert.equal(await evaluate('Boolean(document.querySelector("#j-price"))'),true);
+   assert.equal(await evaluate('document.querySelector("#j-price").value'),"");
+   assert.equal(await evaluate('document.querySelector("#j-price").required'),false);
    await inventory("intervention-ready-"+enabled);
   }
   await navigateUx(uxUrl+"&model=1&profile=1&intervention=1&compare=1&case=compare");

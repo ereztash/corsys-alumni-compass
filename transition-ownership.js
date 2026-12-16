@@ -106,7 +106,7 @@ export function useRemap(j,option){
 // Bounded action context: only an explicitly reported completed contact for the
 // current offer and buyer. No NLP, automatic evidence promotion or persistence.
 export const priorPurposes={feedback:"קבלת משוב",need:"בירור צורך",offer:"הצעת שירות בתשלום",price:"בדיקת מחיר",other:"מטרה אחרת או לא ברורה"};
-export const priorResponses={unknown:"טרם ביררתי מה חזר",pending:"עדיין מחכה לתשובה",no_reply:"לא התקבלה תשובה",declined:"האדם סירב או אמר שזה לא רלוונטי",received:"התקבלה תשובה"};
+export const priorResponses={unknown:"טרם ביררתי מה חזר",pending:"עדיין מחכה לתשובה",no_reply:"לא התקבלה תשובה",declined:"האדם סירב או אמר שזה לא רלוונטי",received:"התקבלה תשובה",meeting:"נקבעה שיחה או פגישה",price_said:"אמרתי מחיר לאדם"};
 const scope=j=>[j.buyer,j.pain,j.deliverable].map(x=>String(x||"").trim());
 export function capturePriorAction(j,purpose,response="unknown"){
  if(!j.confirmed||j.access!=="direct"||!j.buyer||!j.pain||!j.deliverable||j.supportMode==="practice"||!Object.hasOwn(priorPurposes,purpose)||!Object.hasOwn(priorResponses,response))return null;
@@ -118,6 +118,8 @@ export function priorActionPlan(j){
  const base={summary:"פנייה שבוצעה לפי דיווחכם: "+priorPurposes[a.purpose]+"; "+priorResponses[a.response],boundary:"דיווח עצמי על פנייה זו בלבד. אין כאן אימות ביקוש, יכולת אספקה, התחייבות, תשלום או העברת למידה.",purpose:a.purpose,response:a.response};
  if(a.response==="declined")return {...base,id:"respect_decline",next:"כבדו את הסירוב. בדקו האם כדאי לשנות קהל, בעיה או הצעה; אין להסיק מסירוב של אדם אחד שאין שוק.",reason:"האדם הזה כבר נתן תשובה שלילית. אין צורך להציע לו שוב את אותה פנייה."};
  if(a.response==="pending"||a.response==="no_reply")return {...base,id:"hold",next:"קבעו מועד לבחינה מחדש לפי הזמן שעומד לרשותכם. אם אין תגובה, אפשר לבדוק נתיב אחר; אל תתייחסו לשתיקה כאל דחיית ההצעה.",reason:"פנייה דווחה, אך אין עדיין תשובה שמאפשרת להעריך את ההתאמה."};
+ if(a.response==="meeting")return {...base,id:"meeting",next:["offer","price"].includes(a.purpose)?"הכינו לשיחה מקרה אחד, את התוצר ואת המחיר הראשוני שתאמרו. אחרי השיחה עדכנו כאן מה נאמר.":"הכינו לשיחה מקרה אחד ושאלה אחת על מה שקורה אצלם היום. אחרי השיחה עדכנו כאן מה נאמר.",reason:"נקבעה שיחה עם האדם. כדאי להגיע אליה עם מה שאתם רוצים לבדוק בה."};
+ if(a.response==="price_said")return {...base,id:"price_said",next:"רשמו מה ענה האדם על המחיר: שאלה, התנגדות, הסכמה או תשלום. אל תורידו מחיר לפני שהבנתם מה עומד מאחורי התגובה.",reason:"המחיר כבר נאמר. מה שחשוב עכשיו הוא התגובה אליו, ולא ניסוח מחדש של ההצעה."};
  const next={
  feedback:"מה ביקשתם מהם ומה חזר? בדקו אם המשוב משנה את הבעיה, התוצר או הקהל. נכונות לשלם עדיין פתוחה.",
  need:"מה למדתם על מקרה אמיתי, הפתרון הקיים והקושי שנותר? אל תסיקו נכונות לשלם מעצם קיום הבעיה.",
