@@ -2,7 +2,7 @@
  * The locked test for the reading points of the decision map. Conditions: docs/release-readiness/reading-preregistration.md
  *
  *   node scripts/reading-test.mjs rules                       local rules on every labelled item (free)
- *   node scripts/reading-test.mjs run <part> <split> <model> [half]  half: odd ids only. part: reading | goals | family, split: dev | test
+ *   node scripts/reading-test.mjs run <part> <split> <model> [half]  half: odd ids only. part: reading | goals | family, split: dev | test | long (reading only)
  *   node scripts/reading-test.mjs score                       both, against the labels
  *
  * Runs through the Claude Code CLI like scripts/local-run.mjs. No API key needed. Synthetic and recorded text only.
@@ -24,6 +24,8 @@ const STOP_USD = 2.6;
 const WIDTH = 5;
 const EXE = path.join(os.homedir(), "AppData/Roaming/npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe");
 const reading = JSON.parse(readFileSync(DIR + "reading-labels.json", "utf8"));
+// Paragraph-length answers, added after the main test (see the last section of the pre-registration).
+reading.reading.push(...JSON.parse(readFileSync(DIR + "reading-long-labels.json", "utf8")).reading);
 const connection = JSON.parse(readFileSync(DIR + "connection-labels.json", "utf8"));
 const store = existsSync(RUN) ? JSON.parse(readFileSync(RUN, "utf8")) : { how: "node scripts/reading-test.mjs (Claude Code CLI, effort low)", usd_total: 0, runs: {} };
 const save = () => writeFileSync(RUN, JSON.stringify(store, null, 1) + "\n", "utf8");
@@ -84,7 +86,7 @@ function call(part, model, user) {
 
 async function run(part, split, model, half) {
   const key = `${part}/${split}/${model}`;
-  if (split === "test" && Object.keys(store.runs[key] || {}).length >= PARTS[part].items.filter((x) => x.split === split).length) throw new Error(`${key} already ran. The test set runs once.`);
+  if (split !== "dev" && Object.keys(store.runs[key] || {}).length >= PARTS[part].items.filter((x) => x.split === split).length) throw new Error(`${key} already ran. A ${split} set runs once.`);
   const done = (store.runs[key] ||= {});
   const queue = PARTS[part].items.filter((x) => x.split === split && !done[x.id] && (half !== "half" || Number(x.id.slice(1)) % 2 === 1));
   let high = 0.02;
@@ -123,7 +125,7 @@ async function score() {
   const rules = await localRules();
   const out = {};
   const models = [...new Set(Object.keys(store.runs).map((k) => k.split("/")[2]))];
-  for (const split of ["dev", "test"]) for (const m of models) {
+  for (const split of ["dev", "test", "long"]) for (const m of models) {
     const got = store.runs[`reading/${split}/${m}`];
     if (got) {
       const rows = reading.reading.filter((x) => x.split === split && got[x.id]).map((x) => ({ x, rule: readingCorrect(x, rules.reading(x)), model: readingCorrect(x, shapeReading(got[x.id].answer, x.question, x.text)), raw: got[x.id].answer }));
@@ -153,11 +155,12 @@ async function rulesOnly() {
   const by = (list, f, test) => Object.fromEntries([...new Set(list.map(f))].map((k) => [k, tally(list.filter((x) => f(x) === k).map(test))]));
   const test = reading.reading.filter((x) => x.split === "test"), goals = reading.goals.filter((x) => x.split === "test");
   const right = (x) => readingCorrect(x, rules.reading(x));
+  const long = reading.reading.filter((x) => x.split === "long");
   const conn = (rows) => { const scored = rows.filter((x) => !x.ambiguous).map((x) => ({ x, got: rules.family(x.text) })); return { n: scored.length, correct: scored.filter((r) => r.x.accept.includes(r.got)).length, abstained_wrongly: scored.filter((r) => !r.got && !r.x.accept.includes("")).length, wrong_preselection: scored.filter((r) => r.got && !r.x.accept.includes(r.got)).length, covered: scored.filter((r) => r.got).length, wrong: scored.filter((r) => !r.x.accept.includes(r.got)).map((r) => `${r.x.id} ${r.got || "-"} instead of ${r.x.accept.map((a) => a || "none").join("/")}: ${r.x.text}`) }; };
   const offered = (x) => readingSignal(x.question, x.text, { parts: !!rules.reading(x) && x.question === "direction" });
   const share = (rows) => ({ n: rows.length, offered: rows.filter(offered).length, ids: rows.filter(offered).map((x) => x.id).join(" ") });
   const signal = { "rule right, Hebrew (an offer here is needless)": share(test.filter((x) => right(x) && x.language === "he")), "rule right, English": share(test.filter((x) => right(x) && x.language === "en")), "rule wrong (an offer here is wanted)": share(test.filter((x) => !right(x))), missed: test.filter((x) => !right(x) && !offered(x)).map((x) => `${x.id} ${x.question}/${x.status}: ${x.text}`) };
-  return { signal, reading: { all: tally(test.map(right)), by_question: by(test, (x) => x.question, right), by_status: by(test, (x) => x.status, right), by_language: by(test, (x) => x.language, right) }, goals: by(goals, (x) => x.mode, (x) => rules.goal(x) === x.mode),
+  return { signal, long: { ...tally(long.map(right)), by_status: by(long, (x) => x.status, right), offered: share(long), "rule right and offered": share(long.filter(right)) }, reading: { all: tally(test.map(right)), by_question: by(test, (x) => x.question, right), by_status: by(test, (x) => x.status, right), by_language: by(test, (x) => x.language, right) }, goals: by(goals, (x) => x.mode, (x) => rules.goal(x) === x.mode),
     connection: { local: conn(connection.labels.filter((x) => x.set === "local")), pair: conn(connection.labels.filter((x) => x.set === "pair")), recorded_dev: conn(connection.labels.filter((x) => x.split === "dev")), recorded_holdout: conn(connection.labels.filter((x) => x.split === "holdout")) } };
 }
 
