@@ -14,7 +14,7 @@ test("mobile visual order agrees with source: value example before input",()=>{
  assert.ok(html.indexOf('class="example-sheet"')<html.indexOf('id="panel"'));
  assert.match(css,/\.hero-copy\{order:0\}\.example-sheet\{order:1;[^}]+\}\.panel\{order:2;/);
 });
-const chrome=[process.env.CHROME_BIN,"google-chrome","google-chrome-stable","chromium","chromium-browser"].filter(Boolean).find(x=>spawnSync(x,["--version"],{stdio:"ignore"}).status===0);
+const chrome=[process.env.CHROME_BIN,"google-chrome","google-chrome-stable","chromium","chromium-browser","C:/Program Files/Google/Chrome/Application/chrome.exe","C:/Program Files (x86)/Google/Chrome/Application/chrome.exe"].filter(Boolean).find(x=>spawnSync(x,["--version"],{stdio:"ignore"}).status===0);
 if(process.env.COMPASS_REQUIRE_BROWSER==="1")test("CI browser binary is available",()=>assert.ok(chrome,"No Chrome binary available"));
 test("actual Chromium mobile and desktop layout: example, next action, input and overflow",{timeout:90000,skip:!chrome?"Chrome unavailable":false},async(t)=>{
  const profile=mkdtempSync(join(tmpdir(),"compass-browser-"));
