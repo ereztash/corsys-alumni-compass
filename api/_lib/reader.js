@@ -30,7 +30,7 @@ The fields an answer can belong to:
 - deliverable: what the customer receives.
 - buyer: who it is for.
 - before: the situation or the problem before anything was done.
-- action: what the person did about it.
+- action: what the person did about it. A sentence about what they already did ("I wrote", "בניתי") is action, even when it names a document they made.
 - after: what changed, including "it changed for a while" and "nothing changed".
 - The question "direction" asks for three fields in one sentence: buyer, before and deliverable.
 

@@ -1,7 +1,523 @@
 {
  "how": "node scripts/reading-test.mjs (Claude Code CLI, effort low)",
- "usd_total": 0.114047,
- "runs": {},
+ "usd_total": 0.209318,
+ "runs": {
+  "reading/dev/claude-haiku-5-5": {
+   "r032": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Owners of small cafes with up to five employees"
+      }
+     ]
+    },
+    "usd": 0.00053144,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2575,
+     "out": 195
+    }
+   },
+   "r003": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A two-page guide for choosing a wedding photographer"
+      }
+     ]
+    },
+    "usd": 0.0007050400000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2579,
+     "out": 264
+    }
+   },
+   "r001": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "דף אחד עם חמש שאלות לפני פגישה ראשונה"
+      }
+     ]
+    },
+    "usd": 0.00057454,
+    "seconds": 4,
+    "usage": {
+     "in": 2582,
+     "out": 281
+    }
+   },
+   "r002": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "רשימת ציוד מודפסת לכל סוג צילום"
+      }
+     ]
+    },
+    "usd": 0.00068974,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2585,
+     "out": 330
+    }
+   },
+   "r031": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "הורים לילדים בכיתה א שמתקשים בקריאה"
+      }
+     ]
+    },
+    "usd": 0.00041134,
+    "seconds": 2,
+    "usage": {
+     "in": 2582,
+     "out": 225
+    }
+   },
+   "r046": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "כל יום ראשון היו חסרות לפחות שלוש מנות במטבח"
+      }
+     ]
+    },
+    "usd": 0.00066894,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2587,
+     "out": 299
+    }
+   },
+   "r058": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I moved all the orders into one shared calendar"
+      }
+     ]
+    },
+    "usd": 0.00051064,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2567,
+     "out": 158
+    }
+   },
+   "r057": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "תליתי לוח עם שמות ליד המטבח ועדכנתי אותו כל ערב"
+      }
+     ]
+    },
+    "usd": 0.00065724,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2585,
+     "out": 261
+    }
+   },
+   "r070": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "מאז כמעט לא נשארו מנות חסרות"
+      }
+     ]
+    },
+    "usd": 0.0006385399999999999,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2574,
+     "out": 213
+    }
+   },
+   "r081": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "בעלי מוסכים"
+      },
+      {
+       "field": "before",
+       "quote": "שמאבדים לקוחות אחרי הטיפול הראשון"
+      },
+      {
+       "field": "deliverable",
+       "quote": "תזכורת לפני הטיפול הבא"
+      }
+     ]
+    },
+    "usd": 0.00083634,
+    "seconds": 5.9,
+    "usage": {
+     "in": 2650,
+     "out": 536
+    }
+   },
+   "r095": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "סדנה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "חוברת"
+      },
+      {
+       "field": "deliverable",
+       "quote": "ליווי טלפוני"
+      }
+     ]
+    },
+    "usd": 0.00058144,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2578,
+     "out": 296
+    }
+   },
+   "r096": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A workshop"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a workbook"
+      },
+      {
+       "field": "deliverable",
+       "quote": "follow-up calls"
+      }
+     ]
+    },
+    "usd": 0.0006870400000000001,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2572,
+     "out": 284
+    }
+   },
+   "r082": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "new landlords"
+      },
+      {
+       "field": "before",
+       "quote": "who get stuck on contracts"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a simple template"
+      }
+     ]
+    },
+    "usd": 0.0007625400000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2604,
+     "out": 453
+    }
+   },
+   "r097": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מורים"
+      },
+      {
+       "field": "buyer",
+       "quote": "עובדים סוציאליים"
+      },
+      {
+       "field": "buyer",
+       "quote": "בעלי עסקים"
+      }
+     ]
+    },
+    "usd": 0.00080374,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2586,
+     "out": 389
+    }
+   },
+   "r114": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "לבעלי חנויות קטנות שאין להם זמן"
+      }
+     ]
+    },
+    "usd": 0.00072024,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2578,
+     "out": 232
+    }
+   },
+   "r115": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "הכנתי לכולם טבלה עם שמות וטלפונים"
+      }
+     ]
+    },
+    "usd": 0.00065544,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2582,
+     "out": 291
+    }
+   },
+   "r133": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00059324,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2572,
+     "out": 138
+    }
+   },
+   "r116": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "The waiting list was too long and people gave up"
+      }
+     ]
+    },
+    "usd": 0.0006104400000000001,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2564,
+     "out": 364
+    }
+   },
+   "r134": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00052554,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2566,
+     "out": 201
+    }
+   },
+   "r135": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00033094,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2555,
+     "out": 75
+    }
+   }
+  },
+  "goals/dev/claude-haiku-5-5": {
+   "g03": {
+    "answer": {
+     "limit": "pause",
+     "quote": "אין לי כוח לזה עכשיו, אחזור בשבוע הבא."
+    },
+    "usd": 0.00034255,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2183,
+     "out": 103
+    }
+   },
+   "g01": {
+    "answer": {
+     "limit": "internal",
+     "quote": "הייתי שמחה לייעל את העבודה שלי שם, לא לפתוח עסק."
+    },
+    "usd": 0.00061735,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2198,
+     "out": 212
+    }
+   },
+   "g05": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "Please don't make me contact strangers, I'm not ready for that."
+    },
+    "usd": 0.00046735,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2175,
+     "out": 97
+    }
+   },
+   "g02": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I work at a library and I only want to make my own job easier."
+    },
+    "usd": 0.00046084999999999995,
+    "seconds": 2.9,
+    "usage": {
+     "in": 2172,
+     "out": 91
+    }
+   },
+   "g04": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0006117500000000001,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2187,
+     "out": 175
+    }
+   },
+   "g06": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "את הפרסום שמישהו אחר יעשה."
+    },
+    "usd": 0.00059545,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2179,
+     "out": 183
+    }
+   }
+  },
+  "goals/dev/claude-opus-5-5": {
+   "g02": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I only want to make my own job easier."
+    },
+    "usd": 0.012996,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2143,
+     "out": 85
+    }
+   },
+   "g04": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.013064399999999999,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2168,
+     "out": 73
+    }
+   },
+   "g01": {
+    "answer": {
+     "limit": "internal",
+     "quote": "הייתי שמחה לייעל את העבודה שלי שם, לא לפתוח עסק."
+    },
+    "usd": 0.0137763,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2172,
+     "out": 108
+    }
+   },
+   "g03": {
+    "answer": {
+     "limit": "pause",
+     "quote": "אין לי כוח לזה עכשיו, אחזור בשבוע הבא."
+    },
+    "usd": 0.013340999999999999,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2157,
+     "out": 103
+    }
+   },
+   "g05": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "Please don't make me contact strangers, I'm not ready for that."
+    },
+    "usd": 0.0133284,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2145,
+     "out": 97
+    }
+   },
+   "g06": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "את הפרסום שמישהו אחר יעשה."
+    },
+    "usd": 0.013177,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2159,
+     "out": 94
+    }
+   }
+  }
+ },
  "calibration": [
   {
    "part": "reading",
