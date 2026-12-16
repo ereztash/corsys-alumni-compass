@@ -53,7 +53,12 @@ test("volume says what was seen, never more",()=>{
  const rows=hiringFor("appointments",{appointments:[["מזכירה רפואית",3,false,4]]});
  assert.deepEqual(rows.map(r=>r.fit),[3,null,null]);
  assert.deepEqual(hiringFor("nope"),[]);
- assert.match(opener(families[0]),/\?$/);
+ // Found on screen 16.12: "הולך על זמן שהולך על..." The pain is an activity that fits both sentences.
+ for(const f of families){
+  assert.ok(!/^(זמן|עובדים|עומס)/.test(f.pain),f.key+": "+f.pain);
+  assert.equal(opener(f).split("?").length,2,f.key);
+  assert.ok(opener(f).endsWith(f.pain+"?"),f.key);
+ }
 });
 
 test("the panel is reachable only through the existing ?demand=1 research path",()=>{
@@ -71,12 +76,12 @@ test("browser: the hiring panel renders above procurement, preselects, links out
    await b.open("",{width});
    const marker="סודי-12345";
    const out=await b.evaluate(`import("/demand-sources.js").then(m=>{
-    const host=document.querySelector("#panel");host.replaceChildren();
+    document.querySelector("#demand-host")?.remove();const host=document.createElement("section");host.id="demand-host";document.querySelector("main").append(host);
     m.renderDemand(host,"תבנית דוח שבועי לצוות, עם הדרכה קצרה ${marker}",null,"2026-12-16");
-    const hiring=host.querySelector(".demand-hiring");hiring.open=true;hiring.dispatchEvent(new Event("toggle"));
+    const hiring=host.querySelector(".demand-hiring");hiring.open=true;hiring.dispatchEvent(new Event("toggle"));hiring.scrollIntoView();
     const links=[...hiring.querySelectorAll("a")].map(a=>({href:a.href,target:a.target,rel:a.rel,ref:a.referrerPolicy}));
     return {order:[...host.children].map(n=>n.className),select:hiring.querySelector("select").value,links,
-     text:hiring.textContent,overflow:document.documentElement.scrollWidth-innerWidth,
+     text:hiring.textContent,height:hiring.getBoundingClientRect().height,overflow:document.documentElement.scrollWidth-innerWidth,
      right:Math.max(...[...hiring.querySelectorAll("*")].map(n=>n.getBoundingClientRect().right))-innerWidth};
    })`);
    assert.deepEqual(out.order.slice(0,2),["clarity-secondary demand-hiring","clarity-secondary demand-sources"],"width "+width);
@@ -88,6 +93,7 @@ test("browser: the hiring panel renders above procurement, preselects, links out
     assert.deepEqual([l.target,l.rel,l.ref],["_blank","noopener noreferrer","no-referrer"]);
    }
    for(const line of ["עובדה:","הסקה:","לבדוק לפני הצעה:","שאלה לפתיחת הפנייה:","היעדר מודעה אינו מעיד"])assert.ok(out.text.includes(line),line);
+   assert.ok(out.height>200,"panel is not visible at "+width+": "+out.height);
    assert.ok(out.overflow<=0,"page overflows at "+width+": "+out.overflow);
    assert.ok(out.right<=1,"panel overflows at "+width+": "+out.right);
   }
