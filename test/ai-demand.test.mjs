@@ -44,9 +44,24 @@ test("the deliverable's head picks the process; none or a tie leaves the choice 
  assert.equal(matchFamily(undefined),"");
  // The compass's own local deliverables (a closed list in app.js), with the area appended last.
  assert.equal(matchFamily("מדריך עבודה קצר עם תשובות מאושרות ודוגמאות בהקשר של צוותי שירות"),"service");
- assert.equal(matchFamily("דף בירור צרכים ואילוצים, עם חלופות מנומקות בהקשר של מרפאות"),"appointments");
+ // 17.12: the area says who the customer is, not which process this is. Until then it answered "appointments" here.
+ assert.equal(matchFamily("דף בירור צרכים ואילוצים, עם חלופות מנומקות בהקשר של מרפאות"),"");
  assert.equal(matchFamily("דוח התאמה בין מקורות עם רשימת פערים לבדיקה ידנית בהקשר של מרפאות"),"reports");
  assert.equal(matchFamily("דף בירור צרכים ואילוצים, עם חלופות מנומקות בהקשר של בתי דפוס"),"");
+});
+
+// Labels written before the fix (docs/release-readiness/connection-labels.json). The four sets are separate on purpose:
+// the lexicon was tuned on the first three. The holdout only guards against getting worse, and nothing may be tuned to it.
+test("the lexicon never preselects a process the labels reject, and the holdout does not get worse",()=>{
+ const rows=JSON.parse(read("docs/release-readiness/connection-labels.json")).labels;
+ const of=set=>rows.filter(x=>set==="holdout"||set==="dev"?x.split===set:x.set===set&&!x.ambiguous);
+ const wrong=list=>list.filter(x=>{const got=matchFamily(x.text);return got&&!x.accept.includes(got)}).map(x=>x.id+" "+matchFamily(x.text));
+ const right=list=>list.filter(x=>x.accept.includes(matchFamily(x.text))).length;
+ assert.deepEqual([of("local").length,of("pair").length,of("dev").length,of("holdout").length],[117,4,30,12]);
+ for(const set of ["local","pair","dev"])assert.deepEqual(wrong(of(set)),[],set);
+ assert.equal(right(of("local")),117);
+ assert.ok(right(of("dev"))>=27,"dev "+right(of("dev")));
+ assert.ok(wrong(of("holdout")).length<=1&&right(of("holdout"))>=6,"holdout "+right(of("holdout")));
 });
 
 test("volume says what was seen, never more",()=>{
