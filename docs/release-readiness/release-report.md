@@ -128,6 +128,7 @@
 ## 11. קישורים
 
 - הענף: `release/readiness-2026-12-16`, הקומיט d3fabd1 ומה שבא אחריו.
+- בקשת המיזוג, כטיוטה בלבד: github.com/ereztash/corsys-alumni-compass/pull/49. לא למזג.
 - התצוגה המקדימה של d3fabd1: corsys-alumni-compass-af8l4b2uj-ereztashs-projects.vercel.app. מוגנת בהתחברות.
 - ריצת CI על d3fabd1: מספר 49784516423.
 - תוצאות התרחישים: `evaluation-results.json`. ההרצה המוקלטת: `model-run-2026-12-16.json`.
