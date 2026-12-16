@@ -141,16 +141,18 @@ const commercialReady=function commercialReady(j){return j.confirmed&&j.supportM
 const priceStepOpen=j=>buyerSpecified(j)&&j.supportMode!=="practice"&&["asked","paid"].includes(j.demand);
 const journeyOutput=function journeyOutput(j){
  let ready=commercialReady(j);
+ // The pain is written in the buyer's voice ("we keep..."). Spliced into the sender's sentence it reads as the sender's own claim, so every draft quotes it as how the situation may sound and asks whether it is familiar.
+ const sounds="«"+String(j.pain||"").trim().replace(/[.\s]+$/,"")+"»";
  const offer="טיוטת שירות לבדיקה: "+j.deliverable+" עבור "+(j.buyer||"קהל שטרם נבחר")+". המצב שנרצה לשפר: "+j.pain+".";
  const review=j.priorAction?priorActionPlan(j):null;
  if(review)return {offer,next:review.next,mode:"review",msg:"",ready:false,review};
  let next,mode,msg;
  if(j.supportMode==="practice"){mode="practice";next=supportPlan(j).test;msg="";}
  else if(!buyerSpecified(j)){mode="locate";next="בחרו אדם אחד שכבר נעזר בכם בעבר. בדקו מי עוד נמצא היום במצב דומה, לפני שמנסחים פנייה לקהל.";msg="";}
- else if(j.access==="none"){mode="locate";next="בחרו אדם אחד שמכיר את הקהל, ובקשו היכרות. אין צורך לבנות מוצר כדי להתחיל.";msg="היי, אני בוחן/ת כיוון לשירות עבור "+j.buyer+". עולה לך אדם שמכיר את המצב הזה: "+j.pain+"? אם כן, אשמח שתבדוק/י איתו אם מתאים לו להכיר.";}
- else if(j.access==="intro"){mode="intro";next="בקשו מהמכר לבדוק אם אדם מתאים מעוניין בהיכרות. אל תשלחו פנייה לאדם שלא הסכים לקבל אותה.";msg="היי, אני בוחן/ת מענה למצב הזה: "+j.pain+". עולה לך מישהו מ"+j.buyer+" שזה רלוונטי עבורו? אם מתאים, אפשר לבדוק איתו אם ירצה שנכיר.";}
- else if(ready){mode="pilot";const price=String(j.price||"").trim();next=price?"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים, ואמרו את המחיר שבחרתם: "+price+".":"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.";msg="היי, רציתי לחזור לנושא של "+j.pain+". אני בוחן/ת פיילוט קטן: "+j.deliverable+"."+(price?" המחיר לפיילוט כזה: "+price+".":"")+" מתאים לדבר על מקרה אחד כדי לבדוק מה יהיה שימושי ומה כלול?";}
- else {mode="discovery";next=j.ability==="tested"?"בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.":"בררו צורך אמיתי בשיחה; אם יש התאמה, התנסו בתוצר מצומצם על מידע לא חסוי לפני התחייבות.";msg="היי, אני בוחן/ת איך אפשר לעזור במצב הזה: "+j.pain+". אשמח להבין מתי נתקלתם בזה לאחרונה, איך אתם מתמודדים היום ומה עדיין לא עובד. מתאים לדבר עשר דקות?";}
+ else if(j.access==="none"){mode="locate";next="בחרו אדם אחד שמכיר את הקהל, ובקשו היכרות. אין צורך לבנות מוצר כדי להתחיל.";msg="היי, אני בוחן/ת כיוון לשירות עבור "+j.buyer+". עולה לך אדם שמכיר מצב שנשמע כך: "+sounds+"? אם כן, אשמח שתבדוק/י איתו אם מתאים לו להכיר.";}
+ else if(j.access==="intro"){mode="intro";next="בקשו מהמכר לבדוק אם אדם מתאים מעוניין בהיכרות. אל תשלחו פנייה לאדם שלא הסכים לקבל אותה.";msg="היי, אני בוחן/ת מענה למצב שנשמע כך: "+sounds+". עולה לך מישהו מ"+j.buyer+" שזה רלוונטי עבורו? אם מתאים, אפשר לבדוק איתו אם ירצה שנכיר.";}
+ else if(ready){mode="pilot";const price=String(j.price||"").trim();next=price?"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים, ואמרו את המחיר שבחרתם: "+price+".":"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.";msg="היי, אני בוחן/ת פיילוט קטן: "+j.deliverable+". הוא מיועד למצב שנשמע כך: "+sounds+"."+(price?" המחיר לפיילוט כזה: "+price+".":"")+" מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?";}
+ else {mode="discovery";next=j.ability==="tested"?"בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.":"בררו צורך אמיתי בשיחה; אם יש התאמה, התנסו בתוצר מצומצם על מידע לא חסוי לפני התחייבות.";msg="היי, אני בודק/ת אם המצב הזה מוכר לך: "+sounds+". אם כן, אשמח להבין איך מתמודדים היום ומה עדיין לא עובד. מתאים לדבר עשר דקות?";}
  if(j.outreach!==null&&buyerSpecified(j)&&mode!=="practice")msg=j.outreach;
  if(typeof assetPilot==="function"&&assetPilot()){const step=contactStep(j,{hasBuyer:buyerSpecified(j),mode});if(step){({next,msg,mode,ready}=step);}}
  if(typeof comparisonPilot==="function"&&comparisonPilot())next=boundFirstTest(next,j.profile);

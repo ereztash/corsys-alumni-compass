@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "729e80c6d533b91cc4098d74a30b1b5177123012",
-    "app.js": "ccd97a2adb16387679bce5dc85b3c06827c46a1e",
+    "app.js": "63d0874b7e9f7c830786d8904b51c364e8c735b8",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -178,5 +178,9 @@
     "parentFix": "b998a9b5415d3c4632fe04042148dd0e897e350f",
     "scope": "Release-readiness integration (16.12), branch release/readiness-2026-12-16: QA line (#44/#45, geometry and visual gates) + demand-source pilot (#47) + measured pilot and behavioral fix. Statement-level merge only; three conflicts resolved toward the behavioral fix (price after a reported need, outcome step on by default) while keeping opt-in pilot flags. No Production change; PR to main only on the owner's word. The prior-contact question renders after the next step and draft, not above them.",
     "parentIndex": "d4114b7e0197c51f1ef3223652683771b387708a"
+  },
+  "outreachVoice": {
+    "parentApp": "ccd97a2adb16387679bce5dc85b3c06827c46a1e",
+    "scope": "Release readiness (16.12), not merged or deployed. The four outreach drafts (discovery, pilot, intro, locate) quote the model's buyer-voice pain as how the situation may sound («...») and ask whether it is familiar, instead of splicing it into the sender's sentence or assuming the recipient raised it. Found by scripts/readiness-eval.mjs: pain_voice failed in 24 of 24 model-path drafts before, 0 after; the discovery draft no longer asks 'when did you last run into this' before anyone said they did. Owner review required before any merge."
   }
 }

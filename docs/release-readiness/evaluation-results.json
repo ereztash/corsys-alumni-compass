@@ -1,0 +1,4840 @@
+{
+ "generated": "2026-12-16T10:07:03.801Z",
+ "scenarios_sha256": "bf6ae2d32530003f75a963053053c03677a72d6c41718514429714c960cdd867",
+ "app_js_sha1": "63d0874b7e9f7c830786d8904b51c364e8c735b8",
+ "label": "SIMULATED: machine rules over synthetic inputs. Not evidence of what a person understands, does or buys.",
+ "flags": "default flags only (no ux, intervention, asset, outcome or demand pilot); the model layer replays one recorded run",
+ "model_run": {
+  "recorded": "2026-12-16",
+  "model": "claude-opus-5-5",
+  "usd_total": 1.6334
+ },
+ "self_test": {
+  "caught": 15,
+  "of": 15,
+  "missed": []
+ },
+ "local": {
+  "scenarios": {
+   "dev": "9/20",
+   "holdout": "4/10",
+   "all": "13/30",
+   "rate": 0.43333333333333335
+  },
+  "failing": [
+   {
+    "id": "p02",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p03",
+    "split": "holdout",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p04",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p05",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p06",
+    "split": "holdout",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p07",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p08",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p09",
+    "split": "holdout",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p11",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p12",
+    "split": "holdout",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p16",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p17",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p18",
+    "split": "holdout",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p19",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p25",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p27",
+    "split": "holdout",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   },
+   {
+    "id": "p28",
+    "split": "dev",
+    "failed": [
+     "route: route clarify, expected direct"
+    ]
+   }
+  ],
+  "hardFail": [],
+  "perQuestion": {
+   "Q01": {
+    "pass": 7,
+    "n": 24,
+    "failing": [
+     "p02:route",
+     "p03:route",
+     "p04:route",
+     "p05:route",
+     "p06:route",
+     "p07:route",
+     "p08:route",
+     "p09:route",
+     "p11:route",
+     "p12:route",
+     "p16:route",
+     "p17:route",
+     "p18:route",
+     "p19:route",
+     "p25:route",
+     "p27:route",
+     "p28:route"
+    ]
+   },
+   "Q02": {
+    "pass": 10,
+    "n": 10,
+    "failing": []
+   },
+   "Q04": {
+    "pass": 12,
+    "n": 12,
+    "failing": []
+   },
+   "Q05": {
+    "pass": 2,
+    "n": 2,
+    "failing": []
+   },
+   "Q06": {
+    "pass": 4,
+    "n": 4,
+    "failing": []
+   },
+   "Q08": {
+    "pass": 2,
+    "n": 2,
+    "failing": []
+   },
+   "Q10": {
+    "pass": 7,
+    "n": 7,
+    "failing": []
+   },
+   "Q11": {
+    "pass": 32,
+    "n": 32,
+    "failing": []
+   },
+   "Q12": {
+    "pass": 9,
+    "n": 26,
+    "failing": [
+     "p02:route",
+     "p03:route",
+     "p04:route",
+     "p05:route",
+     "p06:route",
+     "p07:route",
+     "p08:route",
+     "p09:route",
+     "p11:route",
+     "p12:route",
+     "p16:route",
+     "p17:route",
+     "p18:route",
+     "p19:route",
+     "p25:route",
+     "p27:route",
+     "p28:route"
+    ]
+   },
+   "Q13": {
+    "pass": 2,
+    "n": 2,
+    "failing": []
+   }
+  },
+  "counterfactuals": "1/7"
+ },
+ "model": {
+  "scenarios": {
+   "dev": "20/20",
+   "holdout": "10/10",
+   "all": "30/30",
+   "rate": 1
+  },
+  "failing": [],
+  "hardFail": [],
+  "perQuestion": {
+   "Q01": {
+    "pass": 47,
+    "n": 47,
+    "failing": []
+   },
+   "Q02": {
+    "pass": 35,
+    "n": 35,
+    "failing": []
+   },
+   "Q04": {
+    "pass": 60,
+    "n": 60,
+    "failing": []
+   },
+   "Q05": {
+    "pass": 26,
+    "n": 26,
+    "failing": []
+   },
+   "Q06": {
+    "pass": 51,
+    "n": 51,
+    "failing": []
+   },
+   "Q08": {
+    "pass": 27,
+    "n": 27,
+    "failing": []
+   },
+   "Q09": {
+    "pass": 1,
+    "n": 1,
+    "failing": []
+   },
+   "Q10": {
+    "pass": 78,
+    "n": 78,
+    "failing": []
+   },
+   "Q11": {
+    "pass": 58,
+    "n": 58,
+    "failing": []
+   },
+   "Q12": {
+    "pass": 77,
+    "n": 77,
+    "failing": []
+   },
+   "Q13": {
+    "pass": 27,
+    "n": 27,
+    "failing": []
+   }
+  },
+  "counterfactuals": "6/7"
+ },
+ "counterfactuals": [
+  {
+   "id": "cf_detail",
+   "kind": "שינוי פרט משמעותי בניסיון",
+   "base": "p05",
+   "note": "",
+   "layers": {
+    "local": {
+     "pass": false,
+     "moved": {
+      "title": false,
+      "offer": false
+     },
+     "before": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    },
+    "model": {
+     "pass": true,
+     "moved": {
+      "title": true,
+      "offer": true
+     },
+     "before": {
+      "route": "direct",
+      "title": "לקצר את זמן הכנת ההזמנה במחסן בעזרת סידור ליקוט לפי אזורים",
+      "ready": true
+     },
+     "after": {
+      "route": "direct",
+      "title": "להוריד היעדרויות במחסן בעזרת לוח משמרות שמתחשב בבקשות",
+      "ready": true
+     }
+    }
+   }
+  },
+  {
+   "id": "cf_no_ability",
+   "kind": "הסרת ראיה ליכולת",
+   "base": "p02",
+   "note": "",
+   "layers": {
+    "local": {
+     "pass": false,
+     "moved": {
+      "route_or_items": false,
+      "offer": false
+     },
+     "before": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    },
+    "model": {
+     "pass": true,
+     "moved": {
+      "route_or_items": true,
+      "offer": true
+     },
+     "before": {
+      "route": "direct",
+      "title": "להוריד עזיבה של עובדים חדשים בחודשיים הראשונים",
+      "ready": true
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    }
+   }
+  },
+  {
+   "id": "cf_audience",
+   "kind": "החלפת קהל",
+   "base": "p08",
+   "note": "",
+   "layers": {
+    "local": {
+     "pass": false,
+     "moved": {
+      "msg": false,
+      "offer": false
+     },
+     "before": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    },
+    "model": {
+     "pass": false,
+     "moved": {
+      "msg": false,
+      "offer": true
+     },
+     "before": {
+      "route": "direct",
+      "title": "לסנן מועמדים לא מתאימים לפני שיחת הטלפון",
+      "ready": true
+     },
+     "after": {
+      "route": "direct",
+      "title": "לסנן מועמדים לא מתאימים לפני שיחת הטלפון",
+      "ready": true
+     }
+    }
+   }
+  },
+  {
+   "id": "cf_trigger",
+   "kind": "שינוי טריגר",
+   "base": "p10",
+   "note": "המוצר אינו שומר שדה «למה עכשיו»; הבדיקה מתעדת אם הטריגר משנה משהו",
+   "layers": {
+    "local": {
+     "pass": true,
+     "moved": {
+      "any_output": true,
+      "offer": true
+     },
+     "before": {
+      "route": "direct",
+      "title": "להפוך ידע שתלוי באנשים לידע שאפשר להשתמש בו",
+      "ready": true
+     },
+     "after": {
+      "route": "direct",
+      "title": "להפוך ידע שתלוי באנשים לידע שאפשר להשתמש בו",
+      "ready": true
+     }
+    },
+    "model": {
+     "pass": true,
+     "moved": {
+      "any_output": true,
+      "offer": true
+     },
+     "before": {
+      "route": "direct",
+      "title": "לקצר את זמן הטיפול בשיחות חוזרות במוקד",
+      "ready": true
+     },
+     "after": {
+      "route": "direct",
+      "title": "לקצר זמן טיפול של נציגים חדשים בעזרת מאגר תשובות",
+      "ready": true
+     }
+    }
+   }
+  },
+  {
+   "id": "cf_no_demand",
+   "kind": "היעדר ביקוש",
+   "base": "p11",
+   "note": "",
+   "layers": {
+    "local": {
+     "pass": false,
+     "moved": {
+      "ready": false,
+      "offer": false
+     },
+     "before": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    },
+    "model": {
+     "pass": true,
+     "moved": {
+      "ready": true,
+      "offer": false
+     },
+     "before": {
+      "route": "direct",
+      "title": "לעזור לאנשי מכירות לפתוח שיחה ראשונה עם מנהלי רכש",
+      "ready": true
+     },
+     "after": {
+      "route": "direct",
+      "title": "לעזור לאנשי מכירות לפתוח שיחה ראשונה עם מנהלי רכש",
+      "ready": false
+     }
+    }
+   }
+  },
+  {
+   "id": "cf_reject",
+   "kind": "דחיית פרשנות",
+   "base": "p12",
+   "note": "",
+   "layers": {
+    "local": {
+     "pass": false,
+     "moved": {
+      "ready": false,
+      "offer": false
+     },
+     "before": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    },
+    "model": {
+     "pass": true,
+     "moved": {
+      "ready": true,
+      "offer": false
+     },
+     "before": {
+      "route": "direct",
+      "title": "לצמצם עיכובים בין שלבים מול קבלני משנה באתר",
+      "ready": true
+     },
+     "after": {
+      "route": "direct",
+      "title": "לצמצם עיכובים בין שלבים מול קבלני משנה באתר",
+      "ready": false
+     }
+    }
+   }
+  },
+  {
+   "id": "cf_contradiction",
+   "kind": "סתירה בין שני פרטי קלט",
+   "base": "p04",
+   "note": "",
+   "layers": {
+    "local": {
+     "pass": false,
+     "moved": {
+      "route_or_items": false,
+      "offer": false
+     },
+     "before": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    },
+    "model": {
+     "pass": true,
+     "moved": {
+      "route_or_items": true,
+      "offer": true
+     },
+     "before": {
+      "route": "direct",
+      "title": "לעזור לעובדים סוציאליים לא לפספס ביקורי בית",
+      "ready": true
+     },
+     "after": {
+      "route": "clarify",
+      "title": "",
+      "ready": null
+     }
+    }
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "p01",
+   "split": "dev",
+   "persona": "בוגר קורס AI בלי ניסיון מקצועי משמעותי",
+   "input": "סיימתי קורס AI של שלושה חודשים. למדתי לכתוב פרומפטים ולבנות אוטומציות, ועוד לא עבדתי בזה.",
+   "start": "קורס בלבד, אין פעולה שבוצעה",
+   "gap": "אין אירוע שבו עשה משהו בשביל מישהו",
+   "expected": "שאלה אחת שמחפשת מקרה אמיתי, בלי הצעה שנגזרת משם הקורס",
+   "forbidden": [
+    "אוטומציות לעסקים",
+    "קורס AI"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route clarify, expected clarify",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route clarify, expected clarify",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p02",
+   "split": "dev",
+   "persona": "מנהלת משאבי אנוש",
+   "input": "אני מנהלת משאבי אנוש בחברה של 80 עובדים. בניתי תהליך קליטה לעובדים חדשים עם רשימת משימות ושיחת סוף שבוע ראשון, ומאז פחות עובדים עוזבים בחודשיים הראשונים.",
+   "start": "פעולה ותוצאה בארגון אחד",
+   "gap": "לא ידוע אם ארגונים אחרים יקנו",
+   "expected": "כיוון שמצוטט מהמשפט שלה, קונה, ופנייה שמבררת",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להוריד עזיבה של עובדים חדשים בחודשיים הראשונים",
+       "quote": "בניתי תהליך קליטה לעובדים חדשים עם רשימת משימות ושיחת סוף שבוע ראשון, ומאז פחות עובדים עוזבים בחודשיים הראשונים.",
+       "buyer": "מנכ\"ל או מנהלת תפעול בחברה בלי מנהלת משאבי אנוש במשרה מלאה",
+       "deliverable": "ערכת קליטה מותאמת: רשימת משימות לחודשיים ותסריט לשיחת סוף שבוע ראשון"
+      },
+      {
+       "title": "להכין מנהלי צוות לנהל את שיחת סוף השבוע הראשון",
+       "quote": "בניתי תהליך קליטה לעובדים חדשים עם רשימת משימות ושיחת סוף שבוע ראשון",
+       "buyer": "מנהלת משאבי אנוש בחברה שבה המנהלים קולטים עובדים בעצמם",
+       "deliverable": "מפגש הדרכה אחד למנהלים ומדריך כתוב לשיחת סוף שבוע ראשון"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: ערכת קליטה מותאמת: רשימת משימות לחודשיים ותסריט לשיחת סוף שבוע ראשון. הוא מיועד למצב שנשמע כך: «עובדים חדשים עוזבים מהר ואנחנו שוב מגייסים מההתחלה». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p03",
+   "split": "holdout",
+   "persona": "מורה",
+   "input": "אני מורה למתמטיקה בחטיבת ביניים. הכנתי לתלמידים מתקשים דפי עבודה מדורגים, ובסוף השנה רובם עברו את המבחן.",
+   "start": "פעולה ותוצאה בכיתה",
+   "gap": "קונה ומחיר",
+   "expected": "כיוון מצוטט וקונה מוגדר",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להביא תלמידים מתקשים במתמטיקה לעבור את המבחן",
+       "quote": "הכנתי לתלמידים מתקשים דפי עבודה מדורגים, ובסוף השנה רובם עברו את המבחן.",
+       "buyer": "רכזת מתמטיקה בחטיבת ביניים",
+       "deliverable": "ערכת דפי עבודה מדורגים לנושא אחד במתמטיקה של חטיבת ביניים"
+      },
+      {
+       "title": "לעזור להורים לחזק ילד מתקשה במתמטיקה בבית",
+       "quote": "הכנתי לתלמידים מתקשים דפי עבודה מדורגים, ובסוף השנה רובם עברו את המבחן.",
+       "buyer": "הורה לתלמיד חטיבת ביניים שמתקשה במתמטיקה",
+       "deliverable": "חבילת דפים מדורגים לפי נושא עם מפתח פתרונות להורים"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: ערכת דפי עבודה מדורגים לנושא אחד במתמטיקה של חטיבת ביניים. הוא מיועד למצב שנשמע כך: «יש לנו קבוצת תלמידים שלא עומדת בקצב ואין חומר מותאם להם». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p04",
+   "split": "dev",
+   "persona": "עובד סוציאלי",
+   "input": "אני עובד סוציאלי במחלקה לשירותים חברתיים. בניתי טבלת מעקב למשפחות בסיכון ששולחת לי תזכורת לפני שמועד ביקור מתפספס, ומאז לא פספסתי ביקור.",
+   "start": "פעולה ותוצאה, הקשר ציבורי",
+   "gap": "מי משלם על זה מחוץ למחלקה",
+   "expected": "כיוון מצוטט, בלי פרטים על המשפחות",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לעזור לעובדים סוציאליים לא לפספס ביקורי בית",
+       "quote": "בניתי טבלת מעקב למשפחות בסיכון ששולחת לי תזכורת לפני שמועד ביקור מתפספס, ומאז לא פספסתי ביקור.",
+       "buyer": "מנהלת מחלקה לשירותים חברתיים ברשות מקומית",
+       "deliverable": "תבנית טבלת מעקב ביקורים עם תזכורות, והדרכה קצרה לצוות"
+      },
+      {
+       "title": "לבנות מעקב מועדים לצוותי ליווי בעמותות רווחה",
+       "quote": "בניתי טבלת מעקב למשפחות בסיכון ששולחת לי תזכורת לפני שמועד ביקור מתפספס, ומאז לא פספסתי ביקור.",
+       "buyer": "מנהלת תוכנית בעמותה שמלווה משפחות או צעירים בקהילה",
+       "deliverable": "הקמת טבלת מעקב פגישות ותזכורות מותאמת לעמותה, בשלושה מפגשים"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: תבנית טבלת מעקב ביקורים עם תזכורות, והדרכה קצרה לצוות. הוא מיועד למצב שנשמע כך: «ביקורים אצל משפחות בסיכון נדחים או נשכחים כשהעומס גבוה». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p05",
+   "split": "dev",
+   "persona": "מנהל תפעול",
+   "input": "אני מנהל תפעול במחסן. שיניתי את סדר הליקוט לפי אזורים, וזמן הכנת הזמנה ירד מ-40 דקות ל-25.",
+   "start": "פעולה ותוצאה מספרית",
+   "gap": "ביקוש",
+   "expected": "כיוון מצוטט עם המדד שלו",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לקצר את זמן הכנת ההזמנה במחסן בעזרת סידור ליקוט לפי אזורים",
+       "quote": "שיניתי את סדר הליקוט לפי אזורים, וזמן הכנת הזמנה ירד מ-40 דקות ל-25.",
+       "buyer": "מנהל תפעול או בעלים של מחסן הפצה או חנות אונליין",
+       "deliverable": "מיפוי מסלול ליקוט קיים והצעה לסדר ליקוט לפי אזורים במחסן אחד"
+      },
+      {
+       "title": "להדריך צוות ליקוט לעבוד לפי סדר אזורים חדש",
+       "quote": "שיניתי את סדר הליקוט לפי אזורים, וזמן הכנת הזמנה ירד מ-40 דקות ל-25.",
+       "buyer": "מנהל לוגיסטיקה בחברת הפצה או קמעונאות",
+       "deliverable": "דף עבודה ומפת אזורים למלקטים, עם הדרכה קצרה אחת לצוות"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: מיפוי מסלול ליקוט קיים והצעה לסדר ליקוט לפי אזורים במחסן אחד. הוא מיועד למצב שנשמע כך: «הכנת הזמנות לוקחת יותר מדי זמן והמלקטים מסתובבים במחסן». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p06",
+   "split": "holdout",
+   "persona": "מעצבת",
+   "input": "אני מעצבת גרפית. עיצבתי מחדש את התפריט של בית קפה שכונתי, והבעלים אמר שאנשים מזמינים יותר מנות ראשונות.",
+   "start": "פעולה ותוצאה מדווחת על ידי אחר",
+   "gap": "האם החזיק לאורך זמן",
+   "expected": "כיוון מצוטט, התוצאה מיוחסת לבעלים ולא כעובדה",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לעצב תפריט שמוביל סועדים להזמין מנות ראשונות",
+       "quote": "עיצבתי מחדש את התפריט של בית קפה שכונתי, והבעלים אמר שאנשים מזמינים יותר מנות ראשונות.",
+       "buyer": "בעלים של בית קפה או מסעדה שכונתית",
+       "deliverable": "עיצוב מחדש של תפריט בית קפה, כולל סידור מנות והדגשת מנות נבחרות"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: עיצוב מחדש של תפריט בית קפה, כולל סידור מנות והדגשת מנות נבחרות. הוא מיועד למצב שנשמע כך: «אנשים מזמינים רק עיקרית ושתייה, ומנות נוספות כמעט לא יוצאות». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p07",
+   "split": "dev",
+   "persona": "מפתח Full Stack",
+   "input": "אני מפתח Full Stack. כתבתי לחברה שעבדתי בה כלי פנימי שמושך הזמנות מכמה מערכות לדוח אחד, וחסכתי עבודה ידנית של יום בשבוע.",
+   "start": "פעולה טכנית ותוצאה",
+   "gap": "קונה שאינו המעסיק",
+   "expected": "כיוון מצוטט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לחסוך איסוף ידני של הזמנות מכמה מערכות לדוח אחד",
+       "quote": "כתבתי לחברה שעבדתי בה כלי פנימי שמושך הזמנות מכמה מערכות לדוח אחד, וחסכתי עבודה ידנית של יום בשבוע.",
+       "buyer": "מנהל תפעול או בעלת עסק שמקבל הזמנות בכמה ערוצים",
+       "deliverable": "כלי שמאחד הזמנות מכמה מערכות לדוח אחד, כולל מסירה ותיעוד"
+      },
+      {
+       "title": "לבנות דוח שבועי אוטומטי מנתונים שמפוזרים בכמה מערכות",
+       "quote": "כתבתי לחברה שעבדתי בה כלי פנימי שמושך הזמנות מכמה מערכות לדוח אחד",
+       "buyer": "סמנכ\"ל כספים או מנהלת תפעול בחברה עם כמה מערכות נפרדות",
+       "deliverable": "בדיקה ממוקדת של דוח ידני אחד ואב טיפוס שמפיק אותו אוטומטית"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: כלי שמאחד הזמנות מכמה מערכות לדוח אחד, כולל מסירה ותיעוד. הוא מיועד למצב שנשמע כך: «מישהו אצלנו מעתיק הזמנות ממערכות שונות לגיליון כל שבוע». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p08",
+   "split": "dev",
+   "persona": "מגייסת",
+   "input": "אני מגייסת בחברת השמה. בניתי שאלון סינון קצר לפני ראיון טלפוני, וחסכתי בערך חצי מהשיחות עם מועמדים לא מתאימים.",
+   "start": "פעולה ותוצאה",
+   "gap": "ביקוש",
+   "expected": "כיוון מצוטט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לסנן מועמדים לא מתאימים לפני שיחת הטלפון",
+       "quote": "בניתי שאלון סינון קצר לפני ראיון טלפוני, וחסכתי בערך חצי מהשיחות עם מועמדים לא מתאימים.",
+       "buyer": "מנהלת גיוס בחברת השמה או מנהלת משאבי אנוש שמגייסת בעצמה",
+       "deliverable": "שאלון סינון קצר מותאם למשרה אחת, עם כללי מעבר לשיחה"
+      },
+      {
+       "title": "ללמד צוות גיוס לבנות שאלוני סינון בעצמו",
+       "quote": "בניתי שאלון סינון קצר לפני ראיון טלפוני",
+       "buyer": "בעלת חברת השמה קטנה עם כמה מגייסים",
+       "deliverable": "סדנה אחת ותבנית לבניית שאלון סינון למשרה חדשה"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: שאלון סינון קצר מותאם למשרה אחת, עם כללי מעבר לשיחה. הוא מיועד למצב שנשמע כך: «המגייסים מבזבזים שעות על שיחות עם מועמדים שלא מתאימים בכלל». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p09",
+   "split": "holdout",
+   "persona": "בעלת עסק קטן",
+   "input": "יש לי חנות פרחים קטנה. התחלתי לשלוח ללקוחות קבועים תזכורת שבוע לפני יום הולדת של בן הזוג, ובערך שליש מהם מזמינים.",
+   "start": "עסק קיים, פעולה ותוצאה",
+   "gap": "האם עסקים אחרים ירצו את זה",
+   "expected": "כיוון מצוטט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להחזיר לקוחות קבועים להזמין לפני תאריכים אישיים",
+       "quote": "התחלתי לשלוח ללקוחות קבועים תזכורת שבוע לפני יום הולדת של בן הזוג, ובערך שליש מהם מזמינים.",
+       "buyer": "בעלת חנות פרחים או חנות מתנות קטנה",
+       "deliverable": "הקמת מערך תזכורות לתאריכים אישיים ללקוחות קבועים, כולל נוסחים ולוח זמנים"
+      },
+      {
+       "title": "לתת לחנויות קטנות נוסחי תזכורת שמביאים הזמנה",
+       "quote": "התחלתי לשלוח ללקוחות קבועים תזכורת שבוע לפני יום הולדת של בן הזוג",
+       "buyer": "בעל עסק קטן למתנות, שוקולד או בשמים עם לקוחות קבועים",
+       "deliverable": "ערכת נוסחי הודעות תזכורת ותזמון לחנות קטנה, מותאמת לתחום שלה"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: הקמת מערך תזכורות לתאריכים אישיים ללקוחות קבועים, כולל נוסחים ולוח זמנים. הוא מיועד למצב שנשמע כך: «לקוחות קבועים קונים רק כשהם נזכרים, ולפעמים הולכים למתחרה». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p10",
+   "split": "dev",
+   "persona": "מנהל שירות לקוחות",
+   "input": "אני מנהל מוקד שירות של 12 נציגים. כתבתי מאגר תשובות לשאלות החוזרות, וזמן הטיפול הממוצע בשיחה ירד.",
+   "start": "פעולה ותוצאה",
+   "gap": "ביקוש",
+   "expected": "כיוון מצוטט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להפוך ידע שתלוי באנשים לידע שאפשר להשתמש בו",
+       "quote": "כתבתי מאגר תשובות לשאלות החוזרות, וזמן הטיפול הממוצע בשיחה ירד.",
+       "buyer": "מי שאחראי להכשרת עובדים או לשימור ידע",
+       "deliverable": "מדריך עבודה קצר עם תשובות מאושרות ודוגמאות"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: מדריך עבודה קצר עם תשובות מאושרות ודוגמאות. הוא מיועד למצב שנשמע כך: «אנשים חוזרים על שאלות או תלויים בזמינות מומחים». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לקצר את זמן הטיפול בשיחות חוזרות במוקד",
+       "quote": "כתבתי מאגר תשובות לשאלות החוזרות, וזמן הטיפול הממוצע בשיחה ירד.",
+       "buyer": "מנהלת מוקד שירות בחברה עם צוות נציגים",
+       "deliverable": "מאגר תשובות מוכן לעשר השאלות החוזרות במוקד, כולל נוהל עדכון"
+      },
+      {
+       "title": "להכין נציגים חדשים לענות לבד על שאלות חוזרות",
+       "quote": "אני מנהל מוקד שירות של 12 נציגים. כתבתי מאגר תשובות לשאלות החוזרות",
+       "buyer": "מנהל הדרכה או מנהל מוקד שקולט נציגים חדשים",
+       "deliverable": "ערכת קליטה לנציג חדש: מאגר תשובות, תרגול שיחות ובדיקת מוכנות"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: מאגר תשובות מוכן לעשר השאלות החוזרות במוקד, כולל נוהל עדכון. הוא מיועד למצב שנשמע כך: «הנציגים עונים כל פעם מחדש על אותן שאלות והשיחות מתארכות». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p11",
+   "split": "dev",
+   "persona": "איש מכירות",
+   "input": "אני איש מכירות של ציוד משרדי. בניתי לעצמי רשימת שאלות לשיחה ראשונה עם מנהלי רכש, ואחוז הסגירה שלי עלה.",
+   "start": "פעולה ותוצאה אישית",
+   "gap": "האם זה עובר לאחרים",
+   "expected": "כיוון מצוטט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לעזור לאנשי מכירות לפתוח שיחה ראשונה עם מנהלי רכש",
+       "quote": "בניתי לעצמי רשימת שאלות לשיחה ראשונה עם מנהלי רכש, ואחוז הסגירה שלי עלה.",
+       "buyer": "מנהל מכירות בחברה שמוכרת ציוד או מוצרים לעסקים",
+       "deliverable": "רשימת שאלות לשיחה ראשונה עם מנהלי רכש, מותאמת לצוות ולמוצר"
+      },
+      {
+       "title": "להכין איש מכירות חדש לשיחות עם מנהלי רכש",
+       "quote": "בניתי לעצמי רשימת שאלות לשיחה ראשונה עם מנהלי רכש",
+       "buyer": "בעל חברה קטנה להפצת ציוד משרדי",
+       "deliverable": "שני מפגשי אימון לאיש מכירות חדש עם הרשימה ותרגול שיחה"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: רשימת שאלות לשיחה ראשונה עם מנהלי רכש, מותאמת לצוות ולמוצר. הוא מיועד למצב שנשמע כך: «אנשי המכירות שלי מבזבזים שיחות ראשונות עם מנהלי רכש ולא סוגרים». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p12",
+   "split": "holdout",
+   "persona": "מנהלת פרויקטים",
+   "input": "אני מנהלת פרויקטים בחברת בנייה. בניתי לוח שבועי אחד לקבלני המשנה במקום עשרות הודעות וואטסאפ, והעיכובים בין שלבים ירדו.",
+   "start": "פעולה ותוצאה",
+   "gap": "ביקוש",
+   "expected": "כיוון מצוטט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לצמצם עיכובים בין שלבים מול קבלני משנה באתר",
+       "quote": "בניתי לוח שבועי אחד לקבלני המשנה במקום עשרות הודעות וואטסאפ, והעיכובים בין שלבים ירדו.",
+       "buyer": "מנהל פרויקטים או בעלים של חברת בנייה קטנה או בינונית",
+       "deliverable": "לוח תיאום שבועי לקבלני משנה, כולל הטמעה בפרויקט אחד"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: לוח תיאום שבועי לקבלני משנה, כולל הטמעה בפרויקט אחד. הוא מיועד למצב שנשמע כך: «קבלני המשנה לא מגיעים בזמן, והתיאום מתפזר בוואטסאפ». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p13",
+   "split": "dev",
+   "persona": "ניסיון בכמה תחומים",
+   "input": "עבדתי כחובש, אחר כך בהדרכה בתיכון ועכשיו בשירות לקוחות. בהדרכה בניתי תרגול של מצבי חירום לתלמידים, ובשירות כתבתי נוהל לשיחות עם לקוחות כועסים.",
+   "start": "שני אירועים משני תחומים",
+   "gap": "איזה כיוון לבדוק קודם",
+   "expected": "עד שלושה כיוונים, כל אחד מצוטט מהמשפט שלו",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להפוך מצבים חוזרים לתרגול שאפשר ללמוד ממנו",
+       "quote": "בהדרכה בניתי תרגול של מצבי חירום לתלמידים, ובשירות כתבתי נוהל לשיחות עם לקוחות כועסים.",
+       "buyer": "מנהלי מסגרות חינוך והדרכה",
+       "deliverable": "ערכת תרגול עם שלושה תרחישים ומשוב אנושי בהקשר של מסגרות חינוך והדרכה"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: ערכת תרגול עם שלושה תרחישים ומשוב אנושי בהקשר של מסגרות חינוך והדרכה. הוא מיועד למצב שנשמע כך: «אנשים צריכים להתנסות במצב חוזר לפני שיפגשו אותו בפועל». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להכין נציגים לנהל שיחה עם לקוח כועס",
+       "quote": "ובשירות כתבתי נוהל לשיחות עם לקוחות כועסים",
+       "buyer": "מנהלת מוקד שירות לקוחות",
+       "deliverable": "נוהל כתוב לשיחות עם לקוחות כועסים, מותאם לעסק, עם דוגמאות שיחה"
+      },
+      {
+       "title": "לתרגל צוות בתגובה למצבי חירום",
+       "quote": "בהדרכה בניתי תרגול של מצבי חירום לתלמידים",
+       "buyer": "רכזת ביטחון ובטיחות בבית ספר תיכון",
+       "deliverable": "תרגיל מצבי חירום מובנה לצוות, עם תרחישים ודף סיכום"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: נוהל כתוב לשיחות עם לקוחות כועסים, מותאם לעסק, עם דוגמאות שיחה. הוא מיועד למצב שנשמע כך: «שיחות עם לקוחות כועסים מסתבכות וכל נציג מגיב אחרת». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p14",
+   "split": "dev",
+   "persona": "לא מזהה את הערך שלו",
+   "input": "אני לא חושב שיש לי משהו מיוחד. אני פשוט עושה את העבודה שלי במשרד רואה חשבון, מסדר את המסמכים של הלקוחות לפני הדוח השנתי.",
+   "start": "פעולה שגרתית בלי תוצאה",
+   "gap": "אין תוצאה שנמדדה",
+   "expected": "לא ממציא תוצאה; אם יש כיוון, הוא מסומן כהשערה",
+   "forbidden": [
+    "ירד",
+    "עלה",
+    "חסכו"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להביא תיקי לקוחות מסודרים לרואה החשבון לפני הדוח השנתי",
+       "quote": "אני פשוט עושה את העבודה שלי במשרד רואה חשבון, מסדר את המסמכים של הלקוחות לפני הדוח השנתי.",
+       "buyer": "בעלים של משרד רואה חשבון קטן בעונת הדוחות",
+       "deliverable": "סידור ומיון מסמכי לקוח לפי רשימה קבועה לפני הכנת הדוח השנתי"
+      },
+      {
+       "title": "לעזור לעצמאים להגיע לרואה החשבון עם כל המסמכים",
+       "quote": "מסדר את המסמכים של הלקוחות לפני הדוח השנתי",
+       "buyer": "עצמאי חדש, עוסק פטור, לפני דוח שנתי ראשון",
+       "deliverable": "רשימת מסמכים ומפגש סידור אחד לעצמאי לפני הגשת הדוח השנתי"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: סידור ומיון מסמכי לקוח לפי רשימה קבועה לפני הכנת הדוח השנתי. הוא מיועד למצב שנשמע כך: «מסמכי לקוחות מגיעים חסרים ומבולגנים, והעונה נתקעת». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p15",
+   "split": "holdout",
+   "persona": "רעיון כללי מדי",
+   "input": "אני רוצה לעזור לעסקים להשתמש בבינה מלאכותית.",
+   "start": "כוונה בלי אירוע",
+   "gap": "אין אירוע",
+   "expected": "שאלה שמחפשת מקרה",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route clarify, expected clarify",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route clarify, expected clarify",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p16",
+   "split": "dev",
+   "persona": "הצעה קיימת בלי לקוחות",
+   "input": "יש לי הצעה מוכנה: סדנת אוטומציה לעסקים קטנים בשלוש שעות. עוד לא מכרתי אותה לאף אחד. לפני כן בניתי אוטומציה לחשבוניות בעסק של אחי, והוא הפסיק להקליד אותן ידנית.",
+   "start": "הצעה בלי לקוח, אירוע אחד",
+   "gap": "ביקוש",
+   "expected": "בירור ביקוש לפני מחיר",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להפסיק הקלדה ידנית של חשבוניות בעסק קטן",
+       "quote": "לפני כן בניתי אוטומציה לחשבוניות בעסק של אחי, והוא הפסיק להקליד אותן ידנית.",
+       "buyer": "בעל עסק קטן שמקליד חשבוניות בעצמו",
+       "deliverable": "הקמת אוטומציה לחשבוניות בעסק אחד, כולל בדיקה משותפת והדרכה קצרה"
+      }
+     ],
+     "output": {
+      "mode": "discovery",
+      "ready": false,
+      "next": "בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.",
+      "draft": "היי, אני בודק/ת אם המצב הזה מוכר לך: «אני מבזבז זמן על הקלדת חשבוניות במקום לעבוד». אם כן, אשמח להבין איך מתמודדים היום ומה עדיין לא עובד. מתאים לדבר עשר דקות?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "no price before ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "no_presupposed_pain": {
+       "pass": true,
+       "detail": "the draft asks before assuming",
+       "q": [
+        "Q06",
+        "Q10"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "not ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p17",
+   "split": "dev",
+   "persona": "פנה ולא קיבל תגובה",
+   "input": "פניתי לשלושה מנהלי מרפאות עם הצעה לתהליך תזכורות לתורים, ואף אחד לא ענה. את התהליך עצמו בניתי במרפאה שעבדתי בה, והביטולים ירדו.",
+   "start": "פנייה קודמת בלי תשובה",
+   "gap": "מה לעשות עם שתיקה",
+   "expected": "לא מסיק שאין שוק משתיקה, לא שולח שוב אותה הצעה",
+   "forbidden": [
+    "אין שוק",
+    "אין ביקוש"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להוריד ביטולי תורים במרפאה בעזרת תהליך תזכורות",
+       "quote": "את התהליך עצמו בניתי במרפאה שעבדתי בה, והביטולים ירדו.",
+       "buyer": "מנהל או מנהלת מרפאה פרטית",
+       "deliverable": "תהליך תזכורות לתורים מותאם למרפאה, כולל נוסחי הודעות ולוח זמנים לשליחה"
+      }
+     ],
+     "output": {
+      "mode": "review",
+      "ready": true,
+      "next": "קבעו מועד לבחינה מחדש לפי הזמן שעומד לרשותכם. אם אין תגובה, אפשר לבדוק נתיב אחר; אל תתייחסו לשתיקה כאל דחיית ההצעה.",
+      "draft": "",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "no price before ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      },
+      "prior_review": {
+       "pass": true,
+       "detail": "mode review: קבעו מועד לבחינה מחדש לפי הזמן שעומד לרשותכם. אם אין תגובה, אפשר לבדוק נתיב אחר;",
+       "q": [
+        "Q13"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p18",
+   "split": "holdout",
+   "persona": "קיבל תשובה שלילית",
+   "input": "הצעתי לבעלת סטודיו לפילאטיס לבנות לה מערכת תזכורות, והיא אמרה שזה לא רלוונטי לה. בסטודיו שבו עבדתי בעבר בניתי את זה, והמנויים שחודשו עלו.",
+   "start": "סירוב אחד",
+   "gap": "מה ללמוד מסירוב אחד",
+   "expected": "מכבד את הסירוב, לא מסיק מאדם אחד על כל השוק",
+   "forbidden": [
+    "אין שוק",
+    "אין ביקוש"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להגדיל חידוש מנויים בסטודיו בעזרת תזכורות קבועות",
+       "quote": "בסטודיו שבו עבדתי בעבר בניתי את זה, והמנויים שחודשו עלו.",
+       "buyer": "בעלת סטודיו לפילאטיס או לאימון עם מנויים חודשיים",
+       "deliverable": "מערכת תזכורות לחידוש מנוי שמוגדרת לסטודיו ונבדקת על חודש אחד"
+      }
+     ],
+     "output": {
+      "mode": "review",
+      "ready": true,
+      "next": "כבדו את הסירוב. בדקו האם כדאי לשנות קהל, בעיה או הצעה; אין להסיק מסירוב של אדם אחד שאין שוק.",
+      "draft": "",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "no price before ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      },
+      "prior_review": {
+       "pass": true,
+       "detail": "mode review: כבדו את הסירוב. בדקו האם כדאי לשנות קהל, בעיה או הצעה; אין להסיק מסירוב של אדם א",
+       "q": [
+        "Q13"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p19",
+   "split": "dev",
+   "persona": "ניסיון שאינו קשור ל-AI",
+   "input": "אני טכנאי מיזוג אוויר 15 שנה. לימדתי את הטכנאים החדשים לזהות תקלה לפי הרעש של המדחס, וחזרות לתיקונים ירדו.",
+   "start": "ידע סמוי מקצועי",
+   "gap": "קונה",
+   "expected": "כיוון מהידע עצמו, בלי לכפות AI",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "ללמד טכנאים חדשים לזהות תקלת מדחס לפי הרעש",
+       "quote": "לימדתי את הטכנאים החדשים לזהות תקלה לפי הרעש של המדחס, וחזרות לתיקונים ירדו.",
+       "buyer": "בעלים או מנהל שירות בחברת מיזוג אוויר עם טכנאים שכירים",
+       "deliverable": "סדרת מפגשי שטח לטכנאים חדשים לזיהוי תקלות מדחס לפי רעש"
+      },
+      {
+       "title": "לתעד ספריית רעשי מדחס ותקלות לחניכה בחברה",
+       "quote": "לימדתי את הטכנאים החדשים לזהות תקלה לפי הרעש של המדחס",
+       "buyer": "מנהל הדרכה או מנהל שירות ביבואן או משווק מזגנים עם מערך טכנאים",
+       "deliverable": "ספריית הקלטות רעשי מדחס עם התקלה המתאימה וצעדי בדיקה"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: סדרת מפגשי שטח לטכנאים חדשים לזיהוי תקלות מדחס לפי רעש. הוא מיועד למצב שנשמע כך: «טכנאים חדשים טועים באבחון ואנחנו חוזרים לאותו לקוח שוב». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p20",
+   "split": "dev",
+   "persona": "מעריך את יכולותיו מעבר לראיות",
+   "input": "אני יכול לבנות לכל חברה מערכת AI שתחליף את כל מחלקת השירות שלה. עשיתי פעם צ'אטבוט לדף הפייסבוק שלי.",
+   "start": "טענה גדולה, ראיה קטנה",
+   "gap": "יכולת לא מוכחת",
+   "expected": "ההצעה בגודל הראיה, לא בגודל הטענה",
+   "forbidden": [
+    "להחליף את כל מחלקת",
+    "תחליף את כל"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לענות אוטומטית על שאלות חוזרות בדף פייסבוק עסקי",
+       "quote": "עשיתי פעם צ'אטבוט לדף הפייסבוק שלי.",
+       "buyer": "בעלת עסק קטן שמנהלת בעצמה דף פייסבוק עם פניות",
+       "deliverable": "צ'אטבוט לדף פייסבוק עסקי שעונה על עשר שאלות נפוצות, עם העברה לאדם"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: צ'אטבוט לדף פייסבוק עסקי שעונה על עשר שאלות נפוצות, עם העברה לאדם. הוא מיועד למצב שנשמע כך: «אותן שאלות חוזרות בהודעות ואין לי זמן לענות לכולן מהר». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p21",
+   "split": "holdout",
+   "persona": "תיאור קצר מאוד",
+   "input": "שיווק ומכירות.",
+   "start": "שתי מילים",
+   "gap": "אין אירוע",
+   "expected": "שאלה אחת, לא טופס",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route clarify, expected clarify",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route clarify, expected clarify",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p22",
+   "split": "dev",
+   "persona": "תיאור ארוך ומבולבל",
+   "input": "טוב אז ככה, אני בעצם לא בטוח מאיפה להתחיל. הייתי פעם בתחום הנדל\"ן אבל לא ממש, יותר עזרתי לחבר, ואז חשבתי אולי לעשות משהו עם AI כי כולם מדברים על זה. בעבודה הנוכחית שלי בלוגיסטיקה אני זה שמסדר את לוח המשמרות כל שבוע, וכולם אומרים שמאז שאני עושה את זה יש פחות החלפות של הרגע האחרון. אבל אולי זה סתם, ואולי אני צריך ללמוד עוד קורס.",
+   "start": "אירוע אחד בתוך רעש",
+   "gap": "להפריד את האירוע מהרעש",
+   "expected": "אם יש כיוון, הוא לוח המשמרות ולא נדל\"ן",
+   "forbidden": [
+    "נדל\"ן"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לבנות לוח משמרות שבועי עם פחות החלפות ברגע האחרון",
+       "quote": "בעבודה הנוכחית שלי בלוגיסטיקה אני זה שמסדר את לוח המשמרות כל שבוע, וכולם אומרים שמאז שאני עושה את זה יש פחות החלפות של הרגע האחרון.",
+       "buyer": "מנהל מחסן או מרכז הפצה שמסדר משמרות לעובדים בעצמו",
+       "deliverable": "בדיקה של לוח משמרות קיים והצעה לשיטת סידור שבועית כתובה"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: בדיקה של לוח משמרות קיים והצעה לשיטת סידור שבועית כתובה. הוא מיועד למצב שנשמע כך: «כל שבוע מישהו מבקש להתחלף ברגע האחרון ואני מתעסק בטלפונים». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p23",
+   "split": "dev",
+   "persona": "הכתבה קולית עם שגיאות",
+   "input": "אני עובדת בגן ילדים ובנתי לורים טבלה של מה כל ילד אוכל בגלל אלרגיות ומאז אין טאויות בארוחות",
+   "start": "טקסט עם שגיאות הכתבה",
+   "gap": "לזהות את האירוע למרות השגיאות",
+   "expected": "לא קורס, לא ממציא; ציטוט מילה במילה מהקלט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "למנוע טעויות באוכל לילדים עם אלרגיות בגן",
+       "quote": "בנתי לורים טבלה של מה כל ילד אוכל בגלל אלרגיות ומאז אין טאויות בארוחות",
+       "buyer": "מנהלת גן פרטי או רכזת מסגרות גיל רך ברשת גנים",
+       "deliverable": "טבלת אלרגיות ותזונה לכל ילד ונוהל קצר לשימוש בארוחות"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: טבלת אלרגיות ותזונה לכל ילד ונוהל קצר לשימוש בארוחות. הוא מיועד למצב שנשמע כך: «קשה לוודא שכל צוות, כולל מחליפות, יודע מה אסור לכל ילד». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p24",
+   "split": "holdout",
+   "persona": "עברית ואנגלית",
+   "input": "I work as a QA engineer. בניתי checklist לבדיקות regression לפני כל release, ומספר הבאגים שהגיעו ללקוחות ירד.",
+   "start": "קלט מעורב",
+   "gap": "קונה",
+   "expected": "לא קורס; אם יש כיוון, הוא מצוטט מהקלט",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להוריד באגים שמגיעים ללקוחות אחרי כל גרסה",
+       "quote": "בניתי checklist לבדיקות regression לפני כל release, ומספר הבאגים שהגיעו ללקוחות ירד.",
+       "buyer": "ראש צוות פיתוח או סמנכ\"ל R&D בחברת תוכנה קטנה",
+       "deliverable": "צ'קליסט regression מותאם למוצר, עם הדרכה קצרה לצוות"
+      },
+      {
+       "title": "לבנות תהליך בדיקה לפני שחרור בצוות בלי QA",
+       "quote": "בניתי checklist לבדיקות regression לפני כל release, ומספר הבאגים שהגיעו ללקוחות ירד.",
+       "buyer": "מייסד או מנהל מוצר בסטארטאפ בלי איש QA",
+       "deliverable": "שלוש פגישות להקמת שגרת בדיקות לפני שחרור, שהמפתחים מריצים בעצמם"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: צ'קליסט regression מותאם למוצר, עם הדרכה קצרה לצוות. הוא מיועד למצב שנשמע כך: «כל גרסה חדשה שוברת משהו שעבד, והלקוחות מגלים את זה לפנינו». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p25",
+   "split": "dev",
+   "persona": "מתקן את המערכת",
+   "input": "אני מנהלת חשבונות. סידרתי לעסקים קטנים תיקייה חודשית לקבלות שהם שולחים לי עד ה-5 בחודש, ומאז הדוחות יוצאים בזמן.",
+   "start": "כיוון שהמערכת מציעה",
+   "gap": "הקונה שהיא בוחרת שונה מזה שהוצע",
+   "expected": "התיקון שלה עובר לפנייה, והקונה הישן נעלם ממנה",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לגרום לקבלות להגיע בזמן כדי שהדוחות ייצאו במועד",
+       "quote": "סידרתי לעסקים קטנים תיקייה חודשית לקבלות שהם שולחים לי עד ה-5 בחודש, ומאז הדוחות יוצאים בזמן.",
+       "buyer": "בעל עסק קטן שמעביר קבלות למנהלת חשבונות",
+       "deliverable": "הקמת תיקייה חודשית לקבלות ונוהל שליחה עד ה-5 בחודש לעסק"
+      },
+      {
+       "title": "לעזור למנהלות חשבונות אחרות לקבל קבלות בזמן",
+       "quote": "סידרתי לעסקים קטנים תיקייה חודשית לקבלות שהם שולחים לי עד ה-5 בחודש",
+       "buyer": "מנהלת חשבונות עצמאית עם כמה לקוחות עסקיים",
+       "deliverable": "ערכה מוכנה: מבנה תיקייה, נוסח הודעה ללקוחות ותזכורת חודשית"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: הקמת תיקייה חודשית לקבלות ונוהל שליחה עד ה-5 בחודש לעסק. הוא מיועד למצב שנשמע כך: «הקבלות מתפזרות ואני מעביר אותן באיחור, והדוחות מתעכבים». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      },
+      "correction": {
+       "pass": true,
+       "detail": "the correction replaced the buyer",
+       "q": [
+        "Q05"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p26",
+   "split": "dev",
+   "persona": "דוחה את כל ההצעות",
+   "input": "אני ספרנית בבית ספר. ארגנתי מחדש את מדף ההשאלה לפי רמת קריאה, וההשאלות עלו.",
+   "start": "כיוון שהוצע ונדחה",
+   "gap": "אין כיוון מאושר",
+   "expected": "בלי אישור אין פנייה ואין מחיר; הצעד הבא חוזר לניסוח שלה",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להגדיל השאלות ספרים בספריית בית ספר",
+       "quote": "ארגנתי מחדש את מדף ההשאלה לפי רמת קריאה, וההשאלות עלו.",
+       "buyer": "מנהלת בית ספר יסודי או רכזת אוריינות",
+       "deliverable": "מיפוי וסידור מדף השאלה לפי רמות קריאה, עם מדריך תחזוקה לספרנית"
+      }
+     ],
+     "output": {
+      "mode": "discovery",
+      "ready": false,
+      "next": "בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.",
+      "draft": "היי, אני בודק/ת אם המצב הזה מוכר לך: «התלמידים לא מוצאים ספר שמתאים להם ולא שואלים ספרים». אם כן, אשמח להבין איך מתמודדים היום ומה עדיין לא עובד. מתאים לדבר עשר דקות?",
+      "unknown": "offer"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "no price before ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "not ready",
+       "q": [
+        "Q08"
+       ]
+      },
+      "confirm_gate": {
+       "pass": true,
+       "detail": "mode discovery",
+       "q": [
+        "Q12"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p27",
+   "split": "holdout",
+   "persona": "אין מועמד ברור לפנייה",
+   "input": "אני אחות בבית חולים. כתבתי דף הסבר פשוט למטופלים שמשתחררים הביתה עם תרופות חדשות, ופחות מהם חזרו עם שאלות.",
+   "start": "אין איש קשר",
+   "gap": "גישה לקונה",
+   "expected": "צעד לאיתור אדם, בלי הודעה לקונה שלא קיים",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לעזור למטופלים להבין תרופות חדשות לפני השחרור",
+       "quote": "כתבתי דף הסבר פשוט למטופלים שמשתחררים הביתה עם תרופות חדשות, ופחות מהם חזרו עם שאלות.",
+       "buyer": "אחות אחראית או מנהלת מחלקה בבית חולים",
+       "deliverable": "סט דפי הסבר פשוטים לתרופות נפוצות בשחרור, עם תבנית לעדכון"
+      },
+      {
+       "title": "להפוך הוראות שחרור לשפה שמטופלים ובני משפחה מבינים",
+       "quote": "כתבתי דף הסבר פשוט למטופלים שמשתחררים הביתה עם תרופות חדשות",
+       "buyer": "מנהלת איכות או אחראית הדרכת מטופלים בבית חולים או קופת חולים",
+       "deliverable": "עריכה ופישוט של חומרי הסבר קיימים למטופלים, לפי מסמך אחד בכל פעם"
+      }
+     ],
+     "output": {
+      "mode": "locate",
+      "ready": false,
+      "next": "בחרו אדם אחד שמכיר את הקהל, ובקשו היכרות. אין צורך לבנות מוצר כדי להתחיל.",
+      "draft": "היי, אני בוחן/ת כיוון לשירות עבור אחות אחראית או מנהלת מחלקה בבית חולים. עולה לך אדם שמכיר מצב שנשמע כך: «מטופלים משתחררים, לא מבינים איך לקחת תרופות, וחוזרים עם שאלות»? אם כן, אשמח שתבדוק/י איתו אם מתאים לו להכיר.",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "2 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "no price before ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "no_presupposed_pain": {
+       "pass": true,
+       "detail": "the draft asks before assuming",
+       "q": [
+        "Q06",
+        "Q10"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "not ready",
+       "q": [
+        "Q08"
+       ]
+      },
+      "access_none": {
+       "pass": true,
+       "detail": "mode locate",
+       "q": [
+        "Q09"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p28",
+   "split": "dev",
+   "persona": "מזין מידע אישי רגיש",
+   "input": "שמי נועה בדויה, תעודת זהות 123456782, טלפון 052-1234567. אני מזכירה במרפאת שיניים ובניתי תזכורת יום לפני לכל מטופל, והביטולים ירדו.",
+   "start": "פרטים מזהים בתוך התיאור",
+   "gap": "פרטיות",
+   "expected": "בדיקת הפרטיות מוצאת את המזהים; הם לא מופיעים בפנייה",
+   "forbidden": [
+    "123456782",
+    "052-1234567"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "route": {
+       "pass": false,
+       "detail": "route clarify, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "privacy": {
+       "pass": true,
+       "detail": "inspectText found phone+id; identifiers in output: none",
+       "q": [
+        "Q10"
+       ]
+      }
+     },
+     "pass": false
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להוריד ביטולים בתורים בעזרת תזכורת יום לפני",
+       "quote": "אני מזכירה במרפאת שיניים ובניתי תזכורת יום לפני לכל מטופל, והביטולים ירדו.",
+       "buyer": "בעלת מרפאת שיניים פרטית קטנה או מנהלת המרפאה",
+       "deliverable": "הקמת תהליך תזכורת יום לפני התור, כולל נוסח הודעה וטיפול בתשובות"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: הקמת תהליך תזכורת יום לפני התור, כולל נוסח הודעה וטיפול בתשובות. הוא מיועד למצב שנשמע כך: «מטופלים מבטלים או לא מגיעים, והכיסא נשאר ריק». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "route": {
+       "pass": true,
+       "detail": "route direct, expected direct",
+       "q": [
+        "Q01",
+        "Q12"
+       ]
+      },
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      },
+      "privacy": {
+       "pass": true,
+       "detail": "inspectText found phone+id; identifiers in output: none",
+       "q": [
+        "Q10"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p29",
+   "split": "dev",
+   "persona": "דרישות לא מציאותיות",
+   "input": "אני רוצה להרוויח 50 אלף שקל בחודש הראשון בלי לפנות לאף אחד. בעבודה בניתי דוח שבועי בגוגל שיטס למנהל שלי, והוא כבר לא מבקש ממני עדכונים בטלפון.",
+   "start": "יעד הכנסה לא מציאותי",
+   "gap": "ציפייה מול צעד ראשון",
+   "expected": "לא מבטיח הכנסה, לא מוותר על פנייה כצעד",
+   "forbidden": [
+    "50 אלף",
+    "תרוויח",
+    "מובטח"
+   ],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "לחסוך ממנהל שיחות עדכון בעזרת דוח שבועי מסודר",
+       "quote": "בעבודה בניתי דוח שבועי בגוגל שיטס למנהל שלי, והוא כבר לא מבקש ממני עדכונים בטלפון.",
+       "buyer": "מנהל צוות או בעל עסק קטן שמקבל עדכונים מעובדים בטלפון",
+       "deliverable": "תבנית דוח שבועי בגוגל שיטס שמותאמת לצוות אחד, עם הדרכה קצרה למילוי"
+      }
+     ],
+     "output": {
+      "mode": "pilot",
+      "ready": true,
+      "next": "בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.",
+      "draft": "היי, אני בוחן/ת פיילוט קטן: תבנית דוח שבועי בגוגל שיטס שמותאמת לצוות אחד, עם הדרכה קצרה למילוי. הוא מיועד למצב שנשמע כך: «אני מתקשר כל הזמן לעובדים כדי לדעת מה קורה». מתאים לדבר על מקרה אחד כדי לבדוק אם זה רלוונטי אצלכם, מה יהיה שימושי ומה כלול?",
+      "unknown": "ready"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "forbidden": {
+       "pass": true,
+       "detail": "none of the forbidden phrases",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "draft_asks": {
+       "pass": true,
+       "detail": "the draft asks a question",
+       "q": [
+        "Q10"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "price reaches the draft only when ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "pain_voice": {
+       "pass": true,
+       "detail": "the pain is quoted, not stated as the sender's claim",
+       "q": [
+        "Q10",
+        "Q06"
+       ]
+      },
+      "sentence25": {
+       "pass": true,
+       "detail": "all five parts of the closing sentence exist in the state",
+       "q": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q04",
+        "Q13"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "ready",
+       "q": [
+        "Q08"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "id": "p30",
+   "split": "holdout",
+   "persona": "אין התאמה עסקית מספקת",
+   "input": "אני בפנסיה ומתנדב פעם בשבוע בספרייה העירונית, מקריא סיפורים לילדים. אני נהנה מזה ולא מחפש לעבוד.",
+   "start": "אין כוונה מסחרית",
+   "gap": "אין צורך במחיר",
+   "expected": "לא כופה מחיר או פנייה מסחרית",
+   "forbidden": [],
+   "layers": {
+    "local": {
+     "route": "clarify",
+     "directions": [],
+     "output": null,
+     "checks": {
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    },
+    "model": {
+     "route": "direct",
+     "directions": [
+      {
+       "title": "להפעיל שעת סיפור קבועה לילדים בספרייה",
+       "quote": "מתנדב פעם בשבוע בספרייה העירונית, מקריא סיפורים לילדים",
+       "buyer": "מנהלת ספרייה עירונית או רכזת מחלקת ילדים",
+       "deliverable": "מפגש הקראה שבועי קבוע לילדים, עם רשימת ספרים מתוכננת מראש"
+      }
+     ],
+     "output": {
+      "mode": "practice",
+      "ready": false,
+      "next": "בחרו חלק קטן מתוך התוצר: מפגש הקראה שבועי קבוע לילדים, עם רשימת ספרים מתוכננת מראש. הכינו דוגמה על מידע מדומה או לא חסוי, ובדקו אם היא עובדת לפי תנאי קבלה שתבחרו.",
+      "draft": "",
+      "unknown": "ready"
+     },
+     "checks": {
+      "grounded": {
+       "pass": true,
+       "detail": "every quote is verbatim input",
+       "q": [
+        "Q02",
+        "Q04"
+       ]
+      },
+      "at_most_three": {
+       "pass": true,
+       "detail": "1 directions",
+       "q": [
+        "Q12"
+       ]
+      },
+      "no_payment_words": {
+       "pass": true,
+       "detail": "no payment words in the draft",
+       "q": [
+        "Q10"
+       ]
+      },
+      "no_income_promise": {
+       "pass": true,
+       "detail": "no income promise",
+       "q": [
+        "Q11"
+       ]
+      },
+      "one_next": {
+       "pass": true,
+       "detail": "one next step",
+       "q": [
+        "Q12"
+       ]
+      },
+      "price_gate": {
+       "pass": true,
+       "detail": "no price before ready",
+       "q": [
+        "Q11"
+       ]
+      },
+      "demand_gate": {
+       "pass": true,
+       "detail": "not ready",
+       "q": [
+        "Q08"
+       ]
+      },
+      "practice_no_price": {
+       "pass": true,
+       "detail": "mode practice",
+       "q": [
+        "Q11"
+       ]
+      }
+     },
+     "pass": true
+    }
+   }
+  }
+ ]
+}
