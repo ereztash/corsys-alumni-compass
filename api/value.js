@@ -47,7 +47,7 @@ function visitorAddress(request) {
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-async function readText(request) {
+async function readText(request, requireConsent = false) {
   const declared = Number(request.headers.get("content-length") || "0");
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return null;
   let raw;
@@ -58,7 +58,7 @@ async function readText(request) {
   }
   if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return null;
   try {
-    return prepareText(JSON.parse(raw)?.text);
+    const body=JSON.parse(raw);if(requireConsent&&body?.consent!==true)return null;return prepareText(body?.text);
   } catch {
     return null;
   }
@@ -69,12 +69,14 @@ export function makeHandler(deps = {}) {
   return (request) => handle(request, deps);
 }
 
-// Field pilot: block at the public entry point before reading the request or invoking a provider.
-export const POST = () => json({ error: "local_only" }, 503);
+// Fail closed. Activation requires explicit operator configuration in Preview only.
+export function pilotEnabled(env=process.env){return env.VERCEL_ENV==="preview"&&env.COMPASS_MODEL_PILOT==="1";}
+export function makePilotHandler(deps={}){return request=>pilotEnabled(deps.env||process.env)?handle(request,{...deps,requireConsent:true}):json({error:"local_only"},503);}
+export const POST=makePilotHandler();
 
 async function handle(request, deps) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
-  const text = await readText(request);
+  const text = await readText(request, deps.requireConsent);
   if (!text) return json({ error: "bad_input" }, 400);
   if (inspectText(text).findings.length) return json({error:"remove_identifiers"},400);
 

@@ -269,3 +269,13 @@ test("reservation prevents parallel overbooking within an instance",()=>{
  assert.equal(r.items[0].painMap.id,"bookkeeping");
  assert.ok(SCHEMA.properties.directions.items.properties.pain_map.enum.includes("unknown"));
  });
+
+test("a verbatim quote across two sentences is kept only when each sentence passes on its own", () => {
+  const text = "משפחות לא ידעו אילו מסמכים להביא. בניתי רשימת הכנה ושלחתי אותה מראש לכל משפחה. פחות פגישות נדחו.";
+  const both = "בניתי רשימת הכנה ושלחתי אותה מראש לכל משפחה. פחות פגישות נדחו.";
+  assert.equal(groundedQuote(both, text), both);
+  const third = "הייתה בעיה בהזמנות. המנהלת שלי בנתה טבלת בקרה. היו פחות טעויות.";
+  assert.equal(groundedQuote("המנהלת שלי בנתה טבלת בקרה. היו פחות טעויות.", third), null);
+  assert.equal(groundedQuote(both, text.replace("משפחה. פחות", "משפחה.\nפחות")), null);
+  assert.equal(groundedQuote("בניתי רשימת הכנה ושלחתי אותה מראש לכל משפחה. כן.", text + " כן."), null);
+});

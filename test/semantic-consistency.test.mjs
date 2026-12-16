@@ -1,6 +1,7 @@
+import {resetDecision} from "../decision-ux.js";
 import test from "node:test";import assert from "node:assert/strict";import vm from "node:vm";import {readFileSync} from "node:fs";
 const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
-const ctx=vm.createContext({});
+const ctx=vm.createContext({resetDecision});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("const exportJourney="))+";globalThis.f={journeyState,commercialReady,journeyOutput,knowledgeMap,buyerSpecified,invalidateOfferContext,UNSPECIFIED_BUYER};",ctx);
 const f=ctx.f;
 const state=(over={})=>Object.assign(f.journeyState({source:"ניסיון מדווח",buyer:"מנהלת מוקד",pain:"חפיפה ארוכה",deliverable:"ערכת קליטה",market:["מקור","https://example.test","אות"],valueMetric:"ימים",mechanism:"ארגון ידע"}),{confirmed:true,supportMode:"grounded",supportEvidence:"הכנתי מדריך.",demand:"paid",ability:"tested",access:"direct"},over);

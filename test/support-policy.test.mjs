@@ -1,5 +1,6 @@
+import {resetDecision} from "../decision-ux.js";
 import test from "node:test";import assert from "node:assert/strict";import vm from "node:vm";import {readFileSync} from "node:fs";
-const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");const c=vm.createContext({});
+const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");const c=vm.createContext({resetDecision});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,nextGap,commercialReady,journeyOutput,supportBasis,supportPlan,invalidateOfferContext,fieldReport}",c);const f=c.f;
 const j=(over={})=>Object.assign(f.journeyState({origin:"existing",buyer:"מנהלים",deliverable:"מדריך",pain:"שאלות"}),{confirmed:true,demand:"paid",ability:"tested",access:"direct"},over);
 test("explicit basis and user's chosen scope are separate from commercial evidence",()=>{assert.equal(f.nextGap(j()),"support");assert.equal(f.commercialReady(j({supportMode:"grounded"})),false);assert.equal(f.commercialReady(j({supportMode:"grounded",supportEvidence:"כתבתי מדריך"})),true);for(const mode of [null,"explore","practice"]){assert.equal(f.commercialReady(j({supportMode:mode,supportEvidence:"כתבתי מדריך"})),false)}});

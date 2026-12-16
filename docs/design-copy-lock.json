@@ -3,9 +3,9 @@
   "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
-    "index.html": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
-    "app.js": "c8ca16d0f2f6bf2239f5a808224daf48cb4d6c6e",
-    "api/_lib/engine.js": "251f3453b4fb8155c1110850027cda8fce0c4383"
+    "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
+    "app.js": "b998a9b5415d3c4632fe04042148dd0e897e350f",
+    "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
     "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
@@ -42,5 +42,72 @@
   "spokenIntentRepair": {
     "parentApp": "d2e3e54b37d8381735968c8d40dde407923c2e2d",
     "scope": "Narrow spoken self-repair guard and optional reuse of exact sentence in existing guided case. No audio collection, provider or automatic capability promotion. Follow-up: illustrative frames require clarification; an exact explicitly ordered three-clause case may prefill the existing editable case fields on user request."
+  },
+  "consentedModelPilot": {
+    "parentApp": "c8ca16d0f2f6bf2239f5a808224daf48cb4d6c6e",
+    "scope": "Owner-authorized explicit preview-only provider and strengths-based entry; default local, consent required, no production merge."
+  },
+  "modelPathAiReason": {
+    "parentApp": "80075a48a07bba66bf6566a92f2997c33a8049e7",
+    "scope": "Pilot E2E fix: model directions showed 'no AI tool identified' even when the description named one, because model ids have no local method mapping. Now the reason states the named AI use without inventing a method; status logic unchanged. No engine/index change or production merge."
+  },
+  "quoteAcrossSentences": {
+    "parentEngine": "feba1c07fb4105333d479654bf0298b7fe7ddce8",
+    "scope": "Pilot comparison fix: a verbatim model quote spanning two sentences was always rejected, dropping a grounded direction and asking the visitor to describe an action they had described. Each sentence must now pass the existing checks on its own and the literal must appear as is. No prompt, schema or index change; no production merge."
+  },
+  "decisionUxPilot": {
+    "parentApp": "cca07d9452d07d33a74d01f2a7806ccbc025a2f9",
+    "scope": "Owner-authorized separate opt-in copy/logic and UX experiment, no engine change or production merge.",
+    "followup": "Reset stale user decisions on offer edit; preserve resume self-report without promoting evidence; prevent continuation loop when pain unknown."
+  },
+  "journeyContract": {
+    "parentApp": "449c9fc75cd395b4a7a61c554ae711cf51818011",
+    "scope": "Owner-authorized opt-in journey architecture, shared orientation, explicit navigation and consent back behavior. No engine, provider or production release."
+  },
+  "attentionCompression": {
+    "parentApp": "9b378ba75d41a7d2a5c3ce835fddfb7da6b84b2e",
+    "scope": "Owner-authorized UX iteration: compact orientation, prioritized routes and actions, optional details, aligned example; no inference or release.",
+    "followup": "Keep model/local/example provenance visible and expose next action in the collapsed orientation."
+  },
+  "atomicCalibration": {
+    "parentApp": "f06dfcbac034e8958e1de46ac01ee211a9c4164b",
+    "scope": "Owner-authorized cross-cutting semantic and dependency calibration, isolated UX pilot; no model/API change or production promotion."
+  },
+  "atomicComposition": {
+    "parentApp": "6be4da3c60f95cbfb4f3b989b59490bcd9d1389b",
+    "scope": "Owner-authorized opt-in composition and runtime inspection; fix hidden leakage and hierarchy; no engine or production change."
+  },
+  "attentionDirection": {
+    "parentApp": "f1420848f33f2fd446a0a9046cba1e34fec7e527",
+    "scope": "Owner-requested semantic color, visual orientation, source navigation, contextual existing tools and dynamic feedback; isolated UX pilot."
+  },
+  "attentionComposition": {
+    "parentApp": "2625bd6668153c4628ec596f33338ac270d41cb8",
+    "scope": "Compact directional hierarchy, correct epistemic grouping and completion selector, preserve existing opt-in boundaries."
+  },
+  "inferenceTrace": {
+    "parentApp": "d5f10262971965828789081003ce27a535daa9f9",
+    "scope": "Owner-requested visual transformation and source continuity, opt-in only; no new inference."
+  },
+  "toolReturn": {
+    "parentApp": "bcb5a3bb2a71a3103b2590e4fa1ba1606a23dcd8",
+    "scope": "Manual contextual return of user-reported findings; no automatic cross-app data transfer or verification."
+  },
+  "footerToolRouting": {
+    "parentApp": "72514d33f708282e091595bd46aea79f6c47bb5a",
+    "scope": "Owner-requested footer information architecture and local-first tool selection; opt-in only."
+  },
+  "attentionCompletion": {
+    "parentApp": "5fb985b834fd599b27b3003342347c09443e9c45",
+    "scope": "Owner-authorized composition, completion and reversible review; opt-in only."
+  },
+  "measuredPilot": {
+    "parentIndex": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "pilotCommit": "e74987a580954fec16a42a8d5951e519121eab75",
+    "scope": "Owner-authorized measurement build (14.12), separate branch only: index.html gains exactly one script tag for measure.js; app.js and engine.js unchanged. Never merged into the pilot branch or Production."
+  },
+  "behavioralFix": {
+    "parentApp": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
+    "scope": "Owner-authorized behavioral fix (16.12), local branch fix/behavioral-2026-12-16 only: price said in the commercial draft and never asked of the buyer; optional price field once a buyer is named and a need was reported (asked or paid), never before discovery or in practice; meeting and price-said outcomes; outcome step on by default (?history=0 turns it off); continuation file saved and loaded by the person, no browser storage. Not pushed, merged or deployed."
   }
 }

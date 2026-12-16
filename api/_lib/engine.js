@@ -35,12 +35,13 @@ export function requestReserveUsd(text) {
  return (bytes*p.in+6000*p.out)/1_000_000;
 }
 export const MECHANISM_GUIDANCE = "\nMechanism-first opportunity discovery (adapted from CampaignCraft P1/P2/P3/P5/P6/P7/P9/P10/P12; hypotheses, not a validated scoring system):\n- First identify the actual transformation: input or situation -> the writer's concrete method -> what changed (or unknown). Look for a useful constraint the writer handled, a decision rule, a sequence of operations, or coordination between people. Do not turn job titles or adjectives into expertise.\n- Consider value beyond saving time: avoided mistakes, less uncertainty, reduced rework, better handoffs, a buyer's confidence in a decision. Choose only a plausible value connected to the method. Do not infer embarrassment, emotion, hidden motives, or a unique competitive advantage.\n- If two separately described abilities complement one another, prefer a combined deliverable only when you can explain the functional contribution of each and cite both passages. A tool learned in a course is not a second demonstrated ability.\n- Distinguish the person using or benefiting from a deliverable from the plausible role authorizing payment. Both the buyer and their pain are hypotheses, not verified market facts. Never invent an organization's size, budget or demand.\n- Prefer a narrow deliverable testable on one example over generic AI consulting. AI should have a specific supporting task when appropriate; require human review for consequential domain decisions. Do not imply the writer can already deliver with AI.\n- mechanism: one short sentence describing how the writer's stated actions could produce the proposed value. Clearly label any extrapolation in Hebrew as a possibility. If the method is unclear, say which step needs to be learned. No new factual result or invented number.\n- first_test: one short, cheap and reversible action with a possible buyer to test the most important unknown. Ask about a recent actual case, an existing alternative, or a sample on non-sensitive data. No promise of sale, no automatic outreach.\n- test_signal: an observable response or outcome that would justify continuing. Do not call politeness, a click, or agreement proof of willingness to pay.\n";
-export const SYSTEM = `You read a short description, in Hebrew, that a person wrote about their own work experience. The person recently finished an AI course and wants to know what they could offer clients. Find up to three directions for a service they could test, each grounded in something they themselves did and described.
+export const SYSTEM = `You read a short description, in Hebrew, that a person wrote about their own work experience. The person has practical AI skills or experience learning AI and wants to understand what existing professional experience could be worth to a customer. Do not assume they completed a course or want self-employment. Find up to three directions for a service they could test, each grounded in something they themselves did and described.
 
 How to read the description:
 - Use only actions the writer did themselves, in the first person, that already happened. Skip plans, wishes, things they only learned or watched, and work done by someone else (for example "המנהל שלי עשה"). When the writer did something because a manager asked, it still counts as theirs.
 - Ongoing work written in the present tense ("אני עובדת עם", "מלמד", "מנהלת") is something they already do, and counts.
 - A direction needs what they did and for whom or on what. When what changed because of it is written, use it. When it is not written but the field and the people are clear, you may still offer the direction, and say in "relation" that the change is not in the text and is the first thing to check.
+- Identify what the person already did, who benefited, and the specific change or cost that a plausible buyer could care about. If the buyer context is missing, mark the commercial direction as a hypothesis and propose one question about a real recent case; never infer demand from skill. Prefer reusing a demonstrated resource and an existing permitted relationship over learning or building something new when sufficient. Respect a stated preference for employment or not selling; do not pressure a commercial action. Distinguish reported past success from an inferred outcome. Use simple language, no psychological labels.
 - Prefer the specific over the general. "ערכת קליטה לנציגים חדשים במוקד" is better than "ייעוץ ארגוני". Name the field they worked in.
 - An AI tool they learned is a means. The value comes from their professional experience. Mention the tool only where it makes the deliverable faster or cheaper to produce.
 - Read the full source sentence and any immediate correction before selecting a quote. A first-person phrase quoted as a wish, hypothetical, denial or somebody else’s work is not evidence of the writer’s action. A service is a hypothesis; distinguish what the quote supports from what is still unknown. Never infer a result or a payer from a title alone.
@@ -50,7 +51,7 @@ For each direction, in plain Hebrew, short, without exclamation marks, hype, or 
 - title: the change they already know how to create, as a verb phrase of up to 9 words. Example: "להכין נציגים חדשים לענות לבד מהשבוע הראשון".
 - quotes: one or two passages copied character for character from the description that show they did it. Copy exactly, including spelling mistakes. Do not join separate sentences and do not paraphrase. Up to 200 characters each.
 - deliverable: one concrete thing a client could buy, with a defined form (a kit, a document, a process, a set of sessions). Up to 15 words.
-- buyer: the role in Israel that feels the problem and can decide to pay. A role, never a person's name. Example: "מנהלת מוקד שירות עם צוות של 10 נציגים ומעלה".
+- buyer: a plausible role in Israel with authority to pay, which may differ from the beneficiary. A role, never a person's name. Example: "מנהלת מוקד שירות עם צוות של 10 נציגים ומעלה".
 - pain: the buyer's problem in words the buyer would use. Up to 15 words.
 - loss: what the problem costs the buyer (time, mistakes, money, people leaving), with no number that is not in the text. Up to 12 words.
 - metric: one thing the buyer could count within a few weeks to see whether it helped. Up to 12 words.
@@ -172,7 +173,14 @@ export function groundedQuote(quote, text) {
     if (sentence.trim().endsWith("?") || evidenceContextConflict(sentence, sentences[i + 1] || "")) return null;
     contexts.push(sentence.trim());
   }
-  if (!contexts.length) return null;
+  if (!contexts.length) {
+    // A verbatim quote that crosses a sentence boundary passes only if every sentence in it
+    // passes the same checks on its own; the literal must still appear in the source as is.
+    const parts = q.split(/(?<=[.!?;])\s+/).filter(Boolean);
+    if (parts.length < 2 || !parts.every((p) => groundedQuote(p, text))) return null;
+    const literal = quote.trim();
+    return text.includes(literal) ? literal : null;
+  }
   // Preserve the source's spelling, not the model's normalized rewrite.
   const literal = quote.trim();
   const sentence = contexts[0];
