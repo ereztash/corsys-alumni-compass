@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
-    "app.js": "d92347873830004af7dbd495a5753aaaf1870aba",
+    "app.js": "b998a9b5415d3c4632fe04042148dd0e897e350f",
     "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
   },
   "experiment": {
@@ -108,6 +108,6 @@
   },
   "behavioralFix": {
     "parentApp": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
-    "scope": "Owner-authorized behavioral fix (16.12), local branch fix/behavioral-2026-12-16 only: price said in the commercial draft and never asked of the buyer; optional price field once a buyer is named; meeting and price-said outcomes; outcome step on by default (?history=0 turns it off); continuation file saved and loaded by the person, no browser storage. Not pushed, merged or deployed."
+    "scope": "Owner-authorized behavioral fix (16.12), local branch fix/behavioral-2026-12-16 only: price said in the commercial draft and never asked of the buyer; optional price field once a buyer is named and a need was reported (asked or paid), never before discovery or in practice; meeting and price-said outcomes; outcome step on by default (?history=0 turns it off); continuation file saved and loaded by the person, no browser storage. Not pushed, merged or deployed."
   }
 }
