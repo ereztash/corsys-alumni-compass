@@ -14,7 +14,7 @@ if(require)test("journey geometry gate has a browser",()=>assert.ok(chrome,"No C
 const skip=!chrome?"Chrome unavailable":false;
 
 // Both sides of each style.css breakpoint that changes layout, plus the 320 floor and wide desks.
-const WIDTHS=[320,360,390,421,561,601,761,1024,1280,1920];
+const WIDTHS=[320,360,390,421,561,601,761,768,1024,1280,1366,1920];
 // Page zoom as the layout sees it: the CSS viewport shrinks, the device pixel ratio grows.
 const ZOOMS=[{width:640,scale:2,zoom:"200%@1280"},{width:320,scale:4,zoom:"400%@1280"},{width:195,scale:2,zoom:"200%@390"}];
 const SPACING=[390,1280];
