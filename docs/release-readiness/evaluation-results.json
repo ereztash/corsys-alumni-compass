@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-16T10:07:03.801Z",
+ "generated": "2026-12-16T10:35:32.052Z",
  "scenarios_sha256": "bf6ae2d32530003f75a963053053c03677a72d6c41718514429714c960cdd867",
- "app_js_sha1": "63d0874b7e9f7c830786d8904b51c364e8c735b8",
+ "app_js_sha1": "18d66b780db29bc5ac99010f6f7844f79fcacf4f",
  "label": "SIMULATED: machine rules over synthetic inputs. Not evidence of what a person understands, does or buys.",
  "flags": "default flags only (no ux, intervention, asset, outcome or demand pilot); the model layer replays one recorded run",
  "model_run": {

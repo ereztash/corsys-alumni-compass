@@ -19,7 +19,7 @@ test("separation: removing the one measure tag gives the pilot's index.html byte
  const html = read("index.html").toString("utf8");
  assert.equal(html.split(TAG).length - 1, 1, "exactly one measure tag");
  assert.ok(html.indexOf(TAG) < html.indexOf('src="/app.js"'), "measure.js loads before app.js");
- assert.equal(blobSha(Buffer.from(html.replace(TAG, ""), "utf8")), lock.releaseReadiness?.parentIndex ?? lock.measuredPilot.parentIndex, "index.html is its parent plus one measure tag");
+ assert.equal(blobSha(Buffer.from(html.replace(TAG, ""), "utf8")), lock.fieldCall?.parentIndex ?? lock.releaseReadiness?.parentIndex ?? lock.measuredPilot.parentIndex, "index.html is its parent plus one measure tag");
  assert.equal(blobSha(read("app.js")), lock.sourceFiles["app.js"], "app.js unchanged");
  assert.equal(blobSha(read("api/_lib/engine.js")), lock.sourceFiles["api/_lib/engine.js"], "engine unchanged");
 });
