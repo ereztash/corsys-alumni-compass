@@ -4,7 +4,7 @@ What was true before the release-readiness branch changed anything. Every number
 
 ## What is live
 
-- Production: `origin/main` at `a5c3e3f`, deployment `dpl_53E61b9hEN95NagrE8x24n8gLCmP` (#28), https://corsys-alumni-compass.vercel.app/.
+- Production: `origin/main` at `a5c3e3f`, deployment `dpl_53E61b9hEN95NagrE8x24n8gLCmP` (#28), https://corsys-alumni-compass.vercel.app/, when this baseline was taken. At 11:29 on 2026-12-16 #48 (the behavioural fixes; same tree as `fix/behavioral-2026-12-16`) was merged into `main` as `f9a8982`, and the site now serves its `app.js` (sha1 `ffc6211084ef…`, checked against the live file). The scenario check on that `app.js` gives the same result as the baseline below: local 7/20 dev and 4/10 holdout, model 2/20 dev and 4/10 holdout.
 - Production serves the local rules only. The model route is on only when `VERCEL_ENV=preview` and `COMPASS_MODEL_PILOT=1` (`api/value.js`, `pilotEnabled`). No measurement runs in Production (`api/event.js` refuses when `VERCEL_ENV=production`).
 - Previews are behind Vercel Authentication. A participant who gets a plain Preview link is asked to sign in.
 - CI (`.github/workflows/compass-tests.yml`) runs the full suite on every push. The deploy job runs only on `main` and needs the `VERCEL_TOKEN` secret, which is not set.
