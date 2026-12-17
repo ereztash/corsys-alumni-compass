@@ -65,3 +65,40 @@ Three of the brief's nine states ("no need", "a different need", "income") have 
 
 - A. No new code; the host's 72h follow-up records all nine outside the tool. Recommended for a pilot of 10.
 - B. Add three codes behind an off flag.
+
+# Added 2026-12-17
+
+Ordered by what waits for what. 10 opens the way to 11, and 11 is the only one that can produce evidence that no further code can.
+
+## 10. Apply the new path to `app.js`, or not
+
+`app.js` is locked, so the new path is a proposal: `proposals/early-value.patch`. Its modules and tests are on the branch, and nothing on the branch's own page loads them. What it changes is listed in `proposals/README.md`, section 5, and every new string is in `proposals/early-value-wording.md`. Pictures: `screens-2026-12-17/proposal-*`.
+
+What to know before choosing: an outside reader compared four versions and would send people to a plain chat first. If it has to be a tool, it would take this path, after two faults were fixed. Both are fixed since, and it was not read again. Its lead over a plain sheet of questions was smaller than the reader's own uncertainty.
+
+- A. Apply it on this branch and re-pin the lock. Recommended, because only then can a real person try it. The links people use today do not change; the new path opens only with `pilot=1`. Production is not touched.
+- B. Do not apply it. The modules stay unused, and the pilot (11) has nothing new to test.
+- Undo A: `git apply -R` on the same file, and re-pin the lock.
+
+## 11. Open the pilot: a link people can open, and the invitations
+
+Depends on 10. A Preview asks for a Vercel sign-in, so nobody outside the account can open it.
+
+- A. One share link for this one deployment, and five to ten people whom the owner invites, at least four who do not know the owner. Recommended. Cost: no money on the local route. About an hour of the owner per person (my estimate: 30 minutes together and the follow-ups).
+- B. Wait for the model decision (1) and then open. The credit expires on 21.12.
+- C. No pilot. Then none of the ten hypotheses about early money can be settled.
+- Undo A: revoke the share link.
+
+## 12. The wording on the new screens
+
+Not approved line by line. The full list is in `proposals/early-value-wording.md`, the pictures are in `screens-2026-12-17/`, and five whole journeys are in `release-report-2026-12-17.md`.
+
+- A. Approve, with corrections. Needed before a merge, not before a moderated pilot.
+- B. Reject. Remove `pilot=1` from the link and nothing is left on screen.
+
+## 13. Which end counts as success
+
+Two definitions are open: an external action within 72 hours (the mandate), and an offer with a price said to a buyer within 30 days (locked by the owner on 14.12). Both are written in the pilot protocol. Nothing was changed.
+
+- A. Keep both, and read the 30-day one as the one that decides. Recommended, because it was locked first and it is closer to income.
+- B. Use only the mandate's gate.

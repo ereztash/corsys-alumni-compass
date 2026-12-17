@@ -60,7 +60,7 @@ No user data exists for any of the 13 readiness questions. Behavioural and busin
 
 # Baseline, 2026-12-17
 
-The starting point of `opt/economic-insight-2026-12-17`, taken before any screen changed. Same 30 frozen scenarios (`scenarios.json`, sha256 `bf6ae2d3...`), same evaluator, self-test 15 of 15 on every run. Label: SIMULATED.
+The starting point of `opt/early-value-2026-12-17`, taken before any screen changed. Same 30 frozen scenarios (`scenarios.json`, sha256 `bf6ae2d3...`), same evaluator, self-test 15 of 15 on every run. Label: SIMULATED.
 
 | | Version | Commit | Local rules | Model layer (replay of the 16.12 recording) | Counterfactuals |
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ PR #49 is no longer the front: its branch is behind `opt/three-layers-2026-12-17
 
 ## Screens and times
 
-Heights in pixels, public-flag path at width 390: landing 1,369, input 1,667, results 2,478, offer 2,018, action screen 2,679. The action screen lists 21 buttons. Pictures: `screens-2026-12-17/`.
+Heights in pixels, public-flag path at width 390: landing 1,369, input 1,667, results 2,478, offer 2,018, action screen 2,679. The action screen shows 7 buttons at once and holds 16 counting its closed rows (corrected 17.12: an earlier version of this line said 21, a count that included closed rows on another path). Pictures: `screens-2026-12-17/`.
 
 Server times on the public site, 17.12: page 0.25 s, `app.js` 0.70 s. These are system times. How long a person thinks on each screen was never measured.
 
