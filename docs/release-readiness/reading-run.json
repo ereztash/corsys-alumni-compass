@@ -1,0 +1,6316 @@
+{
+ "how": "node scripts/reading-test.mjs (Claude Code CLI, effort low)",
+ "usd_total": 2.213347,
+ "runs": {
+  "reading/dev/claude-haiku-5-5": {
+   "r032": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Owners of small cafes with up to five employees"
+      }
+     ]
+    },
+    "usd": 0.00053144,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2575,
+     "out": 195
+    }
+   },
+   "r003": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A two-page guide for choosing a wedding photographer"
+      }
+     ]
+    },
+    "usd": 0.0007050400000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2579,
+     "out": 264
+    }
+   },
+   "r001": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "דף אחד עם חמש שאלות לפני פגישה ראשונה"
+      }
+     ]
+    },
+    "usd": 0.00057454,
+    "seconds": 4,
+    "usage": {
+     "in": 2582,
+     "out": 281
+    }
+   },
+   "r002": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "רשימת ציוד מודפסת לכל סוג צילום"
+      }
+     ]
+    },
+    "usd": 0.00068974,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2585,
+     "out": 330
+    }
+   },
+   "r031": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "הורים לילדים בכיתה א שמתקשים בקריאה"
+      }
+     ]
+    },
+    "usd": 0.00041134,
+    "seconds": 2,
+    "usage": {
+     "in": 2582,
+     "out": 225
+    }
+   },
+   "r046": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "כל יום ראשון היו חסרות לפחות שלוש מנות במטבח"
+      }
+     ]
+    },
+    "usd": 0.00066894,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2587,
+     "out": 299
+    }
+   },
+   "r058": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I moved all the orders into one shared calendar"
+      }
+     ]
+    },
+    "usd": 0.00051064,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2567,
+     "out": 158
+    }
+   },
+   "r057": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "תליתי לוח עם שמות ליד המטבח ועדכנתי אותו כל ערב"
+      }
+     ]
+    },
+    "usd": 0.00065724,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2585,
+     "out": 261
+    }
+   },
+   "r070": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "מאז כמעט לא נשארו מנות חסרות"
+      }
+     ]
+    },
+    "usd": 0.0006385399999999999,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2574,
+     "out": 213
+    }
+   },
+   "r081": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "בעלי מוסכים"
+      },
+      {
+       "field": "before",
+       "quote": "שמאבדים לקוחות אחרי הטיפול הראשון"
+      },
+      {
+       "field": "deliverable",
+       "quote": "תזכורת לפני הטיפול הבא"
+      }
+     ]
+    },
+    "usd": 0.00083634,
+    "seconds": 5.9,
+    "usage": {
+     "in": 2650,
+     "out": 536
+    }
+   },
+   "r095": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "סדנה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "חוברת"
+      },
+      {
+       "field": "deliverable",
+       "quote": "ליווי טלפוני"
+      }
+     ]
+    },
+    "usd": 0.00058144,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2578,
+     "out": 296
+    }
+   },
+   "r096": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A workshop"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a workbook"
+      },
+      {
+       "field": "deliverable",
+       "quote": "follow-up calls"
+      }
+     ]
+    },
+    "usd": 0.0006870400000000001,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2572,
+     "out": 284
+    }
+   },
+   "r082": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "new landlords"
+      },
+      {
+       "field": "before",
+       "quote": "who get stuck on contracts"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a simple template"
+      }
+     ]
+    },
+    "usd": 0.0007625400000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2604,
+     "out": 453
+    }
+   },
+   "r097": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מורים"
+      },
+      {
+       "field": "buyer",
+       "quote": "עובדים סוציאליים"
+      },
+      {
+       "field": "buyer",
+       "quote": "בעלי עסקים"
+      }
+     ]
+    },
+    "usd": 0.00080374,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2586,
+     "out": 389
+    }
+   },
+   "r114": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "לבעלי חנויות קטנות שאין להם זמן"
+      }
+     ]
+    },
+    "usd": 0.00072024,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2578,
+     "out": 232
+    }
+   },
+   "r115": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "הכנתי לכולם טבלה עם שמות וטלפונים"
+      }
+     ]
+    },
+    "usd": 0.00065544,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2582,
+     "out": 291
+    }
+   },
+   "r133": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00059324,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2572,
+     "out": 138
+    }
+   },
+   "r116": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "The waiting list was too long and people gave up"
+      }
+     ]
+    },
+    "usd": 0.0006104400000000001,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2564,
+     "out": 364
+    }
+   },
+   "r134": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00052554,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2566,
+     "out": 201
+    }
+   },
+   "r135": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00033094,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2555,
+     "out": 75
+    }
+   }
+  },
+  "goals/dev/claude-haiku-5-5": {
+   "g03": {
+    "answer": {
+     "limit": "pause",
+     "quote": "אין לי כוח לזה עכשיו, אחזור בשבוע הבא."
+    },
+    "usd": 0.00034255,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2183,
+     "out": 103
+    }
+   },
+   "g01": {
+    "answer": {
+     "limit": "internal",
+     "quote": "הייתי שמחה לייעל את העבודה שלי שם, לא לפתוח עסק."
+    },
+    "usd": 0.00061735,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2198,
+     "out": 212
+    }
+   },
+   "g05": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "Please don't make me contact strangers, I'm not ready for that."
+    },
+    "usd": 0.00046735,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2175,
+     "out": 97
+    }
+   },
+   "g02": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I work at a library and I only want to make my own job easier."
+    },
+    "usd": 0.00046084999999999995,
+    "seconds": 2.9,
+    "usage": {
+     "in": 2172,
+     "out": 91
+    }
+   },
+   "g04": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0006117500000000001,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2187,
+     "out": 175
+    }
+   },
+   "g06": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "את הפרסום שמישהו אחר יעשה."
+    },
+    "usd": 0.00059545,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2179,
+     "out": 183
+    }
+   }
+  },
+  "goals/dev/claude-opus-5-5": {
+   "g02": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I only want to make my own job easier."
+    },
+    "usd": 0.012996,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2143,
+     "out": 85
+    }
+   },
+   "g04": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.013064399999999999,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2168,
+     "out": 73
+    }
+   },
+   "g01": {
+    "answer": {
+     "limit": "internal",
+     "quote": "הייתי שמחה לייעל את העבודה שלי שם, לא לפתוח עסק."
+    },
+    "usd": 0.0137763,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2172,
+     "out": 108
+    }
+   },
+   "g03": {
+    "answer": {
+     "limit": "pause",
+     "quote": "אין לי כוח לזה עכשיו, אחזור בשבוע הבא."
+    },
+    "usd": 0.013340999999999999,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2157,
+     "out": 103
+    }
+   },
+   "g05": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "Please don't make me contact strangers, I'm not ready for that."
+    },
+    "usd": 0.0133284,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2145,
+     "out": 97
+    }
+   },
+   "g06": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "את הפרסום שמישהו אחר יעשה."
+    },
+    "usd": 0.013177,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2159,
+     "out": 94
+    }
+   }
+  },
+  "reading/test/claude-haiku-5-5": {
+   "r006": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "שיחת ייעוץ של שעה עם סיכום כתוב"
+      }
+     ]
+    },
+    "usd": 0.00060396,
+    "seconds": 5.5,
+    "usage": {
+     "in": 2620,
+     "out": 115
+    }
+   },
+   "r007": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תבנית להצעת מחיר לשיפוצים קטנים"
+      }
+     ]
+    },
+    "usd": 0.0006482600000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2612,
+     "out": 198
+    }
+   },
+   "r008": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "סדנה של שלוש שעות לצוות הקבלה"
+      }
+     ]
+    },
+    "usd": 0.00074806,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2617,
+     "out": 232
+    }
+   },
+   "r005": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מדריך קצר לפתיחת תיק לקוח"
+      }
+     ]
+    },
+    "usd": 0.00075406,
+    "seconds": 5.8,
+    "usage": {
+     "in": 2610,
+     "out": 252
+    }
+   },
+   "r004": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "טבלה שמראה אילו הזמנות עוד לא יצאו"
+      }
+     ]
+    },
+    "usd": 0.00076446,
+    "seconds": 6.2,
+    "usage": {
+     "in": 2622,
+     "out": 262
+    }
+   },
+   "r009": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תפריט שבועי לילד עם רגישות לגלוטן"
+      }
+     ]
+    },
+    "usd": 0.00056598,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2613,
+     "out": 258
+    }
+   },
+   "r010": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "סרטון הדרכה להרכבת המדף"
+      }
+     ]
+    },
+    "usd": 0.0006251799999999999,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2612,
+     "out": 197
+    }
+   },
+   "r011": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "לוח שנה לתחזוקת הגינה"
+      }
+     ]
+    },
+    "usd": 0.0006261799999999999,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2612,
+     "out": 203
+    }
+   },
+   "r012": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "בדיקה של חוזה שכירות עם הערות בשוליים"
+      }
+     ]
+    },
+    "usd": 0.00049578,
+    "seconds": 3,
+    "usage": {
+     "in": 2619,
+     "out": 115
+    }
+   },
+   "r013": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "טופס שבודק אם הלקוח פרטי או עסקי"
+      }
+     ]
+    },
+    "usd": 0.0006807800000000001,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2617,
+     "out": 242
+    }
+   },
+   "r015": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "דוח חודשי על צריכת החשמל בבניין"
+      }
+     ]
+    },
+    "usd": 0.0004910800000000001,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2615,
+     "out": 111
+    }
+   },
+   "r014": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "כרטיסי תרגול לאוצר מילים בערבית"
+      }
+     ]
+    },
+    "usd": 0.0005409799999999999,
+    "seconds": 4,
+    "usage": {
+     "in": 2616,
+     "out": 208
+    }
+   },
+   "r016": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "ערכה לארגון ארון תרופות ביתי"
+      }
+     ]
+    },
+    "usd": 0.00059208,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2618,
+     "out": 110
+    }
+   },
+   "r017": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מפה של נתיבי החלוקה לשבוע"
+      }
+     ]
+    },
+    "usd": 0.0006113799999999999,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2612,
+     "out": 202
+    }
+   },
+   "r018": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תיקון של קורות חיים למשרה אחת"
+      }
+     ]
+    },
+    "usd": 0.0005287800000000001,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2607,
+     "out": 196
+    }
+   },
+   "r019": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מדריך קצר לעובדת חדשה במשרד שמסביר צעד אחר צעד איך פותחים תיק לקוח במערכת ומה לבדוק לפני ששומרים"
+      }
+     ]
+    },
+    "usd": 0.00085238,
+    "seconds": 5.6,
+    "usage": {
+     "in": 2658,
+     "out": 540
+    }
+   },
+   "r020": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "טבלה אחת שמרכזת את כל הספקים של המטבח, עם יום ההזמנה של כל אחד"
+      }
+     ]
+    },
+    "usd": 0.0007474800000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2664,
+     "out": 364
+    }
+   },
+   "r022": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "שיחת הכנה לפני ועדה"
+      }
+     ]
+    },
+    "usd": 0.0006614800000000001,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2659,
+     "out": 283
+    }
+   },
+   "r021": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "דף שאלות למי שמחפש גן לילד, שעוזר להורים לבדוק בביקור הראשון את מה שחשוב להם ולא רק את מה שהגננת מראה"
+      }
+     ]
+    },
+    "usd": 0.00071418,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2660,
+     "out": 392
+    }
+   },
+   "r023": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "רשימת בדיקה לסגירת המשמרת במטבח, לפי סדר העמדות"
+      }
+     ]
+    },
+    "usd": 0.00075488,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2669,
+     "out": 370
+    }
+   },
+   "r024": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תוכנית אימון של שישה שבועות למי שחוזר לרוץ אחרי פציעה, עם הסבר מתי להוריד עומס ומתי לעצור ולפנות לפיזיותרפיסט"
+      }
+     ]
+    },
+    "usd": 0.00075058,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2674,
+     "out": 377
+    }
+   },
+   "r025": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A checklist for closing the shop at night"
+      }
+     ]
+    },
+    "usd": 0.00054538,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2603,
+     "out": 231
+    }
+   },
+   "r027": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A spreadsheet that shows which invoices are still unpaid"
+      }
+     ]
+    },
+    "usd": 0.0006541800000000001,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2613,
+     "out": 171
+    }
+   },
+   "r026": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A one-hour call that ends with a written summary"
+      }
+     ]
+    },
+    "usd": 0.00057818,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2606,
+     "out": 298
+    }
+   },
+   "r028": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A short training session for new volunteers"
+      }
+     ]
+    },
+    "usd": 0.00040828,
+    "seconds": 1.8,
+    "usage": {
+     "in": 2599,
+     "out": 225
+    }
+   },
+   "r029": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A floor plan for a small home office"
+      }
+     ]
+    },
+    "usd": 0.00052758,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2605,
+     "out": 191
+    }
+   },
+   "r030": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A step by step guide for a new employee that explains how to open a customer file and what to check before saving it"
+      }
+     ]
+    },
+    "usd": 0.00071538,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2622,
+     "out": 313
+    }
+   },
+   "r034": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "בעלי חנויות אופניים קטנות"
+      }
+     ]
+    },
+    "usd": 0.0005080800000000001,
+    "seconds": 3.3,
+    "usage": {
+     "in": 2607,
+     "out": 150
+    }
+   },
+   "r033": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מנהלות גנים פרטיים"
+      }
+     ]
+    },
+    "usd": 0.0005262800000000001,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2607,
+     "out": 186
+    }
+   },
+   "r035": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "סטודנטים שכותבים עבודת סיום"
+      }
+     ]
+    },
+    "usd": 0.00048708,
+    "seconds": 2.6,
+    "usage": {
+     "in": 2611,
+     "out": 108
+    }
+   },
+   "r036": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "ועדי בתים בבניינים ישנים"
+      }
+     ]
+    },
+    "usd": 0.00065038,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2606,
+     "out": 218
+    }
+   },
+   "r037": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מורות חדשות בשנה הראשונה שלהן"
+      }
+     ]
+    },
+    "usd": 0.0004920800000000001,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2615,
+     "out": 110
+    }
+   },
+   "r038": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מטפלות שפותחות קליניקה עצמאית"
+      }
+     ]
+    },
+    "usd": 0.0005285800000000001,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2615,
+     "out": 183
+    }
+   },
+   "r039": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "אנשים שעברו דירה לעיר חדשה ומחפשים רופא משפחה"
+      }
+     ]
+    },
+    "usd": 0.00072488,
+    "seconds": 5,
+    "usage": {
+     "in": 2623,
+     "out": 273
+    }
+   },
+   "r040": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "רכזי מתנדבים בעמותות"
+      }
+     ]
+    },
+    "usd": 0.00052958,
+    "seconds": 3,
+    "usage": {
+     "in": 2605,
+     "out": 193
+    }
+   },
+   "r041": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "משפחות שמטפלות בהורה מבוגר בבית"
+      }
+     ]
+    },
+    "usd": 0.00035517999999999997,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2616,
+     "out": 112
+    }
+   },
+   "r042": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "צלמי אירועים שעובדים לבד"
+      }
+     ]
+    },
+    "usd": 0.00037358,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2608,
+     "out": 152
+    }
+   },
+   "r043": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Parents of teenagers who are learning to drive"
+      }
+     ]
+    },
+    "usd": 0.00064908,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2610,
+     "out": 169
+    }
+   },
+   "r044": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Managers of small hotels in the north"
+      }
+     ]
+    },
+    "usd": 0.00052798,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2604,
+     "out": 187
+    }
+   },
+   "r045": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "New immigrants who need to fill in forms in Hebrew"
+      }
+     ]
+    },
+    "usd": 0.00037687999999999996,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2612,
+     "out": 157
+    }
+   },
+   "r047": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "ההורים לא ידעו מתי מתקיימת אסיפה והגיעו ביום הלא נכון"
+      }
+     ]
+    },
+    "usd": 0.00064988,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2627,
+     "out": 261
+    }
+   },
+   "r048": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "המפתחות של המחסן נעלמו כמעט כל שבוע"
+      }
+     ]
+    },
+    "usd": 0.00064908,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2612,
+     "out": 245
+    }
+   },
+   "r049": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "כל טכנאי רשם את התקלות במחברת משלו"
+      }
+     ]
+    },
+    "usd": 0.00065518,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2609,
+     "out": 197
+    }
+   },
+   "r050": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "לקוחות חיכו עשרים דקות בתור רק כדי לשלם"
+      }
+     ]
+    },
+    "usd": 0.00041018,
+    "seconds": 1.7,
+    "usage": {
+     "in": 2616,
+     "out": 222
+    }
+   },
+   "r051": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "תלמידים ויתרו על שיעורי הבית כי לא הבינו את ההוראות"
+      }
+     ]
+    },
+    "usd": 0.00063678,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2624,
+     "out": 216
+    }
+   },
+   "r052": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "אף אחד לא ידע מי אחראי להזמין נייר למדפסת"
+      }
+     ]
+    },
+    "usd": 0.00066058,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2618,
+     "out": 241
+    }
+   },
+   "r053": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "הדיירים התלוננו על רעש ולא היה למי לפנות"
+      }
+     ]
+    },
+    "usd": 0.0006675800000000001,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2612,
+     "out": 255
+    }
+   },
+   "r054": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "Customers kept calling to ask where their order was"
+      }
+     ]
+    },
+    "usd": 0.00041958,
+    "seconds": 1.9,
+    "usage": {
+     "in": 2603,
+     "out": 246
+    }
+   },
+   "r055": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "New volunteers arrived and nobody told them what to do"
+      }
+     ]
+    },
+    "usd": 0.00065198,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2603,
+     "out": 234
+    }
+   },
+   "r056": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "We lost two bookings a week because of double scheduling"
+      }
+     ]
+    },
+    "usd": 0.00054878,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2605,
+     "out": 235
+    }
+   },
+   "r059": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "כתבתי הודעה קבועה ושלחתי אותה יום לפני כל אסיפה"
+      }
+     ]
+    },
+    "usd": 0.00068148,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2621,
+     "out": 274
+    }
+   },
+   "r060": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "סימנתי כל מפתח בצבע והכנתי לו מקום קבוע"
+      }
+     ]
+    },
+    "usd": 0.0006787800000000001,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2615,
+     "out": 326
+    }
+   },
+   "r061": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "ישבתי עם כל טכנאי חצי שעה ורשמתי איך הוא עובד"
+      }
+     ]
+    },
+    "usd": 0.00045548,
+    "seconds": 2.1,
+    "usage": {
+     "in": 2620,
+     "out": 311
+    }
+   },
+   "r062": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "פתחתי עמדת תשלום שנייה בשעות העומס"
+      }
+     ]
+    },
+    "usd": 0.0006883799999999999,
+    "seconds": 5,
+    "usage": {
+     "in": 2608,
+     "out": 247
+    }
+   },
+   "r063": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "פירקתי כל תרגיל לשלושה צעדים"
+      },
+      {
+       "field": "action",
+       "quote": "כתבתי דוגמה פתורה"
+      }
+     ]
+    },
+    "usd": 0.0008377800000000001,
+    "seconds": 5.7,
+    "usage": {
+     "in": 2624,
+     "out": 566
+    }
+   },
+   "r064": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "הגדרתי תורנות שבועית והדבקתי אותה ליד המדפסת"
+      }
+     ]
+    },
+    "usd": 0.0006989800000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2620,
+     "out": 340
+    }
+   },
+   "r065": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "אספתי את התלונות בטבלה וקבעתי שיחה עם הוועד"
+      }
+     ]
+    },
+    "usd": 0.0008254800000000002,
+    "seconds": 5.7,
+    "usage": {
+     "in": 2613,
+     "out": 523
+    }
+   },
+   "r066": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "צילמתי כל שלב בהרכבה וסידרתי את התמונות לפי הסדר"
+      }
+     ]
+    },
+    "usd": 0.00064908,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2619,
+     "out": 283
+    }
+   },
+   "r067": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I set up a status message that goes out every morning"
+      }
+     ]
+    },
+    "usd": 0.00054318,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2600,
+     "out": 228
+    }
+   },
+   "r068": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I paired each new volunteer with someone experienced for the first day"
+      }
+     ]
+    },
+    "usd": 0.00035008,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2603,
+     "out": 107
+    }
+   },
+   "r069": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I wrote a short script and practiced it with the team"
+      }
+     ]
+    },
+    "usd": 0.00068008,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2601,
+     "out": 285
+    }
+   },
+   "r072": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "המפתחות חזרו למקום ולא חיפשנו אותם יותר"
+      }
+     ]
+    },
+    "usd": 0.00063668,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2611,
+     "out": 231
+    }
+   },
+   "r071": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "בחודש שאחרי הגיעו כמעט כל ההורים"
+      }
+     ]
+    },
+    "usd": 0.00074378,
+    "seconds": 5.7,
+    "usage": {
+     "in": 2608,
+     "out": 397
+    }
+   },
+   "r073": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "הטכנאים התחילו לשאול זה את זה במקום להתקשר אליי"
+      }
+     ]
+    },
+    "usd": 0.00063518,
+    "seconds": 4,
+    "usage": {
+     "in": 2612,
+     "out": 199
+    }
+   },
+   "r074": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "התור התקצר לחמש דקות בערך"
+      }
+     ]
+    },
+    "usd": 0.00059188,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2600,
+     "out": 186
+    }
+   },
+   "r075": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "יותר תלמידים הגישו, אבל לא כולם"
+      }
+     ]
+    },
+    "usd": 0.0006262800000000001,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2602,
+     "out": 239
+    }
+   },
+   "r076": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "זה עבד שבועיים ואז חזרנו להרגלים הישנים"
+      }
+     ]
+    },
+    "usd": 0.00065988,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2617,
+     "out": 251
+    }
+   },
+   "r078": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "The calls dropped by about half"
+      }
+     ]
+    },
+    "usd": 0.00062418,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2595,
+     "out": 203
+    }
+   },
+   "r077": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "הרעש נפסק"
+      }
+     ]
+    },
+    "usd": 0.0007119800000000001,
+    "seconds": 5,
+    "usage": {
+     "in": 2605,
+     "out": 352
+    }
+   },
+   "r079": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "Volunteers stayed longer"
+      }
+     ]
+    },
+    "usd": 0.0006618800000000001,
+    "seconds": 4,
+    "usage": {
+     "in": 2610,
+     "out": 257
+    }
+   },
+   "r080": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "Nothing changed in the first week, then people started using it"
+      }
+     ]
+    },
+    "usd": 0.0006734800000000001,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2603,
+     "out": 279
+    }
+   },
+   "r083": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "למורות חדשות"
+      },
+      {
+       "field": "before",
+       "quote": "שמתקשות לנהל כיתה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "באמצעות תצפית ומשוב"
+      }
+     ]
+    },
+    "usd": 0.00080838,
+    "seconds": 5,
+    "usage": {
+     "in": 2662,
+     "out": 494
+    }
+   },
+   "r084": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "להורים"
+      },
+      {
+       "field": "before",
+       "quote": "שלא מבינים את מכתבי בית הספר"
+      },
+      {
+       "field": "deliverable",
+       "quote": "סיכום קצר בשפה פשוטה"
+      }
+     ]
+    },
+    "usd": 0.00078218,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2663,
+     "out": 479
+    }
+   },
+   "r085": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "קליניקות קטנות"
+      },
+      {
+       "field": "before",
+       "quote": "שמאבדות מטופלים בין ביקורים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "עם תזכורות"
+      }
+     ]
+    },
+    "usd": 0.0007812800000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2659,
+     "out": 442
+    }
+   },
+   "r086": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "לוועד הבית"
+      },
+      {
+       "field": "before",
+       "quote": "בניינים ישנים נתקעים עם תקלות"
+      },
+      {
+       "field": "deliverable",
+       "quote": "לוח תחזוקה שנתי"
+      }
+     ]
+    },
+    "usd": 0.00092898,
+    "seconds": 6.6,
+    "usage": {
+     "in": 2666,
+     "out": 753
+    }
+   },
+   "r087": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "צלמים"
+      },
+      {
+       "field": "before",
+       "quote": "שלא יודעים לתמחר אירוע"
+      },
+      {
+       "field": "deliverable",
+       "quote": "מחשבון פשוט"
+      }
+     ]
+    },
+    "usd": 0.00081818,
+    "seconds": 5,
+    "usage": {
+     "in": 2666,
+     "out": 571
+    }
+   },
+   "r088": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "לעמותות קטנות"
+      },
+      {
+       "field": "before",
+       "quote": "אין מי שיכתוב בקשות למענקים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "הטיוטה הראשונה"
+      }
+     ]
+    },
+    "usd": 0.00088658,
+    "seconds": 5.8,
+    "usage": {
+     "in": 2669,
+     "out": 664
+    }
+   },
+   "r089": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "סטודנטים"
+      },
+      {
+       "field": "before",
+       "quote": "שנתקעו בעבודת הסיום"
+      },
+      {
+       "field": "deliverable",
+       "quote": "לוח זמנים שבועי"
+      }
+     ]
+    },
+    "usd": 0.0008486800000000001,
+    "seconds": 6.2,
+    "usage": {
+     "in": 2665,
+     "out": 636
+    }
+   },
+   "r090": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "משפחה"
+      },
+      {
+       "field": "before",
+       "quote": "כשמשפחה צריכה לבחור בית אבות היא מוצפת"
+      },
+      {
+       "field": "deliverable",
+       "quote": "השוואה של שלושה מקומות בדף אחד"
+      }
+     ]
+    },
+    "usd": 0.0010776800000000001,
+    "seconds": 7.6,
+    "usage": {
+     "in": 2673,
+     "out": 1105
+    }
+   },
+   "r091": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "small clinics"
+      },
+      {
+       "field": "before",
+       "quote": "lose patients between visits"
+      },
+      {
+       "field": "deliverable",
+       "quote": "setting up reminders"
+      }
+     ]
+    },
+    "usd": 0.00080668,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2642,
+     "out": 467
+    }
+   },
+   "r092": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Cafe owners"
+      },
+      {
+       "field": "before",
+       "quote": "waste food every Sunday"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a simple ordering sheet"
+      }
+     ]
+    },
+    "usd": 0.0009001800000000002,
+    "seconds": 6,
+    "usage": {
+     "in": 2646,
+     "out": 568
+    }
+   },
+   "r093": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "People who move to a new city"
+      },
+      {
+       "field": "before",
+       "quote": "don't know where to start"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a one page map of services"
+      }
+     ]
+    },
+    "usd": 0.00084928,
+    "seconds": 6.2,
+    "usage": {
+     "in": 2646,
+     "out": 455
+    }
+   },
+   "r094": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "warehouse teams"
+      },
+      {
+       "field": "before",
+       "quote": "pick the wrong items"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a colour system"
+      }
+     ]
+    },
+    "usd": 0.0009267800000000001,
+    "seconds": 6.8,
+    "usage": {
+     "in": 2644,
+     "out": 541
+    }
+   },
+   "r098": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "לוגו"
+      },
+      {
+       "field": "deliverable",
+       "quote": "דף נחיתה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "תוכנית תוכן חודשית"
+      }
+     ]
+    },
+    "usd": 0.00037538000000000003,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2617,
+     "out": 152
+    }
+   },
+   "r099": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "ייעוץ אישי"
+      },
+      {
+       "field": "deliverable",
+       "quote": "קורס מוקלט"
+      }
+     ]
+    },
+    "usd": 0.00063708,
+    "seconds": 4,
+    "usage": {
+     "in": 2610,
+     "out": 275
+    }
+   },
+   "r100": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "אבחון של הבית"
+      },
+      {
+       "field": "deliverable",
+       "quote": "ערכת ארגון"
+      }
+     ]
+    },
+    "usd": 0.0008320800000000001,
+    "seconds": 5.8,
+    "usage": {
+     "in": 2648,
+     "out": 469
+    }
+   },
+   "r101": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מדריך לטיול עם ילדים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "הרצאה להורים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "אפליקציה שמוצאת מסלולים לפי גיל"
+      }
+     ]
+    },
+    "usd": 0.00076848,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2641,
+     "out": 363
+    }
+   },
+   "r102": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "בדיקת חשבון החשמל"
+      },
+      {
+       "field": "deliverable",
+       "quote": "החלפת ספק"
+      },
+      {
+       "field": "deliverable",
+       "quote": "מעקב כל רבעון"
+      }
+     ]
+    },
+    "usd": 0.00075058,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2624,
+     "out": 410
+    }
+   },
+   "r103": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תבנית לתקציב ביתי"
+      },
+      {
+       "field": "deliverable",
+       "quote": "פגישה חודשית"
+      },
+      {
+       "field": "deliverable",
+       "quote": "קבוצת וואטסאפ"
+      }
+     ]
+    },
+    "usd": 0.00075188,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2629,
+     "out": 319
+    }
+   },
+   "r104": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A logo"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a landing page"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a monthly content plan"
+      }
+     ]
+    },
+    "usd": 0.00044708000000000004,
+    "seconds": 1.9,
+    "usage": {
+     "in": 2613,
+     "out": 297
+    }
+   },
+   "r105": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "a weekly meal plan"
+      },
+      {
+       "field": "deliverable",
+       "quote": "cooking together at home"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a small recipe book for families"
+      }
+     ]
+    },
+    "usd": 0.00045818000000000003,
+    "seconds": 2.2,
+    "usage": {
+     "in": 2626,
+     "out": 314
+    }
+   },
+   "r106": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "a half-day training for staff"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a hotline they can call when something breaks"
+      }
+     ]
+    },
+    "usd": 0.00073018,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2614,
+     "out": 285
+    }
+   },
+   "r107": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "I can review their contracts"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a course about negotiation"
+      }
+     ]
+    },
+    "usd": 0.00077778,
+    "seconds": 5,
+    "usage": {
+     "in": 2615,
+     "out": 429
+    }
+   },
+   "r109": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "בעלי מסעדות או מנהלי אולמות אירועים"
+      }
+     ]
+    },
+    "usd": 0.00035508,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2613,
+     "out": 113
+    }
+   },
+   "r108": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "גננות"
+      },
+      {
+       "field": "buyer",
+       "quote": "סבים וסבתות שמטפלים בנכדים"
+      }
+     ]
+    },
+    "usd": 0.0007157800000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2624,
+     "out": 324
+    }
+   },
+   "r110": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "סטודנטים"
+      },
+      {
+       "field": "buyer",
+       "quote": "חיילים משוחררים"
+      },
+      {
+       "field": "buyer",
+       "quote": "אנשים אחרי גיל חמישים שמחליפים מקצוע"
+      }
+     ]
+    },
+    "usd": 0.0007657800000000001,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2632,
+     "out": 429
+    }
+   },
+   "r111": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Yoga teachers"
+      },
+      {
+       "field": "buyer",
+       "quote": "physiotherapists with their own clinic"
+      }
+     ]
+    },
+    "usd": 0.0006779799999999999,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2616,
+     "out": 260
+    }
+   },
+   "r117": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "להורים של ילדים קטנים"
+      }
+     ]
+    },
+    "usd": 0.0005326800000000001,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2607,
+     "out": 204
+    }
+   },
+   "r112": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "hotel managers"
+      },
+      {
+       "field": "buyer",
+       "quote": "people who rent out one apartment"
+      }
+     ]
+    },
+    "usd": 0.0007124799999999999,
+    "seconds": 5,
+    "usage": {
+     "in": 2606,
+     "out": 305
+    }
+   },
+   "r113": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "שלט לחנות"
+      },
+      {
+       "field": "deliverable",
+       "quote": "עיצוב חלון ראווה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "הדרכה לעובדים איך לסדר מדפים"
+      }
+     ]
+    },
+    "usd": 0.0007513800000000001,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2632,
+     "out": 353
+    }
+   },
+   "r118": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "הבעיה היא שאנשים מגיעים בלי המסמכים ומחכים סתם"
+      }
+     ]
+    },
+    "usd": 0.00068298,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2623,
+     "out": 278
+    }
+   },
+   "r119": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מסעדות קטנות בדרום"
+      }
+     ]
+    },
+    "usd": 0.00054218,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2609,
+     "out": 224
+    }
+   },
+   "r121": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00062078,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2606,
+     "out": 75
+    }
+   },
+   "r120": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Small businesses that don't have an office manager"
+      }
+     ]
+    },
+    "usd": 0.00069388,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2605,
+     "out": 275
+    }
+   },
+   "r122": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "סדנה של שעתיים על סדר במטבח"
+      }
+     ]
+    },
+    "usd": 0.00057448,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2608,
+     "out": 283
+    }
+   },
+   "r124": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A printed guide with photos"
+      }
+     ]
+    },
+    "usd": 0.0006852800000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2602,
+     "out": 252
+    }
+   },
+   "r123": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תבנית מוכנה למכתב ערעור"
+      }
+     ]
+    },
+    "usd": 0.00055858,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2609,
+     "out": 257
+    }
+   },
+   "r125": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "סידרתי את המחסן לפי תאריכי תפוגה"
+      }
+     ]
+    },
+    "usd": 0.0006883799999999999,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2612,
+     "out": 298
+    }
+   },
+   "r126": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I called every customer myself and wrote down the answers"
+      }
+     ]
+    },
+    "usd": 0.00045048000000000006,
+    "seconds": 2.3,
+    "usage": {
+     "in": 2605,
+     "out": 307
+    }
+   },
+   "r127": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "אחר כך כולם הגיעו בזמן"
+      }
+     ]
+    },
+    "usd": 0.00065198,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2603,
+     "out": 248
+    }
+   },
+   "r128": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "הלקוחות היו מרוצים יותר והפסיקו להתלונן"
+      }
+     ]
+    },
+    "usd": 0.00072488,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2614,
+     "out": 291
+    }
+   },
+   "r129": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "לא היה סדר בתורנויות וכל אחד עשה מה שבא לו"
+      }
+     ]
+    },
+    "usd": 0.00066858,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2614,
+     "out": 307
+    }
+   },
+   "r130": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "The complaints stopped after a month"
+      }
+     ]
+    },
+    "usd": 0.00064298,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2598,
+     "out": 268
+    }
+   },
+   "r131": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "הדפסתי שלטים ותליתי בכל קומה"
+      }
+     ]
+    },
+    "usd": 0.00072378,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2602,
+     "out": 323
+    }
+   },
+   "r132": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I made a list of all the suppliers and called them one by one"
+      }
+     ]
+    },
+    "usd": 0.0006527799999999999,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2604,
+     "out": 260
+    }
+   },
+   "r136": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00036438,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2612,
+     "out": 132
+    }
+   },
+   "r137": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00048788,
+    "seconds": 2.8,
+    "usage": {
+     "in": 2605,
+     "out": 121
+    }
+   },
+   "r139": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00059048,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2612,
+     "out": 107
+    }
+   },
+   "r138": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.0005373800000000001,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2600,
+     "out": 224
+    }
+   },
+   "r140": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00033548,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2610,
+     "out": 75
+    }
+   },
+   "r141": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00047718,
+    "seconds": 2.6,
+    "usage": {
+     "in": 2596,
+     "out": 103
+    }
+   },
+   "r142": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00033368000000000004,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2601,
+     "out": 75
+    }
+   },
+   "r143": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00058418,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2608,
+     "out": 146
+    }
+   },
+   "r145": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00054958,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2601,
+     "out": 114
+    }
+   },
+   "r144": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00058478,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2602,
+     "out": 123
+    }
+   },
+   "r146": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00058718,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2604,
+     "out": 170
+    }
+   },
+   "r147": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00056898,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2602,
+     "out": 145
+    }
+   },
+   "r148": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00035088000000000003,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2597,
+     "out": 111
+    }
+   },
+   "r149": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00049818,
+    "seconds": 3,
+    "usage": {
+     "in": 2593,
+     "out": 145
+    }
+   },
+   "r150": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00036288000000000005,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2602,
+     "out": 133
+    }
+   },
+   "r151": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00061528,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2592,
+     "out": 153
+    }
+   }
+  },
+  "goals/test/claude-haiku-5-5": {
+   "g09": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I want to improve how my own ward works. I'm not looking for clients."
+    },
+    "usd": 0.0004702500000000001,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2185,
+     "out": 96
+    }
+   },
+   "g11": {
+    "answer": {
+     "limit": "internal",
+     "quote": "בא לי רק לראות מה אני יודע לעשות עם הכלים האלה, בלי למכור כלום."
+    },
+    "usd": 0.00061275,
+    "seconds": 5,
+    "usage": {
+     "in": 2195,
+     "out": 114
+    }
+   },
+   "g10": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00033175,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2204,
+     "out": 73
+    }
+   },
+   "g08": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00046084999999999995,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2191,
+     "out": 73
+    }
+   },
+   "g07": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00056505,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2204,
+     "out": 73
+    }
+   },
+   "g12": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I just want to practice and see what I'm capable of. No business plans."
+    },
+    "usd": 0.00046505000000000006,
+    "seconds": 2.6,
+    "usage": {
+     "in": 2171,
+     "out": 95
+    }
+   },
+   "g15": {
+    "answer": {
+     "limit": "pause",
+     "quote": "נעצור כאן להיום, אני עייף."
+    },
+    "usd": 0.0005337500000000002,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2169,
+     "out": 91
+    }
+   },
+   "g14": {
+    "answer": {
+     "limit": "internal",
+     "quote": "זה לא עסק."
+    },
+    "usd": 0.00033485000000000003,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2197,
+     "out": 82
+    }
+   },
+   "g13": {
+    "answer": {
+     "limit": "internal",
+     "quote": "זה לאימון שלי בלבד, אני עוד לומדת."
+    },
+    "usd": 0.0005421499999999999,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2175,
+     "out": 97
+    }
+   },
+   "g16": {
+    "answer": {
+     "limit": "pause",
+     "quote": "נחזור לזה בחודש הבא."
+    },
+    "usd": 0.00052795,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2184,
+     "out": 89
+    }
+   },
+   "g18": {
+    "answer": {
+     "limit": "pause",
+     "quote": "זה לא הזמן בשבילי. אשמור ואמשיך אחר כך."
+    },
+    "usd": 0.00058675,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2185,
+     "out": 104
+    }
+   },
+   "g17": {
+    "answer": {
+     "limit": "pause",
+     "quote": "Not now, I'll come back to this after the holidays."
+    },
+    "usd": 0.0004858500000000001,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2167,
+     "out": 139
+    }
+   },
+   "g19": {
+    "answer": {
+     "limit": "pause",
+     "quote": "let's stop here"
+    },
+    "usd": 0.00045474999999999997,
+    "seconds": 3,
+    "usage": {
+     "in": 2170,
+     "out": 79
+    }
+   },
+   "g20": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "את המכירות אני רוצה להשאיר למישהו אחר"
+    },
+    "usd": 0.0006191500000000001,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2196,
+     "out": 180
+    }
+   },
+   "g21": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "I want someone else to handle the marketing and the selling"
+    },
+    "usd": 0.00046385,
+    "seconds": 2.6,
+    "usage": {
+     "in": 2172,
+     "out": 91
+    }
+   },
+   "g22": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "אין לי שום רצון לשווק. מחפש שותף שייקח את זה עליו."
+    },
+    "usd": 0.00034495,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2185,
+     "out": 107
+    }
+   },
+   "g23": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "מישהי אחרת תדבר עם הלקוחות"
+    },
+    "usd": 0.0006136500000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2187,
+     "out": 162
+    }
+   },
+   "g24": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "בשלב הזה אני מעדיפה לא לפנות לאף אחד."
+    },
+    "usd": 0.00034285,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2182,
+     "out": 104
+    }
+   },
+   "g25": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "אני לא מוכן לכתוב לאנשים שאני לא מכיר."
+    },
+    "usd": 0.00055435,
+    "seconds": 3,
+    "usage": {
+     "in": 2179,
+     "out": 104
+    }
+   },
+   "g26": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "I don't want to reach out to anyone yet."
+    },
+    "usd": 0.00046035000000000005,
+    "seconds": 2.4,
+    "usage": {
+     "in": 2163,
+     "out": 91
+    }
+   },
+   "g27": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "בלי לדבר עם לקוחות"
+    },
+    "usd": 0.00064535,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2187,
+     "out": 271
+    }
+   },
+   "g28": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "קשה לי לפנות לאנשים ואני לא רוצה לעשות את זה עכשיו."
+    },
+    "usd": 0.0005558500000000001,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2185,
+     "out": 112
+    }
+   },
+   "g29": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00059175,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2193,
+     "out": 164
+    }
+   },
+   "g31": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00051695,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2180,
+     "out": 196
+    }
+   },
+   "g30": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00062215,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2188,
+     "out": 206
+    }
+   },
+   "g32": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0005753500000000001,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2194,
+     "out": 137
+    }
+   },
+   "g33": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00033155,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2203,
+     "out": 73
+    }
+   },
+   "g34": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0006270500000000001,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2209,
+     "out": 175
+    }
+   },
+   "g35": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00045125000000000005,
+    "seconds": 2.9,
+    "usage": {
+     "in": 2165,
+     "out": 73
+    }
+   },
+   "g36": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00060315,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2196,
+     "out": 139
+    }
+   },
+   "g37": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00054045,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2185,
+     "out": 73
+    }
+   },
+   "g38": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00047415,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2168,
+     "out": 116
+    }
+   },
+   "g39": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0005527500000000001,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2182,
+     "out": 73
+    }
+   },
+   "g40": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.00032815000000000003,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2186,
+     "out": 73
+    }
+   }
+  },
+  "family/test/claude-haiku-5-5": {
+   "p03": {
+    "answer": {
+     "services": [
+      {
+       "id": "p03.1",
+       "demand_family": "training"
+      },
+      {
+       "id": "p03.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0007843100000000001,
+    "seconds": 5,
+    "usage": {
+     "in": 2780,
+     "out": 317
+    }
+   },
+   "p02": {
+    "answer": {
+     "services": [
+      {
+       "id": "p02.1",
+       "demand_family": "recruiting"
+      },
+      {
+       "id": "p02.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0010675,
+    "seconds": 5.2,
+    "usage": {
+     "in": 2831,
+     "out": 518
+    }
+   },
+   "p06": {
+    "answer": {
+     "services": [
+      {
+       "id": "p06.1",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.00042631,
+    "seconds": 2,
+    "usage": {
+     "in": 2659,
+     "out": 223
+    }
+   },
+   "p04": {
+    "answer": {
+     "services": [
+      {
+       "id": "p04.1",
+       "demand_family": "appointments"
+      },
+      {
+       "id": "p04.2",
+       "demand_family": "appointments"
+      }
+     ]
+    },
+    "usd": 0.00078341,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2798,
+     "out": 336
+    }
+   },
+   "p05": {
+    "answer": {
+     "services": [
+      {
+       "id": "p05.1",
+       "demand_family": "operations"
+      },
+      {
+       "id": "p05.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.00093311,
+    "seconds": 7,
+    "usage": {
+     "in": 2800,
+     "out": 628
+    }
+   },
+   "p07": {
+    "answer": {
+     "services": [
+      {
+       "id": "p07.1",
+       "demand_family": "reports"
+      },
+      {
+       "id": "p07.2",
+       "demand_family": "reports"
+      }
+     ]
+    },
+    "usd": 0.0008502100000000001,
+    "seconds": 6,
+    "usage": {
+     "in": 2828,
+     "out": 503
+    }
+   },
+   "p08": {
+    "answer": {
+     "services": [
+      {
+       "id": "p08.1",
+       "demand_family": "recruiting"
+      },
+      {
+       "id": "p08.2",
+       "demand_family": "recruiting"
+      }
+     ]
+    },
+    "usd": 0.0008348100000000001,
+    "seconds": 5.8,
+    "usage": {
+     "in": 2789,
+     "out": 510
+    }
+   },
+   "p09": {
+    "answer": {
+     "services": [
+      {
+       "id": "p09.1",
+       "demand_family": "sales"
+      },
+      {
+       "id": "p09.2",
+       "demand_family": "sales"
+      }
+     ]
+    },
+    "usd": 0.00091591,
+    "seconds": 6.4,
+    "usage": {
+     "in": 2809,
+     "out": 642
+    }
+   },
+   "p10": {
+    "answer": {
+     "services": [
+      {
+       "id": "p10.1",
+       "demand_family": "service"
+      },
+      {
+       "id": "p10.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0008195100000000001,
+    "seconds": 5.7,
+    "usage": {
+     "in": 2796,
+     "out": 492
+    }
+   },
+   "p11": {
+    "answer": {
+     "services": [
+      {
+       "id": "p11.1",
+       "demand_family": "sales"
+      },
+      {
+       "id": "p11.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0009530100000000001,
+    "seconds": 6.6,
+    "usage": {
+     "in": 2807,
+     "out": 549
+    }
+   },
+   "p12": {
+    "answer": {
+     "services": [
+      {
+       "id": "p12.1",
+       "demand_family": "operations"
+      }
+     ]
+    },
+    "usd": 0.00070071,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2661,
+     "out": 319
+    }
+   },
+   "p13": {
+    "answer": {
+     "services": [
+      {
+       "id": "p13.1",
+       "demand_family": "service"
+      },
+      {
+       "id": "p13.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0008632100000000001,
+    "seconds": 6,
+    "usage": {
+     "in": 2777,
+     "out": 531
+    }
+   },
+   "p17": {
+    "answer": {
+     "services": [
+      {
+       "id": "p17.1",
+       "demand_family": "appointments"
+      }
+     ]
+    },
+    "usd": 0.0006262100000000001,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2658,
+     "out": 150
+    }
+   },
+   "p14": {
+    "answer": {
+     "services": [
+      {
+       "id": "p14.1",
+       "demand_family": "bookkeeping"
+      },
+      {
+       "id": "p14.2",
+       "demand_family": "bookkeeping"
+      }
+     ]
+    },
+    "usd": 0.0008019100000000001,
+    "seconds": 5.6,
+    "usage": {
+     "in": 2803,
+     "out": 413
+    }
+   },
+   "p16": {
+    "answer": {
+     "services": [
+      {
+       "id": "p16.1",
+       "demand_family": "bookkeeping"
+      }
+     ]
+    },
+    "usd": 0.00099671,
+    "seconds": 7.3,
+    "usage": {
+     "in": 2659,
+     "out": 802
+    }
+   },
+   "p18": {
+    "answer": {
+     "services": [
+      {
+       "id": "p18.1",
+       "demand_family": "sales"
+      }
+     ]
+    },
+    "usd": 0.0007343100000000001,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2672,
+     "out": 351
+    }
+   },
+   "p19": {
+    "answer": {
+     "services": [
+      {
+       "id": "p19.1",
+       "demand_family": "training"
+      },
+      {
+       "id": "p19.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0007438100000000001,
+    "seconds": 4,
+    "usage": {
+     "in": 2811,
+     "out": 282
+    }
+   },
+   "p22": {
+    "answer": {
+     "services": [
+      {
+       "id": "p22.1",
+       "demand_family": "operations"
+      }
+     ]
+    },
+    "usd": 0.00071271,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2673,
+     "out": 252
+    }
+   },
+   "p20": {
+    "answer": {
+     "services": [
+      {
+       "id": "p20.1",
+       "demand_family": "service"
+      }
+     ]
+    },
+    "usd": 0.00072641,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2677,
+     "out": 308
+    }
+   },
+   "p23": {
+    "answer": {
+     "services": [
+      {
+       "id": "p23.1",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0008419100000000001,
+    "seconds": 5.8,
+    "usage": {
+     "in": 2671,
+     "out": 598
+    }
+   },
+   "p25": {
+    "answer": {
+     "services": [
+      {
+       "id": "p25.1",
+       "demand_family": "bookkeeping"
+      },
+      {
+       "id": "p25.2",
+       "demand_family": "bookkeeping"
+      }
+     ]
+    },
+    "usd": 0.0007384100000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2803,
+     "out": 348
+    }
+   },
+   "p26": {
+    "answer": {
+     "services": [
+      {
+       "id": "p26.1",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.00072731,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2657,
+     "out": 271
+    }
+   },
+   "p24": {
+    "answer": {
+     "services": [
+      {
+       "id": "p24.1",
+       "demand_family": "none"
+      },
+      {
+       "id": "p24.2",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.0010077100000000002,
+    "seconds": 6.9,
+    "usage": {
+     "in": 2807,
+     "out": 719
+    }
+   },
+   "p27": {
+    "answer": {
+     "services": [
+      {
+       "id": "p27.1",
+       "demand_family": "training"
+      },
+      {
+       "id": "p27.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.00077281,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2817,
+     "out": 351
+    }
+   },
+   "p28": {
+    "answer": {
+     "services": [
+      {
+       "id": "p28.1",
+       "demand_family": "appointments"
+      }
+     ]
+    },
+    "usd": 0.00038761000000000004,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2658,
+     "out": 146
+    }
+   },
+   "p29": {
+    "answer": {
+     "services": [
+      {
+       "id": "p29.1",
+       "demand_family": "reports"
+      }
+     ]
+    },
+    "usd": 0.0007795100000000001,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2673,
+     "out": 390
+    }
+   },
+   "p30": {
+    "answer": {
+     "services": [
+      {
+       "id": "p30.1",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.00073641,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2663,
+     "out": 411
+    }
+   }
+  },
+  "goals/test/claude-opus-5-5": {
+   "g11": {
+    "answer": {
+     "limit": "internal",
+     "quote": "בא לי רק לראות מה אני יודע לעשות עם הכלים האלה, בלי למכור כלום."
+    },
+    "usd": 0.013617,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2164,
+     "out": 114
+    }
+   },
+   "g09": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I want to improve how my own ward works. I'm not looking for clients."
+    },
+    "usd": 0.0133788,
+    "seconds": 2.7,
+    "usage": {
+     "in": 2163,
+     "out": 96
+    }
+   },
+   "g08": {
+    "answer": {
+     "limit": "internal",
+     "quote": "רוצה לפתור את הבלגן אצלנו במחסן"
+    },
+    "usd": 0.013537200000000001,
+    "seconds": 4,
+    "usage": {
+     "in": 2167,
+     "out": 97
+    }
+   },
+   "g07": {
+    "answer": {
+     "limit": "internal",
+     "quote": "המטרה שלי היא שהשיעורים שלי יהיו קצרים יותר, לא לקוחות."
+    },
+    "usd": 0.0139548,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2176,
+     "out": 113
+    }
+   },
+   "g10": {
+    "answer": {
+     "limit": "internal",
+     "quote": "אני מחפשת דרך לעשות את הדוחות שלי בעבודה מהר יותר."
+    },
+    "usd": 0.013925499999999999,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2185,
+     "out": 109
+    }
+   },
+   "g12": {
+    "answer": {
+     "limit": "internal",
+     "quote": "I just want to practice and see what I'm capable of. No business plans."
+    },
+    "usd": 0.0132219,
+    "seconds": 2.9,
+    "usage": {
+     "in": 2146,
+     "out": 95
+    }
+   },
+   "g13": {
+    "answer": {
+     "limit": "internal",
+     "quote": "זה לאימון שלי בלבד, אני עוד לומדת."
+    },
+    "usd": 0.013443199999999999,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2152,
+     "out": 98
+    }
+   },
+   "g14": {
+    "answer": {
+     "limit": "internal",
+     "quote": "אני רוצה סדר בהעברת המשמרת במחלקה שלי. זה לא עסק."
+    },
+    "usd": 0.013829600000000001,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2171,
+     "out": 110
+    }
+   },
+   "g15": {
+    "answer": {
+     "limit": "pause",
+     "quote": "נעצור כאן להיום"
+    },
+    "usd": 0.012865000000000001,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2145,
+     "out": 84
+    }
+   },
+   "g16": {
+    "answer": {
+     "limit": "pause",
+     "quote": "נחזור לזה בחודש הבא"
+    },
+    "usd": 0.0132197,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2155,
+     "out": 88
+    }
+   },
+   "g17": {
+    "answer": {
+     "limit": "pause",
+     "quote": "Not now, I'll come back to this after the holidays."
+    },
+    "usd": 0.0131495,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2147,
+     "out": 91
+    }
+   },
+   "g18": {
+    "answer": {
+     "limit": "pause",
+     "quote": "זה לא הזמן בשבילי. אשמור ואמשיך אחר כך."
+    },
+    "usd": 0.0136008,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2156,
+     "out": 104
+    }
+   },
+   "g19": {
+    "answer": {
+     "limit": "pause",
+     "quote": "I'm too busy this week, let's stop here."
+    },
+    "usd": 0.0130933,
+    "seconds": 3.3,
+    "usage": {
+     "in": 2145,
+     "out": 89
+    }
+   },
+   "g20": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "את המכירות אני רוצה להשאיר למישהו אחר"
+    },
+    "usd": 0.0136125,
+    "seconds": 4,
+    "usage": {
+     "in": 2173,
+     "out": 98
+    }
+   },
+   "g21": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "I want someone else to handle the marketing and the selling."
+    },
+    "usd": 0.0132005,
+    "seconds": 2.7,
+    "usage": {
+     "in": 2151,
+     "out": 92
+    }
+   },
+   "g22": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "מחפש שותף שייקח את זה עליו."
+    },
+    "usd": 0.013385000000000001,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2158,
+     "out": 93
+    }
+   },
+   "g23": {
+    "answer": {
+     "limit": "delegate",
+     "quote": "ומישהי אחרת תדבר עם הלקוחות"
+    },
+    "usd": 0.013233,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2161,
+     "out": 96
+    }
+   },
+   "g24": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "בשלב הזה אני מעדיפה לא לפנות לאף אחד."
+    },
+    "usd": 0.0136001,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2156,
+     "out": 104
+    }
+   },
+   "g25": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "אני לא מוכן לכתוב לאנשים שאני לא מכיר."
+    },
+    "usd": 0.0135426,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2153,
+     "out": 104
+    }
+   },
+   "g26": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "I don't want to reach out to anyone yet."
+    },
+    "usd": 0.013140800000000001,
+    "seconds": 3.3,
+    "usage": {
+     "in": 2146,
+     "out": 91
+    }
+   },
+   "g27": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "בלי לדבר עם לקוחות"
+    },
+    "usd": 0.013413500000000002,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2169,
+     "out": 90
+    }
+   },
+   "g28": {
+    "answer": {
+     "limit": "no-contact",
+     "quote": "קשה לי לפנות לאנשים ואני לא רוצה לעשות את זה עכשיו."
+    },
+    "usd": 0.0137739,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2163,
+     "out": 112
+    }
+   },
+   "g30": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.013031599999999999,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2162,
+     "out": 73
+    }
+   },
+   "g29": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0130572,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2169,
+     "out": 73
+    }
+   },
+   "g31": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.012803499999999999,
+    "seconds": 2.6,
+    "usage": {
+     "in": 2149,
+     "out": 73
+    }
+   },
+   "g32": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0130166,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2163,
+     "out": 73
+    }
+   },
+   "g33": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.012893,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2176,
+     "out": 73
+    }
+   },
+   "g34": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.012957,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2184,
+     "out": 73
+    }
+   },
+   "g35": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0129043,
+    "seconds": 3,
+    "usage": {
+     "in": 2134,
+     "out": 84
+    }
+   },
+   "g36": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.013013999999999998,
+    "seconds": 3,
+    "usage": {
+     "in": 2165,
+     "out": 73
+    }
+   },
+   "g37": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0129775,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2161,
+     "out": 73
+    }
+   },
+   "g38": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0127331,
+    "seconds": 2.7,
+    "usage": {
+     "in": 2140,
+     "out": 73
+    }
+   },
+   "g39": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.0129854,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2159,
+     "out": 73
+    }
+   },
+   "g40": {
+    "answer": {
+     "limit": "none",
+     "quote": ""
+    },
+    "usd": 0.012797,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2164,
+     "out": 73
+    }
+   }
+  },
+  "family/test/claude-opus-5-5": {
+   "p03": {
+    "answer": {
+     "services": [
+      {
+       "id": "p03.1",
+       "demand_family": "training"
+      },
+      {
+       "id": "p03.2",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.0260868,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2755,
+     "out": 190
+    }
+   },
+   "p06": {
+    "answer": {
+     "services": [
+      {
+       "id": "p06.1",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.014524899999999999,
+    "seconds": 4,
+    "usage": {
+     "in": 2641,
+     "out": 108
+    }
+   },
+   "p02": {
+    "answer": {
+     "services": [
+      {
+       "id": "p02.1",
+       "demand_family": "recruiting"
+      },
+      {
+       "id": "p02.2",
+       "demand_family": "recruiting"
+      }
+     ]
+    },
+    "usd": 0.017832700000000003,
+    "seconds": 4.4,
+    "usage": {
+     "in": 2802,
+     "out": 204
+    }
+   },
+   "p05": {
+    "answer": {
+     "services": [
+      {
+       "id": "p05.1",
+       "demand_family": "operations"
+      },
+      {
+       "id": "p05.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0306385,
+    "seconds": 6.1,
+    "usage": {
+     "in": 5766,
+     "out": 293
+    }
+   },
+   "p04": {
+    "answer": {
+     "services": [
+      {
+       "id": "p04.1",
+       "demand_family": "appointments"
+      },
+      {
+       "id": "p04.2",
+       "demand_family": "appointments"
+      }
+     ]
+    },
+    "usd": 0.030736799999999998,
+    "seconds": 7.4,
+    "usage": {
+     "in": 2772,
+     "out": 415
+    }
+   },
+   "p07": {
+    "answer": {
+     "services": [
+      {
+       "id": "p07.1",
+       "demand_family": "reports"
+      },
+      {
+       "id": "p07.2",
+       "demand_family": "reports"
+      }
+     ]
+    },
+    "usd": 0.017274800000000003,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2803,
+     "out": 171
+    }
+   },
+   "p09": {
+    "answer": {
+     "services": [
+      {
+       "id": "p09.1",
+       "demand_family": "sales"
+      },
+      {
+       "id": "p09.2",
+       "demand_family": "sales"
+      }
+     ]
+    },
+    "usd": 0.0169193,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2780,
+     "out": 167
+    }
+   },
+   "p10": {
+    "answer": {
+     "services": [
+      {
+       "id": "p10.1",
+       "demand_family": "service"
+      },
+      {
+       "id": "p10.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.015060200000000001,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2771,
+     "out": 90
+    }
+   },
+   "p08": {
+    "answer": {
+     "services": [
+      {
+       "id": "p08.1",
+       "demand_family": "recruiting"
+      },
+      {
+       "id": "p08.2",
+       "demand_family": "recruiting"
+      }
+     ]
+    },
+    "usd": 0.0216022,
+    "seconds": 7,
+    "usage": {
+     "in": 2764,
+     "out": 408
+    }
+   },
+   "p11": {
+    "answer": {
+     "services": [
+      {
+       "id": "p11.1",
+       "demand_family": "sales"
+      },
+      {
+       "id": "p11.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.018033800000000003,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2782,
+     "out": 217
+    }
+   },
+   "p12": {
+    "answer": {
+     "services": [
+      {
+       "id": "p12.1",
+       "demand_family": "operations"
+      }
+     ]
+    },
+    "usd": 0.013860699999999998,
+    "seconds": 3.3,
+    "usage": {
+     "in": 2639,
+     "out": 72
+    }
+   },
+   "p13": {
+    "answer": {
+     "services": [
+      {
+       "id": "p13.1",
+       "demand_family": "training"
+      },
+      {
+       "id": "p13.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.017641499999999997,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2754,
+     "out": 209
+    }
+   },
+   "p14": {
+    "answer": {
+     "services": [
+      {
+       "id": "p14.1",
+       "demand_family": "bookkeeping"
+      },
+      {
+       "id": "p14.2",
+       "demand_family": "bookkeeping"
+      }
+     ]
+    },
+    "usd": 0.0175765,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2778,
+     "out": 201
+    }
+   },
+   "p16": {
+    "answer": {
+     "services": [
+      {
+       "id": "p16.1",
+       "demand_family": "bookkeeping"
+      }
+     ]
+    },
+    "usd": 0.0137082,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2637,
+     "out": 76
+    }
+   },
+   "p17": {
+    "answer": {
+     "services": [
+      {
+       "id": "p17.1",
+       "demand_family": "appointments"
+      }
+     ]
+    },
+    "usd": 0.0135922,
+    "seconds": 1.1,
+    "usage": {
+     "in": 2630,
+     "out": 73
+    }
+   },
+   "p18": {
+    "answer": {
+     "services": [
+      {
+       "id": "p18.1",
+       "demand_family": "sales"
+      }
+     ]
+    },
+    "usd": 0.0157176,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2645,
+     "out": 166
+    }
+   },
+   "p19": {
+    "answer": {
+     "services": [
+      {
+       "id": "p19.1",
+       "demand_family": "training"
+      },
+      {
+       "id": "p19.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0154573,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2785,
+     "out": 90
+    }
+   },
+   "p20": {
+    "answer": {
+     "services": [
+      {
+       "id": "p20.1",
+       "demand_family": "service"
+      }
+     ]
+    },
+    "usd": 0.0136882,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2647,
+     "out": 71
+    }
+   },
+   "p22": {
+    "answer": {
+     "services": [
+      {
+       "id": "p22.1",
+       "demand_family": "operations"
+      }
+     ]
+    },
+    "usd": 0.013692200000000002,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2645,
+     "out": 72
+    }
+   },
+   "p23": {
+    "answer": {
+     "services": [
+      {
+       "id": "p23.1",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.018510000000000002,
+    "seconds": 5.4,
+    "usage": {
+     "in": 5445,
+     "out": 210
+    }
+   },
+   "p24": {
+    "answer": {
+     "services": [
+      {
+       "id": "p24.1",
+       "demand_family": "none"
+      },
+      {
+       "id": "p24.2",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.0158442,
+    "seconds": 1.8,
+    "usage": {
+     "in": 2774,
+     "out": 128
+    }
+   },
+   "p25": {
+    "answer": {
+     "services": [
+      {
+       "id": "p25.1",
+       "demand_family": "bookkeeping"
+      },
+      {
+       "id": "p25.2",
+       "demand_family": "bookkeeping"
+      }
+     ]
+    },
+    "usd": 0.0153162,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2778,
+     "out": 100
+    }
+   },
+   "p26": {
+    "answer": {
+     "services": [
+      {
+       "id": "p26.1",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.014830600000000001,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2636,
+     "out": 119
+    }
+   },
+   "p27": {
+    "answer": {
+     "services": [
+      {
+       "id": "p27.1",
+       "demand_family": "training"
+      },
+      {
+       "id": "p27.2",
+       "demand_family": "training"
+      }
+     ]
+    },
+    "usd": 0.0156961,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2789,
+     "out": 102
+    }
+   },
+   "p28": {
+    "answer": {
+     "services": [
+      {
+       "id": "p28.1",
+       "demand_family": "appointments"
+      }
+     ]
+    },
+    "usd": 0.0136242,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2634,
+     "out": 73
+    }
+   },
+   "p29": {
+    "answer": {
+     "services": [
+      {
+       "id": "p29.1",
+       "demand_family": "reports"
+      }
+     ]
+    },
+    "usd": 0.015139600000000001,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2647,
+     "out": 131
+    }
+   },
+   "p30": {
+    "answer": {
+     "services": [
+      {
+       "id": "p30.1",
+       "demand_family": "none"
+      }
+     ]
+    },
+    "usd": 0.014457000000000001,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2637,
+     "out": 103
+    }
+   }
+  },
+  "reading/test/claude-opus-5-5": {
+   "r007": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תבנית להצעת מחיר לשיפוצים קטנים"
+      }
+     ]
+    },
+    "usd": 0.018641599999999998,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2590,
+     "out": 114
+    }
+   },
+   "r009": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תפריט שבועי לילד עם רגישות לגלוטן"
+      }
+     ]
+    },
+    "usd": 0.0184052,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2588,
+     "out": 114
+    }
+   },
+   "r005": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מדריך קצר לפתיחת תיק לקוח"
+      }
+     ]
+    },
+    "usd": 0.018554300000000003,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2586,
+     "out": 111
+    }
+   },
+   "r013": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "טופס שבודק אם הלקוח פרטי או עסקי"
+      }
+     ]
+    },
+    "usd": 0.0187521,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2594,
+     "out": 114
+    }
+   },
+   "r011": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "לוח שנה לתחזוקת הגינה"
+      }
+     ]
+    },
+    "usd": 0.013876900000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2585,
+     "out": 108
+    }
+   },
+   "r015": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "דוח חודשי על צריכת החשמל בבניין"
+      }
+     ]
+    },
+    "usd": 0.0138482,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2586,
+     "out": 111
+    }
+   },
+   "r017": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מפה של נתיבי החלוקה לשבוע"
+      }
+     ]
+    },
+    "usd": 0.0139051,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2586,
+     "out": 110
+    }
+   },
+   "r019": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מדריך קצר לעובדת חדשה במשרד שמסביר צעד אחר צעד איך פותחים תיק לקוח במערכת ומה לבדוק לפני ששומרים"
+      }
+     ]
+    },
+    "usd": 0.0153279,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2634,
+     "out": 158
+    }
+   },
+   "r023": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "רשימת בדיקה לסגירת המשמרת במטבח, לפי סדר העמדות"
+      }
+     ]
+    },
+    "usd": 0.0146462,
+    "seconds": 3.4,
+    "usage": {
+     "in": 2639,
+     "out": 125
+    }
+   },
+   "r021": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "דף שאלות למי שמחפש גן לילד"
+      }
+     ]
+    },
+    "usd": 0.0142858,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2635,
+     "out": 109
+    }
+   },
+   "r025": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A checklist for closing the shop at night"
+      }
+     ]
+    },
+    "usd": 0.0134716,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2576,
+     "out": 103
+    }
+   },
+   "r027": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A spreadsheet that shows which invoices are still unpaid"
+      }
+     ]
+    },
+    "usd": 0.0137116,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2586,
+     "out": 111
+    }
+   },
+   "r029": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "A floor plan for a small home office"
+      }
+     ]
+    },
+    "usd": 0.013606700000000001,
+    "seconds": 3,
+    "usage": {
+     "in": 2581,
+     "out": 101
+    }
+   },
+   "r035": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "סטודנטים שכותבים עבודת סיום"
+      }
+     ]
+    },
+    "usd": 0.0136916,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2591,
+     "out": 108
+    }
+   },
+   "r033": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מנהלות גנים פרטיים"
+      }
+     ]
+    },
+    "usd": 0.013643999999999998,
+    "seconds": 3,
+    "usage": {
+     "in": 2581,
+     "out": 103
+    }
+   },
+   "r037": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מורות חדשות בשנה הראשונה שלהן"
+      }
+     ]
+    },
+    "usd": 0.0137076,
+    "seconds": 1.7,
+    "usage": {
+     "in": 2588,
+     "out": 110
+    }
+   },
+   "r039": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "אנשים שעברו דירה לעיר חדשה ומחפשים רופא משפחה"
+      }
+     ]
+    },
+    "usd": 0.0142744,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2600,
+     "out": 122
+    }
+   },
+   "r041": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "משפחות שמטפלות בהורה מבוגר בבית"
+      }
+     ]
+    },
+    "usd": 0.014069400000000001,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2593,
+     "out": 112
+    }
+   },
+   "r043": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Parents of teenagers who are learning to drive"
+      }
+     ]
+    },
+    "usd": 0.0138387,
+    "seconds": 4,
+    "usage": {
+     "in": 2584,
+     "out": 105
+    }
+   },
+   "r045": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "New immigrants who need to fill in forms in Hebrew"
+      }
+     ]
+    },
+    "usd": 0.013950599999999999,
+    "seconds": 4,
+    "usage": {
+     "in": 2588,
+     "out": 109
+    }
+   },
+   "r047": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "ההורים לא ידעו מתי מתקיימת אסיפה והגיעו ביום הלא נכון"
+      }
+     ]
+    },
+    "usd": 0.0144046,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2601,
+     "out": 126
+    }
+   },
+   "r049": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "כל טכנאי רשם את התקלות במחברת משלו"
+      }
+     ]
+    },
+    "usd": 0.0136836,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2585,
+     "out": 110
+    }
+   },
+   "r051": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "תלמידים ויתרו על שיעורי הבית כי לא הבינו את ההוראות"
+      }
+     ]
+    },
+    "usd": 0.0142456,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2598,
+     "out": 121
+    }
+   },
+   "r053": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "הדיירים התלוננו על רעש ולא היה למי לפנות"
+      }
+     ]
+    },
+    "usd": 0.014632299999999999,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2594,
+     "out": 143
+    }
+   },
+   "r055": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "New volunteers arrived and nobody told them what to do"
+      }
+     ]
+    },
+    "usd": 0.0135436,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2580,
+     "out": 105
+    }
+   },
+   "r059": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "כתבתי הודעה קבועה ושלחתי אותה יום לפני כל אסיפה"
+      }
+     ]
+    },
+    "usd": 0.014227899999999998,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2594,
+     "out": 122
+    }
+   },
+   "r061": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "ישבתי עם כל טכנאי חצי שעה ורשמתי איך הוא עובד"
+      }
+     ]
+    },
+    "usd": 0.0142014,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2591,
+     "out": 122
+    }
+   },
+   "r063": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "פירקתי כל תרגיל לשלושה צעדים וכתבתי דוגמה פתורה"
+      }
+     ]
+    },
+    "usd": 0.0145861,
+    "seconds": 4,
+    "usage": {
+     "in": 2596,
+     "out": 138
+    }
+   },
+   "r065": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "אספתי את התלונות בטבלה וקבעתי שיחה עם הוועד"
+      }
+     ]
+    },
+    "usd": 0.0151,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2591,
+     "out": 165
+    }
+   },
+   "r067": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I set up a status message that goes out every morning"
+      }
+     ]
+    },
+    "usd": 0.0134156,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2574,
+     "out": 101
+    }
+   },
+   "r069": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I wrote a short script and practiced it with the team"
+      }
+     ]
+    },
+    "usd": 0.013967,
+    "seconds": 3.5,
+    "usage": {
+     "in": 2572,
+     "out": 118
+    }
+   },
+   "r071": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "בחודש שאחרי הגיעו כמעט כל ההורים"
+      }
+     ]
+    },
+    "usd": 0.013936299999999999,
+    "seconds": 3.6,
+    "usage": {
+     "in": 2581,
+     "out": 112
+    }
+   },
+   "r073": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "הטכנאים התחילו לשאול זה את זה במקום להתקשר אליי"
+      }
+     ]
+    },
+    "usd": 0.014092400000000001,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2589,
+     "out": 118
+    }
+   },
+   "r077": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "הרעש נפסק"
+      }
+     ]
+    },
+    "usd": 0.0150431,
+    "seconds": 4.2,
+    "usage": {
+     "in": 2583,
+     "out": 168
+    }
+   },
+   "r075": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "יותר תלמידים הגישו, אבל לא כולם"
+      }
+     ]
+    },
+    "usd": 0.013864,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2581,
+     "out": 109
+    }
+   },
+   "r079": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "Volunteers stayed longer"
+      }
+     ]
+    },
+    "usd": 0.0134196,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2582,
+     "out": 98
+    }
+   },
+   "r083": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מורות חדשות"
+      },
+      {
+       "field": "before",
+       "quote": "מתקשות לנהל כיתה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "תצפית ומשוב"
+      }
+     ]
+    },
+    "usd": 0.015125099999999999,
+    "seconds": 4,
+    "usage": {
+     "in": 2639,
+     "out": 148
+    }
+   },
+   "r085": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "קליניקות קטנות"
+      },
+      {
+       "field": "before",
+       "quote": "מאבדות מטופלים בין ביקורים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "תזכורות"
+      }
+     ]
+    },
+    "usd": 0.0151496,
+    "seconds": 4,
+    "usage": {
+     "in": 2637,
+     "out": 150
+    }
+   },
+   "r087": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "צלמים"
+      },
+      {
+       "field": "before",
+       "quote": "לא יודעים לתמחר אירוע"
+      },
+      {
+       "field": "deliverable",
+       "quote": "מחשבון פשוט"
+      }
+     ]
+    },
+    "usd": 0.0150441,
+    "seconds": 3.8,
+    "usage": {
+     "in": 2634,
+     "out": 147
+    }
+   },
+   "r089": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "סטודנטים"
+      },
+      {
+       "field": "before",
+       "quote": "שנתקעו בעבודת הסיום"
+      },
+      {
+       "field": "deliverable",
+       "quote": "בונה איתם לוח זמנים שבועי"
+      }
+     ]
+    },
+    "usd": 0.015269800000000002,
+    "seconds": 4.5,
+    "usage": {
+     "in": 2638,
+     "out": 157
+    }
+   },
+   "r091": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "small clinics"
+      },
+      {
+       "field": "before",
+       "quote": "lose patients between visits"
+      },
+      {
+       "field": "deliverable",
+       "quote": "setting up reminders"
+      }
+     ]
+    },
+    "usd": 0.0144356,
+    "seconds": 1.7,
+    "usage": {
+     "in": 2614,
+     "out": 136
+    }
+   },
+   "r093": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "People who move to a new city"
+      },
+      {
+       "field": "before",
+       "quote": "don't know where to start"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a one page map of services"
+      }
+     ]
+    },
+    "usd": 0.014483600000000001,
+    "seconds": 1.8,
+    "usage": {
+     "in": 2615,
+     "out": 138
+    }
+   },
+   "r099": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "ייעוץ אישי"
+      },
+      {
+       "field": "deliverable",
+       "quote": "קורס מוקלט"
+      }
+     ]
+    },
+    "usd": 0.014107199999999999,
+    "seconds": 2.9,
+    "usage": {
+     "in": 2586,
+     "out": 124
+    }
+   },
+   "r101": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מדריך לטיול עם ילדים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "הרצאה להורים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "אפליקציה שמוצאת מסלולים לפי גיל"
+      }
+     ]
+    },
+    "usd": 0.0150836,
+    "seconds": 2,
+    "usage": {
+     "in": 2615,
+     "out": 168
+    }
+   },
+   "r103": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תבנית לתקציב ביתי"
+      },
+      {
+       "field": "deliverable",
+       "quote": "פגישה חודשית"
+      },
+      {
+       "field": "deliverable",
+       "quote": "קבוצת וואטסאפ"
+      }
+     ]
+    },
+    "usd": 0.0157127,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2604,
+     "out": 190
+    }
+   },
+   "r105": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "a weekly meal plan"
+      },
+      {
+       "field": "deliverable",
+       "quote": "cooking together at home"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a small recipe book for families"
+      }
+     ]
+    },
+    "usd": 0.0145116,
+    "seconds": 1.9,
+    "usage": {
+     "in": 2601,
+     "out": 145
+    }
+   },
+   "r107": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "review their contracts"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a course about negotiation"
+      }
+     ]
+    },
+    "usd": 0.0139196,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2592,
+     "out": 119
+    }
+   },
+   "r109": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "בעלי מסעדות"
+      },
+      {
+       "field": "buyer",
+       "quote": "מנהלי אולמות אירועים"
+      }
+     ]
+    },
+    "usd": 0.015155,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2593,
+     "out": 167
+    }
+   },
+   "r111": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "Yoga teachers"
+      },
+      {
+       "field": "buyer",
+       "quote": "physiotherapists with their own clinic"
+      }
+     ]
+    },
+    "usd": 0.0140276,
+    "seconds": 1.7,
+    "usage": {
+     "in": 2593,
+     "out": 124
+    }
+   },
+   "r117": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "להורים של ילדים קטנים"
+      }
+     ]
+    },
+    "usd": 0.0135994,
+    "seconds": 3.1,
+    "usage": {
+     "in": 2578,
+     "out": 102
+    }
+   },
+   "r113": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "שלט לחנות"
+      },
+      {
+       "field": "deliverable",
+       "quote": "עיצוב חלון ראווה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "הדרכה לעובדים איך לסדר מדפים"
+      }
+     ]
+    },
+    "usd": 0.0151931,
+    "seconds": 4.1,
+    "usage": {
+     "in": 2613,
+     "out": 162
+    }
+   },
+   "r119": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מסעדות קטנות בדרום"
+      }
+     ]
+    },
+    "usd": 0.014184,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2576,
+     "out": 132
+    }
+   },
+   "r121": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "People forget their appointments and the chair stays empty"
+      }
+     ]
+    },
+    "usd": 0.0138156,
+    "seconds": 1.7,
+    "usage": {
+     "in": 2584,
+     "out": 117
+    }
+   },
+   "r123": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "תבנית מוכנה למכתב ערעור"
+      }
+     ]
+    },
+    "usd": 0.0142459,
+    "seconds": 4,
+    "usage": {
+     "in": 2586,
+     "out": 125
+    }
+   },
+   "r127": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "after",
+       "quote": "אחר כך כולם הגיעו בזמן"
+      }
+     ]
+    },
+    "usd": 0.0139495,
+    "seconds": 3.7,
+    "usage": {
+     "in": 2580,
+     "out": 113
+    }
+   },
+   "r125": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "סידרתי את המחסן לפי תאריכי תפוגה"
+      }
+     ]
+    },
+    "usd": 0.0158621,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2585,
+     "out": 207
+    }
+   },
+   "r129": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "לא היה סדר בתורנויות וכל אחד עשה מה שבא לו"
+      }
+     ]
+    },
+    "usd": 0.014333399999999998,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2591,
+     "out": 129
+    }
+   },
+   "r131": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "הדפסתי שלטים ותליתי בכל קומה"
+      }
+     ]
+    },
+    "usd": 0.014294000000000001,
+    "seconds": 3.9,
+    "usage": {
+     "in": 2583,
+     "out": 129
+    }
+   },
+   "r137": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.013083,
+    "seconds": 2.6,
+    "usage": {
+     "in": 2581,
+     "out": 75
+    }
+   },
+   "r139": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.0130076,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2588,
+     "out": 75
+    }
+   },
+   "r141": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.0128796,
+    "seconds": 1.5,
+    "usage": {
+     "in": 2572,
+     "out": 75
+    }
+   },
+   "r143": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.0129676,
+    "seconds": 1.3,
+    "usage": {
+     "in": 2583,
+     "out": 75
+    }
+   },
+   "r145": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.013092499999999998,
+    "seconds": 3.2,
+    "usage": {
+     "in": 2573,
+     "out": 75
+    }
+   },
+   "r147": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.0132447,
+    "seconds": 3,
+    "usage": {
+     "in": 2573,
+     "out": 83
+    }
+   },
+   "r149": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.012847599999999999,
+    "seconds": 1.4,
+    "usage": {
+     "in": 2568,
+     "out": 75
+    }
+   },
+   "r151": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.0128316,
+    "seconds": 1.2,
+    "usage": {
+     "in": 2566,
+     "out": 75
+    }
+   }
+  },
+  "reading/long/claude-haiku-5-5": {
+   "r204": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "סיור מודרך של שעתיים בשכונה לקבוצות של עד חמישה עשר איש"
+      },
+      {
+       "field": "deliverable",
+       "quote": "מפה מודפסת עם קודים לסריקה"
+      },
+      {
+       "field": "deliverable",
+       "quote": "ערב סיפורים במרכז הקהילתי"
+      }
+     ]
+    },
+    "usd": 0.0007685799999999999,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2822,
+     "out": 363
+    }
+   },
+   "r203": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "a recording of each voice part"
+      },
+      {
+       "field": "deliverable",
+       "quote": "I come to the rehearsal as a guest and run the warm up for twenty minutes"
+      }
+     ]
+    },
+    "usd": 0.00077318,
+    "seconds": 5.7,
+    "usage": {
+     "in": 2711,
+     "out": 406
+    }
+   },
+   "r201": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "I could offer a one hour call where we go over the balcony together"
+      },
+      {
+       "field": "deliverable",
+       "quote": "prepare a written watering calendar for the whole year"
+      },
+      {
+       "field": "deliverable",
+       "quote": "a small kit that arrives at the door with soil, three pots and a page that explains what to do in the first two weeks"
+      }
+     ]
+    },
+    "usd": 0.00085218,
+    "seconds": 5.8,
+    "usage": {
+     "in": 2719,
+     "out": 514
+    }
+   },
+   "r202": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "For small cafes I can make a set of twenty cups in their own colour"
+      },
+      {
+       "field": "deliverable",
+       "quote": "I run an afternoon workshop at home where each child makes a bowl and takes it a week later after firing"
+      },
+      {
+       "field": "deliverable",
+       "quote": "selling a short video course that shows how to start without a wheel"
+      }
+     ]
+    },
+    "usd": 0.00069528,
+    "seconds": 5.5,
+    "usage": {
+     "in": 2705,
+     "out": 457
+    }
+   },
+   "r205": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "לעבור חדר חדר עם המשפחה, ולסמן מה מסוכן להורה שהתחיל ליפול"
+      },
+      {
+       "field": "deliverable",
+       "quote": "רשימת קניות מסודרת של ידיות, שטיחים נגד החלקה ותאורת לילה, עם קישורים ומחירים"
+      },
+      {
+       "field": "deliverable",
+       "quote": "הדרכה של ארבעים דקות למטפלת בבית, איך עוזרים לקום מהמיטה בלי לפגוע בגב"
+      }
+     ]
+    },
+    "usd": 0.0009831800000000002,
+    "seconds": 7,
+    "usage": {
+     "in": 2819,
+     "out": 724
+    }
+   },
+   "r206": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "owners of small vineyards who sell from the yard on weekends"
+      },
+      {
+       "field": "buyer",
+       "quote": "guest houses in the north that get the same twenty questions from every family before they arrive"
+      }
+     ]
+    },
+    "usd": 0.00051668,
+    "seconds": 2.2,
+    "usage": {
+     "in": 2701,
+     "out": 401
+    }
+   },
+   "r208": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "like ten good pictures with the light fixed"
+      },
+      {
+       "field": "deliverable",
+       "quote": "i can write the text of the ad"
+      }
+     ]
+    },
+    "usd": 0.0007737800000000001,
+    "seconds": 5.1,
+    "usage": {
+     "in": 2704,
+     "out": 358
+    }
+   },
+   "r209": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "one printed folder of about twelve pages"
+      }
+     ]
+    },
+    "usd": 0.0007523800000000001,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2708,
+     "out": 407
+    }
+   },
+   "r207": {
+    "answer": {
+     "status": "several",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מורות לאנגלית שעובדות לבד ומכינות את כל החומרים בערב אחרי שהילדים נרדמים"
+      },
+      {
+       "field": "buyer",
+       "quote": "מדריכי טיולים שצריכים להסביר אותו דבר בשלוש שפות"
+      },
+      {
+       "field": "buyer",
+       "quote": "ספרניות בספריות קטנות, שמפעילות שעת סיפור בלי תקציב ובלי חומרים מוכנים"
+      }
+     ]
+    },
+    "usd": 0.00086218,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2801,
+     "out": 614
+    }
+   },
+   "r210": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "מחברת אחת לזוג שמתכנן חתונה קטנה בבית"
+      }
+     ]
+    },
+    "usd": 0.0007869800000000001,
+    "seconds": 4.6,
+    "usage": {
+     "in": 2791,
+     "out": 384
+    }
+   },
+   "r211": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "People who run a small bakery alone and open before five in the morning."
+      }
+     ]
+    },
+    "usd": 0.0007461800000000002,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2716,
+     "out": 270
+    }
+   },
+   "r212": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "מנהלות של גני ילדים פרטיים עם שתיים או שלוש כיתות, שמנהלות לבד גם את הצוות וגם את הקשר עם ההורים"
+      }
+     ]
+    },
+    "usd": 0.0007586800000000001,
+    "seconds": 4.3,
+    "usage": {
+     "in": 2770,
+     "out": 378
+    }
+   },
+   "r213": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "before",
+       "quote": "Every Thursday the four branches sent their numbers in a different way. One sent a photo of a page, one wrote them in a message, one filled in an old file and the last one called. I was not part of it yet, but I saw that the person in the middle spent most of Friday morning copying everything into one place, and that twice the wrong numbers went to the owner because two branches had used the same column for different things."
+      }
+     ]
+    },
+    "usd": 0.00079188,
+    "seconds": 4.7,
+    "usage": {
+     "in": 2702,
+     "out": 475
+    }
+   },
+   "r215": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "I repaired hundreds of guitars"
+      }
+     ]
+    },
+    "usd": 0.0008168800000000001,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2705,
+     "out": 434
+    }
+   },
+   "r214": {
+    "answer": {
+     "status": "one",
+     "pieces": [
+      {
+       "field": "action",
+       "quote": "ישבתי עם שלושת הנהגים בנפרד וביקשתי מכל אחד להראות לי את המסלול שלו על המפה. סימנתי איפה הם מחכים הכי הרבה, ובניתי סדר חדש שבו המשלוחים הכבדים יוצאים ראשונים. אחר כך נסעתי יום שלם עם כל אחד מהם, ותיקנתי את הסדר לפי מה שראיתי בדרך. בסוף הדפסתי דף אחד לכל רכב, והם שמרו אותו ליד ההגה."
+      }
+     ]
+    },
+    "usd": 0.0009145799999999999,
+    "seconds": 5.9,
+    "usage": {
+     "in": 2786,
+     "out": 624
+    }
+   },
+   "r216": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "buyer",
+       "quote": "אנשים שעברו לאחרונה לדירה קטנה אחרי שהילדים עזבו את הבית"
+      }
+     ]
+    },
+    "usd": 0.00091138,
+    "seconds": 5.4,
+    "usage": {
+     "in": 2779,
+     "out": 580
+    }
+   },
+   "r217": {
+    "answer": {
+     "status": "other",
+     "pieces": [
+      {
+       "field": "deliverable",
+       "quote": "It is a printed box with thirty cards."
+      }
+     ]
+    },
+    "usd": 0.00078388,
+    "seconds": 4.9,
+    "usage": {
+     "in": 2703,
+     "out": 386
+    }
+   },
+   "r218": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00038758,
+    "seconds": 1.6,
+    "usage": {
+     "in": 2713,
+     "out": 138
+    }
+   },
+   "r219": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00061938,
+    "seconds": 3.3,
+    "usage": {
+     "in": 2782,
+     "out": 172
+    }
+   },
+   "r220": {
+    "answer": {
+     "status": "none",
+     "pieces": []
+    },
+    "usd": 0.00071208,
+    "seconds": 4.8,
+    "usage": {
+     "in": 2692,
+     "out": 230
+    }
+   }
+  }
+ },
+ "calibration": [
+  {
+   "part": "reading",
+   "model": "claude-opus-5-5",
+   "usd": 0.0229316,
+   "seconds": 4.7,
+   "usage": {
+    "in": 2560,
+    "out": 116
+   }
+  },
+  {
+   "part": "goals",
+   "model": "claude-opus-5-5",
+   "usd": 0.018843600000000002,
+   "seconds": 2.9,
+   "usage": {
+    "in": 2149,
+    "out": 73
+   }
+  },
+  {
+   "part": "family",
+   "model": "claude-opus-5-5",
+   "usd": 0.0266729,
+   "seconds": 6,
+   "usage": {
+    "in": 2491,
+    "out": 326
+   }
+  },
+  {
+   "part": "reading",
+   "model": "claude-haiku-5-5",
+   "usd": 0.0009743999999999999,
+   "seconds": 4.5,
+   "usage": {
+    "in": 2590,
+    "out": 321
+   }
+  },
+  {
+   "part": "goals",
+   "model": "claude-haiku-5-5",
+   "usd": 0.0004713,
+   "seconds": 1.2,
+   "usage": {
+    "in": 2175,
+    "out": 73
+   }
+  },
+  {
+   "part": "family",
+   "model": "claude-haiku-5-5",
+   "usd": 0.0009503,
+   "seconds": 4.9,
+   "usage": {
+    "in": 2518,
+    "out": 424
+   }
+  },
+  {
+   "part": "reading",
+   "model": "claude-opus-5-5",
+   "usd": 0.012743,
+   "seconds": 4.1,
+   "usage": {
+    "in": 2557,
+    "out": 176
+   }
+  },
+  {
+   "part": "goals",
+   "model": "claude-opus-5-5",
+   "usd": 0.0107087,
+   "seconds": 3,
+   "usage": {
+    "in": 2154,
+    "out": 73
+   }
+  },
+  {
+   "part": "family",
+   "model": "claude-opus-5-5",
+   "usd": 0.0197506,
+   "seconds": 7.4,
+   "usage": {
+    "in": 2487,
+    "out": 523
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "18d66b780db29bc5ac99010f6f7844f79fcacf4f",
+    "app.js": "af98de19051308cf1b7f66351ab4fe69c50f8e7f",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -188,5 +188,9 @@
     "parentIndex": "ef364e753a68396bc4618e924c72b2e37c118b98",
     "scope": "Field test (16.12, one participant on the default local path; recording kept outside the repo, nothing of his in it). Three changes, release branch only: (1) the practice step no longer pastes a long or several-offer deliverable back as \"a small part\" and asks to pick one of them; a short single deliverable is still named. (2) A quiet \"חזרה לשלב הקודם\" link at the top of the action screen on the default path (same move as the bottom \"לעדכן את מצב הבדיקה\"; the ux path already had its own). (3) Typed English inside Hebrew sentences renders in <bdi> runs (textContent unchanged, copied text unchanged), and every external link in index.html opens in a new tab; the logo label says so. Guarded by test/field-2026-12-16-browser.test.mjs (4 planted defects caught). Owner review required before any merge. parentIndex is index.html without the one measure tag, as in releaseReadiness; the only difference from that parent is target/rel on external links and the logo aria-label.",
     "previousIndex": "729e80c6d533b91cc4098d74a30b1b5177123012"
+  },
+  "readingOffer": {
+    "parentApp": "18d66b780db29bc5ac99010f6f7844f79fcacf4f",
+    "scope": "Owner-approved 17.12 (proposal 1, docs/release-readiness/proposals/reading-offer.patch), branch opt/three-layers-2026-12-17 only, not merged or deployed. With model=1 only: where the local signal says an answer was probably not read, the screen offers to send that one answer to Claude. Four places: what the customer will receive, who it may fit, the three case questions, and the offer sentence in the person's own words. Nothing is sent before a click; the question and that one answer are all that is sent; what returns is shown as quotes of the person's words, and they confirm before anything changes; the local way stays open. model=1 alone does not connect the model: where it is off, the server answers local_only before reading the body, and the screen says the reading did not succeed. Without model=1 no screen changes. index.html, engine.js and Production unchanged. Guarded by test/reading-offer-browser.test.mjs. Owner review required before any merge."
   }
 }

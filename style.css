@@ -1262,3 +1262,10 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
  [data-ux-pilot="1"] .panel[data-design-view="input"] #input{min-height:96px}
 }
 @media print{[data-ux-pilot="1"] .panel[data-design-view]{border:0;padding:0}}
+/* One answer the local rules could not read: an offer to let Claude read it. Quiet, below the local result. */
+.reading-offer{border-block-start:1px solid var(--rule);margin-block-start:12px;padding-block-start:12px}
+.reading-offer .reading-message{font-weight:600;margin-block:0 4px}
+.reading-offer .reading-message:focus{outline:none}
+.reading-offer summary{box-sizing:border-box;min-height:44px}
+.reading-offer .row{margin-block-start:8px}
+.reading-offer>button{display:block;width:100%;margin-block-start:8px;text-align:start;white-space:normal;overflow-wrap:anywhere}
