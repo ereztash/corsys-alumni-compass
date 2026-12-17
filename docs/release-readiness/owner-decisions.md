@@ -32,6 +32,7 @@ CI fails one test: the approved `ready-390` screenshot is 36px shorter than the 
 
 - `outreachVoice` (b08c709): the drafts quote the pain as how the situation may sound, and ask whether it is familiar.
 - `fieldCall` (d3fabd1): "pick one of them, and a small part of it"; the top link "back to the previous step"; links that leave the tool open in a new tab.
+- `readingOffer` (17.12, branch `opt/three-layers-2026-12-17` only): already approved for that branch. With `model=1`, an answer the rule could not read gets an offer to send it to Claude. A merge still needs its own approval.
 - Recommendation: approve both. Undo: revert the commit.
 
 ## 5. `VERCEL_TOKEN` before any merge into `main`
