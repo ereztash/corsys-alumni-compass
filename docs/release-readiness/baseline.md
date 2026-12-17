@@ -57,3 +57,46 @@ This is one person. It shows where the interface can break; it is not evidence o
 ## Behaviour and business
 
 No user data exists for any of the 13 readiness questions. Behavioural and business readiness are UNVERIFIED at baseline.
+
+# Baseline, 2026-12-17
+
+The starting point of `opt/economic-insight-2026-12-17`, taken before any screen changed. Same 30 frozen scenarios (`scenarios.json`, sha256 `bf6ae2d3...`), same evaluator, self-test 15 of 15 on every run. Label: SIMULATED.
+
+| | Version | Commit | Local rules | Model layer (replay of the 16.12 recording) | Counterfactuals |
+|---|---|---|---|---|---|
+| A | Public site | `main` `a2890de`, deployment `dpl_EA6YsX2bRGFJVLK4nN2y6ger2HgJ`, `app.js` blob `b998a9b5...` (the served file is the same blob) | 11/30 (dev 7/20, holdout 4/10) | 6/30 (dev 2/20, holdout 4/10) | local 1/7, model 6/7 |
+| B | Most advanced pushed branch | `opt/three-layers-2026-12-17` `945c4dc`, `app.js` blob `af98de19...` | 13/30 (dev 9/20, holdout 4/10) | 30/30 | local 1/7, model 6/7 |
+| B' | Release branch of PR #49 | `release/readiness-2026-12-16` `ff29801` | 13/30 | 30/30 | local 1/7, model 6/7 |
+| C | With a live model | not running anywhere on 17.12. `/api/status` on the public site answers `connected:false`; `COMPASS_MODEL_PILOT` in Vercel is tied to older experiment branches | | only the replay above | |
+| D | Without a model | what every visitor gets, on A and on B | 11/30 and 13/30 | | |
+
+PR #49 is no longer the front: its branch is behind `opt/three-layers-2026-12-17` (PR #51), and nothing newer was on the remote at 12:55 on 17.12.
+
+## What a person meets without a model
+
+- 28 of the 30 frozen texts get the clarifying question. In 14 of them no cue word matched at all. Only p10 and p13 get a direction. The result is the same on `main` and on `945c4dc`, and turning on every existing flag does not change it.
+- For a text about a manager whose change reduced the number of employees leaving, the screen answers that it did not yet identify what changed, and offers three unrelated options.
+- No screen on any path holds an amount, hours, costs or a number of customers. Q14 to Q17 of the new mandate have no mechanism and no check.
+
+## E. Built, and not connected to the path
+
+| What | Why a visitor does not reach it |
+|---|---|
+| Evidence of who already pays for the process (`ai-demand.js`, 9 processes, counted 16.12) and 7 public procurement notices (`demand-sources.js`) | Needs five flags, sits inside a closed tool on the decision screen, and only when the person has no access to the audience and reported no need. Two of the seven notices close on 17.12. |
+| The "meeting set" and "price said" outcomes (`transition-ownership.js`) | Live in one of two separate outcome mechanisms; the other one (`action-outcome.js`) does not know them |
+| The answers "who loses", "what do they do today", "what is the evidence", "alternative A and B" | Asked, shown in the map and in the saved file, and change no direction, order or next step |
+| The calendar file | Only with `aarrr=1`, and the file it saves is broken: the source holds doubled backslashes, so the file is one line with the letters `\r\n` in it |
+
+## F. Flags (all off by default)
+
+`ux` opens `profile`, which opens `intervention`, `assets` and `outcome` in that order; `compare` needs `profile`; `biz`, `transition`, `traceview` need `ux`; `demand` is read only inside the decision screen's tool. `model=1` shows the consent screen; `measure=1` the measurement consent. There is no single link for a pilot participant.
+
+## Screens and times
+
+Heights in pixels, public-flag path at width 390: landing 1,369, input 1,667, results 2,478, offer 2,018, action screen 2,679. The action screen lists 21 buttons. Pictures: `screens-2026-12-17/`.
+
+Server times on the public site, 17.12: page 0.25 s, `app.js` 0.70 s. These are system times. How long a person thinks on each screen was never measured.
+
+## Tests
+
+CI run 50014194666 on `945c4dc`: 237 tests, 236 pass, 1 fails (`ready-390`, 382x1664 against 382x1700, waiting for the owner's approval). No person has used this version.
