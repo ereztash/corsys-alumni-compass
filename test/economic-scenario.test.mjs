@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {CRITERIA,ERRORS,FIXED,KINDS,LIMITS,REACH,TITLE,WAYS,basePhrase,flips,freshPlan,headline,hourMustEarn,inputFor,kindsFor,leftOut,parseAmount,parseCount,parseHours,planLines,pointTo,readPlan,requirements,results,scenario,verdict,withWay} from "../economic-scenario.js";
+import {CRITERIA,ERRORS,FIXED,KINDS,LIMITS,ONE_MONTH,REACH,TITLE,UNKNOWN,WAYS,basePhrase,flips,toFit,freshPlan,headline,hourMustEarn,inputFor,kindsFor,leftOut,parseAmount,parseCount,parseHours,planLines,pointTo,readPlan,requirements,results,scenario,verdict,withWay,spoken,atPaid} from "../economic-scenario.js";
 
 // Frozen before the code was written: docs/release-readiness/economic-spec.md
 const frozen=JSON.parse(await readFile(new URL("../docs/release-readiness/scenarios-2026-12-17.json",import.meta.url),"utf8"));
@@ -39,6 +39,22 @@ test("on thousands of made-up inputs nothing is infinite, negative or inconsiste
  assert.deepEqual([...seen].sort(),["fits","loss","missing","no_time","over_time","unknown_time"]);assert.ok(turned>500&&priced>100&&costed>300,[turned,priced,costed].join(" "));
 });
 
+test("what would make it fit still leaves the amount after the expenses, and that is the number on the screen",()=>{
+ let seed=77;const next=n=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed%n;};let priced=0,timed=0,plain=0;
+ for(let i=0;i<4000;i++){
+  const input={goal:800+next(20000),price:null,customers:1+next(20),hours:1+next(30),costs:next(3)?next(700):null,sales:next(8),admin:null,acquisition:next(3)?null:next(900),available:1+next(30)};
+  const r=scenario(input),at=toFit(input);
+  if(r.status!=="over_time"){assert.deepEqual(at,{price:null,hours:null});continue;}
+  if(at.price){const s=scenario({...input,price:at.price,customers:r.capacity});assert.equal(s.status,"fits");assert.ok(s.contribution>=input.goal-.01,JSON.stringify(input));assert.ok(scenario({...input,price:at.price-1,customers:r.capacity}).contribution<input.goal,"one shekel less is not enough");priced++;}
+  if(at.price&&!input.costs&&!input.acquisition){assert.equal(at.price,flips(input).price_to_fit);plain++;}
+  if(at.hours){const need=Math.max(r.customers,flips(input).customers_after_costs??0),s=scenario({...input,hours:at.hours,price:r.price,customers:need});assert.equal(s.status,"fits",JSON.stringify(input));assert.ok(s.contribution>=input.goal-.01,JSON.stringify(input));timed++;}
+ }
+ assert.ok(priced>300&&timed>300&&plain>50,[priced,timed,plain].join(" "));
+ // 4 customers fit in the hours. Each has to leave 2,500 and a one-time 200, divided by 4, on top of an expense of 100.
+ const plan={...freshPlan({goal:2500,available:5}),way:"ready",sales:1,costs:100,acquisition:200};plan.rows.ready.hours=5;
+ assert.match(verdict(plan,"ready").turn,/מחיר של 775 ₪ לכל לקוח/);
+});
+
 test("a field accepts one number the way people write it, and never guesses from a range or a word",()=>{
  for(const [raw,value] of [["6000",6000],["6,000",6000],["6,000 ₪",6000],["6 אלף",6000],['12,500 ש"ח',12500],["3000 שקל בחודש",3000],[" 450.50 ",450.5],["",null],["   ",null]])assert.deepEqual(parseAmount(raw),{value,error:""},raw);
  for(const [raw,error] of [["5-7 אלף","number"],["הרבה","number"],["-300","number"],["6,00","number"],["0","zero"],["בערך 5000","number"],["9000000","big"],["1e5","number"]])assert.deepEqual(parseAmount(raw),{value:null,error},raw);
@@ -54,7 +70,7 @@ test("without an amount the ways stay in words, and without hours nothing claims
  for(const w of WAYS){
   assert.deepEqual(requirements(none,w.id),[],"no price without an amount");
   const keys=requirements(amount,w.id).map(x=>x.key);assert.deepEqual(keys,["customers","price"]);
-  const v=verdict(amount,w.id);assert.equal(v.status,"unknown_time");assert.doesNotMatch(v.say,/זה נכנס:/);
+  const v=verdict(amount,w.id);assert.equal(v.status,"unknown_time");assert.doesNotMatch(v.say,/לפי מה שכתבתם זה נכנס/);assert.equal(v.buyer,"");
  }
  assert.equal(headline(none),"");assert.equal(headline(amount),"");assert.equal(hourMustEarn(3000,5),139);assert.equal(hourMustEarn(3000,0),null);
  assert.match(headline(freshPlan({goal:3000,available:5})),/^3,000 ₪ בחודש, ב-5 שעות בשבוע: כל שעה צריכה להכניס לפחות 139 ₪/);
@@ -88,6 +104,36 @@ test("what matters most points to one way with a reason and a condition that tur
  assert.equal(pointTo("other").first,"");assert.equal(REACH.length,2);
 });
 
+test("enough hours come with what each customer would have to pay, and no other answer claims it",()=>{
+ const plan=(over={},row={})=>{const p=Object.assign(freshPlan({goal:12000,available:3}),over);p.way="with";Object.assign(p.rows.with,{customers:1,hours:10,...row});return p;};
+ const one=verdict(plan(),"with");assert.equal(one.status,"work_only");assert.equal(one.buyer,"כדי להגיע ל-12,000 ₪ בחודש, לקוח אחד צריך לשלם 12,000 ₪ על 10 שעות עבודה שלכם, 1,200 ₪ לשעה. אם משלמים פעם אחת, אלה 12 לקוחות חדשים בשנה. זה עוד לא נבדק מול קונה.");
+ const three=verdict(plan({goal:3000,available:5},{customers:3,hours:1}),"with");assert.equal(three.buyer,"כדי להגיע ל-3,000 ₪ בחודש, כל אחד מ-3 לקוחות צריך לשלם 1,000 ₪ על שעה אחת של עבודה שלכם. אם משלמים פעם אחת, אלה 36 לקוחות חדשים בשנה. זה עוד לא נבדק מול קונה.");
+ assert.ok(planLines(plan()).includes(one.buyer),"it goes into the copy that is taken away");
+ for(const [p,status] of [[plan({},{hours:null}),"unknown_time"],[plan({},{hours:40}),"over_time"],[plan({costs:13000}),"loss"],[plan({available:0}),"no_time"],[plan({goal:null}),"missing"]]){const v=verdict(p,"with");assert.equal(v.status,status);assert.equal(v.buyer,"",status);}
+ assert.equal(verdict(plan(),"with",false).buyer,"","variant B speaks of no hours");
+ // What it asks of a buyer is read before whether the hours are enough: that part nobody has checked. In every other answer the problem comes first.
+ for(const p of [plan(),plan({goal:3000,available:5,sales:4},{customers:3,hours:1})]){const v=verdict(p,"with"),said=spoken(v);assert.ok(["fits","work_only"].includes(v.status));assert.equal(said[0],v.buyer);assert.equal(said[1],v.say);assert.ok(!said.slice(1).includes(v.buyer));}
+ for(const p of [plan({},{hours:40}),plan({costs:13000}),plan({available:0})])assert.equal(spoken(verdict(p,"with"))[0],verdict(p,"with").say);
+ assert.match(verdict(plan({goal:null},{customers:2,price:500,hours:4}),"with").buyer,/^לפי המספרים האלה, כל אחד מ-2 לקוחות בחודש צריך לשלם 500 ₪ על 4 שעות עבודה שלכם, 125 ₪ לשעה/);
+assert.doesNotMatch(one.buyer+three.buyer,/יקר|זול|סביר|הוגן|מקובל|ריאלי/);
+});
+
+test("it fits only when the sum is left after the costs and finding customers has its own hours",()=>{
+ const plan=(over={},row={})=>{const p=Object.assign(freshPlan({goal:3000,available:5}),over);p.way="with";Object.assign(p.rows.with,{hours:4,...row});return p;},read=(over,row)=>verdict(plan(over,row),"with");
+ // Nothing was written about finding customers: the answer counts the work alone and says what is left.
+ const alone=read();assert.equal(alone.status,"work_only");assert.equal(alone.say,"העבודה עצמה לוקחת 12 מתוך 21.6 שעות בחודש. לחיפוש לקוחות ולניהול נשארות 9.6 שעות.");assert.equal(alone.turn,"אם לקוח אחד ייקח יותר מ-7.2 שעות, גם העבודה עצמה לא תיכנס.");
+ assert.match(read({},{hours:7}).say,/נשארת פחות משעה\.$/);assert.match(read({available:3},{customers:1,hours:13}).say,/לא נשאר זמן\.$/);assert.match(read({admin:2}).say,/^העבודה והניהול לוקחים 14 מתוך 21\.6 שעות בחודש\. לחיפוש לקוחות נשארות 7\.6 שעות\.$/);
+ const both=read({sales:5});assert.equal(both.status,"fits");assert.equal(both.say,"אם זה מתקיים, השעות מספיקות, כולל חיפוש לקוחות: 17 מתוך 21.6 שעות בחודש.");
+ assert.match(read({sales:0}).say,/בלי שעות לחיפוש לקוחות: 12 מתוך/);assert.equal(read({sales:12}).status,"over_time");
+ // A price of 1,500 against a wanted 12,000 is not a fit, however few hours it takes.
+ const low=read({goal:12000},{customers:3,price:1500});assert.equal(low.status,"short");assert.equal(low.say,"העבודה עצמה נכנסת בשעות שלכם, אבל הסכום שכתבתם לא יוצא: חסרים 7,500 ₪ בחודש.");assert.equal(low.turn,"כדי שהוא ייצא: מחיר של 4,000 ₪ לכל לקוח, או 8 לקוחות באותו מחיר. ל-8 לקוחות צריך 32 שעות בחודש, ויש לכם 21.6.");
+ const costs=read({costs:500,sales:2});assert.equal(costs.status,"short");assert.equal(costs.say,"השעות מספיקות, אבל הסכום שכתבתם לא יוצא: אחרי ההוצאות חסרים 1,500 ₪ בחודש.");assert.equal(costs.turn,"כדי שהוא ייצא: מחיר של 1,500 ₪ לכל לקוח, או 6 לקוחות באותו מחיר. ל-6 לקוחות צריך 26 שעות בחודש, ויש לכם 21.6.");
+ // What the two repairs promise is what the calculation gives when they are typed in.
+ for(const [over,row] of [[{goal:12000},{customers:3,price:4000}],[{goal:12000,available:9},{customers:8,price:1500}],[{costs:500,sales:2},{price:1500,customers:3}]])assert.notEqual(read(over,row).status,"short");
+ const label=(over,key)=>[...requirements(plan(over,{hours:null}),"with"),...results(plan(over),"with")].find(x=>x.key===key).label;
+ assert.match(label({},"max_hours"),/לפני חיפוש לקוחות$/);assert.match(label({},"hourly"),/לפני חיפוש לקוחות$/);assert.match(label({sales:5},"hourly"),/כולל חיפוש לקוחות$/);assert.equal(label({sales:5},"max_hours"),"לכל היותר שעות ללקוח");
+});
+
 test("variant B leaves hours and costs out of every line",()=>{
  const plan=freshPlan({goal:6000,available:2});plan.way="ready";plan.rows.ready.hours=5;plan.sales=3;
  assert.deepEqual(requirements(plan,"ready",false).map(x=>x.key),["customers","price"]);assert.equal(verdict(plan,"ready",false).say,"");
@@ -95,12 +141,14 @@ test("variant B leaves hours and costs out of every line",()=>{
 });
 
 test("no wording promises income, and the fixed lines say what is not known",()=>{
- const lines=[TITLE,...FIXED,...Object.values(ERRORS),...WAYS.flatMap(w=>[w.label,w.line,w.deciding,w.ask,w.test,w.suffix]),...CRITERIA.map(c=>c.label)];
+ const lines=[TITLE,UNKNOWN,...FIXED,...Object.values(ERRORS),...WAYS.flatMap(w=>[w.label,w.line,w.deciding,w.ask,w.test,w.suffix]),...CRITERIA.map(c=>c.label)];
  const plan=()=>freshPlan({goal:6000,available:6});const shapes=[p=>{p.rows.for.hours=10;},p=>{p.rows.for.hours=60;},p=>{p.costs=7000;},p=>{p.sales=30;},p=>{p.available=0;},p=>{p.goal=null;},p=>{p.rows.for.price=500;p.rows.for.customers=2;},p=>{p.costs=500;p.acquisition=700;p.rows.for.hours=4;}];
  for(const shape of shapes)for(const w of WAYS){const p=plan();p.way=w.id;shape(p);const v=verdict(p,w.id);lines.push(headline(p),v.say,v.turn,...planLines(p),...results(p,w.id).map(x=>x.label));assert.ok(v.say,"every state has a sentence");}
  for(const c of CRITERIA)for(const reach of ["","few","many"]){const p=pointTo(c.id,{reach,plan:plan()});lines.push(p.reason,p.turns,p.ask);}
  for(const line of lines){assert.doesNotMatch(line,FORBIDDEN,line);assert.doesNotMatch(line,/[!—“”]|NaN|undefined|null|Infinity/,line);}
- assert.match(FIXED.join(" "),/אין לנו מקור למחירי שוק/);assert.match(FIXED.join(" "),/מה עוד לא ידוע/);
+ assert.match(FIXED.join(" "),/אין לנו מקור למחירי שוק/);assert.match(FIXED.join(" "),/מה עוד לא ידוע/);assert.match(FIXED[0],/מספר לקוחות שלא שיניתם הוא הנחה שלנו/);assert.match(ONE_MONTH,/לפני מסים/);
+ // The one line that stays in view beside the numbers carries the three limits that change a decision.
+ assert.match(UNKNOWN,/עוד לא ידוע אם מישהו ישלם/);assert.match(UNKNOWN,/אין לנו מקור למחירי שוק/);assert.match(UNKNOWN,/לפני מסים/);
 });
 
 test("the way joins what is offered once, and can be taken back",()=>{
@@ -117,4 +165,29 @@ test("a saved plan comes back, and an edited file cannot bring in anything else"
  assert.equal(dirty.goal,null);assert.equal(dirty.available,null);assert.equal(dirty.way,"");assert.equal(dirty.criterion,"");assert.equal(dirty.costs,null);assert.deepEqual(dirty.rows.for,{customers:null,price:null,hours:null});assert.equal(dirty.goalQuote.length,120);
  assert.deepEqual(Object.keys(dirty).sort(),Object.keys(freshPlan()).sort());assert.ok(LIMITS.available===168);
  assert.deepEqual(leftOut(freshPlan()),["הוצאה ללקוח","שעות לחיפוש לקוחות","שעות לניהול","שיווק וכלים"]);assert.deepEqual(leftOut({...freshPlan(),costs:0,sales:2,admin:0,acquisition:0}),[]);
+});
+
+test("a sum somebody already paid is shown for what it gives in the hours there are, and never as the next price",()=>{
+ const plan=(over={},row={})=>{const p=freshPlan({goal:2500,available:5,paid:600,paidQuote:"שילם לי 600 שקל",...over});p.way="ready";p.sales=1;Object.assign(p.rows.ready,{hours:5,...row});return p;},line=(over,row)=>verdict(plan(over,row),"ready").paid;
+ const END=" זה תשלום אחד. הוא לא אומר מה אחרים ישלמו.";
+ assert.equal(line(),"במחיר שכבר שילמו לכם, 600 ₪ (כתבתם), השעות שלכם מספיקות ל-4 לקוחות, שהם 2,400 ₪ בחודש: 100 ₪ פחות מהסכום שכתבתם."+END);
+ assert.equal(line({goal:1000}),"במחיר שכבר שילמו לכם, 600 ₪ (כתבתם), הסכום שכתבתם דורש 2 לקוחות בחודש, ויש לכם שעות ל-4."+END);
+ assert.equal(line({},{hours:null}),"במחיר שכבר שילמו לכם, 600 ₪ (כתבתם), הסכום שכתבתם דורש 5 לקוחות בחודש."+END);
+ assert.equal(line({available:1.5},{hours:5}),"במחיר שכבר שילמו לכם, 600 ₪ (כתבתם), השעות שלכם מספיקות ללקוח אחד, שהם 600 ₪ בחודש: 1,900 ₪ פחות מהסכום שכתבתם."+END);
+ // Nothing to add: no such sum, the same price is already in the calculation, no room for one customer, or nothing is left of it after the costs.
+ for(const [over,row] of [[{paid:null}],[{},{price:600}],[{available:1}]])assert.equal(line(over,row),"",JSON.stringify([over,row]));
+ const p=plan();p.costs=600;assert.equal(atPaid(p,"ready"),"");
+ // It changes no number of the calculation and it survives the saved copy. It is read last when something does not fit, and first when the hours are enough.
+ const bare=plan({paid:null});assert.deepEqual(requirements(plan(),"ready"),requirements(bare,"ready"));assert.deepEqual(results(plan(),"ready"),results(bare,"ready"));
+ for(const k of ["status","say","buyer","turn"])assert.equal(verdict(plan(),"ready")[k],verdict(bare,"ready")[k]);
+ const back=readPlan(JSON.parse(JSON.stringify(plan())));assert.equal(back.paid,600);assert.equal(back.paidQuote,"שילם לי 600 שקל");assert.equal(verdict(plan(),"ready").status,"over_time");assert.equal(spoken(verdict(plan(),"ready")).at(-1),line());
+ const roomy=plan({available:20}),calm=verdict(roomy,"ready");assert.equal(calm.status,"fits");assert.deepEqual(spoken(calm),[line({available:20}),calm.buyer,calm.say,calm.turn]);assert.ok(calm.paid&&calm.buyer&&calm.say&&calm.turn);
+ assert.equal(readPlan({...JSON.parse(JSON.stringify(plan())),paid:"abc"}).paid,null);
+});
+
+test("a typed price that does not fit the hours comes with what does fit",()=>{
+ const plan=(row={})=>{const p=freshPlan({goal:2500,available:5});p.way="ready";p.sales=1;Object.assign(p.rows.ready,{hours:5,price:600,...row});return p;};
+ const v=verdict(plan(),"ready");assert.equal(v.status,"over_time");assert.equal(v.buyer,"מה שכן נכנס בשעות שלכם: 4 לקוחות ב-600 ₪ כל אחד, שהם 2,400 ₪ בחודש, 100 ₪ פחות מהסכום שכתבתם.");
+ assert.equal(verdict(plan({price:null}),"ready").buyer,"","a price that only the sum dictates says nothing about what fits");
+ assert.equal(verdict(plan({hours:40}),"ready").buyer,"","no room for one");
 });
