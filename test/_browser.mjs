@@ -17,10 +17,12 @@ export const chromeVersion=chrome?String(spawnSync(chrome,["--version"]).stdout|
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".woff2":"font/woff2",".json":"application/json",".svg":"image/svg+xml"};
 const csp="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'";
 
-export async function openBrowser(){
+/** @param {object} o `instead`: text to serve in place of a file, by its address. Used for a proposed app.js (see _proposal.mjs). */
+export async function openBrowser({instead={}}={}){
  const profile=mkdtempSync(join(tmpdir(),"compass-browser-"));
  const server=createServer((req,res)=>{
-  const path=resolve(root,"."+new URL(req.url,"http://localhost").pathname.replace(/\/$/,"/index.html"));
+  const name=new URL(req.url,"http://localhost").pathname,path=resolve(root,"."+name.replace(/\/$/,"/index.html"));
+  if(Object.hasOwn(instead,name)){res.writeHead(200,{"content-type":mime[extname(name)],"content-security-policy":csp}).end(instead[name]);return;}
   if(!path.startsWith(resolve(root)+sep)||!existsSync(path)||!statSync(path).isFile()){res.writeHead(404).end();return;}
   res.writeHead(200,{"content-type":mime[extname(path)]||"application/octet-stream","content-security-policy":csp}).end(readFileSync(path));
  });
