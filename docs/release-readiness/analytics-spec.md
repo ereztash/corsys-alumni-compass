@@ -67,3 +67,59 @@ The 72h, 7-day, 14-day and 30-day answers come from the host's follow-up and liv
 - Participants come from the owner's network and a moderated session. Rates will not transfer to an unmoderated public link.
 - A session with a host present raises completion. Completion is not counted as a success, and copying is not counted as an external action.
 - With 10 people, one person moves a rate by 10 points. Rates are reported as counts ("3 of 10").
+
+---
+
+# Addendum, 2026-12-17: the 22 events of the optimization mandate
+
+**Nothing new is collected.** This branch adds no code, no family and no request. The table says what each event means, where it would come from, and what is missing. Turning any of it on needs an owner decision and its own consent text.
+
+Five kinds, never mixed in one count:
+
+- **Observed:** the page saw the person do it.
+- **Self-reported:** the person said it about the world.
+- **Externally verified:** somebody checked it outside the tool. The tool never produces this kind.
+- **Inferred:** concluded from other events. Never reported as a fact.
+- **Unknown:** no answer. Never counted as "no".
+
+| Event | Definition | Kind | Exists today | Missing |
+|---|---|---|---|---|
+| qualified_entry | a real person who agreed to measurement, with a text of their own | observed | `arrive:new`, `start:*` | nothing |
+| starting_point_identified | the first result screen after the text | observed | `screen:results` on the older path | on the new path the first result is `screen:other` |
+| first_personal_value | the person's own sentence, or a direction that quotes it, is on screen | observed | `discovery:personal` for directions | the new own-words screen has no code of its own |
+| first_economic_insight | the calculation shows a number that came from the person's goal | observed | none | a yes/no code. Never the sum |
+| economic_assumption_edited | the person changed one field after the first calculation | observed | none | the name of the field. Never its value |
+| economic_scenario_understood | the person says in their own words that the number is a condition and not a forecast | self-reported, read by the host | feedback form only | cannot be collected by the page. A click is not understanding |
+| direction_confirmed | approved as written | observed | `ownership:proposed`, `ownership:same`, `decision:check` | nothing |
+| direction_corrected | the person edited it | observed | `ownership:reframe`, `decision:revise` | nothing |
+| direction_rejected | the person refused it | observed | `ownership:reject` | nothing |
+| comparison_opened | the person opened the comparison of directions, or a second way to sell | observed | none | a yes/no code |
+| decision_criterion_changed | the person changed what matters most | observed | none | a yes/no code |
+| recommendation_changed | the next step changed after an edit | inferred | two different `action:*` codes in one journey | nothing. Must be reported as inferred |
+| buyer_evidence_viewed | the person opened who already pays for this process | observed | none for the panel | a yes/no code |
+| buyer_selected | the person wrote who to ask | observed | `screen:access` (reached only after that field) | nothing. The text is never read |
+| action_prepared | the ready screen with a step | observed | `screen:ready` with `action:*` | nothing |
+| action_reported | the person says the step was done | self-reported | `field:sent`, `field:intro_sent`, `field:contact_found` | nothing |
+| response_reported | the person says what came back | self-reported | `prior_response:*` | the new results (other need, price asked, proof asked, stopped, not worth it) have no code |
+| meeting_reported | a call was set | self-reported | `prior_response:meeting` | nothing |
+| payment_reported | money was received | self-reported | none | a yes/no code. Never the amount |
+| justified_stop | the person stopped and the stop has a reason | observed | `decision:stop` | the reason is free text and stays in the browser |
+| followup_completed | the person came back and answered | observed | `prior_action:cleared` | nothing |
+| support_requested | the person asked for a human | observed | `gate:support_*` | nothing |
+
+## What the new screens do when measurement is on
+
+The new screens (the person's own sentence, the one question, the calculation, and the search step) are not in the closed list, so they are reported as `screen:other`, like any screen the list does not know. They exist only when proposal 5 is applied. Two consequences for whoever reads the counts: a journey on the new path may show no `screen:results`, and `results_t` is then missing, so activation and time to first value cannot be read from these codes on the new path. Sums, hours, prices, customer counts, the way chosen and the hardship are never read by `measure.js`. `test/measure.test.mjs` keeps the closed list.
+
+The older local research log (`research=1`, stored only on the person's device) is different: it writes `results` when the person's own sentence is drawn in place of the list of directions. Whoever reads that log should count the two together.
+
+## If the owner wants it measured
+
+Five yes/no codes are enough for the experiment in `experiment-protocol.md`: insight shown, assumption edited, way chosen, evidence opened, payment reported. How to turn them on:
+
+1. Add the codes to `measure-codes.js`, in one family named `econ`, with values only from a closed list.
+2. Extend the consent text on the landing page by one sentence that says whether a calculation was opened is counted, and the sums are not.
+3. Keep the end date (2027-01-31) and the deletion date (2027-02-07).
+4. Run `test/measure.test.mjs`. It fails if a value that is not in the list can be sent.
+
+Not built, because the pilot of ten is moderated and the host sees all five directly.

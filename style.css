@@ -1269,3 +1269,61 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .reading-offer summary{box-sizing:border-box;min-height:44px}
 .reading-offer .row{margin-block-start:8px}
 .reading-offer>button{display:block;width:100%;margin-block-start:8px;text-align:start;white-space:normal;overflow-wrap:anywhere}
+
+/* Early value: the person's own sentence, and what it would take to earn from it (own=1, econ=b|c). Drawn by early-value-view.js. */
+[data-ux-pilot="1"] .early-label{font:500 var(--ux-meta)/1.45 var(--ux-sans);color:var(--ux-evidence);margin:0 0 var(--ux-4)}
+[data-ux-pilot="1"] .early-source{margin-block:0 var(--ux-16)}
+[data-ux-pilot="1"] .early-source .ux-source-text+.early-label{margin-block-start:var(--ux-12)}
+[data-ux-pilot="1"] .early-hint{font:400 var(--ux-support)/1.5 var(--ux-sans);color:var(--ux-secondary);margin:var(--ux-4) 0 0;overflow-wrap:anywhere}
+[data-ux-pilot="1"] .early-hint:empty{display:none}
+[data-ux-pilot="1"] .early-hint[data-wrong="true"]{color:var(--ux-gap);font-weight:500}
+[data-ux-pilot="1"] .early-field{min-width:0;margin-block:0 var(--ux-12)}
+[data-ux-pilot="1"] .early-field label{display:block;font:500 var(--ux-body)/1.4 var(--ux-sans);margin:0 0 var(--ux-4)}
+[data-ux-pilot="1"] .early-field input,[data-ux-pilot="1"] .early-field textarea{box-sizing:border-box;width:100%;margin:0}
+[data-ux-pilot="1"] .early-field input[dir="ltr"]{text-align:end}
+[data-ux-pilot="1"] .early-field [aria-invalid="true"]{border:2px solid var(--ux-gap)}
+[data-ux-pilot="1"] .early-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:0 var(--ux-16)}
+[data-ux-pilot="1"] .early-lead{font:400 var(--ux-body)/1.5 var(--ux-sans);margin:0 0 var(--ux-16)}
+[data-ux-pilot="1"] .early-headline{font:600 var(--ux-emphasis)/1.4 var(--ux-sans);margin:var(--ux-4) 0 var(--ux-16)}
+[data-ux-pilot="1"] .early-ways{border:0;padding:0;margin:0 0 var(--ux-12);min-width:0}
+[data-ux-pilot="1"] .early-ways legend{font:600 var(--ux-emphasis)/1.4 var(--ux-sans);padding:0;margin:0 0 var(--ux-8)}
+[data-ux-pilot="1"] .early-way{display:flex;align-items:flex-start;gap:var(--ux-12);padding:var(--ux-12);margin:0 0 var(--ux-8);border:1px solid var(--ux-control-line);border-radius:var(--ux-radius);cursor:pointer;font:400 var(--ux-support)/1.5 var(--ux-sans)}
+[data-ux-pilot="1"] .early-way:has(input:checked){border-color:var(--ux-accent);box-shadow:inset 0 0 0 1px var(--ux-accent);background:#E1E8E8}
+[data-ux-pilot="1"] .early-way:has(input:focus-visible){outline:2px solid var(--ux-focus);outline-offset:2px}
+[data-ux-pilot="1"] .early-way input{width:18px;height:18px;flex:none;margin:4px 0 0;accent-color:var(--ux-accent)}
+[data-ux-pilot="1"] .early-body,[data-ux-pilot="1"] .early-about,[data-ux-pilot="1"] .early-line{display:block;min-width:0}
+[data-ux-pilot="1"] .early-body strong{display:block;font:600 var(--ux-body)/1.4 var(--ux-sans)}
+[data-ux-pilot="1"] .early-numbers{display:grid;gap:var(--ux-4);margin:var(--ux-8) 0}
+[data-ux-pilot="1"] .early-numbers:empty{display:none}
+[data-ux-pilot="1"] .early-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font:400 var(--ux-support)/1.6 var(--ux-sans)}
+[data-ux-pilot="1"] .early-name{color:var(--ux-secondary)}
+[data-ux-pilot="1"] .early-value{font-weight:600;color:var(--ux-text);font-variant-numeric:tabular-nums}
+/* Where a number came from is written in words; the frame repeats it in a second way. */
+[data-ux-pilot="1"] .early-kind{font:400 var(--ux-meta)/1.5 var(--ux-sans);color:var(--ux-text);padding:0 6px;border:1px solid var(--ux-control-line);border-radius:4px;white-space:nowrap}
+[data-ux-pilot="1"] .early-kind[data-kind="told"]{border-color:var(--ux-evidence);border-width:1px 1px 1px 1px;border-inline-start-width:4px}
+[data-ux-pilot="1"] .early-kind[data-kind="source"]{border:3px double var(--ux-evidence)}
+[data-ux-pilot="1"] .early-kind[data-kind="assumed"]{border:1px dashed var(--ux-gap)}
+[data-ux-pilot="1"] .early-kind[data-kind="derived"]{border-style:dotted;border-color:var(--ux-secondary)}
+[data-ux-pilot="1"] .early-pointed{display:inline-block;margin:var(--ux-4) 0 0;padding:2px var(--ux-8);font:500 var(--ux-meta)/1.5 var(--ux-sans);color:var(--ux-accent);border:1px solid var(--ux-accent);border-radius:4px}
+[data-ux-pilot="1"] .early-pointed[hidden],[data-ux-pilot="1"] .early-line[hidden]{display:none}
+[data-ux-pilot="1"] .early-answer{margin:var(--ux-12) 0;padding:var(--ux-12);border:1px solid var(--ux-line);border-inline-start:4px solid var(--ux-accent);border-radius:var(--ux-radius);background:var(--ux-surface)}
+[data-ux-pilot="1"] .early-answer:is([data-status="loss"],[data-status="no_time"],[data-status="over_time"],[data-status="short"]){border-inline-start-color:var(--ux-gap);background:var(--ux-gap-bg)}
+[data-ux-pilot="1"] .early-answer[hidden]{display:none}
+[data-ux-pilot="1"] .early-answer h3,[data-ux-pilot="1"] .early-limits h3,[data-ux-pilot="1"] .early-plan h3{font:600 var(--ux-emphasis)/1.4 var(--ux-sans);margin:0 0 var(--ux-8)}
+[data-ux-pilot="1"] .early-answer p,[data-ux-pilot="1"] .early-plan p{margin:var(--ux-8) 0 0}
+[data-ux-pilot="1"] .early-say{font-weight:600}
+[data-ux-pilot="1"] .early-because{margin:var(--ux-8) 0 0}
+[data-ux-pilot="1"] .early-because:empty{display:none}
+[data-ux-pilot="1"] .early-limits{margin:var(--ux-16) 0}
+[data-ux-pilot="1"] .early-limits ul,[data-ux-pilot="1"] .early-plan ul{margin:0;padding-inline-start:20px;font:400 var(--ux-support)/1.6 var(--ux-sans);color:var(--ux-secondary)}
+[data-ux-pilot="1"] .early-plan{margin:var(--ux-16) 0;padding-block-start:var(--ux-16);border-block-start:1px solid var(--ux-line)}
+[data-ux-pilot="1"] .early-question .ux-source-text{margin-block-start:var(--ux-8)}
+[data-ux-pilot="1"] .early-outcome button+button{margin-block-start:var(--ux-8)}
+[data-ux-pilot="1"] .early-other{margin-block:var(--ux-16)}
+[data-ux-pilot="1"] .draft-note{margin-block:var(--ux-8)}
+/* The whole draft is visible before it is copied. Only where the new draft notes exist. */
+[data-ux-pilot="1"] :has(> .draft-note) > #j-outreach{min-height:15rem;field-sizing:content}
+[data-ux-pilot="1"] .payer-signs{list-style:none;padding:0;margin-block:12px}
+[data-ux-pilot="1"] .payer-signs li{margin-block:12px}
+[data-ux-pilot="1"] .payer-signs a{display:inline-block;padding-block:6px;font-weight:600}
+[data-ux-pilot="1"] .payer-signs .small{display:block}

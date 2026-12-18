@@ -81,3 +81,72 @@ Need real users and are not simulated.
 
 - C: a pilot of 10. Pass when 7 of 10 get useful output, 5 of 10 can explain it, and 3 of 10 take an external action within 72 hours.
 - D: 30 or more users.
+
+---
+
+# The optimization mandate's rubric, 2026-12-17
+
+The 13 questions above and their minimums stay as they were. This section adds the mandate's six weighted criteria, its separate hard thresholds and its gates. Where the two scales differ, both are reported. No threshold was changed after a result was seen.
+
+| Difference | Earlier brief (16.12) | Mandate (17.12) | What is done |
+|---|---|---|---|
+| Ceiling without people | 8 for synthetic evidence | 8 means «concrete, executable, corrected by context» | both give 8 at most. No 9 or 10 is given on simulated evidence, except the two criteria that machines can settle: calculation and truthfulness |
+| Q07, Q08, Q09, Q11 | 6.5, 6.5, 7.0, 5.0 | inside the criterion «demand discovery», 7.5 | both are shown |
+| Level of a score | the worst failing output sets it | the same rule is kept | averages never hide a failure |
+
+## Four layers that are never mixed
+
+1. **Technical correctness:** tests and a real browser. Statuses IMPLEMENTED, TESTED, FAILED, BLOCKED.
+2. **Quality of the product and the decision:** what the screen gives, judged on written examples. Status SIMULATED.
+3. **What people understand and do:** UNVERIFIED until the pilot. No score.
+4. **Commercial outcomes:** UNVERIFIED. No score.
+
+## Anchors
+
+| Score | What has to be true of the output |
+|---|---|
+| 0 | nothing |
+| 2 | general information that fits anybody |
+| 4 | relevant, without a hypothesis to check |
+| 6 | fits this person, with a gap that matters |
+| 7 | the person can check it in practice |
+| 8 | concrete, can be done now, and changes when the person corrects it |
+| 9 | the same, and it holds under hostile input and shows its sources |
+| 10 | every condition is met, including independent tests |
+
+## The six criteria
+
+| | Criterion | Weight | Unit | Evidence used here | Gate 1 floor | What would make the score wrong |
+|---|---|---|---|---|---|---|
+| E1 | Perceived value and justified motivation | 20% | first two result screens of a journey | browser journeys, frozen texts, hostile reader | 8.5 (design only) | people skip the calculation, or read it as a promise |
+| E2 | Discovery of resources and abilities | 20% | one free text | 56 development texts, 26 texts of a first closed set and 40 of a second, each run once | 8.0 | texts from real people are longer, messier or more modest than the written ones |
+| E3 | Demand intelligence | 20% | one direction | process matching, dated notices, wording checks | 7.5 | a notice for the process does not lead to a person who answers |
+| E4 | Matching and economic feasibility | 20% | one calculation and one choice of way | 30 economic cases, 13 missing inputs, 18 counterfactuals | 8.5, calculation 10 | the person's hours are far from what the work takes |
+| E5 | Actionability | 10% | the ready screen | 30 frozen personas, five full journeys | inside the weighted 8.0 | the step is clear and nobody takes it |
+| E6 | Learning and independent decisions | 10% | a reported result | every reported result has a lesson and a next step | inside the weighted 8.0 | the lesson is read and changes nothing next time |
+
+How a score is given: find the highest anchor whose condition holds for **every** example in the unit. If one relevant example fails, the score is the level that example reaches, and the example is named beside it.
+
+**Two floors that cannot be shown before real people.** The mandate asks 8.5 for E1 and for E4, and the earlier brief allows 8 at most on simulated evidence. Both rules are kept as written, so before a pilot these two floors stay open even if every example reaches 8. The mandate's own number is the one reported as the threshold. Two ways to settle it, both for the owner: read 8.5 as a floor for the first ten people, or accept 8 from a reader who did not build the version. Until one is chosen, Gate 1 is reported as not fully met, and the gap is named beside the score.
+
+## Hard thresholds, outside the average
+
+| Threshold | How it is checked | Passes when |
+|---|---|---|
+| Truthfulness | every quote is a substring of the person's text; every number carries its kind | 0 violations |
+| Privacy | no request leaves the page on the local route; no sum or hour in any measured code; search for names in the diff | 0 violations |
+| Evidence integrity | `known`, `reported`, `scenario` and `recommendation` use different words and marks, not colour alone | 0 violations |
+| User authorization | nothing is sent or booked; the model reads only after the person approves | 0 violations |
+| Critical accessibility | keyboard, labels, live regions, contrast, 320 px, reduced motion | no blocking failure |
+| Financial representation | no «מובטח», «בטוח», «צפוי להרוויח»; no market price without a source; costs and hours named when missing | 0 violations |
+| No fabricated buyers | names of people or companies never produced | 0 violations |
+| No fabricated market evidence | every notice has a date and a link | 0 violations |
+
+## Gates
+
+| Gate | Condition from the mandate | Who can settle it |
+|---|---|---|
+| 0 Engineering | critical tests, no regression, no exposure of data, no invented evidence, no financial misstatement, model failure handled, rollback | machine |
+| 1 Moderated pilot | weighted 8.0 or more, each floor above, truthfulness 9.0, calculation 10, no critical failure, at least 95% of the relevant frozen scenarios | machine and a hostile reader. Not the author alone |
+| 2 Community | weighted 8.5 and ten people | people |
+| 3 Broad release | 8.8 and more people | people |
