@@ -146,6 +146,9 @@ export function build(raw,{sha=null}={}){
    // The page checks the fit of a signal's own task by itself. Here the difference is only pointed out.
    if(out.task&&o.atomic_task&&out.task!==o.atomic_task)note(id,"task_differs_from_opportunity","listed");
   }
+  // The contract puts the use on the opportunity. A signal that carries no use of its own takes its opportunity's,
+  // and the report says so. A use the signal does carry is kept, and a value outside the list still holds it.
+  if(empty(s.recommended_use)&&o){out.recommended_use=o.recommended_use;note(id,"use_from_opportunity","listed");}
   if(!USES.includes(out.recommended_use))flag("use_unknown");
   if(!SOURCE_TYPES.includes(out.source_type))flag("source_type_unknown");
   if(out.checked_at&&out.checked_at>raw.as_of)flag("checked_after_as_of");

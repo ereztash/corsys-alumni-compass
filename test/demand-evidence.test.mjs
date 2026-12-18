@@ -269,6 +269,21 @@ test("evidence that is all under review gives zero with its own reason, which is
  assert.deepEqual(decide(null,TENDER,{day:DAY}).zero,{reason:"no_snapshot"});
 });
 
+test("a fitting task that the file lists with no record about it gives zero with a reason of its own, so the page does not say that evidence exists",()=>{
+ const mine=raw=>raw.signals.filter(s=>s.opportunity_id==="SYN-OPP-01");
+ // every record of the tender task is taken out of the copy: the task stays listed, and nothing in the file supports it
+ const bare=run(TENDER,raw=>{raw.signals=raw.signals.filter(s=>s.opportunity_id!=="SYN-OPP-01");});
+ assert.deepEqual(core(bare),{directions:[],blocked:[],lead:null,question:null,zero:{reason:"no_signals_for_task"}});
+ assert.deepEqual(bare.trace.opportunities.find(o=>o.opportunity_id==="SYN-OPP-01").reasons,["no_signals_for_task"]);
+ // the only records left under it speak about another task: they are not evidence about this one
+ const other=run(TENDER,raw=>{raw.signals=raw.signals.filter(s=>s.opportunity_id!=="SYN-OPP-01"||["SYN-S01","SYN-S02"].includes(s.signal_id));for(const s of mine(raw))s.task=opp(raw,"SYN-OPP-02").atomic_task;});
+ assert.deepEqual(reasonsOf(other,"SYN-S01"),["signal_task_differs"]);
+ assert.deepEqual(core(other),{directions:[],blocked:[],lead:null,question:null,zero:{reason:"no_signals_for_task"}});
+ // one record that waits for review is enough for the other reason: there the file does hold evidence about the task
+ const waiting=run(TENDER,raw=>{raw.signals=raw.signals.filter(s=>s.opportunity_id!=="SYN-OPP-01"||s.signal_id==="SYN-S01");sig(raw,"SYN-S01").recommended_use="NEEDS_REVIEW";});
+ assert.deepEqual(core(waiting).zero,{reason:"evidence_inactive"});
+});
+
 test("the user changes the choice: a rejected direction leaves, the next one leads with its own question, and the trace keeps the rejection",()=>{
  const d=run(TENDER,undefined,{rejected:[LEAD]});
  assert.deepEqual(ids(d.directions),[HYPOTHESIS]);
@@ -543,6 +558,34 @@ test("a record with anything doubtful in it is held for a person and leaves bare
  held(raw=>{sig(raw,"SYN-S01").evidence_id="SYN-E99";},"evidence_not_listed");
  held(raw=>{sig(raw,"SYN-S01").opportunity_id="SYN-OPP-99";},"opportunity_missing");
  held(raw=>{raw.signals.push({...sig(raw,"SYN-S01"),organization:"ארגון אחר (נתוני בדיקה)"});},"duplicate_id");
+});
+
+test("a signal that carries no use of its own takes the use of its opportunity, the report says so, and it is never looser than the opportunity",()=>{
+ const run=change=>{
+  const {snapshot,report}=built(raw=>{delete sig(raw,"SYN-S01").recommended_use;change(raw);}),read=readSnapshot(snapshot);
+  const s=read.signals.find(x=>x.signal_id==="SYN-S01"),o=read.opportunities.find(x=>x.opportunity_id===s.opportunity_id);
+  return {s,report,state:signalState(s,o,DAY),notes:report.review.filter(r=>r.id==="SYN-S01").map(r=>r.reason+":"+r.action)};
+ };
+ // the opportunity may be shown with its evidence: so may the signal, and nothing holds it
+ const full=run(()=>{});
+ assert.deepEqual(full.notes,["use_from_opportunity:listed"]);
+ assert.deepEqual(full.state,{state:"active",use:"SHOW_WITH_EVIDENCE",reasons:[]});
+ assert.deepEqual(full.report.counts,built().report.counts);
+ // the opportunity allows a question only: the signal leaves as a question-only record, without its organisation
+ const question=run(raw=>{const o=opp(raw,"SYN-OPP-01");o.recommended_use=o.source_recommended_use="DISCOVERY_ONLY";});
+ assert.deepEqual(question.notes,["use_from_opportunity:listed"]);
+ assert.deepEqual([question.state.state,question.state.use],["active","DISCOVERY_ONLY"]);
+ assert.equal(question.s.recommended_use,"DISCOVERY_ONLY");
+ assert.ok(question.s.verification_question);
+ assert.deepEqual([question.s.organization,question.s.observed_fact,question.s.source_url],[null,null,null]);
+ // the opportunity waits for a person: so does the signal
+ const waits=run(raw=>{opp(raw,"SYN-OPP-01").recommended_use="NEEDS_REVIEW";});
+ assert.equal(waits.state.state,"inactive");
+ assert.deepEqual([waits.s.organization,waits.s.observed_fact,waits.s.source_url],[null,null,null]);
+ // a use the signal does carry is kept, and a value outside the list still holds it
+ const own=built(raw=>{sig(raw,"SYN-S01").recommended_use="GO";});
+ assert.ok(own.report.review.some(r=>r.id==="SYN-S01"&&r.reason==="use_unknown"&&r.action==="held"));
+ assert.ok(!own.report.review.some(r=>r.id==="SYN-S01"&&r.reason==="use_from_opportunity"));
 });
 
 test("a held record against an organisation stays a block: holding it for a person never lets the organisation through",()=>{

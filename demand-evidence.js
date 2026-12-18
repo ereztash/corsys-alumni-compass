@@ -182,7 +182,7 @@ export function decide(snapshot,profile={},{day:today,confirmed={},rejected=[]}=
  if(!snapshot||!snapshot.signals.length)return done("no_snapshot");
  const byId=new Map(snapshot.opportunities.map(o=>[o.opportunity_id,o]));
  const states=snapshot.signals.map(s=>{const o=byId.get(s.opportunity_id),st=signalState(s,o,today);return {s,o,...st,reasons:[...st.reasons]};});
- let fitted=false,held=false,denied=false,refused=false,ask=null;
+ let fitted=false,held=false,bare=false,denied=false,refused=false,ask=null;
  const match=new Map();
  for(const o of snapshot.opportunities){
   const theirs=[o.title,o.atomic_task].filter(Boolean).join(" "),fit=taskFit(mine,theirs),row={opportunity_id:o.opportunity_id,fit:fit.status,shared:fit.shared.length,family:fit.family,included:false,reasons:[]};
@@ -192,15 +192,19 @@ export function decide(snapshot,profile={},{day:today,confirmed={},rejected=[]}=
   // A signal that names a task of its own has to fit as well: evidence about one task is not evidence about another.
   for(const x of here)if(x.state==="active"&&x.s.task&&norm(x.s.task)!==norm(o.atomic_task)&&taskFit(mine,x.s.task).status===FAIL){x.state="inactive";x.use=null;x.reasons.push("signal_task_differs");}
   const live=here.filter(x=>x.state==="active"),blocks=here.filter(x=>x.state==="block"),lapsed=here.filter(x=>x.state==="lapsed_block");
+  // What the file holds about this very task. A task that is listed with no record about it has no outside evidence:
+  // saying that evidence exists and waits for review would be a claim that nothing in the file supports.
+  const about=here.filter(x=>!x.reasons.includes("signal_task_differs"));
   if(fit.status===UNKNOWN){
    if(confirmed[o.opportunity_id]===false){row.reasons.push("task_denied_by_user");denied=true;continue;}
    if(confirmed[o.opportunity_id]!==true){
     if(live.length||blocks.length){row.reasons.push("task_needs_confirmation");ask??={kind:"confirm_task",text:o.title||o.atomic_task||"",opportunity_id:o.opportunity_id};}
-    else row.reasons.push("evidence_inactive");
+    else row.reasons.push(about.length?"evidence_inactive":"no_signals_for_task");
     continue;
    }
    row.reasons.push("task_confirmed_by_user");
   }
+  if(!about.length){row.reasons.push("no_signals_for_task");bare=true;continue;}
   fitted=true;
   if(!live.length&&!blocks.length){row.reasons.push(lapsed.length?"block_pending_review":"evidence_inactive");held=true;continue;}
   const exp=experience(o,all),dq=disqualifiers(o,all);
@@ -243,7 +247,7 @@ export function decide(snapshot,profile={},{day:today,confirmed={},rejected=[]}=
  // A fixed order, so the same input always leads with the same direction. It is an order and never a score, and it is not shown.
  out.directions.sort((a,b)=>RANK(b.use)-RANK(a.use)||match.get(b.id)-match.get(a.id)||b.sources-a.sources||order.get(a.opportunity_id)-order.get(b.opportunity_id)||(a.id<b.id?-1:a.id>b.id?1:0));
  if(!out.directions.length&&ask)out.question=ask;
- return done(refused?"user_rejected":denied?"user_declined":held||fitted?"evidence_inactive":"task_differs");
+ return done(refused?"user_rejected":denied?"user_declined":held||fitted?"evidence_inactive":bare?"no_signals_for_task":"task_differs");
 }
 
 /** The direction that the chosen buyer belongs to: the name has to be the same, letter for letter. Evidence about one organisation never supports another. */

@@ -40,8 +40,9 @@ const OTHER="מנהלת רכש בחברת בנייה";
 const ORG_A="עיריית דוגמה א (נתוני בדיקה)",ORG_B="חברת דוגמה ב (נתוני בדיקה)",ORG_E="חברת דוגמה ה (נתוני בדיקה)",ORG_F="חברת דוגמה ו (נתוני בדיקה)";
 const SYNTHETIC="נתוני בדיקה סינתטיים. הארגונים והמקורות כאן מומצאים.";
 const SOURCE="https://synthetic-source.invalid/";
-// The files the flag adds. With the flag off the page asks for none of them.
-const EVIDENCE_FILES=["demand-evidence-view.js","demand-snapshot.js","demand-evidence.js"];
+// The files the flag adds, by their path from the site root. With the flag off the page asks for none of them.
+// The whole path is compared: a file of another module that shares a file name is a different file.
+const EVIDENCE_FILES=["/demand-evidence-view.js","/demand-snapshot.js","/demand-evidence.js"];
 // Words the panel never uses: a promise, a chance, a forecast of income.
 const FORBIDDEN=/מובטח|בטוח|תרוויח|צפוי|הכנסה של|סיכוי|הסתברות|אחוז|%/;
 
@@ -66,7 +67,7 @@ const html=a=>a.b.evaluate("document.body.innerHTML");            // also attrib
 const status=a=>a.b.evaluate(`document.querySelector(".sig-slot .sig-chosen")?.innerText.trim()||""`);
 const field=a=>a.b.evaluate(`document.querySelector("#j-buyer").value`);
 const openAll=a=>a.b.evaluate(`document.querySelectorAll(".sig-slot details").forEach(d=>{d.open=true})`);
-const loaded=a=>a.b.evaluate(`performance.getEntriesByType("resource").map(r=>r.name.split("/").pop().split("?")[0])`);
+const loaded=a=>a.b.evaluate(`performance.getEntriesByType("resource").map(r=>new URL(r.name).pathname)`);
 const SLOT=`(()=>{const s=[...document.querySelectorAll(".sig-slot")],vis=e=>e.checkVisibility()&&!e.closest("details:not([open])>:not(summary)");
  return {tags:s.flatMap(x=>[...x.querySelectorAll("img,script,svg,b,iframe,object,style,form")].map(e=>e.tagName)),
   links:s.flatMap(x=>[...x.querySelectorAll("a")].map(a=>({href:a.getAttribute("href"),target:a.target,rel:a.rel}))),
