@@ -1327,3 +1327,36 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .payer-signs li{margin-block:12px}
 [data-ux-pilot="1"] .payer-signs a{display:inline-block;padding-block:6px;font-weight:600}
 [data-ux-pilot="1"] .payer-signs .small{display:block}
+/* Demand evidence experiment 01 (flag evidence=1): the external evidence panel. Only the existing pilot tokens are used. */
+[data-ux-pilot="1"] .sig-slot:empty{display:none}
+[data-ux-pilot="1"] .sig-slot{margin-block:var(--ux-16)}
+[data-ux-pilot="1"] .sig-panel{padding:var(--ux-12);border:1px solid var(--ux-line);border-inline-start:4px solid var(--ux-evidence);border-radius:var(--ux-radius);background:var(--ux-surface);font:400 var(--ux-support)/1.6 var(--ux-sans);color:var(--ux-text);text-align:start}
+[data-ux-pilot="1"] .sig-panel:focus:not(:focus-visible){outline:none}
+[data-ux-pilot="1"] .sig-panel p{margin:var(--ux-8) 0 0;font:inherit;color:inherit;max-width:none}
+[data-ux-pilot="1"] .sig-panel :is(h3,h4){margin:var(--ux-8) 0 0;font:600 var(--ux-emphasis)/1.4 var(--ux-sans);color:var(--ux-text);overflow-wrap:anywhere}
+[data-ux-pilot="1"] .sig-panel h4{font-size:var(--ux-body)}
+[data-ux-pilot="1"] .sig-panel .sig-synthetic{margin:0 0 var(--ux-8);padding:var(--ux-4) var(--ux-8);border:1px dashed var(--ux-gap);border-radius:4px;background:var(--ux-gap-bg);color:var(--ux-gap);font-size:var(--ux-meta)}
+[data-ux-pilot="1"] .sig-panel .sig-kind{display:inline-block;margin:0;padding:0 6px;border:1px solid var(--ux-control-line);border-radius:4px;font-size:var(--ux-meta);line-height:1.5}
+[data-ux-pilot="1"] .sig-panel .sig-kind[data-kind="source"]{border:3px double var(--ux-evidence)}
+[data-ux-pilot="1"] .sig-panel .sig-kind[data-kind="assumed"]{border:1px dashed var(--ux-gap)}
+[data-ux-pilot="1"] .sig-panel .sig-kind[data-kind="derived"]{border-style:dotted;border-color:var(--ux-secondary)}
+[data-ux-pilot="1"] .sig-fact{margin-block-start:var(--ux-8);padding:var(--ux-8) var(--ux-12);border-radius:var(--ux-radius);background:var(--ux-evidence-bg);overflow-wrap:anywhere}
+[data-ux-pilot="1"] .sig-fact>p:first-child{margin-block-start:0}
+[data-ux-pilot="1"] .sig-tag{display:inline-block;margin-inline-start:var(--ux-8);padding:0 6px;border:1px dashed var(--ux-gap);border-radius:4px;font-size:var(--ux-meta);color:var(--ux-gap)}
+[data-ux-pilot="1"] .sig-panel :is(.sig-when,.sig-count){font-size:var(--ux-meta);color:var(--ux-secondary)}
+[data-ux-pilot="1"] .sig-source{display:inline-flex;align-items:center;min-height:var(--ux-target);font-weight:600;color:var(--ux-evidence)}
+[data-ux-pilot="1"] .sig-panel .sig-ask{font-weight:600}
+[data-ux-pilot="1"] .sig-panel :is(.sig-level,.sig-before,.sig-open,.sig-other){color:var(--ux-secondary)}
+[data-ux-pilot="1"] .sig-actions{display:flex;flex-wrap:wrap;gap:var(--ux-8);margin-block-start:var(--ux-12)}
+[data-ux-pilot="1"] .sig-actions>button{flex:1 1 140px;margin:0}
+[data-ux-pilot="1"] .sig-panel :is(.sig-note,.sig-undo)>button{margin:var(--ux-4) 0 0}
+[data-ux-pilot="1"] .sig-card+.sig-card{margin-block-start:var(--ux-12);padding-block-start:var(--ux-12);border-block-start:1px solid var(--ux-line)}
+[data-ux-pilot="1"] .sig-panel details{margin-block-start:var(--ux-8)}
+[data-ux-pilot="1"] .sig-panel summary{font-size:var(--ux-support);color:var(--ux-evidence)}
+[data-ux-pilot="1"] .sig-stop{margin-block-start:var(--ux-8);padding:var(--ux-8) var(--ux-12);border-inline-start:4px solid var(--ux-gap);border-radius:var(--ux-radius);background:var(--ux-gap-bg)}
+[data-ux-pilot="1"] .sig-stop>p:first-child{margin-block-start:0}
+[data-ux-pilot="1"] .sig-panel .sig-stop-title{font-weight:600;color:var(--ux-gap)}
+[data-ux-pilot="1"] .sig-stop .sig-fact{background:var(--ux-surface)}
+[data-ux-pilot="1"] .sig-checks{margin:var(--ux-8) 0 0;padding-inline-start:20px;color:var(--ux-secondary)}
+[data-ux-pilot="1"] .sig-chosen:empty{display:none}
+[data-ux-pilot="1"] .sig-chosen{margin-block-start:var(--ux-12);padding:var(--ux-8) var(--ux-12);border-radius:var(--ux-radius);background:var(--ux-selection-bg);color:var(--ux-selection)}

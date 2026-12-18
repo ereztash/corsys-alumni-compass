@@ -1,0 +1,113 @@
+{
+  "schema": "compass-demand-question-ids-v1",
+  "about": "מיפוי מזהי השאלות להרצת האצווה של ניסוי גילוי ביקוש 01 (scripts/demand-batch.mjs). הנהג test/_demand-driver.mjs קורא את הקובץ הזה, ולכן המזהים כאן הם המזהים שההרצה מכירה. הטקסטים הם התוויות שמופיעות על המסך בגרסת הניסוי.",
+  "case_fields": {
+    "case_id": "מזהה חופשי של המקרה. חוזר בפלט כמו שנכתב.",
+    "user_text": "הטקסט שהמשתמש כותב במסך הראשון, על הניסיון שלו. חובה.",
+    "answers": "אובייקט: מזהה שאלה מהרשימה כאן, ולצידו התשובה. שאלה שהמסך דורש ותשובתה חסרה מחזירה status בערך needs_input ואת השאלה בשדה next_question."
+  },
+  "required_values": {
+    "always": "המסך לא מתקדם בלי תשובה.",
+    "when_shown": "חובה רק כשהמסך מופיע במסלול של המקרה.",
+    "for_check": "חובה רק כשהתשובה לשאלה decision היא check, כי בלי המשפט הזה המסך לא מציע את בדיקת המציאות.",
+    "one_of_buyer": "נדרשת אחת מהשתיים: buyer או buyer_none_yet.",
+    "optional": "אפשר להשמיט. המסך ממשיך גם בלעדיה."
+  },
+  "questions": [
+    {"id": "offer_sentence", "screens": ["ownWords", "ownAsked"], "kind": "text", "required": "optional", "arms": "both",
+     "text": "איך הייתם מציעים את זה לאדם אחר?",
+     "note": "המסך ממלא מראש משפט מתוך הטקסט של המשתמש. תשובה כאן מחליפה אותו."},
+    {"id": "hard_before", "screens": ["ownWords", "decision"], "kind": "text", "required": "for_check", "arms": "both",
+     "text": "מה היה קשה לפני כן? (אפשר גם אחר כך)", "text_on_decision": "מה היה קשה לפני כן?",
+     "note": "במסלול שבו המסך זיהה בטקסט דבר אחד שהמשתמש עשה."},
+    {"id": "asked_for", "screens": ["askOne"], "kind": "text", "required": "when_shown", "arms": "both",
+     "text": "במשפט אחד, במילים שלכם", "heading": "מה מבקשים מכם שוב ושוב?",
+     "note": "מופיע כשהמסך לא זיהה בטקסט דבר אחד מסוים."},
+    {"id": "their_difficulty", "screens": ["ownAsked", "decision"], "kind": "text", "required": "for_check", "arms": "both",
+     "text": "מה קשה להם, לפי מה שהם אומרים? (אפשר גם אחר כך)", "text_on_decision": "מה קשה להם, במילים שלהם?",
+     "note": "במסלול שנפתח בשאלה asked_for."},
+    {"id": "goal", "screens": ["ways"], "kind": "number", "required": "optional", "arms": "both",
+     "text": "סכום רצוי לחודש, ₪"},
+    {"id": "hours_free", "screens": ["ways"], "kind": "number", "required": "optional", "arms": "both",
+     "text": "שעות פנויות בשבוע"},
+    {"id": "way", "screens": ["ways"], "kind": "choice", "required": "optional", "arms": "both",
+     "heading": "מה צריך כדי להרוויח מזה?",
+     "options": [
+       {"value": "for", "text": "לעשות בשבילם"},
+       {"value": "with", "text": "לעשות יחד איתם"},
+       {"value": "ready", "text": "למסור גרסה מוכנה"}
+     ]},
+    {"id": "hours_per_client", "screens": ["ways"], "kind": "number", "required": "optional", "arms": "both",
+     "text": "כמה שעות עבודה לוקח לקוח אחד?",
+     "note": "השדה מופיע רק אחרי שנבחרה דרך (way) ונכתבו שעות פנויות (hours_free)."},
+    {"id": "decision", "screens": ["decision"], "kind": "choice", "required": "when_shown", "arms": "both",
+     "heading": "מה נכון לכם כרגע?",
+     "options": [
+       {"value": "check", "text": "יש בסיס לבדוק את הכיוון"},
+       {"value": "revise", "text": "אני רוצה לשנות או לדייק את הכיוון"},
+       {"value": "hold", "text": "עדיין אין מספיק מידע להחליט"},
+       {"value": "stop", "text": "הכיוון אינו מתאים לי כרגע"}
+     ],
+     "note": "רק check ממשיך למסכי בדיקת המציאות. כל ערך אחר מסיים את המקרה במסך ההכרעה, ב-status בערך stopped."},
+    {"id": "evidence_task_confirm", "screens": ["buyer"], "kind": "choice", "required": "when_shown", "arms": "evidence",
+     "heading": "האם זו המשימה שאתם מתארים?",
+     "options": [
+       {"value": "yes", "text": "כן, זו המשימה"},
+       {"value": "no", "text": "זו משימה אחרת"},
+       {"value": "skip", "text": null}
+     ],
+     "note": "מופיע רק בזרוע הראיות, וכשההתאמה בין המשימה של המשתמש למשימה שבראיה חלקית. skip משאיר את השאלה פתוחה."},
+    {"id": "buyer_from_evidence", "screens": ["buyer"], "kind": "choice", "required": "optional", "arms": "evidence",
+     "options": [
+       {"value": "accept", "text": "לבחור בארגון הזה"},
+       {"value": "reject", "text": "לא מתאים לי"},
+       {"value": "ignore", "text": null}
+     ],
+     "default": "ignore",
+     "note": "מה המשתמש עושה בכיוון המוביל שהראיה מציעה. accept ממלא את השדה buyer בשם הארגון; כשהמסך לא מציע ארגון בשמו, נכתבת התשובה buyer. reject דוחה את הכיוון המוביל, ואז נכתבת התשובה buyer. בזרוע הביקורת השאלה הזאת לא קיימת ותמיד נכתבת התשובה buyer."},
+    {"id": "buyer", "screens": ["buyer"], "kind": "text", "required": "one_of_buyer", "arms": "both",
+     "text": "אדם או סוג עסק", "heading": "למי אפשר להציע את זה?"},
+    {"id": "buyer_none_yet", "screens": ["buyer"], "kind": "flag", "required": "one_of_buyer", "arms": "both",
+     "text": "אין לי עדיין קהל",
+     "note": "true לוחץ על הכפתור הזה במקום לכתוב קהל."},
+    {"id": "access", "screens": ["access"], "kind": "choice", "required": "when_shown", "arms": "both",
+     "heading": "למי אפשר לפנות?",
+     "options": [
+       {"value": "direct", "text": "אני מכיר/ה אדם מהקהל שיכול לדבר איתי"},
+       {"value": "intro", "text": "אני מכיר/ה מישהו שיכול לחבר אותי"},
+       {"value": "none", "text": "עדיין אין לי אדם מתאים"}
+     ]},
+    {"id": "demand", "screens": ["demand"], "kind": "choice", "required": "when_shown", "arms": "both",
+     "heading": "מה ידוע לכם על הצורך?",
+     "options": [
+       {"value": "unknown", "text": "עדיין אין לי עדות שהבעיה קיימת אצל קונה"},
+       {"value": "known", "text": "אני מכיר/ה אנשים שחווים את הבעיה"},
+       {"value": "asked", "text": "כבר ביקשו ממני עזרה בעניין"},
+       {"value": "paid", "text": "מישהו כבר שילם לי על עבודה דומה"}
+     ]},
+    {"id": "support_case", "screens": ["support"], "kind": "text", "required": "optional", "arms": "both",
+     "selector": "#j-supportEvidence",
+     "text": "מקרה שכבר עשיתם בעצמכם (לא חובה). ניסוח התווית משתנה לפי מה שכבר נכתב.",
+     "note": "בלי מקרה כתוב, האפשרות grounded בשאלה support כבויה במסך."},
+    {"id": "support", "screens": ["support"], "kind": "choice", "required": "when_shown", "arms": "both",
+     "heading": "מה תוכלו לספר ללקוח על מה שכבר עשיתם?",
+     "options": [
+       {"value": "grounded", "text": "כן, יש לי ניסיון רלוונטי שאוכל לספר עליו"},
+       {"value": "explore", "text": "אני רוצה קודם להבין מה הלקוח צריך"},
+       {"value": "practice", "text": "אני רוצה קודם לנסות להכין דוגמה"}
+     ]},
+    {"id": "ability", "screens": ["ability"], "kind": "choice", "required": "when_shown", "arms": "both",
+     "heading": "מה כבר תוכלו לספק?",
+     "options": [
+       {"value": "learned", "text": "למדתי כלי AI, אבל עוד לא הפקתי תוצר דומה"},
+       {"value": "untested", "text": "יש לי ניסיון מקצועי, אך התוצר החדש עוד לא נוסה"},
+       {"value": "tested", "text": "כבר הפקתי תוצר דומה בעצמי"}
+     ]}
+  ],
+  "statuses": {
+    "done": "המקרה הגיע למסך הצעד הבא.",
+    "stopped": "המשתמש בחר במסך ההכרעה ערך שאינו check, והמקרה נעצר שם.",
+    "needs_input": "המסך דורש תשובה שחסרה במקרה. השאלה בשדה next_question.",
+    "error": "מסך שהנהג לא מכיר, או מסך שלא התקדם. הפירוט בשדה error."
+  }
+}
