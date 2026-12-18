@@ -79,9 +79,9 @@ Each defect was planted back into the code once and the new browser test caught 
 
 Branch `opt/early-value-2026-12-17`, on top of `opt/three-layers-2026-12-17` (945c4dc). Everything a visitor can see sits behind new flags. Nothing is merged and nothing is deployed to Production.
 
-**Standing of the code and the copy.** `app.js` is a locked file. Only the send offer (945c4dc) was approved in it. Everything below that needs a change in `app.js` is therefore a proposal: `proposals/early-value.patch`, with the new wording in `proposals/early-value-wording.md`. The new modules are on this branch, and the approved `app.js` loads none of them. Commits 8a2ebc2 to a19b44f on this branch carried the change inside `app.js` with a re-pinned lock. No approval covered that. It was taken back, and the tip of the branch holds the approved file and the approved lock.
+**Standing of the code and the copy.** `app.js` is a locked file. Only the send offer (945c4dc) was approved in it. Everything below that needs a change in `app.js` is therefore a proposal: `proposals/early-value.patch`, with the new wording in `proposals/early-value-wording.md`. The new modules are on this branch, and the approved `app.js` loads none of them. While it was being built, four commits on the author's machine carried the change inside `app.js`, with a re-pinned lock. No approval covered that. It was taken back before anything was pushed. This branch was rebuilt from 8315e4f, and every commit on it holds the approved file and the approved lock. The decisions below were made one at a time, and their code is together in 5491096.
 
-## D7. Give the person's own sentence back before asking anything (3999d51, a4a3a79)
+## D7. Give the person's own sentence back before asking anything (3999d51, 5491096)
 
 28 of the 30 frozen texts got a clarifying question on the route without a model, in many cases after the person had already written the answer.
 
@@ -93,7 +93,7 @@ Branch `opt/early-value-2026-12-17`, on top of `opt/three-layers-2026-12-17` (94
 
 Chosen: E, with D kept inside the screen as a way out. Why: a quote cannot be an invention, and silence keeps the older question. Cost: a reader can be wrong about which sentence matters, so it is always editable. Result: 24 of those 28 now open with their own sentence. Undo: drop `own=1`.
 
-## D8. One calculation screen, backwards from the person's goal (3999d51, a4a3a79)
+## D8. One calculation screen, backwards from the person's goal (3999d51, 5491096)
 
 - A. A price range for the service. Rejected: no source, and it would be read as advice.
 - B. Ask what income the person expects. Rejected: they do not know, and it is a forecast.
@@ -102,28 +102,28 @@ Chosen: E, with D kept inside the screen as a way out. Why: a quote cannot be an
 
 Chosen: D, optional, after the direction and before the decision. The person's numbers are marked as given, as an assumption or as a calculation. No way is chosen in advance. Undo: drop `econ`.
 
-## D9. The scenario never becomes a price for a buyer (a4a3a79)
+## D9. The scenario never becomes a price for a buyer (5491096)
 
 - A. Copy the price from the calculation into the price field of the offer. Saves typing.
 - B. Keep them apart, and open the price field only after a buyer is named and a need was reported, as before.
 
 Chosen: B. Why: an early price anchors the conversation before the need is known (H5, H6). `test/walk-early-value-browser.test.mjs` fails if a number enters the draft, or if the price field is filled or opened before a need was reported.
 
-## D10. Say what the customer is asked for, only when the hours fit (df12ffa)
+## D10. Say what the customer is asked for, only when the hours fit (5491096)
 
 A calculation that fits the person's week reads as good news. It says nothing about the buyer.
 
 - A. Add a warning line to every answer. Already there, and easy to skip.
 - B. When the hours fit, say the same result from the buyer's side: how much one customer pays for how many hours, and that it was not checked with anyone.
 
-Chosen: B. Undo: revert df12ffa.
+Chosen: B. Undo: take `buyer` out of what `verdict` gives back (`economic-scenario.js`).
 
-## D11. Somebody who was already asked for help starts with that person (df12ffa)
+## D11. Somebody who was already asked for help starts with that person (5491096)
 
 - A. The same general step for everyone.
 - B. When the person reported that somebody already asked, or already paid for similar work, the first step and the draft turn to that person, with no price in them.
 
-Chosen: B, only on the new path. Undo: revert df12ffa.
+Chosen: B, only on the new path. Undo: stop passing `askedFor` to the messages in `first-message.js`.
 
 ## D12. Two fixes that reach the older path
 
@@ -149,7 +149,7 @@ The frozen specification keeps its three states. The two answers are wording on 
 
 ## D15. A hostile review, and what was done with it
 
-A separate reader (the same model family, so not an independent validation) walked the version of a19b44f as seven kinds of reader. It was given outputs and the code, without my scores. It reported 14 findings and said four of them block a pilot.
+A separate reader (the same model family, so not an independent validation) walked the version of that hour as seven kinds of reader. It was given outputs and the code, without my scores. It reported 14 findings and said four of them block a pilot.
 
 | | Finding | What was done |
 |---|---|---|
@@ -277,7 +277,7 @@ The closed set of commit 8a2ebc2 was run once, at 21:15, on code I had already c
 | b. One round on classes of faults, measured on a set nobody had read | a fresh measure, and an end that is set before it starts | 0.31 USD by the command line's own count |
 | c. Add rules until the set passes | the numbers would pass | the closed set turns into a second development set |
 
-**Chosen: b, exactly one round.** Another model (`claude-sonnet-5-5`) wrote a second set of 40 texts from a written instruction (`holdout-2-prompt.txt`), without the code and without the first set. It was frozen in a commit of its own (483eb9d, 21:22) before any change to the code, and I read none of its texts before the run. Every new rule has a test with sentences of mine and a deliberate break. Of 21 breaks two were silent at first, because an older rule already caught the test sentence; the two sentences were replaced, and both breaks are caught now.
+**Chosen: b, exactly one round.** Another model (`claude-sonnet-5-5`) wrote a second set of 40 texts from a written instruction (`holdout-2-prompt.txt`), without the code and without the first set. It was frozen in a commit of its own (2058a00, written at 21:22) before any change to the code, and I read none of its texts before the run. Every new rule has a test with sentences of mine and a deliberate break. Of 21 breaks two were silent at first, because an older rule already caught the test sentence; the two sentences were replaced, and both breaks are caught now.
 
 **Result, one run at 21:36 on the final code.** Five of the seven lines for texts pass and two are missed.
 
