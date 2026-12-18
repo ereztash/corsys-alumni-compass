@@ -34,3 +34,8 @@ Status: isolated continuation of draft PR #52 (base `b3b5798`). The owner reques
 
 - `test/research-demand.test.mjs` checks SHA, links, gates, stale/unknown/missing fields, public-only projection, ambiguity, task changes and opt-in. `test/research-demand-browser.test.mjs` walks the actual wired pilot to a matched task, checks the targeted question, counter-evidence and official link, verifies opt-out and checks zero API calls.
 - Owner review and existing release gates remain. Keep production default, provider and measurement unchanged. Only a consented pilot and a fresh independent evaluation can establish whether this connection improves actual actions.
+
+### Local verification record
+
+- The full local suite on Chromium 158 initially passed 370/373 tests. Two failures were stale structural assertions / a missing feature-flag binding in an isolated VM caused by applying the previously unconnected patch. The test repairs retain the original no-buyer condition and stage-reason checks, and add a pilot-on reason check; the affected tests then passed 8/8. The remaining Back-cache test failed identically on the original `b3b5798` in a separate worktree using the same Chromium, so it is not established as a new regression. It was left intact.
+- The focused research/demand suite, including the actual browser journey and opt-out, passed 13/13 with zero API calls in the new journey. The early-value/lock targeted tests passed including the pre-patch comparison. All older-link browser comparisons passed in the broad run. The local browser is not the pinned CI Chrome 159, and this run could not validate its visual reference images. GitHub CI on the final commit remains the release gate; no visual baselines were reapproved.

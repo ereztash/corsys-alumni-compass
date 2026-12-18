@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import {readFileSync} from "node:fs";
 const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
-const context=vm.createContext({});
+// Explicitly evaluate the unchanged baseline; the isolated VM has no browser URL/flag state.
+const context=vm.createContext({newPath:()=>false});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+"\n"+app.slice(app.indexOf("function explainValue("),app.indexOf("function renderValueExplanation("))+"\nglobalThis.f={explainValue,stageReason,journeyState,commercialReady,journeyOutput,UNSPECIFIED_BUYER}",context);
 const f=context.f;
 test("all eight local families yield distinct transferable questions grounded in their family; evidence unchanged",()=>{
@@ -21,4 +22,14 @@ test("stage reasons track existing decision across every combination and no-buye
  }
  const j={...f.journeyState({buyer:f.UNSPECIFIED_BUYER,pain:"בעיה",deliverable:"תוצר"}),confirmed:true,demand:"paid",ability:"tested",access:"direct"};assert.match(f.stageReason("ready",j),/אין קהל ממוקד/);assert.equal(f.journeyOutput(j).msg,"");
  for(const g of ["offer","buyer","demand","ability","access"])assert.ok(f.stageReason(g,j));
+});
+
+test("the connected pilot still requires a buyer and separates stage reasoning from purchase proof",()=>{
+ context.newPath=()=>true;
+ try {
+  const j={...f.journeyState({buyer:"קונה",pain:"בעיה",deliverable:"תוצר"}),confirmed:true,supportMode:"grounded",supportEvidence:"הכנתי מדריך.",demand:"paid",ability:"tested",access:"direct"};
+  assert.match(f.stageReason("ready",j),/עוד לא ידוע אם מישהו רוצה/);
+  assert.match(f.stageReason("ready",{...j,access:"none"}),/אין עדיין אדם נגיש/);
+  assert.match(f.stageReason("ready",{...j,buyer:f.UNSPECIFIED_BUYER}),/אין קהל ממוקד/);
+ } finally {context.newPath=()=>false;}
 });
