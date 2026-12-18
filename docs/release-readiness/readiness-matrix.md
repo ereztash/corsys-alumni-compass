@@ -225,7 +225,7 @@ For the 13 questions of 16.12 the local scores above (4 to 8) stay valid for the
 
 | Condition | Status | Evidence |
 |---|---|---|
-| Critical tests pass | TESTED | 366 tests on the development machine, 364 pass and 0 are skipped. Two fail. `ready-390` waits for the owner's approval. The Back test of 16.12 passes alone, and it fails for the approved version too when the machine is short of memory (decision-log D24). The tests of the new path run on the proposal, not on this branch's `app.js`. The GitHub run is in the release report, section 9 |
+| Critical tests pass | TESTED | 366 tests on the development machine, 364 pass and 0 are skipped. Two fail. `ready-390` waits for the owner's approval. The Back test of 16.12 passes alone, and it fails for the approved version too when the machine is short of memory (decision-log D24). The tests of the new path run on the proposal, not on this branch's `app.js`. On GitHub (run 50262882666): 369 tests, 368 pass, and only `ready-390` fails |
 | No critical regression | TESTED | 432 screens of today's links carry the same text and fields; the older set is at 13 of 30 by rules and 30 of 30 on the recorded model run, as before |
 | No sensitive information, no invented evidence, no false economic claim | TESTED | the table of hard thresholds above, with the known gap in its first row |
 | Model failures are handled | TESTED | 503, empty answer, HTML, no items, offline and timeout all reach the person's own sentence, with a notice |
