@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import {after} from "node:test";
 import {openBrowser,chrome} from "./_browser.mjs";
-import {proposed} from "./_proposal.mjs";
+import {proposed,baseline} from "./_proposal.mjs";
 
 export const skip=!chrome?"Chrome unavailable":false;
 export const OLDER="ux=1&profile=1&intervention=1&assets=1&outcome=1&compare=1&demand=1";
@@ -17,7 +17,7 @@ export const NOT_YET="עדיין אין לי עדות שהבעיה קיימת א
 // used so much memory that older tests failed beside it.
 let running=null;
 const browser=async approved=>{
- if(running?.approved!==approved){if(running)await (await running.started).close();running={approved,started:openBrowser(approved?{}:proposed)};}
+ if(running?.approved!==approved){if(running)await (await running.started).close();running={approved,started:openBrowser(approved?baseline:proposed)};}
  return running.started;
 };
 after(async()=>{if(running)await (await running.started).close();});
