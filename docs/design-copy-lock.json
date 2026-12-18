@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "af98de19051308cf1b7f66351ab4fe69c50f8e7f",
+    "app.js": "3364fcc38509bc53778a1da3efee350c6f8bedcf",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -192,5 +192,9 @@
   "readingOffer": {
     "parentApp": "18d66b780db29bc5ac99010f6f7844f79fcacf4f",
     "scope": "Owner-approved 17.12 (proposal 1, docs/release-readiness/proposals/reading-offer.patch), branch opt/three-layers-2026-12-17 only, not merged or deployed. With model=1 only: where the local signal says an answer was probably not read, the screen offers to send that one answer to Claude. Four places: what the customer will receive, who it may fit, the three case questions, and the offer sentence in the person's own words. Nothing is sent before a click; the question and that one answer are all that is sent; what returns is shown as quotes of the person's words, and they confirm before anything changes; the local way stays open. model=1 alone does not connect the model: where it is off, the server answers local_only before reading the body, and the screen says the reading did not succeed. Without model=1 no screen changes. index.html, engine.js and Production unchanged. Guarded by test/reading-offer-browser.test.mjs. Owner review required before any merge."
+  },
+  "earlyValueConnection": {
+    "parentApp": "af98de19051308cf1b7f66351ab4fe69c50f8e7f",
+    "scope": "Owner requested connecting the documented modules on 18.12.2026. Applied the existing early-value.patch verbatim to app.js (isolated pilot flags). No changes to index.html, engine.js, model/measurement settings, or Production. Separate public research adapter and pilot-only display; no private data or automatic outreach. Existing visual baselines remain unchanged. Owner review before merge."
   }
 }

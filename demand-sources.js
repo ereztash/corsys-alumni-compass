@@ -1,5 +1,6 @@
 // Public procurement snapshot. No free text leaves the device. Verify new dates at the issuer.
 import {renderHiring} from "./ai-demand.js";
+import {renderResearchDemand} from "./research-demand.js";
 import {renderPayerSearch,searchWords} from "./payer-search.js";
 import {matchFamily} from "./ai-demand.js";
 export const checked = "2026-12-16";
@@ -39,11 +40,13 @@ const REPORTS=/מכמה מערכות|שיטס|אקסל|דשבורד|לוח מח�
 export const processIn=texts=>texts.find(t=>{const f=matchFamily(t||"");return f&&(f!=="reports"||REPORTS.test(t));});
 // Beside the decision: who already pays for a process like this one. A process the lexicon does not know gets a search the person runs alone.
 export function renderWhoPays(parent,texts){
+ if(renderResearchDemand(parent,[texts.find(t=>typeof t==="string"&&t.trim())]))return;
  const process=processIn(texts);
  if(process){if(!parent.querySelector(".demand-hiring"))renderHiring(parent,process);}
  else if(searchWords(texts.find(Boolean)))renderPayerSearch(parent,{direction:texts.find(Boolean)});
 }
 export function renderDemand(parent,offer,chooseSource,day=localDate()){
+ if(renderResearchDemand(parent,[offer],{day}))return;
  function add(tag,content,host=parent,css=""){
   const node=document.createElement(tag);
   node.className=css;
