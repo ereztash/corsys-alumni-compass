@@ -223,6 +223,28 @@ test("funnel: furthest stage, stop point, lost batches, and reported kept apart"
  for (const line of NOT_MEASURABLE) assert.ok(md.includes(line));
 });
 
+test("time to value: first event at or past a stage, never imputed, lost batches left out", () => {
+ const rec = (j, q, e) => ({ schema: 1, j, s: "synthetic", f: [], q, e, v: "abcdef1", b: "x", r: "2026-12-14T10:00Z" });
+ const js = buildJourneys([
+  rec("aaaaaaaaaaaa", 0, [["arrive", "new", 0], ["start", "discover", 5], ["screen", "input", 10], ["screen", "results", 40], ["route", "local", 40], ["screen", "ready", 120], ["copy", "draft", 130]]),
+  rec("bbbbbbbbbbbb", 0, [["arrive", "new", 0], ["start", "discover", 5], ["screen", "input", 10], ["screen", "results", 60], ["route", "local", 60]]),
+  rec("cccccccccccc", 0, [["arrive", "new", 0], ["start", "discover", 5]]),
+  rec("dddddddddddd", 0, [["arrive", "new", 0]]),
+  rec("dddddddddddd", 2, [["screen", "ready", 90]]),
+ ]);
+ const [a] = js;
+ assert.equal(a.at.results, 40);
+ assert.equal(a.at.ready, 120);
+ assert.equal(a.at.copy, 130);
+ const [g] = funnel(js);
+ assert.deepEqual(g.time.results, { n: 2, median: 50, min: 40, max: 60, notReached: 1, incomplete: 1 }, "the journey that never got there has no time; the one with a lost batch is left out");
+ const local = g.routes.find(r => r.route === "local");
+ assert.deepEqual([local.time.ready.n, local.time.ready.notReached, local.time.copy.median], [1, 1, 130]);
+ const md = renderMarkdown(js, "synthetic", { versions: () => ({ engine: "e1", interface: "i1", measurement: "m1" }) });
+ assert.ok(md.includes("זמן עד ערך") && md.includes("לא זמן שעון") && md.includes("40 עד 60"));
+ assert.ok(!md.includes("—") && !md.includes("!"));
+});
+
 test("endings come only from signals that were sent; silence is unknown", () => {
  const j = (events, furthest) => ({ events, last: events[events.length - 1] || null, furthest });
  assert.equal(outcomeOf(j([["screen", "ready", 60], ["copy", "draft", 70], ["exit", "hidden", 75]], "copy")), "task");

@@ -66,6 +66,8 @@ node scripts/funnel.mjs --blob --env .env.measure.local --source real --out repo
 node scripts/funnel.mjs --blob --env .env.measure.local --source synthetic --save <private folder>
 ```
 
+Time to value (added 20.12, no new event): every event already carries active visible seconds in 5-second buckets, so the report prints, per version, the time to the directions (first value), and per route the time to the next step (full value) and to a copy (value used). Each is the first event at or past that stage, the same rule as "reached at least this far". It is the median with the fastest and slowest, a journey that never got there is counted and given no time, and a journey with a lost batch or at the batch cap is left out of the times. Hidden-page time is not counted, so this is not clock time.
+
 ## Deleting the records
 
 ```
