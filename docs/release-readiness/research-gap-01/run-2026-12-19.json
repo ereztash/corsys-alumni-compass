@@ -1,0 +1,76 @@
+{
+ "note": "Outputs of scripts/research-gap-local.mjs on 2026-12-19 against the synthetic fixture. The journal itself stayed outside the repository.",
+ "runs": [
+  {
+   "run": "0: flag off",
+   "zero": {
+    "reason": "task_differs"
+   },
+   "gap": {
+    "action": "none",
+    "reason": "flag_off",
+    "gap": null
+   }
+  },
+  {
+   "run": "1: --flag, no --candidates",
+   "gap": {
+    "action": "bounded_research",
+    "reason": "question_for_public_source",
+    "gap": "task_differs"
+   },
+   "job_id": "gap-4767df3107617279e0d22c1f",
+   "status": "unavailable"
+  },
+  {
+   "run": "2: --flag --candidates candidates.public.json",
+   "gap": {
+    "action": "bounded_research",
+    "reason": "question_for_public_source",
+    "gap": "task_differs"
+   },
+   "job_id": "gap-4767df3107617279e0d22c1f",
+   "status": "accepted",
+   "changed_decision": true,
+   "accepted": [
+    {
+     "source": "https://mr.gov.il/ilgstorefront/he/p/4000625099",
+     "body": "משרד האוצר - מינהל הרכש הממשלתי",
+     "published_at": "2026-11-29",
+     "independence_group": "il-gpa-central-tender-04-2026"
+    }
+   ],
+   "skipped": [
+    {
+     "source": "https://mr.gov.il/ilgstorefront/he/p/attachment/005056BF4F1A1FE1BAFCF76EEBD1D301/%D7%9E%D7%95%D7%93%D7%A2%D7%94%20%D7%9C%D7%A2%D7%99%D7%AA%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%A2%D7%91%D7%A8%D7%99%D7%AA",
+     "reasons": [
+      "repeat_source"
+     ]
+    }
+   ],
+   "handoff": "manual",
+   "revenue": false,
+   "after": {
+    "zero": null,
+    "directions": [
+     {
+      "id": "ext:GAP-4767df3107617279:GAP-4767df3107617279-S1",
+      "use": "SHOW_AS_HYPOTHESIS",
+      "level": "discovery",
+      "label": "משרד האוצר - מינהל הרכש הממשלתי",
+      "question": "האם בקרת האיכות והמפתוח נדרשים כעבודה מוגדרת במסמך רכש, או רק כחלק כללי משירות הסריקה?"
+     }
+    ]
+   }
+  },
+  {
+   "run": "3: same command again",
+   "gap": {
+    "action": "use_existing",
+    "reason": "accepted_in_journal",
+    "gap": "task_differs"
+   }
+  }
+ ],
+ "journal_lines_after": 2
+}
