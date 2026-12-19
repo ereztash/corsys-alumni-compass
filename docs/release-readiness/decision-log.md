@@ -377,6 +377,32 @@ On 18.12 the owner changed the order of development. The tool first has to prove
 
 **Undo.** This entry records an order of work. Reverting it is a new entry.
 
+## D27. What stopped the buyer: one question after the demand answer (19.12)
+
+The question of 19.12: the compass checks whether a need exists (procurement notices, hiring, a public case, and the ladder unknown, known, asked, paid). In 78 recorded calls of the owner, analysed outside the repository with one model reader, a speaker said why their own clients held back in 49 rows. Price against value came up in 13, trust in 13, and "not urgent or no need" in 7. On the owner's own buyers the order is the reverse, and "not urgent" leads. The compass asks only about the reason that came third.
+
+| Option | For | Against |
+|---|---|---|
+| a. One question after the demand answer, behind `stopper=1`, whose answer adds a matching next step to the card, plus one line in the public-case brief | the demand ladder and the default path stay as they are; the flag is the only difference | five places in a locked file |
+| b. Add the reasons to the demand ladder itself | one screen fewer | it changes the default path and the meaning of an answer that already exists |
+| c. Keep it in the analysis only | no code | the compass keeps checking only the third reason |
+
+**Chosen: a**, by the owner on 19.12, in a new branch behind a flag.
+
+**What it does** (`demand-stopper.js`). With `stopper=1`, on the direct-access path, once one of the four demand answers is chosen, the same screen asks what stopped a buyer from this audience. There are seven answers: price against value, trust, not urgent or no need, risk, effort on their side, doing it alone, and "not seen yet". The answer is kept in the journey for the current audience, and a new audience is asked again. On the next-step card it adds one line with what was reported and the step that answers it. The title and the reason of the next step do not change. On the no-access path under the asset pilot, the public-case brief gets one line before its closing caution: look also for what the person said before buying or walking away, and keep the exact quote. Nothing is sent, and the answer stays on the device.
+
+**The locked file.** Unlike D19 and D25, the wiring is in `app.js` itself and not in a proposal, because the owner authorized this logic change. There are five places: one import, one condition in `nextGap`, one call after the demand choices, one call on the next-step card, and one wrapper around `researchBrief`. The lock records the new `app.js` fingerprint, and the previous one under `demandStopper`. `index.html`, `api/_lib/engine.js` and Production are unchanged.
+
+**Not covered.** The question is reached only on the direct-access path, because the demand step is. The brief line is reached only on the no-access path, so a person on one path sees only one of the two. The seven next steps were written from the call analysis, and no participant has seen them.
+
+**Tests.** Seven new tests in `test/demand-stopper.test.mjs`: five for the rules (the flag, the seven answers, one question per audience, the brief line on a sample brief and on the real one) and two in the browser at 390 on the default journey, with and without the flag. Five deliberate breaks (the flag always on, the brief line after the caution, a new audience not asked again, `nextGap` not waiting for the answer, the card line not drawn) each failed at least one of them. The whole suite locally on 19.12: 469 tests, 468 pass, and the one that fails is `ready-390`, which failed the same way before the change. The wiring keeps `early-value.patch` and `demand-evidence.patch` applying: the import sits on line 6, outside their context, and `nextGap` checks the function with `typeof`, as the flow tests lift `nextGap` out of the file without its imports.
+
+**Not claimed.** That the question helps anyone sell. No participant has answered it. The 49 rows mix the owner's offers and come from one reader.
+
+**Cost.** No paid model runs in the product.
+
+**Undo.** Without `stopper=1` nothing changes. Deleting the branch `exp/demand-stopper-2026-12-19` returns to `a6b36d4`.
+
 ## Not built, on purpose
 
 | What | Why not |

@@ -3,6 +3,7 @@ import {inspectText,INPUT_LIMIT} from "./privacy.js";
 import {readProfile,journeyProfile,profileRows,contextMode,internalTest,reportedCues} from "./journey-profile.js";
 import {selectIntervention} from "./next-intervention.js";
 import {compareOpportunities,boundFirstTest} from "./opportunity-comparison.js";
+import {stopperPending,renderStopper,renderStopperStep,stopperBrief} from "./demand-stopper.js";
 import {reuseProof,assetNeed,researchBrief,contactStep} from "./asset-assistance.js";
 import {outcomeOptions,outcomePlan,applyOutcome} from "./action-outcome.js";
 import {existingBusinessSuggestion,applyBusinessSuggestion,clearBusinessSuggestion,businessSuggestionActive} from "./business-responsibility.js";
@@ -99,7 +100,7 @@ if(best)out.push({id:"struct_"+m.id,label:m.label,status:"mentioned",strength:be
  if(j.access===null)return "access";
  if(j.access!=="direct")return "ready";
  if(j.priorAction&&priorActionPlan(j))return "ready";
- if(j.demand===null)return "demand";
+ if(j.demand===null||typeof stopperPending==="function"&&stopperPending(j))return "demand";
  if(["asked","paid"].includes(j.demand)&&j.ability===null)return "ability";
  return "ready";
 };// A source is a self-report, not an independently verified accomplishment. A selected label alone is not an episode.
@@ -339,7 +340,7 @@ const fromCase=function fromCase(d,f){
  }else if(g==="demand"){
  if(actionContextEnabled())renderPriorAction(q,J);
  el("p","העניין שלנו הוא מה קרה בפועל, לא האם הרעיון נשמע מעניין.",q);if(uxPilot()){const ex=el("details",undefined,q,"clarity-secondary demand-example");el("summary","דוגמה: מה נחשב סימן לצורך או לתשלום?",ex);fact("צורך מדווח","מנהל מספר שעובדים שואלים שוב ושוב את אותן שאלות.",ex);fact("בקשת עזרה","המנהל מבקש שתכינו מדריך. עדיין לא סוכם מחיר.",ex);fact("תשלום קודם","המנהל שילם על מדריך דומה. עדיין לא ידוע אם ירכוש את ההצעה החדשה.",ex);el("p","אלה דוגמאות להמחשה בלבד. בחרו לפי מה שקרה אצלכם.",ex,"small");}
- opts([["unknown","עדיין אין לי עדות שהבעיה קיימת אצל קונה","נתחיל בשיחת בדיקה."],["known","אני מכיר/ה אנשים שחווים את הבעיה","טרם ידוע אם ירצו לשלם."],["asked","כבר ביקשו ממני עזרה בעניין","בקשת עזרה אינה תשלום."],["paid","מישהו כבר שילם לי על עבודה דומה","עדיין צריך לבדוק התאמה להצעה החדשה."]],"demand");
+ opts([["unknown","עדיין אין לי עדות שהבעיה קיימת אצל קונה","נתחיל בשיחת בדיקה."],["known","אני מכיר/ה אנשים שחווים את הבעיה","טרם ידוע אם ירצו לשלם."],["asked","כבר ביקשו ממני עזרה בעניין","בקשת עזרה אינה תשלום."],["paid","מישהו כבר שילם לי על עבודה דומה","עדיין צריך לבדוק התאמה להצעה החדשה."]],"demand");if(J.demand!==null)renderStopper(q,J,()=>show(journey));
  if(profilePilot()&&(stateAidCues(J).includes("method")||stateAidCues(J).includes("practical"))){const prior=q.querySelector(".prior-action");if(prior)prior.open=true;}
  const extra=el("details",undefined,q,"clarity-secondary");el("summary","מקורות שוק וערך עסקי (לא חובה)",extra);marketContextCard(J,extra);valueProbe(extra,J);if(J.market){el("p",J.market[2],extra,"small");link("מקור שוק קשור לבדיקה",J.market[1],extra);el("p","מקור שנאסף מראש, אינו אימות לקונה שלכם.",extra,"small")}
  }else if(g==="ability"){
@@ -423,7 +424,7 @@ const nextIntervention=function nextIntervention(j,help=false){
  if(!commercialReady(j))return {kind:"self",title:"לברר התאמה לפני התחייבות",why:"אפשר להמשיך בשיחת בירור בלי להתחייב למחיר או לתוצר."};
  return {kind:"human",title:"לגבש פיילוט, היקף ומחיר",why:"לפי מה שסיפרתם יש ניסיון רלוונטי, בקשת עזרה או תשלום קודם ואדם נגיש. אפשר להמשיך לבד, או לבדוק יחד מה להציע, מה כלול ואיך לדבר על מחיר.",cta:"לגבש את הפיילוט עם ארז",msg:"היי ארז, השתמשתי בכלי ויש לי כיוון וקונה אפשרי. אשמח לבדוק איך לגבש פיילוט, היקף ומחיר."};
 };const interventionCard=function interventionCard(j,help=false,parent=p){
- const n=nextIntervention(j,help);let c=el("section","",parent,"intervention section");el("p","הצעד הבא לפי מה שסיפרתם",c,"kicker");el("h3",n.title,c);if(n.why)bidiText(el("p","",c),n.why);
+ const n=nextIntervention(j,help);let c=el("section","",parent,"intervention section");el("p","הצעד הבא לפי מה שסיפרתם",c,"kicker");el("h3",n.title,c);if(n.why)bidiText(el("p","",c),n.why);if(!help)renderStopperStep(c,j);
  let row=el("div","",c,"row");if(n.tool)link(n.cta+"",LINKS[n.tool],row);
  if(n.msg&&!explicitSelfBudget(j)){let l=link(n.kind==="human"?n.cta:"אם תרצו עזרה, לדבר עם ארז",LINKS.whatsapp+"?text="+encodeURIComponent(n.msg),row);if(n.kind==="human")l.className="contact-button";}
  link("להכיר את דרך העבודה באתר",LINKS.home,row);
@@ -1260,7 +1261,7 @@ function uxTool(parent,snapshot,j){
  for(const id of ids){const prior=snapshot.findings.find(x=>x.id===id);const isProof=id==="proof";const name=isProof?"ProofMiner":"מפת הכאב";const detail=el("details",undefined,parent,"ux-gap-tool ux-return-tool");detail.dataset.tool=id;el("summary",prior?"ממצא שחזר מ-"+name:isProof?"להוסיף מקרה מהניסיון":"איך לברר את הצורך?",detail);
  if(prior){const result=el("div",undefined,detail,"ux-return-result");el("p","ממצא מדווח · "+findingLabels[prior.relation],result,"ux-role-label");el("p",prior.text,result,"ux-source-text");if(prior.source)link("למקור שהוספתם",prior.source,result);el("p","המצפן לא אימת את הממצא.",result,"small");button("להסיר את הממצא",()=>{delete j.uxToolFindings[id];resetDecision(j);show(decisionCheckpoint)},result,"text-action");}
  if(!prior&&isProof&&!snapshot.evidence){const local=el("div",undefined,detail,"ux-local-finding");const label=el("label","אם אתם זוכרים מקרה, אפשר להוסיף אותו כאן.",local);const field=el("textarea",undefined,local);field.id="ux-local-evidence";field.maxLength=500;label.htmlFor=field.id;field.placeholder="מה עשיתם בעצמכם? בלי פרטים מזהים.";const apply=button("להוסיף את המקרה",()=>{const value=field.value.trim();if(value.length<12||(assetPilot()&&!reportedProofEligible(value)))return;j.supportEvidence=value;j.uxTrace=null;resetDecision(j);show(decisionCheckpoint)},local,"secondary");apply.disabled=true;const warning=assetPilot()?el("p","",local,"ux-input-feedback"):null;if(warning)warning.setAttribute("role","status");field.oninput=()=>{const v=field.value.trim(),ambiguous=assetPilot()&&v.length>=12&&!reportedProofEligible(v);apply.disabled=v.length<12||ambiguous;if(warning)warning.textContent=ambiguous?"כדאי להפריד בין מה שעשיתם בעצמכם לבין דוגמה, כוונה או פעולה של מישהו אחר.":"";};el("p","לא הצלחתם להיזכר? אפשר להיעזר בכלי הבא.",local,"small");}else if(!prior&&!isProof){el("p","אם אתם מכירים אדם מהקהל, עדיף להתחיל בשאלה המוצגת למעלה. אם אין לכם למי לפנות, אפשר לחפש מקור ציבורי.",detail,"small");}
- if(assetPilot()&&!prior&&!isProof){const brief=researchBrief(j,snapshot);if(brief){if(new URLSearchParams(location.search).get("demand")==="1" && kind!=="example")renderDemand(detail,j.deliverable,url=>{
+ if(assetPilot()&&!prior&&!isProof){const brief=stopperBrief(researchBrief(j,snapshot));if(brief){if(new URLSearchParams(location.search).get("demand")==="1" && kind!=="example")renderDemand(detail,j.deliverable,url=>{
    const field=detail.querySelector("#return-source-pain");
    if(!field)return;
    if(field.value.trim()&&field.value!==url){field.focus();field.setCustomValidity("יש כאן קישור. כדי להחליף אותו מחקו אותו תחילה.");field.reportValidity();field.setCustomValidity("");return;}

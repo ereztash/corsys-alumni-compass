@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "af98de19051308cf1b7f66351ab4fe69c50f8e7f",
+    "app.js": "3df82ba2813c77e97acd1c2960148302f4f36c4d",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -192,5 +192,9 @@
   "readingOffer": {
     "parentApp": "18d66b780db29bc5ac99010f6f7844f79fcacf4f",
     "scope": "Owner-approved 17.12 (proposal 1, docs/release-readiness/proposals/reading-offer.patch), branch opt/three-layers-2026-12-17 only, not merged or deployed. With model=1 only: where the local signal says an answer was probably not read, the screen offers to send that one answer to Claude. Four places: what the customer will receive, who it may fit, the three case questions, and the offer sentence in the person's own words. Nothing is sent before a click; the question and that one answer are all that is sent; what returns is shown as quotes of the person's words, and they confirm before anything changes; the local way stays open. model=1 alone does not connect the model: where it is off, the server answers local_only before reading the body, and the screen says the reading did not succeed. Without model=1 no screen changes. index.html, engine.js and Production unchanged. Guarded by test/reading-offer-browser.test.mjs. Owner review required before any merge."
+  },
+  "demandStopper": {
+    "parentApp": "af98de19051308cf1b7f66351ab4fe69c50f8e7f",
+    "scope": "Owner-authorized 19.12 (option a of three: build the three calibration steps in a new branch behind a flag), branch exp/demand-stopper-2026-12-19 only, not pushed, merged or deployed. With stopper=1 only: after the demand answer on the direct-access path, one question asks what stopped a buyer from this audience (seven answers, one of them \"not seen yet\"); the answer is kept in the journey for that audience and adds one line with a matching next step to the next-step card; the public-case brief (no-access path, asset pilot) gets one line asking to keep what the person said before buying or walking away, before the closing caution. Five places in app.js: one import, one condition in nextGap, one call after the demand choices, one call on the next-step card, one wrapper around researchBrief. Without stopper=1 every function returns at once and no screen changes. index.html, engine.js and Production unchanged. Guarded by test/demand-stopper.test.mjs. Owner review required before any merge."
   }
 }
