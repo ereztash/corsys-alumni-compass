@@ -5,7 +5,7 @@
 //  - the brief line goes before the caution, so the caution stays last.
 import test from "node:test";
 import assert from "node:assert/strict";
-import {STOPPERS,QUESTION,BRIEF_LINE,stopperOn,stopperFor,stopperPending,chooseStopper,stopperBrief} from "../demand-stopper.js";
+import {STOPPERS,QUESTION,BRIEF_LINE,NOTE,NOTE_MEASURED,stopperOn,stopperFor,stopperPending,chooseStopper,stopperBrief} from "../demand-stopper.js";
 import {researchBrief} from "../asset-assistance.js";
 import {chrome,openBrowser} from "./_browser.mjs";
 import {actions} from "./_journey.mjs";
@@ -107,6 +107,48 @@ test("with the flag on: the question after the demand answer, and the answer on 
   assert.match(s.step,new RegExp(PRICE.label));
   assert.ok(s.step.includes(PRICE.next));
   assert.equal(s.stepPlace,"next-focus","the line is in the visible next-step box, not in a folded section");
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+
+// The measured version: before measure.js boots, a wrapper keeps a copy of every body the page posts to /api/event
+// (the test server's CSP refuses the request itself, so nothing leaves the test).
+const KEEP_SENT=`(()=>{const f=window.fetch.bind(window);window.__sent=[];window.fetch=(u,o)=>{try{if(String(u).includes("/api/event")&&o&&o.body)window.__sent.push(JSON.parse(o.body));}catch{}return f(u,o);};})()`;
+async function measuredToDemand(b,tick){
+ await b.send("Page.addScriptToEvaluateOnNewDocument",{source:KEEP_SENT});
+ await b.open("stopper=1&measure=test",{width:390});
+ if(tick)assert.equal(await b.evaluate(`(()=>{const x=document.getElementById("measure-consent");x.click();return x.checked})()`),true);
+ const a=actions(b);
+ await a.press("#route-discover");
+ for(const label of TO_DEMAND)await a.click(label);
+ await a.click(DEMAND);
+ return a;
+}
+const note=b=>b.evaluate(`document.querySelector(".demand-stopper p")?.textContent||""`);
+const sentStopper=b=>b.evaluate(`(window.__sent||[]).flatMap(x=>x.e).filter(e=>e[0]==="stopper").map(e=>e[1])`);
+
+test("measured, with consent: the line says the answer is sent, and only its id from the closed list is sent",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  const a=await measuredToDemand(b,true);
+  assert.equal(await note(b),NOTE_MEASURED);
+  await a.click(PRICE.label);
+  await new Promise(r=>setTimeout(r,2200)); // the screen change sends after 1.5 seconds
+  assert.deepEqual(await sentStopper(b),["price"]);
+  const flags=await b.evaluate(`(window.__sent||[]).map(x=>x.f.join(","))`);
+  assert.ok(flags.length&&flags.every(f=>f.split(",").includes("stopper")),"every batch is tagged with the stopper flag");
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+
+test("measured, without consent: the line keeps its promise and nothing is sent",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  const a=await measuredToDemand(b,false);
+  assert.equal(await note(b),NOTE);
+  await a.click(PRICE.label);
+  await new Promise(r=>setTimeout(r,2200));
+  assert.deepEqual(await b.evaluate(`(window.__sent||[]).length`),0);
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });

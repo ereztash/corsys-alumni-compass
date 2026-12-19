@@ -2,7 +2,9 @@
 // The compass's demand checks (procurement, hiring, a public case, unknown/known/asked/paid) ask whether a need exists.
 // In 78 recorded calls (19.12, analysed locally, one model reader, nothing of the calls in this repository), when a speaker
 // described their own clients hesitating, price against value and trust came up more often than "no need" (13, 13 and 7 of 49 rows).
-// The answer stays on this device and only changes the next-step text. Nothing is sent.
+// The answer stays on this device and only changes the next-step text. Nothing is sent, except in the measured version
+// (measure=1) after the person ticked the consent box: then measure.js sends the answer's id from the closed list, and the
+// line under the question says so.
 export const STOPPERS=[
  ["price","המחיר נראה להם גבוה מול מה שיקבלו","לפני שאומרים מחיר, שאלו מה המצב עולה להם היום, בזמן או בכסף. כך המחיר עומד מול מספר שלהם."],
  ["trust","עוד לא סמכו עליי או על הדרך שלי","הציעו צעד ראשון קטן, והראו מקרה אחד שעשיתם בפועל, לפני שמציעים את כל השירות."],
@@ -15,6 +17,11 @@ export const STOPPERS=[
 
 export const QUESTION="כשמישהו מהקהל הזה התלבט או לא קנה, מה עצר אותו?";
 export const BRIEF_LINE="חפשו גם מה האדם אמר לפני שקנה או ויתר: מחיר, אמון, חשש, זמן, או שהסתדר לבד. שמרו את הציטוט המדויק.";
+
+export const NOTE="בחרו לפי מה ששמעתם בפועל. התשובה קובעת את הצעד הבא, ונשארת במכשיר הזה.";
+export const NOTE_MEASURED="בחרו לפי מה ששמעתם בפועל. התשובה קובעת את הצעד הבא. סימנתם הסכמה למדידה, ולכן הדף שולח גם איזו תשובה בחרתם, בלי שום פרט נוסף.";
+// The consent box exists only in the measured version (measure.js); ticked means codes are being sent.
+const measuredNow=()=>globalThis.document?.getElementById("measure-consent")?.checked===true;
 
 export const stopperOn=(search=globalThis.location?.search||"")=>new URLSearchParams(search).get("stopper")==="1";
 const buyerOf=j=>String(j?.buyer??"").trim();
@@ -50,7 +57,7 @@ export function renderStopper(parent,j,done){
  if(!stopperOn()||j.demand===null||j.demand===undefined)return null;
  const box=add("fieldset",undefined,parent,"demand-stopper");
  add("legend",QUESTION,box);
- add("p","בחרו לפי מה ששמעתם בפועל. התשובה קובעת את הצעד הבא, ונשארת במכשיר הזה.",box,"small");
+ add("p",measuredNow()?NOTE_MEASURED:NOTE,box,"small");
  const current=j.stopper&&j.stopper.buyer===buyerOf(j)?j.stopper.id:"";
  for(const s of STOPPERS){
   const row=add("div",undefined,box,"journey-choice");

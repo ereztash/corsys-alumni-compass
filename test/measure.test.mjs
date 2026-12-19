@@ -67,6 +67,15 @@ test("version flags come only from the closed flag list", () => {
  assert.deepEqual(flagsFrom("?ux=1&model=1&measure=1&name=dana&atlas=static"), ["model", "ux", "atlas_static"]);
  assert.deepEqual(flagsFrom("?ux=0"), []);
  assert.ok(FLAGS.every(f => /^[a-z_]+$/.test(f)));
+ assert.deepEqual(flagsFrom("?measure=1&model=1&ux=1&stopper=1"), ["model", "ux", "stopper"]);
+});
+
+test("stopper answers: the measured list is exactly the page's seven ids, and they count as reported", async () => {
+ const { STOPPERS } = await import("../demand-stopper.js");
+ assert.deepEqual(FAMILIES.stopper, STOPPERS.map(s => s.id));
+ for (const v of FAMILIES.stopper) assert.equal(kindOf("stopper", v), "reported");
+ assert.ok(validatePayload({ j: "0123456789ab", s: "synthetic", f: ["stopper"], q: 0, e: [["stopper", "trust", 10]] }));
+ assert.equal(validatePayload({ j: "0123456789ab", s: "synthetic", f: ["stopper"], q: 0, e: [["stopper", "money", 10]] }), null);
 });
 
 const req = (body, headers = {}) => new Request("https://compass.test/api/event", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers: { origin: "https://compass.test", host: "compass.test", "content-type": "application/json", ...headers } });

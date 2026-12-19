@@ -29,7 +29,7 @@ All three must hold:
 ## Three kinds, never mixed
 
 - Observed: what the page saw the person do (screens, buttons, page hidden).
-- Reported: what the person said about the world (`access`, `demand`, `field`, prior outreach, grounded support). `kindOf` in `measure-codes.js`.
+- Reported: what the person said about the world (`access`, `demand`, `field`, prior outreach, grounded support, and from 20.12 `stopper`: with `stopper=1`, which of seven fixed answers the person chose for what stopped a buyer). `kindOf` in `measure-codes.js`.
 - Verified: an outcome checked outside the tool. The tool never produces it. It is coded only in `field_coding_local.csv` in the private analysis folder.
 
 ## Release conditions (owner, 14.12)
