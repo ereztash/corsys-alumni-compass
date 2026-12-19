@@ -1365,3 +1365,20 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .sig-checks{margin:var(--ux-8) 0 0;padding-inline-start:20px;color:var(--ux-secondary)}
 [data-ux-pilot="1"] .sig-chosen:empty{display:none}
 [data-ux-pilot="1"] .sig-chosen{margin-block-start:var(--ux-12);padding:var(--ux-8) var(--ux-12);border-radius:var(--ux-radius);background:var(--ux-selection-bg);color:var(--ux-selection)}
+
+/* Fast road (fast=1, fast-road.js). Scoped to its own classes, so no other screen changes. */
+.fast-directions{display:grid;gap:16px}
+.fast-direction{display:grid;gap:8px}
+.fast-own{display:grid;gap:8px}
+.fast-direction-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-block:0 16px}
+.fast-step{display:grid;gap:8px;margin-block-start:24px}
+.fast-step textarea{width:100%;resize:vertical}
+.fast-draft{margin:0}
+.fast-status:empty{display:none}
+.fast-rung{border:0;border-block-start:1px solid var(--rule);padding:12px 0 0;margin:0;min-width:0}
+.fast-rung legend{padding:0;font-weight:700;margin-block-end:8px}
+.fast-marks{display:flex;flex-wrap:wrap;gap:8px}
+.fast-marks button{flex:1 1 0;min-width:88px;min-height:44px;padding:8px 10px;white-space:normal}
+.fast-marks button[aria-pressed="true"]{border:2px solid var(--teal);background:var(--desk);color:var(--teal)}
+.fast-next{display:grid;gap:8px;margin-block:24px 16px;padding:16px;border:2px solid var(--teal);background:var(--sheet)}
+.fast-next h3{margin:0}

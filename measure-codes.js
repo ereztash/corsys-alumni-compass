@@ -27,19 +27,24 @@ export const FAMILIES = Object.freeze({
  prior_action: ["cleared"],
  // The page was hidden or closed (tab switch, app switch, close). Sent once until something else happens.
  exit: ["hidden"],
+ // With fast=1 (fast-road.js): the three-screen road. Which direction step was used, how the person is known,
+ // and how each rung of the evidence ladder was marked. Closed codes only, like everything above.
+ fast: ["pick", "none", "own"],
+ relation: ["need", "bridge", "peer", "none", "stop"],
+ evidence: ["experience", "buyer", "access", "need", "ask"].flatMap(r => ["has", "sign", "unknown"].map(m => r + "_" + m)),
 });
 
 // Three kinds that must never be mixed in one count:
 // observed = what the page saw the person do; reported = what the person said about the world;
 // verified = an outcome checked outside the tool. The tool never produces "verified".
-const REPORTED = new Set(["access", "demand", "field", "prior_purpose", "prior_response", "stopper"]);
+const REPORTED = new Set(["access", "demand", "field", "prior_purpose", "prior_response", "stopper", "relation", "evidence"]);
 export function kindOf(family, value) {
  if (family === "gate" && value === "support_grounded") return "reported";
  return REPORTED.has(family) ? "reported" : "observed";
 }
 
 // URL flags that change what the visitor sees. Stored as part of the version tag only.
-export const FLAGS = Object.freeze(["aarrr", "access", "bridge", "gate", "history", "model", "ownership", "remap", "research", "ux", "stopper", "atlas_static", "demo_resume"]);
+export const FLAGS = Object.freeze(["aarrr", "access", "bridge", "gate", "history", "model", "ownership", "remap", "research", "ux", "stopper", "atlas_static", "demo_resume", "fast"]);
 export function flagsFrom(search) {
  const q = new URLSearchParams(search);
  const out = [];

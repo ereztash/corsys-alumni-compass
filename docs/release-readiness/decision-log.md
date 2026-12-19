@@ -421,6 +421,36 @@ The request of 20.12, from the owner: one version from the stopper, with measure
 
 **Undo.** Push `experiment/measured-pilot-2026-12-14` back to `a43e42b`. Closing the pull request leaves `main` as it was.
 
+## D29. The fast road: from one sentence to a draft for one person, in three screens (20.12)
+
+The question of 20.12, from the owner: the compass asks for too much before it returns anything, and the first thing it returns is not yet a step toward a conversation. The plan: keep the engine and the default path, and behind one flag show the shortest road from a sentence to a first conversation: one direction, one person, one next check.
+
+**Chosen:** the owner asked on 20.12 for steps 2 and 3 in a new branch behind a flag, and then for step 1 as well. The branch is `exp/fast-road-2026-12-20`, from `release/compass-2026-12-20`.
+
+**What it does** (`fast-road.js`). With `fast=1`:
+
+1. **Directions.** The results screen shows at most three directions, each with what the client gets and the sentence it came from, and one button to choose it. "None of these" opens one field for a sentence in the person's own words, and the road goes on from it. When no direction fits, the field shows at once.
+2. **Who to write to first.** Five ways the person knows someone: told me about such a difficulty, knows people who deal with it, knows my work, no one comes to mind, asked not to be contacted. Each gives one step and its reason, and the first three give a draft whose topic is filled from the direction (the state it would improve, else what the client gets) and can be changed. The steps, reasons and drafts are the ones on the public first-contact page, word for word. The draft is only copied by the person; nothing is sent.
+3. **What is already known.** Five rungs, lowest first: done it before for someone, know who needs it, have one person to write to, someone described the difficulty in their own words, someone asked for help or paid for something similar. Each is marked "evidence", "first sign" or "unknown". The first rung without evidence sets the next check: what to do, and what counts as evidence. The choice on the previous screen marks the rungs it implies, and the screen says so.
+
+Each screen has a way back: change the direction, or back to the draft with the topic kept.
+
+**Measurement.** Three families in `measure-codes.js`: `fast` (pick, none, own), `relation` (the five ways) and `evidence` (rung and mark), the last two of kind "reported"; and `fast` in the flag list. The buttons carry `data-fast`, and `measure.js` sends only values from the closed lists. The typed topic and the person's own sentence are never sent. The two new screens report the screen codes of the nearest existing screens (`ready` and `demand`), so the funnel report places them, and it labels the version with `+fast`, so these visits are not mixed with the default path.
+
+**The locked file.** As in D27, the wiring is in `app.js`, because the owner authorized it. It is one block of seven added lines just before `clarityLabels`, and no approved line is changed or removed. The block imports the fast road, and with `fast=1` only it replaces `results` (a function declaration) with the directions screen, whose choice opens the two new screens through the existing `show`. `journey` is a constant and is not touched. The place was chosen by the tests: a condition inside `results` or a line at the end of the file broke `early-value.patch`, whose last hunk changes `results` and ends on the last line of the file, and an import near the top broke its first hunks. Between `rankCandidates` and `valueSection` it broke a test that runs the stretch from `AI_METHODS` to `valueSection` outside a module. Where it is now, no hunk of `early-value.patch`, `demand-evidence.patch` or `reading-offer.patch` has context and no test cuts the file, and the first two patches still apply in order. The lock records the new `app.js` fingerprint, and the previous one under `fastRoad`. `index.html`, `api/_lib/engine.js` and Production are unchanged. `style.css` gets rules for the new classes only.
+
+**Tests.** Eleven new tests in `test/fast-road.test.mjs`. Six check the rules and the measured codes: the flag, the five ways and their drafts (none says a word about money), the topic, the order of the rungs, the prefilled marks, and the closed lists. Five walk the browser: without the flag the results screen is as before; with it, the whole road from the example (a direction, a person, copy, a mark, the next check, back to the draft, change the direction); "none of these" with a sentence of one's own; a personal sentence; and a measured walk, in which every batch passes the server's check, carries the flag, and never holds the typed topic. Six deliberate breaks (the flag always on, the block in `app.js` ignoring the flag, the wrong rung first, the choice of a direction not measured, the draft ignoring the typed topic, no prefilled marks) each failed at least one of them. The whole suite on the development machine on 20.12: 484 tests, 483 pass, 0 skipped; the one failure is the `ready-390` screenshot (382x1664 to 382x1700), the same one waiting for the owner since #51.
+
+**Not covered.** The topic is taken from the direction and can read oddly in a draft; the person can change it. The prefilled marks follow from the person's own choice, not from evidence. The bridge from the next check to a priced first case is one line, not a screen.
+
+**Not claimed.** That the road shortens the time to a first conversation for anyone. No participant has walked it.
+
+**Cost.** No paid model runs in the product. The model reading of the sentence is the same as before and runs only where it was already on.
+
+**Where it runs.** The branch is pushed for a Vercel preview only. It is not merged, and Production is unchanged. Sending a link to anyone is the owner's decision.
+
+**Undo.** Without `fast=1` nothing changes. Deleting the branch `exp/fast-road-2026-12-20` returns to `5cc6558`.
+
 ## Not built, on purpose
 
 | What | Why not |

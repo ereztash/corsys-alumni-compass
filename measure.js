@@ -187,6 +187,8 @@ function boot(source) {
   if (b.id === "route-existing") return emit("start", "existing");
   // The stopper answers (demand-stopper.js) carry their id; emit() drops anything outside the closed list.
   if (b.dataset && b.dataset.stopper) return emit("stopper", b.dataset.stopper);
+  // The fast road (fast-road.js, fast=1) marks its buttons "family:value"; emit() drops anything outside the closed list.
+  if (b.dataset && b.dataset.fast) { const [family, value] = b.dataset.fast.split(":"); emit(family, value); return soon(); }
   const label = (b.textContent || "").trim();
   if (EXAMPLE_LABELS.includes(label)) return discovery("example");
   if (PERSONAL_LABELS.includes(label)) return discovery("personal");

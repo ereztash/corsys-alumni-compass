@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "3df82ba2813c77e97acd1c2960148302f4f36c4d",
+    "app.js": "75be4814d8a73bda305e7517f4506440ab3d46e2",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -196,5 +196,9 @@
   "demandStopper": {
     "parentApp": "af98de19051308cf1b7f66351ab4fe69c50f8e7f",
     "scope": "Owner-authorized 19.12 (option a of three: build the three calibration steps in a new branch behind a flag), branch exp/demand-stopper-2026-12-19 only; pushed on 19.12 on the owner's word for a Vercel preview, not merged and not deployed to Production. With stopper=1 only: after the demand answer on the direct-access path, one question asks what stopped a buyer from this audience (seven answers, one of them \"not seen yet\"); the answer is kept in the journey for that audience and adds one line with a matching next step to the visible next-step box; the public-case brief (no-access path, asset pilot) gets one line asking to keep what the person said before buying or walking away, before the closing caution. Five places in app.js: one import, one condition in nextGap, one call after the demand choices, one call on the next-step card, one wrapper around researchBrief. Without stopper=1 every function returns at once and no screen changes. index.html, engine.js and Production unchanged. Guarded by test/demand-stopper.test.mjs. Owner review required before any merge."
+  },
+  "fastRoad": {
+    "parentApp": "3df82ba2813c77e97acd1c2960148302f4f36c4d",
+    "scope": "Owner-authorized 20.12 (plan a: the three steps of the shortest road to a first conversation, in a new branch behind a flag), branch exp/fast-road-2026-12-20 only, pushed for a Vercel preview, not merged and not deployed to Production. With fast=1 only: the results screen shows at most three directions and \"none of these\", which opens one sentence in the person's own words; a choice opens two short screens: who to write to first (five ways the person knows someone, a draft for three of them, copied only by the person) and what is already known about the direction (five rungs; the first one without evidence is the next check). One block of seven added lines in app.js, between previousClaritySlot and clarityLabels, outside the context of every proposal patch and of every stretch the tests cut out of app.js: one import, and with fast=1 only, results is replaced by the directions screen, whose choice opens the two new screens; no approved line is changed or removed, and journey is not touched. Without fast=1 the block replaces nothing and no screen changes. index.html, engine.js and Production unchanged. Guarded by test/fast-road.test.mjs. Owner review required before any merge."
   }
 }
