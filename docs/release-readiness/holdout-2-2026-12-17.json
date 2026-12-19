@@ -1,0 +1,555 @@
+{
+ "written": "2026-12-17",
+ "by": "claude-sonnet-5-5, one call without tools, from the instruction in holdout-2-prompt.txt. It saw no code, no plan and no other set.",
+ "frozen": "before any change that followed the first closed set",
+ "texts": [
+  {
+   "id": "k01",
+   "kinds": [
+    "rich professional experience",
+    "income goal",
+    "weekly hours",
+    "other numbers"
+   ],
+   "text": "אני חשמלאית 19 שנה. מתקינה ומתחזקת לוחות חשמל בבניינים משותפים. לאחרונה אני מסבירה לוועדי בתים איך לקרוא את החשבון הציבורי, ושניים מהם הורידו אותו בכ-15 אחוז. הייתי רוצה להגיע ל-12000 בחודש מייעוץ, ויש לי בערך 6 שעות בשבוע.",
+   "read": true,
+   "did": "מסבירה לוועדי בתים איך לקרוא את החשבון הציבורי",
+   "change": "הורידו אותו בכ-15 אחוז",
+   "goal_month": 12000,
+   "hours_week": 6
+  },
+  {
+   "id": "k02",
+   "kinds": [
+    "very short",
+    "informal help"
+   ],
+   "text": "עזרתי לשכנה המבוגרת למלא טפסי ביטוח לאומי.",
+   "read": true,
+   "did": "עזרתי לשכנה המבוגרת למלא טפסי ביטוח לאומי",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k03",
+   "kinds": [
+    "only a course",
+    "no experience"
+   ],
+   "text": "סיימתי קורס של חודשיים בבינה מלאכותית, למדתי על פרומפטים ועל ניתוח נתונים. עוד לא עשיתי איתו כלום.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k04",
+   "kinds": [
+    "fully English",
+    "informal help",
+    "other numbers"
+   ],
+   "text": "I coordinate volunteers for a food bank in my neighborhood, about 30 people every Friday. Last spring I built a simple spreadsheet so nobody gets double-booked. Since then we haven't missed a single delivery.",
+   "read": true,
+   "did": "built a simple spreadsheet so nobody gets double-booked",
+   "change": "we haven't missed a single delivery",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k05",
+   "kinds": [
+    "fully English",
+    "only a wish",
+    "weekly hours",
+    "no experience"
+   ],
+   "text": "I'd love to start freelancing as a translator someday. I speak four languages but nobody has ever paid me for it. Maybe 10 hours a week once the kids are asleep.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": 10
+  },
+  {
+   "id": "k06",
+   "kinds": [
+    "dictated",
+    "other numbers"
+   ],
+   "text": "אני נהג משאית כבר אחת עשרה שנים מובילים בעיקר חלב לחנויות בצפון לפני חצי שנה בניתי לעצמי טבלה שמחשבת דלק לכל מסלול ככה גיליתי שאנחנו מבזבזים הרבה על מסלול אחד ושינינו אותו",
+   "read": true,
+   "did": "בניתי לעצמי טבלה שמחשבת דלק לכל מסלול",
+   "change": "שינינו אותו",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k07",
+   "kinds": [
+    "mixed English",
+    "rich professional experience",
+    "weekly hours",
+    "other numbers"
+   ],
+   "text": "אני DevOps בחברה גדולה, כותב סקריפטים ב-Python שמעלים deployment אוטומטי. לפני כשנה כתבתי pipeline ב-GitHub Actions וה-release שלנו ירד מיום שלם ל-20 דקות. רוצה לצאת לפרילנס, יש לי כמה שעות בערב, בערך 8 בשבוע.",
+   "read": true,
+   "did": "כתבתי pipeline ב-GitHub Actions",
+   "change": "ה-release שלנו ירד מיום שלם ל-20 דקות",
+   "goal_month": null,
+   "hours_week": 8
+  },
+  {
+   "id": "k08",
+   "kinds": [
+    "routine present tense",
+    "other numbers"
+   ],
+   "text": "כל בוקר אני מגיע למטבח ב-5 ומכין את הבסיסים לכל המנות של היום, בערך 150 מנות. אין מתכונים כתובים, הכול בראש.",
+   "read": true,
+   "did": "מכין את הבסיסים לכל המנות של היום",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k09",
+   "kinds": [
+    "only skills list",
+    "very short"
+   ],
+   "text": "אקסל, וורד, פוטושופ, קצת קנבה, נהלי איכות, שירות לקוחות, אנגלית ברמה טובה, רישיון נהיגה.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k10",
+   "kinds": [
+    "very long",
+    "informal help",
+    "weekly hours"
+   ],
+   "text": "אני אמא לשלושה ובשנתיים האחרונות אני מתנדבת בבית הספר של הילדים. בהתחלה רק עזרתי בספריה, אבל אחר כך ראיתי שהמורות טובעות בהודעות להורים, כל יום עשרות הודעות בקבוצת הווטסאפ, ואף אחד לא מוצא כלום. אז התיישבתי ערב אחד וסידרתי להן מסמך אחד משותף עם כל התאריכים של טיולים, אספות ומחנות, ואחר כך שלחתי קישור לכל ההורים. את המסמך אני מעדכנת כל יום ראשון בבוקר, בערך שעה וחצי, ומוסיפה מה שהשתנה. המנהלת אמרה שההורים הפסיקו לשאול את אותן שאלות והקבוצה נהייתה הרבה יותר שקטה. אני בעבודה במשרה חלקית בחנות בגדים ורוצה לבדוק אם אפשר להפוך את זה למשהו שמרוויחים ממנו, אולי לעשות את זה לכמה בתי ספר. יש לי בערך שמונה שעות פנויות בשבוע, ואני לא יודעת בכלל כמה מבקשים על דבר כזה.",
+   "read": true,
+   "did": "סידרתי להן מסמך אחד משותף עם כל התאריכים",
+   "change": "הפסיקו לשאול את אותן שאלות והקבוצה נהייתה הרבה יותר שקטה",
+   "goal_month": null,
+   "hours_week": 8
+  },
+  {
+   "id": "k11",
+   "kinds": [
+    "only a wish",
+    "income goal"
+   ],
+   "text": "יש לי רעיון לאפליקציה שעוזרת לאנשים לא לשכוח לקחת תרופות. עוד לא התחלתי, אבל אשמח לבנות אותה ולהרוויח ממנה 5000 בחודש.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": 5000,
+   "hours_week": null
+  },
+  {
+   "id": "k12",
+   "kinds": [
+    "did not work",
+    "informal help"
+   ],
+   "text": "בניתי בוט שעונה ללקוחות בחנות של אחי בוואטסאפ. עבדתי עליו שלושה שבועות, ובסוף אף אחד לא השתמש בו, הלקוחות המשיכו להתקשר.",
+   "read": true,
+   "did": "בניתי בוט שעונה ללקוחות בחנות של אחי",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k13",
+   "kinds": [
+    "paying clients",
+    "other numbers"
+   ],
+   "text": "אני שרברב עצמאי עם בערך 17 לקוחות קבועים, בעיקר משפצים. אחרי קורס ב-AI אני שולח הצעות מחיר מסודרות עם תמונות במקום להגיד מחיר בטלפון, ויש לי הרבה פחות ויכוחים בסוף העבודה. ביקור רגיל עולה 350 שקל.",
+   "read": true,
+   "did": "שולח הצעות מחיר מסודרות עם תמונות",
+   "change": "הרבה פחות ויכוחים בסוף העבודה",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k14",
+   "kinds": [
+    "rich professional experience",
+    "routine present tense",
+    "other numbers"
+   ],
+   "text": "אני מטפלת סיעודית 14 שנה. בבית של מי שאני מטפלת בה אני מכינה לכל המשפחה דף יומי עם שעות של תרופות ואוכל, כדי שהמשמרת הבאה תדע מה היה, ומאז אין יותר טעויות במינון בין המשמרות.",
+   "read": true,
+   "did": "מכינה לכל המשפחה דף יומי עם שעות של תרופות ואוכל",
+   "change": "אין יותר טעויות במינון בין המשמרות",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k15",
+   "kinds": [
+    "no experience",
+    "only a wish",
+    "income goal",
+    "other numbers"
+   ],
+   "text": "בן 58, יצאתי לפנסיה מוקדמת. אין לי שום ניסיון עם מחשבים חוץ מוואטסאפ, אבל הייתי רוצה ללמוד ולהתחיל משהו קטן לבד. אפילו 2000 שקל בחודש יספיקו לי.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": 2000,
+   "hours_week": null
+  },
+  {
+   "id": "k16",
+   "kinds": [
+    "self-correction",
+    "other numbers"
+   ],
+   "text": "אני מורה לחשבון בכיתות ה-ו. הכנתי לתלמידים גיליון תרגילים עם רמזים, עשרים, לא, שלושים תרגילים, ושמתי בקלאסרום, ועכשיו כמעט כל הכיתה מגישה, קודם הגישו חצי.",
+   "read": true,
+   "did": "הכנתי לתלמידים גיליון תרגילים עם רמזים",
+   "change": "כמעט כל הכיתה מגישה, קודם הגישו חצי",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k17",
+   "kinds": [
+    "team or other did",
+    "only a wish"
+   ],
+   "text": "במחלקה שלנו בבית החולים הכניסו מערכת חדשה לתורנויות, האחות האחראית בנתה אותה וכולם מרוצים. אני רק שמעתי על זה ורוצה ללמוד איך עושים דבר כזה.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k18",
+   "kinds": [
+    "income goal",
+    "weekly hours",
+    "other numbers"
+   ],
+   "text": "אני מגדל אבוקדו במושב, 40 דונם. אני מנהל את המשק לבד ורושם כל השקיה וכל דישון במחברת, ורוצה להפוך את זה לשירות לחקלאים אחרים. 6000 בחודש יהיה מצוין, ובחורף יש לי בערך 10 שעות פנויות בשבוע.",
+   "read": true,
+   "did": "רושם כל השקיה וכל דישון במחברת",
+   "change": null,
+   "goal_month": 6000,
+   "hours_week": 10
+  },
+  {
+   "id": "k19",
+   "kinds": [
+    "no experience",
+    "very short"
+   ],
+   "text": "אין לי ניסיון בכלום, רק סיימתי צבא.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k20",
+   "kinds": [
+    "informal help"
+   ],
+   "text": "בשירות הסדיר, בתפקיד קצינת קשר בגדוד, בניתי טבלת תורנויות הוגנת ביחידה, ומאז אף אחד לא מתלונן שהוא תורן יותר מהאחרים.",
+   "read": true,
+   "did": "בניתי טבלת תורנויות הוגנת ביחידה",
+   "change": "אף אחד לא מתלונן שהוא תורן יותר מהאחרים",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k21",
+   "kinds": [
+    "several fields",
+    "paying clients",
+    "other numbers"
+   ],
+   "text": "אני מלמד גיטרה ופסנתר, ובנוסף עורך הקלטות לזמרים מתחילים. יש לי 12 תלמידים פרטיים, 120 שקל לשיעור. לפני חודשיים הכנתי לכל תלמיד תוכנית תרגול שבועית, והם מתקדמים יותר מהר.",
+   "read": true,
+   "did": "הכנתי לכל תלמיד תוכנית תרגול שבועית",
+   "change": "מתקדמים יותר מהר",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k22",
+   "kinds": [
+    "dictated",
+    "rich professional experience",
+    "other numbers"
+   ],
+   "text": "אני מפתח פולסטאק כבר שמונה שנים בסטארטאפ ואני רוצה לעבוד בפרילנס בניתי לאחרונה דאשבורד ב ריאקט שמראה ללקוחות את הסטטוס של ההזמנות שלהם ובעצם אין לי עוד לקוחות חיצוניים",
+   "read": true,
+   "did": "בניתי לאחרונה דאשבורד ב ריאקט שמראה ללקוחות את הסטטוס של ההזמנות",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k23",
+   "kinds": [
+    "routine present tense",
+    "paying clients",
+    "other numbers"
+   ],
+   "text": "יש לי חנות פרחים קטנה בשכונה, כבר 9 שנים. אני מצלמת כל סידור ומעלה לאינסטגרם עם תיאור שהצ'אט כותב לי, וזה חוסך לי בערך חצי שעה ביום.",
+   "read": true,
+   "did": "מצלמת כל סידור ומעלה לאינסטגרם",
+   "change": "חוסך לי בערך חצי שעה ביום",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k24",
+   "kinds": [
+    "informal help",
+    "other numbers"
+   ],
+   "text": "אני מאמן כושר בקבוצות קטנות. כתבתי תוכנית אימונים לריצת 10 קילומטר למתחילות מהשכונה, ועכשיו עוד נשים מבקשות אותה ממני.",
+   "read": true,
+   "did": "כתבתי תוכנית אימונים לריצת 10 קילומטר למתחילות מהשכונה",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k25",
+   "kinds": [
+    "only a course",
+    "other numbers"
+   ],
+   "text": "אני אחות במחלקה פנימית, משמרות של 12 שעות. עשיתי השבוע וובינר על AI ברפואה, היה מעניין, אבל לא ניסיתי כלום בפועל.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k26",
+   "kinds": [
+    "team or other did",
+    "no experience"
+   ],
+   "text": "הצוות שלנו במפעל הקים קו אריזה חדש לפני חודש, ובסוף נחסכו להם הרבה שעות. אני עוד חדש שם ומחכה לפרויקט משלי.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k27",
+   "kinds": [
+    "routine present tense",
+    "other numbers"
+   ],
+   "text": "אני סדרן בחברת הסעות לילדים עם צרכים מיוחדים. כל ערב אני בונה את סידור הנהגים למחר בגיליון אחד, בערך 30 נהגים, ומאז שאני עושה את זה כמעט אין איחורים.",
+   "read": true,
+   "did": "בונה את סידור הנהגים למחר בגיליון אחד",
+   "change": "כמעט אין איחורים",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k28",
+   "kinds": [
+    "only a course",
+    "mixed English"
+   ],
+   "text": "עשיתי קורס Prompt Engineering של שלושה שבועות ב-Udemy וקיבלתי certificate. מקווה למצוא עבודה בתחום.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k29",
+   "kinds": [
+    "only skills list",
+    "mixed English",
+    "other numbers"
+   ],
+   "text": "כלים: Excel, Power BI, SQL בסיסי, ChatGPT, Notion, Zapier. 5 שנים בניהול משרד.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k30",
+   "kinds": [
+    "only a wish",
+    "income goal",
+    "weekly hours"
+   ],
+   "text": "אני עובדת בגן ילדים ורוצה להתחיל לעבוד לבד, אולי ליצור חומרים לגננות. אני צריכה להגיע ל-4000 שקל בחודש כדי שיהיה שווה, ויש לי בערך שלוש שעות בשבוע בערב.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": 4000,
+   "hours_week": 3
+  },
+  {
+   "id": "k31",
+   "kinds": [
+    "very long",
+    "rich professional experience",
+    "paying clients",
+    "income goal",
+    "weekly hours",
+    "other numbers"
+   ],
+   "text": "אני רואה חשבון כבר 24 שנה, בעיקר עסקים קטנים, נגרים, קוסמטיקאיות, מוסכים. יש לי בערך 60 לקוחות שמשלמים לי חודשי, בין 400 ל-900 שקל, תלוי בגודל. בשנה האחרונה אני כותב ללקוחות הסברים פשוטים על דוח המע״מ שלהם בעזרת בינה מלאכותית, במקום לשלוח להם מספרים בלבד. קודם הייתי מקבל עשרות טלפונים אחרי כל דוח, עכשיו מגיעים רק כמה טלפונים. אני לא טכנולוגי במיוחד, אבל למדתי תוך כמה שבועות. מה שאני רוצה זה להוציא את זה מהמשרד ולהציע את זה לרואי חשבון אחרים כקורס קצר או כתבנית. זה לא יחליף את העבודה, אבל מוסיף. אשמח להגיע לעוד 8000 בחודש מזה, ויש לי בערך 5 שעות בשבוע, כי העבודה השוטפת תופסת כמעט הכול. תכלס, אני לא יודע אם מישהו בכלל ירצה לשלם על דבר כזה, אבל שווה לנסות.",
+   "read": true,
+   "did": "כותב ללקוחות הסברים פשוטים על דוח המע״מ שלהם",
+   "change": "מגיעים רק כמה טלפונים",
+   "goal_month": 8000,
+   "hours_week": 5
+  },
+  {
+   "id": "k32",
+   "kinds": [
+    "very short",
+    "informal help",
+    "other numbers"
+   ],
+   "text": "הדרכתי את חוג השחמט בשכונה שנתיים, בלי תשלום.",
+   "read": true,
+   "did": "הדרכתי את חוג השחמט בשכונה",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k33",
+   "kinds": [
+    "did not work",
+    "only a course"
+   ],
+   "text": "בניתי לעצמי צ'אטבוט לתרגול, כדי ללמוד. אף אחד לא השתמש בו, זה היה רק בשביל התרגיל בקורס.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k34",
+   "kinds": [
+    "self-correction",
+    "paying clients",
+    "other numbers"
+   ],
+   "text": "אני אופה עוגות לאירועים, עשר, לא, אחת עשרה שנים. סידרתי לעצמי טבלת עלויות לכל עוגה, ופתאום ראיתי שעל עוגת שוקולד אני מפסידה. העליתי את המחיר ל-280 והלקוחות נשארו.",
+   "read": true,
+   "did": "סידרתי לעצמי טבלת עלויות לכל עוגה",
+   "change": "ראיתי שעל עוגת שוקולד אני מפסידה",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k35",
+   "kinds": [
+    "team or other did",
+    "routine present tense",
+    "other numbers"
+   ],
+   "text": "בצוות שלנו במשרד ארבעה אנשים. המנהל בנה מערכת חדשה להזמנות, ואני בודקת כל שבוע שהנתונים נכנסו נכון ומתקנת טעויות.",
+   "read": true,
+   "did": "בודקת כל שבוע שהנתונים נכנסו נכון",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k36",
+   "kinds": [
+    "no experience"
+   ],
+   "text": "בן 24, עוד לא עבדתי באמת. אני לא יודע מה אני יכול להציע, אולי אני פשוט לא מתאים לזה.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k37",
+   "kinds": [
+    "informal help",
+    "routine present tense"
+   ],
+   "text": "בבניין שלנו אני קונה כל שבוע מצרכים לשלוש שכנות מבוגרות ומביאה להן עד הדלת, בלי כסף.",
+   "read": true,
+   "did": "קונה כל שבוע מצרכים לשלוש שכנות מבוגרות",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k38",
+   "kinds": [
+    "several fields",
+    "paying clients",
+    "income goal",
+    "weekly hours",
+    "other numbers"
+   ],
+   "text": "אני מעצבת פוסטים לעסקים קטנים, ובצד גם מתרגמת מאנגלית. יש לי 6 לקוחות קבועים שמשלמים חודשי. רוצה להגיע ל-9000 בחודש, ויש לי בין 15 ל-20 שעות פנויות בשבוע.",
+   "read": true,
+   "did": "מעצבת פוסטים לעסקים קטנים",
+   "change": null,
+   "goal_month": 9000,
+   "hours_week": 15
+  },
+  {
+   "id": "k39",
+   "kinds": [
+    "dictated",
+    "informal help",
+    "routine present tense",
+    "other numbers"
+   ],
+   "text": "אני עוזר לבן של השכנה עם שיעורי בית במתמטיקה פעמיים בשבוע שנה וחצי והוא עלה מ 60 ל 85 במבחן האחרון",
+   "read": true,
+   "did": "עוזר לבן של השכנה עם שיעורי בית במתמטיקה",
+   "change": "עלה מ 60 ל 85 במבחן האחרון",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "k40",
+   "kinds": [
+    "rich professional experience",
+    "mixed English",
+    "other numbers"
+   ],
+   "text": "אני פיזיותרפיסט 15 שנה במרפאה. כתבתי באמצעות ChatGPT דפי תרגילים לבית ל-patients עם כאבי גב, בעברית פשוטה עם איורים. המטופלים באמת עושים את התרגילים, וחזרו אליי פחות עם אותה בעיה.",
+   "read": true,
+   "did": "כתבתי באמצעות ChatGPT דפי תרגילים לבית",
+   "change": "חזרו אליי פחות עם אותה בעיה",
+   "goal_month": null,
+   "hours_week": null
+  }
+ ]
+}

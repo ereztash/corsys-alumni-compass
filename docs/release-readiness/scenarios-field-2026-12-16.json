@@ -1,0 +1,59 @@
+{
+  "source": "One recorded field session, 16.12.2026, default public flags, route 'יש לי כיוון לשירות'. The recording stays outside the repo. Every text here is synthetic and keeps only the shape that broke; nothing the participant wrote or said is copied.",
+  "relation_to_frozen_set": "Added after scenarios.json was frozen (sha256 bf6ae2d3...). Not part of the dev or holdout split and not scored by scripts/readiness-eval.mjs; each case is enforced by the browser test named in 'check'.",
+  "cases": [
+    {
+      "id": "field-echo",
+      "observed": "The practice step pasted the whole deliverable field (three offers, English, about 450 characters) back as 'a small part'. The participant asked what it meant; the host had to explain it was not AI reading.",
+      "input_shape": "deliverable in English, several sentences, joined by 'or'",
+      "expected": "The step asks to pick one of the things described, without quoting the paragraph. A short single deliverable is still named.",
+      "change": "app.js smallPartStep()",
+      "check": "test/field-2026-12-16-browser.test.mjs (cases 'several offers in English', 'one short offer in Hebrew', 'one short offer in English')"
+    },
+    {
+      "id": "field-bidi",
+      "observed": "English inside the Hebrew step sentence rendered with periods on the wrong side and a Hebrew clause in the middle of a line.",
+      "input_shape": "any typed English shown inside a Hebrew sentence",
+      "expected": "Every text node that holds typed English renders left-to-right; copied and saved text is unchanged.",
+      "change": "app.js bidiText() in fact(), the next step, the offer line, the summary title and both intervention reasons",
+      "check": "test/field-2026-12-16-browser.test.mjs, check 2"
+    },
+    {
+      "id": "field-back",
+      "observed": "On the action screen the participant looked for a way back at the top and did not find it; the existing controls sat about 1,480px down on an 820px screen.",
+      "input_shape": "default path, practice choice, 390 and 1280 wide",
+      "expected": "A way back is visible without scrolling and returns to the previous step with everything written kept.",
+      "change": "app.js backFromReady() and a quiet top link on the default path",
+      "check": "test/field-2026-12-16-browser.test.mjs, check 3"
+    },
+    {
+      "id": "field-exit",
+      "observed": "The participant clicked the logo, landed on the business site in the same tab, and said it was no longer the app.",
+      "input_shape": "any external link in index.html",
+      "expected": "Every link to another site opens in a new tab; the logo's label says so. Back from another page restores the tool as it was.",
+      "change": "index.html target/rel on 11 external links",
+      "check": "test/field-2026-12-16-browser.test.mjs, checks 4 and 5"
+    },
+    {
+      "id": "field-access",
+      "observed": "The first link sent was a protected Preview that asked the participant to sign in.",
+      "expected": "Before a session the host opens the exact link in a private window.",
+      "change": "none in code; pilot protocol step",
+      "check": "manual, docs/release-readiness/pilot-protocol.md"
+    },
+    {
+      "id": "field-language",
+      "observed": "The participant chose to write in English because typing Hebrew is slow for them.",
+      "expected": "Open: English interface or English input routed to the model path.",
+      "change": "none; owner decision",
+      "check": "docs/release-readiness/owner-decisions.md"
+    },
+    {
+      "id": "field-expectation",
+      "observed": "The spoken introduction described reading a CV and checking demand; the default path runs local rules and checks no demand.",
+      "expected": "The spoken introduction matches the path being tested.",
+      "change": "none in code; pilot protocol step and owner decision on the default path",
+      "check": "docs/release-readiness/pilot-protocol.md"
+    }
+  ]
+}

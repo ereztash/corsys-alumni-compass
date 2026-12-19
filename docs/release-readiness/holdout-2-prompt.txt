@@ -1,0 +1,17 @@
+A web tool for Hebrew speakers opens with one free text box. The question above it is:
+«מה עשיתם בעצמכם ולמי זה עזר? אפשר לציין מטרה או אילוץ. בלי פרטים מזהים.»
+The people who use it: graduates of short AI courses, people who want to start working for themselves, experts in some field. They are tired, modest, in a hurry, and they write the way people really write.
+
+Write 40 such texts by 40 different invented people, and label each one. You are the author of a hidden test set for a program that reads these texts. You do not know how the program works and you must not guess; just write real sounding people and correct labels.
+
+Variety that must be in the set (each of these at least twice, mixed): rich professional experience; informal help to family, neighbours, a community, a school, an army unit or a club; a routine told in present tense; very short; very long (above 110 words); dictated to the phone without punctuation; Hebrew mixed with English words; two texts fully in English; people with paying clients already; several fields at once; someone who corrects himself or herself in the middle; someone who tells what a team or another person did; someone who says it did not work or nobody used it; an income goal per month; weekly hours that are available; numbers that are neither a goal nor available hours (prices, ages, job hours, dates); only a course; only a wish or an idea; only a list of skills or tools; no experience at all. At least 10 of the 40 must have nothing that can be read ("read": false). Spread professions widely: trades, care, kitchens, offices, farms, shops, sport, music, schools, factories, hospitals, transport, software. About half women and half men. Typing mistakes are welcome in a few texts. No names of people or companies.
+
+Labels for every text:
+- "read": true when the writer tells of at least one concrete thing that he or she did, or does regularly, for somebody, at work, or that somebody used. false when there is only a course, a wish, an opinion, a list of skills, something only others did, or something that nobody ever used and that was made only for practice.
+- "did": when read is true, the exact span from the text that tells the main thing this person did. It starts at the verb itself (without אני), it is copied character by character, and it is as short as possible while still saying what was done and on what. When there are several things, choose the one that the rest of the text is about. null when read is false.
+- "change": the exact span from the text that says what was different afterwards or what came out of it, copied character by character, without a leading ו. null when the text says nothing about a result. A request from more people for the same thing is not a change.
+- "goal_month": the number of shekels per month that the person says he or she wants to earn from this, otherwise null. A price, a salary today or a past income is not a goal.
+- "hours_week": the number of hours per week that the person says are free for this, otherwise null. The hours of a present job are not free hours. When a range is written use the lower number.
+- "kinds": one or more of the variety words above.
+
+Answer with JSON only, no code fence and no comment: {"texts":[{"id":"k01","kinds":["..."],"text":"...","read":true,"did":"...","change":null,"goal_month":null,"hours_week":null}, ...]} with ids k01 to k40. Inside the texts write a quotation mark as ״ or as an escaped \" so that the JSON stays valid.

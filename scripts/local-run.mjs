@@ -15,7 +15,7 @@ import { MODEL, SCHEMA, SYSTEM, prepareText, toItems, userMessage } from "../api
 
 const EXE = path.join(os.homedir(), "AppData/Roaming/npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe");
 const argv = process.argv.slice(2);
-const casesFile = argv.find((a) => !a.startsWith("--"));
+const casesFile = argv[0] && !argv[0].startsWith("--") ? argv[0] : null;
 const effortAt = argv.indexOf("--effort");
 const effort = effortAt >= 0 ? argv[effortAt + 1] : process.env.COMPASS_EFFORT || "low";
 if (!casesFile) {
@@ -26,7 +26,9 @@ if (!casesFile) {
 const tmp = path.join(os.tmpdir(), "alumni-compass-local");
 mkdirSync(tmp, { recursive: true });
 const sysFile = path.join(tmp, `sys-${process.pid}.txt`);
-writeFileSync(sysFile, SYSTEM, "utf8");
+const systemAt=argv.indexOf("--system-file");
+const chosenSystem=systemAt>=0?readFileSync(argv[systemAt+1],"utf8"):SYSTEM;
+writeFileSync(sysFile, chosenSystem, "utf8");
 
 function runCli(user) {
   const args = [
@@ -71,19 +73,21 @@ function runCli(user) {
 }
 
 const cases = JSON.parse(readFileSync(casesFile, "utf8"));
-const results = await Promise.all(
-  Object.entries(cases).map(async ([name, raw]) => {
+const runCase=async ([name, raw]) => {
     const text = prepareText(raw);
     if (!text) return { name, error: "too_short" };
     const run = await runCli(userMessage(text));
     const shaped = run.answer ? toItems(run.answer, text) : null;
     return { name, seconds: run.seconds, usd: run.usd, error: run.error, raw: run.answer, ...shaped };
-  }),
-);
+  };
+// Sequential mode is optional for bounded comparison. CLI usage is not a verified hard spend cap.
+const results=[];
+if(argv.includes("--sequential")){for(const entry of Object.entries(cases))results.push(await runCase(entry));}
+else results.push(...await Promise.all(Object.entries(cases).map(runCase)));
 
 mkdirSync("runs_local", { recursive: true });
 const file = path.join("runs_local", `${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
-writeFileSync(file, JSON.stringify({ model: MODEL, effort, results }, null, 2), "utf8");
+writeFileSync(file, JSON.stringify({ model: MODEL, effort, systemFile:systemAt>=0?argv[systemAt+1]:"existing", results }, null, 2), "utf8");
 
 let total = 0;
 for (const r of results) {

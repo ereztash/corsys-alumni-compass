@@ -185,6 +185,8 @@ function boot(source) {
   if (!b || b.disabled) return;
   if (b.id === "route-discover") return emit("start", "discover");
   if (b.id === "route-existing") return emit("start", "existing");
+  // The stopper answers (demand-stopper.js) carry their id; emit() drops anything outside the closed list.
+  if (b.dataset && b.dataset.stopper) return emit("stopper", b.dataset.stopper);
   const label = (b.textContent || "").trim();
   if (EXAMPLE_LABELS.includes(label)) return discovery("example");
   if (PERSONAL_LABELS.includes(label)) return discovery("personal");

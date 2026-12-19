@@ -1,0 +1,91 @@
+# PROPOSAL, NOT ACTIVE. GitHub runs only files under .github/workflows, and this one is not there.
+# Even after it is moved, nothing runs until the owner sets the repository variable DEMAND_REFRESH=on.
+#
+# What it does: scans the 27 hiring titles again, refuses a partial or blocked scan, rewrites
+# ai-demand-snapshot.js (counts and a date only) and opens a draft PR to the branch it was started on.
+# It never merges and never deploys.
+#
+# Before turning it on (owner):
+#   1. Read the terms of use of the job site. They were not checked.
+#   2. Allow GitHub Actions to create pull requests (repository settings, Actions, General).
+#   3. Run it once by hand, on a branch that has ai-demand.js (main does not have it on 17.12.2026).
+#      It is not known whether the site answers GitHub's addresses.
+name: Demand refresh
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '0 5 * * 0'   # Sunday, 07:00 Israel time in winter
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: demand-refresh
+jobs:
+  refresh:
+    if: vars.DEMAND_REFRESH == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      # The full result holds employer names. It stays in the runner's temporary folder:
+      # it is not uploaded as an artifact, not printed and not committed.
+      - name: Scan
+        run: node scripts/demand-scan.mjs --out "$RUNNER_TEMP/scan.json"
+
+      # demand-scan.mjs --write does not check the answers, so a blocked search would be written as 0 ads.
+      - name: Refuse a partial or blocked scan
+        run: |
+          cat > "$RUNNER_TEMP/guard.mjs" <<'GUARD'
+          import { readFileSync } from "node:fs";
+          import { pathToFileURL } from "node:url";
+          const scan = JSON.parse(readFileSync(process.argv[2], "utf8"));
+          const { hiringCounts } = await import(pathToFileURL(process.argv[3]).href);
+          const before = Object.values(hiringCounts).flat(), now = Object.values(scan.families).flat();
+          const sum = (rows, n) => rows.reduce((total, row) => total + n(row), 0);
+          const problems = [];
+          if (now.length !== before.length) problems.push(`${now.length} titles scanned, ${before.length} in the snapshot`);
+          for (const t of now) {
+            if (t.status !== 200) problems.push(`"${t.q}" answered ${t.status}`);
+            else if (!t.cards) problems.push(`"${t.q}" returned a page with no ads`);
+          }
+          const was = sum(before, (r) => r[1]), is = sum(now, (t) => t.recent);
+          if (is < was / 2) problems.push(`${is} matching ads, fewer than half of the ${was} in the snapshot`);
+          if (problems.length) { console.error("Nothing was written:\n- " + problems.join("\n- ")); process.exit(1); }
+          console.log(`${now.length} titles, ${is} matching ads (${was} in the snapshot)`);
+          GUARD
+          node "$RUNNER_TEMP/guard.mjs" "$RUNNER_TEMP/scan.json" "$PWD/ai-demand-snapshot.js"
+
+      # Claude in a batch, only if the owner approves it and it passes the test in proposals/README.md (point B2 in the map).
+      # It would read the ad titles between the scan and the write, and the code would count only the titles it accepted.
+      # - name: Read the titles (Message Batches, half price)
+      #   env:
+      #     ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      #   run: node scripts/demand-titles-batch.mjs "$RUNNER_TEMP/scan.json"   # not written
+
+      - name: Write the counts
+        run: node scripts/demand-scan.mjs --from "$RUNNER_TEMP/scan.json" --write
+      - run: node --test test/ai-demand.test.mjs
+        env:
+          COMPASS_REQUIRE_BROWSER: "1"
+      - name: Open a draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- ai-demand-snapshot.js; then echo "No change."; exit 0; fi
+          branch="demand-refresh/$(date -u +%F)-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add ai-demand-snapshot.js
+          git commit -m "Refresh the hiring counts"
+          git push origin "$branch"
+          # A pull request opened with this token does not start the other workflows.
+          # Close and reopen it to run the full tests before merging.
+          gh pr create --draft --base "$GITHUB_REF_NAME" --head "$branch" --title "Refresh the hiring counts" \
+            --body "Counts and a date only, from scripts/demand-scan.mjs. Close and reopen this PR to run the full tests."

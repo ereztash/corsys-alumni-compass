@@ -5,3 +5,4 @@ runs_local/
 
 .vercel
 .env*
+test-results/

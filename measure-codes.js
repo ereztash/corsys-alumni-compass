@@ -16,6 +16,8 @@ export const FAMILIES = Object.freeze({
  decision: ["check", "revise", "hold", "stop"],
  access: ["direct", "intro", "none", "unknown"],
  demand: ["unknown", "known", "asked", "paid"],
+ // With stopper=1: what stopped a buyer from this audience. The same seven ids as STOPPERS in demand-stopper.js.
+ stopper: ["price", "trust", "urgency", "risk", "effort", "self", "none"],
  action: ["practice", "locate", "intro", "discovery", "pilot"],
  copy: ["draft", "status", "next"],
  field: ["blocked", "practice_done", "contact_found", "intro_sent", "draft", "sent"],
@@ -30,14 +32,14 @@ export const FAMILIES = Object.freeze({
 // Three kinds that must never be mixed in one count:
 // observed = what the page saw the person do; reported = what the person said about the world;
 // verified = an outcome checked outside the tool. The tool never produces "verified".
-const REPORTED = new Set(["access", "demand", "field", "prior_purpose", "prior_response"]);
+const REPORTED = new Set(["access", "demand", "field", "prior_purpose", "prior_response", "stopper"]);
 export function kindOf(family, value) {
  if (family === "gate" && value === "support_grounded") return "reported";
  return REPORTED.has(family) ? "reported" : "observed";
 }
 
 // URL flags that change what the visitor sees. Stored as part of the version tag only.
-export const FLAGS = Object.freeze(["aarrr", "access", "bridge", "gate", "history", "model", "ownership", "remap", "research", "ux", "atlas_static", "demo_resume"]);
+export const FLAGS = Object.freeze(["aarrr", "access", "bridge", "gate", "history", "model", "ownership", "remap", "research", "ux", "stopper", "atlas_static", "demo_resume"]);
 export function flagsFrom(search) {
  const q = new URLSearchParams(search);
  const out = [];
