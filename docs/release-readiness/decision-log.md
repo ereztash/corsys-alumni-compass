@@ -405,6 +405,22 @@ The question of 19.12: the compass checks whether a need exists (procurement not
 
 **Undo.** Without `stopper=1` nothing changes. Deleting the branch `exp/demand-stopper-2026-12-19` returns to `a6b36d4`.
 
+## D28. One version to test: the stopper line, with `main`, measured (20.12)
+
+The request of 20.12, from the owner: one version from the stopper, with measurement, with `main` merged into it, and an updated README. The branch is `release/compass-2026-12-20`.
+
+**What is in it.** The stopper line (#49 → #51 → #52 → #55 → the stopper). `main` merged into it adds only the README, because the code of `main` is the behavioral fixes of #48, which the line already holds (10 files conflicted and were resolved to the stopper side; the diff against the stopper after the merge was `README.md` only). The open README update of 18.12 (#53) is merged too, so the README builds on it. Not in it: #54 (the early-value integration of 18.12) and #56 (the research-gap experiment, whose result was to stop).
+
+**Measuring the stopper answer.** Before this, the measured version could not see the answer: the observer maps buttons by their text, and the stopper buttons were not in the map; and the version tag had no `stopper` flag, so stopper visits could not be told apart. Now a family `stopper` (the seven ids, kind "reported") is in `measure-codes.js`, the observer reads the button's `data-stopper`, and `stopper` is in the flag list. The server imports the same lists, so a value the page could not have produced is still rejected. The line under the question said the answer "stays on this device". With consent ticked that would be false, so only then it says that the page sends which answer was chosen, and nothing else. Without consent the line and the behaviour are as before. The privacy page already lists "which ready answer you marked" among what is sent, so it is unchanged.
+
+**Checks on `ff0331d`.** In the browser at 390: with consent only `stopper:price` is sent and every batch carries the flag; without consent nothing is sent. Removing the capture line fails the first of these. The twelve behavioral checks of Gate A: 12 of 12, all valid. The 30 frozen scenarios: local rules 13/30 (counterfactuals 1/7), the recorded model run 30/30 (6/7), no hard failure on either, self-test 15/15. These are the same as on the stopper. The whole suite on the development machine: 475 tests, 474 pass, 0 skipped; the one failure is the `ready-390` screenshot (382x1664 to 382x1700), the same one waiting for the owner's approval since #51.
+
+**Not claimed.** That anyone answers the question, or that the answer predicts a sale. The measured answer is what a person reported, not a verified outcome.
+
+**Where it runs.** Pushed for a pull request to `main`, not merged; Production is unchanged and does not record measurement. Measurement and the model run only on previews of `experiment/measured-pilot-2026-12-14`, where the server settings are; that branch is moved to this version, which is a fast-forward. The participants' link points to a fixed deployment and does not change. Sending a link to anyone is the owner's decision.
+
+**Undo.** Push `experiment/measured-pilot-2026-12-14` back to `a43e42b`. Closing the pull request leaves `main` as it was.
+
 ## Not built, on purpose
 
 | What | Why not |
