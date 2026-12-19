@@ -1,0 +1,2 @@
+# The signed test fixture is compared byte for byte with its SHA-256 file: no line-ending conversion.
+test/fixtures/demand/** -text

@@ -315,6 +315,68 @@ With the new tests in the suite, the test of 16.12 for the Back button failed on
 
 **What it says about the product.** A person whose phone is short of memory can meet the same thing: they open another page, come back, the tool loads again, and what they wrote is gone. That is so today as well. It is in `remaining-risks.md`, row 38.
 
+## D25. Demand experiment 01: dated outside evidence behind one flag
+
+The question of 18.12: does a dated outside record change which business a person picks, whether they hold back, or which clarifying question they ask. Both arms of the comparison have to share the route, the questions, the local rules and the interface.
+
+| Option | For | Against |
+|---|---|---|
+| a. Add the records to the market panel that already exists | least code | both arms would show them, so the comparison measures nothing |
+| b. A screen written by hand for the test examples | quick to look good | it tests the hand that wrote it, and the mandate rules it out |
+| c. One flag, `evidence=1`, off by default and read only on the new path; records enter from a signed export through a local import with a list of allowed fields | one difference between the arms; the public route is untouched | three lines in a locked file, so the wiring is a proposal |
+
+**Chosen: c.** With the flag off, none of the new files is loaded. With it on, the buyer screen and the last screen get a slot that `demand-evidence-view.js` fills from `demand-snapshot.js`, which is empty in the repository.
+
+**What the contract does in code** (`demand-evidence.js`). The use label decides the display: full evidence, a marked hypothesis, a clarifying question only, or blocked. A record under review, past its review date, with an unchecked source or an unknown label is held back. Two records from one independence group count once. A contradiction or a disqualification blocks the action it concerns. A missing critical fact leads to a question. An organisation is shown by name only when its record may be shown, the link is a safe public one, and the source was checked; this is how the log reads "public and verified". The code gives no deal probability, no numeric confidence and no market price, and an empty answer is a valid one.
+
+**The locked file.** The wiring is three added lines in `app.js`. It is delivered as `proposals/demand-evidence.patch`, stacked on proposal 5, and tested on a temporary copy through `test/_proposal-evidence.mjs`, the way D19 did it. `app.js`, `index.html`, `api/_lib/engine.js` and the lock are byte for byte the same as the base.
+
+**Two rules changed after walking the screens.** The offer sentence the person rewrote is the direction, ahead of the earlier answers. One shared word between the person's task and the record's task leads to a question; two are a fit.
+
+**State on 18.12.** Three exports under the same name were written on that day (11:12, 11:27 and 12:00 UTC), each with its own checksum file. Their checksums, sizes and contents are in `demand-experiment-01.md`. The first holds nine records: eight wait for review, and one allows a clarifying question only, until 25.12. The two later ones hold one record that allows a clarifying question only, until 25.12, and they carry the use label on the opportunity. With any of the three the evidence arm therefore adds a note or a question and names no organisation. The full display was checked on labelled synthetic data only, which is not a verification of the connection. Which of the three is the canonical one from here on is the owner's call.
+
+**Found after the first push (18.12 to 19.12).** PR 54 was opened on the same base outside this work and was seen only after the push. The list of open PRs should have been read before building and before pushing. A trial merge of the two branches is automatic, proposal 6 applies to PR 54's `app.js`, and the tests of this branch pass in the merged tree together with PR 54's two research test files after one fix: the flag-off test now compares the whole path of each loaded file, because PR 54 adds a file with the same base name in another folder. Reading the two later exports showed two defects. A record that carries no use label of its own was held by the import. It now takes the label of its opportunity, and the import report says so (`use_from_opportunity`). A task that the export lists with no record about it was answered on the screen with "there is outside evidence under review". It now gets the note that such a task does not yet appear in the evidence (`no_signals_for_task`). Each fix has a test and a deliberate break that fails it. The details are in `demand-experiment-01.md`.
+
+**Tests.** 45 for the rules, the import and the locks, 41 in the browser (at 390 and 1280, one of them at 320), 10 for the batch runner; all 96 pass locally on 19.12. Deliberate breaks on a temporary copy, rerun after the last change: 88, 25 and 32. Every break failed at least one test, and every unit test, every batch test and every browser test at 390 and 320 was failed at least once (the browser tests at 1280 check the same rules and were not part of the break runs). The whole suite locally at the first commit (`d268c40`): 460 tests, 458 pass, and the 2 that fail are the two that failed before the change (`ready-390`, and the Back test of D24). In CI on `d268c40` (run 50396325352): 463 tests, 462 pass, and the one that fails is `ready-390`; the result for the follow-up commit is in PR 55's description.
+
+**Not claimed.** That scores improved. The outside evaluation has not run, and the evaluator's cases were not opened.
+
+**Cost.** No paid model runs. **Left to the owner:** the wording in the panel, the three lines in `app.js`, and whether records about real organisations enter the repository. Until then the real snapshot stays outside it.
+
+**Undo.** Without `evidence=1` nothing changes. Without the patch the new code is never loaded. Deleting the branch `exp/demand-evidence-01` returns to the state of PR 52.
+
+## D26. The founder is the first user (order of development, 18.12)
+
+On 18.12 the owner changed the order of development. The tool first has to prove economic value for the founder of the business as its first user, and is generalised to other people afterwards. The wider aim of the tool stays.
+
+| Option | For | Against |
+|---|---|---|
+| a. Keep building for a general graduate first | the public route keeps moving | value stays unproven with any one person |
+| b. Write the founder's profile and habits into the rules | fast results for one person | the engine is fitted to one person, and private facts end up in code that is sent to the browser |
+| c. One general engine; the founder's profile, private data and sources stay outside the repository and enter as input only | the same engine can be tested on another person later | every run on the founder is a local run |
+
+**Chosen: c.** The order is the owner's decision. The separation is how this log reads the rule against turning one person's traits into general rules.
+
+**What changed in the product code on this day.** The decision itself changed no product code. The batch runner of D25 is the tool for running the engine on one person's descriptions from a file kept outside the repository.
+
+**First run, 18.12.** Four general descriptions of the founder's own work, both arms, the real export, through the batch runner, outside the repository: eight runs. The tool named no person, organisation or date in any of them. The evidence arm added one note, that the checked records hold no task like the one described. The first of the four success tests was therefore not met on this day.
+
+**Second run, 19.12.** The same four descriptions, both arms, on the export that PR 54 reviewed (SHA-256 `587dc511a9c2…`), again through the batch runner and outside the repository: eight runs, all complete. In the evidence arm the buyer screen added the same note in all four: the outside evidence checked up to that day does not yet list a task like the one described. This run also named no person, organisation or dated event, so the first success test is still not met.
+
+**Gaps the run showed.**
+
+1. The "why now" that moves the founder's own work is a dated event with a specific person: a follow-up set in a call, an answer by mail, an interview in the calendar. The tool reads a public export only.
+2. The tool was built for a person who has not sold yet. A stage for selling again what was already bought is missing: a service that was bought several times is still offered a pilot to test.
+3. The draft opens with what the sender did. The founder's own rule is that a message opens with something of the recipient's.
+4. Neither the tool nor the existing queue reads what a person answered after a proposal.
+5. Names and call content stay out of code that is sent to the browser. A run on the founder's own list is therefore local only, or on codes. Which of the two is the owner's decision.
+
+**The four success tests, kept apart.** One: the tool finds for the founder an opportunity they would have missed, or advances an existing one, up to income received. Two: the process can be repeated. Three: the mechanism moves to a person with other traits. Four: another person is willing to pay for it. Each is reported on its own.
+
+**Not done without the owner.** Contact with any person, a change in the customer records or in a running automation, a merge, a production deployment.
+
+**Undo.** This entry records an order of work. Reverting it is a new entry.
+
 ## Not built, on purpose
 
 | What | Why not |
