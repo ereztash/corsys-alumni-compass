@@ -87,6 +87,7 @@ const read=b=>b.evaluate(`(()=>({
  question:document.querySelector(".demand-stopper legend")?.textContent||"",
  choices:[...document.querySelectorAll(".demand-stopper [data-stopper]")].map(x=>x.dataset.stopper),
  step:document.querySelector(".stopper-step")?.textContent||"",
+ stepPlace:(()=>{const x=document.querySelector(".stopper-step");if(!x)return "";if(x.closest("details:not([open])"))return "folded";return x.closest(".next-focus")?"next-focus":"elsewhere";})(),
  screen:[...document.querySelectorAll("h2")].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim()).join(" | "),
  text:document.body.innerText
 }))()`);
@@ -105,6 +106,7 @@ test("with the flag on: the question after the demand answer, and the answer on 
   assert.equal(s.screen,READY_SCREEN,"the ready screen");
   assert.match(s.step,new RegExp(PRICE.label));
   assert.ok(s.step.includes(PRICE.next));
+  assert.equal(s.stepPlace,"next-focus","the line is in the visible next-step box, not in a folded section");
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });

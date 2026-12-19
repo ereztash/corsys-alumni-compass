@@ -62,12 +62,18 @@ export function renderStopper(parent,j,done){
  }
  return box;
 }
-// On the next-step card: what was reported, and the step that answers it.
+// What was reported, and the step that answers it. Called from the next-step card, which sits in a folded section;
+// the line goes to the visible next-step box of the same screen when there is one, so it is seen without opening anything.
+function visibleHost(parent){
+ let top=parent;
+ while(top.parentNode)top=top.parentNode;
+ return top.querySelector?.(".next-focus")||parent;
+}
 export function renderStopperStep(parent,j){
  if(!stopperOn()||!j?.stopper||j.stopper.buyer!==buyerOf(j))return null;
  const s=stopperFor(j.stopper.id);
  if(!s)return null;
- const box=add("div",undefined,parent,"stopper-step");
+ const box=add("div",undefined,visibleHost(parent),"stopper-step");
  add("p","מה עצר קונים מהקהל הזה: "+s.label,box,"small");
  add("p",s.next,box);
  return box;

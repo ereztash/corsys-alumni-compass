@@ -869,6 +869,11 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .early-access{margin-block:.65rem;}
 .early-access fieldset{border:0;padding:0;margin:.5rem 0;min-width:0;}
 .early-access[hidden]{display:none;}
+/* stopper=1: the question after the demand answer, framed like the other question groups. */
+.demand-stopper{border:0;padding:0;margin:1.25rem 0 0;min-width:0;}
+.demand-stopper legend{padding:0;font-weight:700;margin-block-end:4px;}
+.stopper-step{margin-block-start:.75rem;}
+.stopper-step p{font-size:15px;line-height:1.6;margin-block:0 .25rem;}
 
 /* Atomic visual contract: one opt-in source of truth for Compass UX.
    Preserve the base stylesheet for the non-pilot experience.
