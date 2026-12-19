@@ -1,0 +1,37 @@
+{
+ "note": "Filled in by hand on 19.12.2026 after opening the official index page and the two documents attached to it. Public sources only; the contact person named on the page is left out on purpose.",
+ "route": ["official_index", "source_document"],
+ "alternate_used": "",
+ "cost": {"usd": 0, "calls": 3},
+ "opened_files": [
+  {"what": "official index page", "url": "https://mr.gov.il/ilgstorefront/he/p/4000625099", "http": 200},
+  {"what": "tender booklet (docx)", "sha256": "b1ee6aae8798475f1369497abc951fefcf37dca2ea3a555049f6dcfc516fdcc7", "clauses_read": ["בדיקת איכות מדגמית של קבצי ה-Image", "בקרה חוזרת לגבי 10 קבצי Image בכל ספריה", "אי התאמה לקובץ הבקרה: יסומן כחריג וידווח למזמין"]},
+  {"what": "press notice (pdf)", "sha256": "297fa9fba5bb416dbdf2897a6813739c8ae7e78141fa6e5a713bcedf0f4a3f47"}
+ ],
+ "candidates": [
+  {
+   "opened": true,
+   "source_url": "https://mr.gov.il/ilgstorefront/he/p/4000625099",
+   "source_type": "primary_rfp",
+   "body": "משרד האוצר - מינהל הרכש הממשלתי",
+   "task": "בדיקת איכות מדגמית של קבצי Image, בקרה חוזרת ומפתוח מול קובץ בקרה עם סימון חריגים",
+   "observed_fact": "בחוברת המכרז המרכזי לשירותי סריקה, מפתוח ודיגיטציה, שפורסם ב-29.11.2026, הספק נדרש לבצע בדיקת איכות מדגמית של הקבצים הסרוקים, בקרה חוזרת בספריות שנמצאו בהן ליקויים, ולסמן כחריג מסמך שאינו תואם לקובץ הבקרה.",
+   "published_at": "2026-11-29",
+   "independence_group": "il-gpa-central-tender-04-2026",
+   "use_allowed": "SHOW_AS_HYPOTHESIS",
+   "alternative_explanation": "בקרת האיכות היא חלק מחבילת השירות של ספק סריקה זוכה, בתנאי סף של מיליוני עמודים בשנה. לא ידוע שהיא נרכשת בנפרד, או שבוגר יחיד יכול לספק אותה."
+  },
+  {
+   "opened": true,
+   "source_url": "https://mr.gov.il/ilgstorefront/he/p/attachment/005056BF4F1A1FE1BAFCF76EEBD1D301/%D7%9E%D7%95%D7%93%D7%A2%D7%94%20%D7%9C%D7%A2%D7%99%D7%AA%D7%95%D7%A0%D7%95%D7%AA%20%D7%91%D7%A2%D7%91%D7%A8%D7%99%D7%AA",
+   "source_type": "primary_rfp",
+   "body": "משרד האוצר - מינהל הרכש הממשלתי",
+   "task": "אספקת שירותי סריקה, מפתוח ודיגיטציה למשרדי הממשלה",
+   "observed_fact": "מודעה לעיתונות על אותו מכרז מרכזי, מאותו יום: שני סלים ועד ארבעה זוכים, ומשקל של עשרה אחוזים לקטגוריית המפתוח בהצעת המחיר.",
+   "published_at": "2026-11-29",
+   "independence_group": "il-gpa-central-tender-04-2026",
+   "use_allowed": "SHOW_AS_HYPOTHESIS",
+   "alternative_explanation": "זה אותו פרסום בניסוח קצר, ולא מקור נפרד."
+  }
+ ]
+}

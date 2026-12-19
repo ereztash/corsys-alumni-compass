@@ -1,0 +1,14 @@
+{
+ "note": "SYNTHETIC graduate. Written for this demonstration; no user wrote it. The base snapshot is the marked synthetic fixture.",
+ "input": {
+  "task": {"key": "archive-qa", "version": "v1", "approved": true, "text": "בדיקת איכות מדגמית של קבצים סרוקים ומפתוח עם סימון חריגים"},
+  "direction_version": "syn-dir-1",
+  "needed_evidence": "primary_rfp",
+  "valid_until": "2027-01-05",
+  "public_wording": "בדיקת איכות מדגמית ומפתוח של מסמכים סרוקים",
+  "checked_sources": [],
+  "question": {"text": "האם בקרת האיכות והמפתוח נדרשים כעבודה מוגדרת במסמך רכש, או רק כחלק כללי משירות הסריקה?", "audience": "public_source"},
+  "market": "IL"
+ },
+ "profile": {"direction": "בדיקת איכות מדגמית של קבצים סרוקים ומפתוח עם סימון חריגים", "experience": "עבדתי בארכיון וסרקתי תיקים (נתוני בדיקה)"}
+}
