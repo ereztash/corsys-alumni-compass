@@ -401,6 +401,8 @@ The question of 19.12: the compass checks whether a need exists (procurement not
 
 **Cost.** No paid model runs in the product.
 
+**Where it runs.** The branch was pushed on 19.12, on the owner's word, for a Vercel preview only. It is not merged, and Production is unchanged.
+
 **Undo.** Without `stopper=1` nothing changes. Deleting the branch `exp/demand-stopper-2026-12-19` returns to `a6b36d4`.
 
 ## Not built, on purpose
