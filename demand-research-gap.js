@@ -16,7 +16,7 @@
 //
 // What it never does: change the user's choice, the private recommendation or an automatic draft; write to any queue;
 // call a model or the network by itself; count a research result as revenue.
-import {SCHEMA,USES,SOURCE_TYPES,isDay,safeLink,readSnapshot,decide,taskFit,PASS} from "./demand-evidence.js";
+import {SCHEMA,USES,SOURCE_TYPES,isDay,safeLink,readSnapshot,decide} from "./demand-evidence.js";
 
 export const GAP_FLAG="researchGap";
 export const GAP_REASONS=["task_differs","no_signals_for_task"];
@@ -24,8 +24,8 @@ export const ACTIONS=["none","use_existing","clarify","bounded_research","stop"]
 /** The one route a bounded attempt may take: an official public index, and from it the source document itself. */
 export const ROUTE=["official_index","source_document"];
 /** What a candidate source has to pass before it becomes evidence. Each one is a reason in the journal when it fails. */
-export const DISQUALIFIERS=["source_not_opened","source_link_unsafe","body_unknown","source_type_differs","task_mismatch","task_uncertain",
- "undated","dated_in_future","independence_unknown","repeat_source","already_checked","use_not_allowed","no_alternative_explanation","fact_missing","private_detail","over_budget"];
+export const DISQUALIFIERS=["source_not_opened","source_link_unsafe","body_unknown","source_type_differs","buyer_unknown","buyer_differs",
+ "source_text_missing","quote_not_in_source","task_mismatch","task_partial","task_uncertain","undated","dated_in_future","independence_unknown","repeat_source","already_checked","use_not_allowed","no_alternative_explanation","fact_missing","private_detail","over_budget"];
 // A research result may be shown at most as a hypothesis while it rests on one independent source.
 const ONE_SOURCE_CAP="SHOW_AS_HYPOTHESIS";
 const ALLOWED_USES=["DISCOVERY_ONLY","SHOW_AS_HYPOTHESIS","SHOW_WITH_EVIDENCE"];
@@ -35,6 +35,21 @@ const hex64=v=>typeof v==="string"&&/^[0-9a-f]{64}$/.test(v);
 const key=v=>typeof v==="string"&&/^[\w.:-]{1,60}$/.test(v);
 const PRIVATE=/@|https?:|www\.|\d[\d\s-]{6,}\d/i;
 const stricter=(a,b)=>USES.indexOf(a)<=USES.indexOf(b)?a:b;
+const flat=v=>str(v).replace(/\s+/g," ");
+
+/**
+ * The parts of a task that a source has to show, each one on its own. Given as task.components, or else read from the
+ * task text, split at commas, semicolons and plus signs, with what is in brackets left out.
+ */
+export function componentsOf(task){
+ if(Array.isArray(task?.components))return task.components.map(flat);
+ return flat(str(task?.text).replace(/\([^)]*\)/g," ")).split(/\s*[,;+،]\s*/).map(flat).filter(c=>c.length>=3).slice(0,8);
+}
+const badComponents=t=>{
+ if(t.components!=null&&(!Array.isArray(t.components)||!t.components.length||t.components.length>8||t.components.some(c=>typeof c!=="string"||flat(c).length<3||flat(c).length>120)))return true;
+ const c=componentsOf(t);
+ return !c.length||c.some(x=>PRIVATE.test(x));
+};
 
 /** The flag is on only when the address says researchGap=1. Anything else, including no address, keeps it off. */
 export const flagOn=search=>{try{return new URLSearchParams(typeof search==="string"?search:"").get(GAP_FLAG)==="1";}catch{return false;}};
@@ -51,7 +66,10 @@ const canonical=v=>Array.isArray(v)?"["+v.map(canonical).join(",")+"]":v&&typeof
 /**
  * Checks the input before anything leaves. Returns the first problem, or "".
  * @param {object} input
- *   task: {key, version, approved:true, text}: the task version the graduate approved, in their words.
+ *   task: {key, version, approved:true, text, components?}: the task version the graduate approved, in their words.
+ *     components: the parts a source has to show, 1 to 8 short strings. Left out, they are read from text (componentsOf).
+ *   buyer_roles: the kinds of body that would buy the task, 1 to 4 short keys, such as "law_office" or "tender_submitter".
+ *     A source from any other kind of body is a different task, whatever words it shares with this one.
  *   direction_version: the version of the direction the decision was made for.
  *   base_checksum: sha256 of the snapshot the decision was made on.
  *   needed_evidence: the source type that would settle the question (one of SOURCE_TYPES).
@@ -68,6 +86,8 @@ export function unsafeInput(input){
  const t=i.task;
  if(!t||t.approved!==true)return "task_not_approved";
  if(!key(t.key)||!key(t.version)||!str(t.text)||str(t.text).length>400)return "task";
+ if(badComponents(t))return "task_components";
+ if(!Array.isArray(i.buyer_roles)||!i.buyer_roles.length||i.buyer_roles.length>4||!i.buyer_roles.every(key))return "buyer_roles";
  if(!key(i.direction_version))return "direction_version";
  if(!hex64(i.base_checksum))return "base_checksum";
  if(!SOURCE_TYPES.includes(i.needed_evidence))return "needed_evidence";
@@ -146,17 +166,43 @@ export async function planJob(gap,input,plan={}){
  const what={direction_version:input.direction_version,base_checksum:input.base_checksum,task_key:input.task.key,task_version:input.task.version,
   market:str(input.market),question:gap.question.text,source_type:input.needed_evidence};
  const job_id="gap-"+(await sha256(canonical(what))).slice(0,24);
- return {job_id,...what,task_text:str(input.task.text),public_wording:gap.task.public_wording,valid_until:input.valid_until,
+ return {job_id,...what,task_text:str(input.task.text),components:componentsOf(input.task),buyer_roles:[...input.buyer_roles],public_wording:gap.task.public_wording,valid_until:input.valid_until,
   budget:{max_sources,max_minutes},deadline,route:[...ROUTE],alternate:["role","wording"].includes(plan.alternate)?plan.alternate:"",
   disqualifiers:[...DISQUALIFIERS],checked_sources:input.checked_sources.map(s=>s.source_url)};
+}
+
+/** Which components of the job a candidate covers, each by a quote found word for word in its source text. */
+export function coverage(x,job){
+ const n=Array.isArray(job.components)?job.components.length:0,text=flat(x?.source_text);
+ if(!n)return {problem:"task_uncertain"};
+ if(!text||text.length>4000)return {problem:"source_text_missing"};
+ if(!Array.isArray(x.covers))return {problem:"task_uncertain"};
+ const covered=new Set();let unquoted=false,shape=false,priv=false;
+ for(const c of x.covers){
+  const i=c?.component,q=flat(c?.quote);
+  if(!Number.isInteger(i)||i<0||i>=n||q.length<4||q.length>200){shape=true;continue;}
+  if(PRIVATE.test(q)){priv=true;continue;}
+  if(!text.includes(q)){unquoted=true;continue;}
+  covered.add(i);
+ }
+ const cov={covered:[...covered].sort((a,b)=>a-b),missing:[...Array(n).keys()].filter(i=>!covered.has(i))};
+ return {cov,unquoted,shape,priv};
 }
 
 // ---- 3. may this source be used? ------------------------------------------------------------------------------------
 /**
  * A candidate is what the research route found, already written down field by field:
- * {opened, source_url, source_type, body, task, observed_fact, published_at, independence_group, use_allowed, alternative_explanation}
+ * {opened, source_url, source_type, body, buyer_role, source_text, covers, task, observed_fact, published_at,
+ *  independence_group, use_allowed, alternative_explanation}
  * body: the organisation or office that published it. A private person is never a body here.
- * @returns {{accepted:boolean,reasons:string[]}}
+ * buyer_role: what kind of body it is, one key. It has to be one of job.buyer_roles.
+ * source_text: the words of the source document as they were when it was opened, up to 4000 characters. It is read
+ *   here and kept nowhere.
+ * covers: [{component, quote}]: for each component of the task the source shows, its index in job.components and a
+ *   quote that appears word for word in source_text. Every component has to be covered. A source that covers some of
+ *   them is recorded as task_partial, with what it covered and what it missed, and is not evidence.
+ * Sharing words with the task is not a match: the match is made component by component, and each one has its quote.
+ * @returns {{accepted:boolean,reasons:string[],coverage:{covered:number[],missing:number[]}|null}}
  */
 export function acceptEvidence(c,job,{day,seen=[]}={}){
  const reasons=[],x=c&&typeof c==="object"?c:{};
@@ -165,8 +211,20 @@ export function acceptEvidence(c,job,{day,seen=[]}={}){
  if(!link)reasons.push("source_link_unsafe");
  if(!str(x.body))reasons.push("body_unknown");
  if(x.source_type!==job.source_type)reasons.push("source_type_differs");
- const fit=taskFit(job.task_text,str(x.task));
- if(fit.status!==PASS)reasons.push(fit.status==="UNKNOWN"?"task_uncertain":"task_mismatch");
+ if(!key(x.buyer_role))reasons.push("buyer_unknown");
+ else if(!(job.buyer_roles??[]).includes(x.buyer_role))reasons.push("buyer_differs");
+ const fit=coverage(x,job);
+ let cov=null;
+ if(fit.problem)reasons.push(fit.problem);
+ else{
+  cov=fit.cov;
+  if(fit.unquoted)reasons.push("quote_not_in_source");
+  if(fit.shape&&!cov.covered.length)reasons.push("task_uncertain");
+  if(fit.priv)reasons.push("private_detail");
+  if(!cov.covered.length)reasons.push("task_mismatch");
+  else if(cov.missing.length)reasons.push("task_partial");
+ }
+ if(!str(x.task))reasons.push("task_uncertain");
  if(!isDay(x.published_at))reasons.push("undated");else if(x.published_at>day)reasons.push("dated_in_future");
  if(!key(x.independence_group))reasons.push("independence_unknown");
  else if(seen.includes(x.independence_group))reasons.push("repeat_source");
@@ -175,7 +233,8 @@ export function acceptEvidence(c,job,{day,seen=[]}={}){
  if(!str(x.alternative_explanation))reasons.push("no_alternative_explanation");
  if(!str(x.observed_fact))reasons.push("fact_missing");
  if([x.observed_fact,x.body,x.alternative_explanation].some(v=>typeof v==="string"&&PRIVATE.test(v)))reasons.push("private_detail");
- return {accepted:!reasons.length,reasons};
+ const uniq=[...new Set(reasons)];
+ return {accepted:!uniq.length,reasons:uniq,coverage:cov};
 }
 
 // ---- 4. a temporary snapshot for decide() ---------------------------------------------------------------------------
@@ -256,7 +315,8 @@ export async function runJob(job,{journal,adapter=null,base,profile={},answers,c
   if(n>=job.budget.max_sources){skipped.push({source:at,reasons:["over_budget"]});return;}
   const v=acceptEvidence(c,job,{day,seen});
   if(c&&key(c.independence_group))seen.push(c.independence_group);
-  if(v.accepted)accepted.push(c);else skipped.push({source:at,reasons:v.reasons});
+  if(v.accepted)accepted.push(c);
+  else skipped.push(v.coverage&&v.reasons.includes("task_partial")?{source:at,reasons:v.reasons,coverage:v.coverage}:{source:at,reasons:v.reasons});
  });
  if(!accepted.length)
   return {status:"no_usable_evidence",record:write({status:"no_usable_evidence",...common,changed_decision:false,accepted:[],skipped,

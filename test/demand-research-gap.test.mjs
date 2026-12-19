@@ -8,7 +8,7 @@ import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {readSnapshot,decide} from "../demand-evidence.js";
 import {build,sha256} from "../scripts/demand-import.mjs";
-import {GAP_REASONS,flagOn,unsafeInput,readGap,planJob,acceptEvidence,toSnapshot,decideWithGap,runJob,commercialTracking} from "../demand-research-gap.js";
+import {GAP_REASONS,flagOn,unsafeInput,readGap,planJob,acceptEvidence,componentsOf,toSnapshot,decideWithGap,runJob,commercialTracking} from "../demand-research-gap.js";
 import {main as localMain} from "../scripts/research-gap-local.mjs";
 
 const FIXTURE=fileURLToPath(new URL("./fixtures/demand/compass-demand-v1.synthetic.json",import.meta.url));
@@ -24,18 +24,24 @@ const COLLECT_TASK="לבנות גיליון שמעדכן סטטוס גבייה �
 const COLLECT={direction:COLLECT_TASK,experience:"אני מנהלת חשבונות בחברת שירות"};
 const noCollectSignals=raw=>{raw.signals=raw.signals.filter(s=>s.opportunity_id!=="SYN-OPP-03");};
 
-const input=(over={})=>({task:{key:"archive-qa",version:"v1",approved:true,text:ARCHIVE_TASK},direction_version:"dir-1",base_checksum:SHA,
+const ARCHIVE_PARTS=["בדיקת איכות מדגמית של קבצים סרוקים","מפתוח","סימון חריגים"];
+const input=(over={})=>({task:{key:"archive-qa",version:"v1",approved:true,text:ARCHIVE_TASK,components:ARCHIVE_PARTS},buyer_roles:["archive_body"],direction_version:"dir-1",base_checksum:SHA,
  needed_evidence:"primary_rfp",valid_until:"2027-01-31",public_wording:"בדיקת איכות מדגמית ומפתוח של מסמכים סרוקים",checked_sources:[],
  question:{text:"האם בקרת האיכות נרכשת בנפרד מהסריקה, או כלולה אצל ספק הסריקה?",audience:"public_source"},market:"IL",day:DAY,...over});
-const collectInput=(over={})=>input({task:{key:"collect-sync",version:"v1",approved:true,text:COLLECT_TASK},public_wording:"עדכון סטטוס גבייה בין שתי מערכות",
+const collectInput=(over={})=>input({task:{key:"collect-sync",version:"v1",approved:true,text:COLLECT_TASK,components:["עדכון סטטוס גבייה","העברה לשתי המערכות"]},public_wording:"עדכון סטטוס גבייה בין שתי מערכות",
  needed_evidence:"job",...over});
 
 // A candidate as the research route writes it down after opening the source. Synthetic body, reserved address.
+// source_text is what the source said when it was opened; each covered component quotes it word for word.
+const ARCHIVE_TEXT="חוברת המכרז מחייבת בדיקת איכות מדגמית של קבצי Image, מפתוח מול קובץ בקרה וסימון חריגים בכל אצווה (נתוני בדיקה)";
+const ARCHIVE_COVERS=[{component:0,quote:"בדיקת איכות מדגמית"},{component:1,quote:"מפתוח מול קובץ בקרה"},{component:2,quote:"סימון חריגים"}];
 const CAND=(over={})=>({opened:true,source_url:"https://synthetic-source.invalid/rfp/scan-01",source_type:"primary_rfp",body:"מינהל דוגמה (נתוני בדיקה)",
+ buyer_role:"archive_body",source_text:ARCHIVE_TEXT,covers:ARCHIVE_COVERS,
  task:"בדיקת איכות מדגמית של קבצי Image ומפתוח עם סימון חריגים מול קובץ בקרה",observed_fact:"חוברת המכרז מחייבת בדיקת איכות מדגמית ובקרה חוזרת (נתוני בדיקה)",
  published_at:"2026-11-29",independence_group:"syn-rfp-1",use_allowed:"SHOW_WITH_EVIDENCE",alternative_explanation:"ייתכן שהבקרה כלולה בחבילת הספק ולא נרכשת בנפרד (נתוני בדיקה)",...over});
 const COLLECT_CAND=(over={})=>CAND({source_url:"https://synthetic-source.invalid/job/collect-01",source_type:"job",task:"עדכון סטטוס גבייה בגיליון והעברתו לשתי המערכות",
- observed_fact:"מודעת דרושים לתפקיד שכולל עדכון סטטוס גבייה בשתי מערכות (נתוני בדיקה)",independence_group:"syn-job-1",...over});
+ observed_fact:"מודעת דרושים לתפקיד שכולל עדכון סטטוס גבייה בשתי מערכות (נתוני בדיקה)",independence_group:"syn-job-1",
+ source_text:"דרוש/ה לעדכון סטטוס גבייה בגיליון והעברתו לשתי המערכות (נתוני בדיקה)",covers:[{component:0,quote:"עדכון סטטוס גבייה"},{component:1,quote:"לשתי המערכות"}],...over});
 
 const memJournal=(start=[])=>{const rows=[...start];return {rows,list:()=>rows.map(r=>structuredClone(r)),append:r=>rows.push(structuredClone(r))};};
 const mockAdapter=(candidates,over={})=>{const a={name:"mock",authorised:true,calls:0,attempt:async()=>{a.calls++;return {route:["official_index","source_document"],candidates:structuredClone(candidates),cost:{usd:0,calls:1},...over};}};return a;};
@@ -143,6 +149,7 @@ test("unsafe input: no task leaves, and the reason names the field",()=>{
  const cases={task_not_approved:input({task:{...input().task,approved:false}}),task:input({task:{...input().task,key:"a b"}}),direction_version:input({direction_version:""}),
   base_checksum:input({base_checksum:"abc"}),needed_evidence:input({needed_evidence:"rumour"}),valid_until:input({valid_until:"31.1.2027"}),
   public_wording:input({public_wording:"פנו אלינו ב-https://example.org"}),checked_sources:input({checked_sources:[{}]}),
+  task_components:input({task:{...input().task,components:[]}}),buyer_roles:input({buyer_roles:[]}),
   question:input({question:{text:"התקשרו 050-1234567",audience:"public_source"}}),market:input({market:"israel"})};
  for(const [why,i] of Object.entries(cases)){
   assert.equal(unsafeInput(i),why,why);
@@ -228,8 +235,12 @@ test("unsuitable evidence: each failed rule is a reason, and no usable evidence 
  assert.ok(why(CAND({source_url:"https://docs.google.com/x"})).includes("source_link_unsafe"));
  assert.ok(why(CAND({body:""})).includes("body_unknown"));
  assert.ok(why(CAND({source_type:"job"})).includes("source_type_differs"));
- assert.ok(why(CAND({task:"שליחת תזכורות לתורים במרפאה"})).includes("task_mismatch"));
- assert.ok(why(CAND({task:"סימון ספרים בספרייה"})).some(r=>/^task_/.test(r)));
+ assert.ok(why(CAND({covers:[]})).includes("task_mismatch"));
+ assert.ok(why(CAND({covers:"הכול"})).includes("task_uncertain"));
+ assert.ok(why(CAND({covers:[{component:0,quote:"סימון ספרים בספרייה"}]})).includes("quote_not_in_source"));
+ assert.ok(why(CAND({source_text:""})).includes("source_text_missing"));
+ assert.ok(why(CAND({buyer_role:""})).includes("buyer_unknown"));
+ assert.ok(why(CAND({task:""})).includes("task_uncertain"));
  assert.ok(why(CAND({published_at:""})).includes("undated"));
  assert.ok(why(CAND({published_at:"2026-12-20"})).includes("dated_in_future"));
  assert.ok(why(CAND({independence_group:""})).includes("independence_unknown"));
@@ -237,12 +248,39 @@ test("unsuitable evidence: each failed rule is a reason, and no usable evidence 
  assert.ok(why(CAND({use_allowed:"DO_NOT_RECOMMEND"})).includes("use_not_allowed"));
  assert.ok(why(CAND({alternative_explanation:""})).includes("no_alternative_explanation"));
  assert.ok(why(CAND({observed_fact:"פנו לאיש הקשר ב-02-5551234"})).includes("private_detail"));
- const f=await flow({base:snap(),profile:ARCHIVE,inp:input(),adapter:mockAdapter([CAND({task:"שליחת תזכורות לתורים במרפאה"}),CAND({opened:false,independence_group:"syn-rfp-2"})])});
+ const f=await flow({base:snap(),profile:ARCHIVE,inp:input(),adapter:mockAdapter([CAND({covers:[]}),CAND({opened:false,independence_group:"syn-rfp-2"})])});
  assert.equal(f.res.status,"no_usable_evidence");
  assert.equal(f.res.record.changed_decision,false);
  assert.equal(f.res.record.skipped.length,2);
  assert.ok(!/no_demand|no demand exists|אין ביקוש/.test(JSON.stringify(f.res.record)));
  assert.match(f.res.record.hypothesis,/says nothing about demand/);
+});
+
+// ---- the task is matched component by component, and by who would buy it ---------------------------------------------
+test("components: shared words are not a match; a body of another kind is a different task, and a partial source is logged, not used",async()=>{
+ const job=await planJob(readGap(decide(snap(),ARCHIVE,ANSWERS),input(),{flag:true}),input(),{deadline:"2026-12-09"});
+ assert.deepEqual(job.components,ARCHIVE_PARTS);
+ assert.deepEqual(job.buyer_roles,["archive_body"]);
+ // the same words, quoted in full, from a body that would not buy the task (as a court is not a law office)
+ const other=acceptEvidence(CAND({buyer_role:"court"}),job,{day:DAY});
+ assert.equal(other.accepted,false);
+ assert.deepEqual(other.reasons,["buyer_differs"]);
+ // two of three components: not evidence, and the journal says what was covered and what was missing
+ const two=ARCHIVE_COVERS.slice(0,2);
+ assert.deepEqual(acceptEvidence(CAND({covers:two}),job,{day:DAY}).reasons,["task_partial"]);
+ const f=await flow({base:snap(),profile:ARCHIVE,inp:input(),adapter:mockAdapter([CAND({covers:two})])});
+ assert.equal(f.res.status,"no_usable_evidence");
+ assert.deepEqual(f.res.record.skipped,[{source:"https://synthetic-source.invalid/rfp/scan-01",reasons:["task_partial"],coverage:{covered:[0,1],missing:[2]}}]);
+ // a quote that the source text does not hold covers nothing, even when it is the component itself
+ assert.deepEqual(acceptEvidence(CAND({covers:[...two,{component:2,quote:"סימון חריגים בתיקי ארכיון"}]}),job,{day:DAY}).reasons,["quote_not_in_source","task_partial"]);
+ // the source text is read and kept nowhere
+ const ok=await flow({base:snap(),profile:ARCHIVE,inp:input(),adapter:mockAdapter([CAND()])});
+ assert.ok(!JSON.stringify(ok.res.record).includes("בכל אצווה")&&!JSON.stringify(ok.res.temp).includes("בכל אצווה"));
+});
+
+test("components are read from the task text when they are not given",()=>{
+ assert.deepEqual(componentsOf({text:"קליטת תיקים מהמייל, תיוק בדרייב + מילוי טפסים (90 תיקים)"}),["קליטת תיקים מהמייל","תיוק בדרייב","מילוי טפסים"]);
+ assert.deepEqual(componentsOf({text:"x",components:[" א  ב "]}),["א ב"]);
 });
 
 test("repeat source: a second record of the same independence group, or a link already checked, is not new evidence",async()=>{
