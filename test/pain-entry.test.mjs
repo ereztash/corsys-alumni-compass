@@ -4,11 +4,14 @@
 //  - with the flag on: six answers in the customers' words take the place of the two routes; each of the first five
 //    puts one line above the unchanged first question, and that line always leads back to what the person already did;
 //    "something else" goes to the same question with no line; "I already have a direction" opens the existing route;
+//  - above every bridge, one line answers the doubt "is this worth anything?" with a real case, not with reassurance;
+//  - at the end of the directions, the closing question asks what the person would expect if it worked perfectly;
+//    its answer stays in the page and is never sent;
 //  - the measured version sends only closed codes for the answer.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {painOn,PAINS,COPY,painFor,bridgeFor} from "../pain-entry.js";
+import {painOn,PAINS,COPY,painFor,bridgeFor,renderPainClosing} from "../pain-entry.js";
 import {FAMILIES,FLAGS,flagsFrom,kindOf,validatePayload} from "../measure-codes.js";
 import {chrome,openBrowser} from "./_browser.mjs";
 import {actions} from "./_journey.mjs";
@@ -34,6 +37,17 @@ test("six answers; every bridge leads back to what the person already did, and p
  assert.equal(painFor("nothing"),null);
 });
 
+test("the worth line points to a real case, and the closing question asks what the person would expect",()=>{
+ assert.ok(COPY.worth.includes("שווה משהו")&&COPY.worth.includes("כבר היה צריך"),"the doubt, answered by what someone already needed");
+ assert.ok(!/מובטח|נבטיח|תקבלו|₪/.test(COPY.worth+COPY.closing+COPY.closingLead));
+ assert.ok(COPY.closing.includes("עובד מושלם")&&COPY.closing.includes("מצפה מכם"));
+ assert.ok(COPY.closingLead.includes("לא נשלח"),"the page says the answer is not sent");
+ const src=readFileSync(new URL("../pain-entry.js",import.meta.url),"utf8");
+ const fn=src.slice(src.indexOf("export function renderPainClosing"));
+ assert.ok(!/fetch|localStorage|sessionStorage|dataset|emit/.test(fn),"the closing answer is not saved, measured or sent");
+ assert.equal(typeof renderPainClosing,"function");
+});
+
 test("measured codes: every answer is in the closed list, of kind reported",()=>{
  assert.deepEqual(FAMILIES.pain,PAINS.map(x=>x.id));
  assert.equal(kindOf("pain","clients"),"reported");
@@ -54,6 +68,9 @@ const read=b=>b.evaluate(`(()=>{const vis=e=>!!e&&e.getClientRects().length>0;re
  options:[...document.querySelectorAll(".pain-option")].filter(vis).length,
  input:vis(document.getElementById("input")),
  bridge:document.querySelector("#panel .pain-bridge")?.textContent||"",
+ worth:document.querySelector("#panel .pain-bridge .pain-worth")?.textContent||"",
+ closing:vis(document.querySelector("#panel .pain-closing")),
+ closingCount:document.querySelectorAll("#panel .pain-closing").length,
  chosen:document.querySelector("#panel .pain-bridge")?.dataset.painChosen||"",
  heading:[...document.querySelectorAll("#panel h2,#panel label.entry-label")].filter(vis).map(e=>e.textContent.trim()).join(" | "),
  overflow:document.documentElement.scrollWidth>innerWidth,
@@ -70,6 +87,9 @@ test("with the flag off: the two routes and the usual first question, nothing fr
   s=await read(b);
   assert.equal(s.input,true);
   assert.equal(s.bridge,"");
+  await actions(b).click("לנסות עם דוגמה");
+  s=await read(b);
+  assert.equal(s.closingCount,0,"no closing question without the flag");
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });
@@ -89,6 +109,7 @@ test("with the flag on: the pain question first, then the same first question wi
   assert.equal(s.input,true,"the first question is the usual one");
   assert.equal(s.chosen,"clients");
   assert.ok(s.bridge.includes(painFor("clients").label)&&s.bridge.includes(bridgeFor("clients")));
+  assert.equal(s.worth,COPY.worth,"the worth line sits above the bridge");
   assert.equal(s.overflow,false);
   await a.click("לבחירת מסלול");
   s=await read(b);
@@ -116,6 +137,10 @@ test("with the flag on, the road after the line is the usual one (example)",opts
   await a.click("לנסות עם דוגמה");
   const buttons=await b.evaluate(`[...document.querySelectorAll("button")].map(x=>x.textContent.trim())`);
   assert.ok(buttons.includes("זה מתאים לי, לבדוק הצעה"),"the usual results screen");
+  const s=await read(b);
+  assert.equal(s.closing,true,"the closing question is on the directions screen");
+  assert.equal(s.closingCount,1,"once");
+  assert.equal(s.overflow,false);
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });

@@ -482,6 +482,13 @@ The answer changes no direction, no engine output and no path. Back to the route
 
 **Undo.** Without `pain=1` nothing changes. Deleting the branch `exp/pain-entry-2026-12-21` returns to `dd050b3`.
 
+**Added the same day, after the owner read the replies of the chat model in his own early conversations.** Two changes, owner-approved, with `pain=1` only:
+
+1. **The worth line.** Right after naming what hurts, the next doubt in those conversations was "is this worth anything at all?", and the replies answered it with large figures that did not settle it. One line now sits above every bridge: "Is this worth anything? Before checking whether it is special, we check what someone already needed from you." It answers the doubt with a real case, not with reassurance.
+2. **The closing question.** In the one conversation about a real client, the reply ended by asking what the client would expect if it worked perfectly. The same question now closes the directions screen: "If it worked perfectly, what would the person you approach expect you to do for them?", with an optional box whose text stays in the page and is not saved, measured or sent.
+
+The wiring adds one name to the import line and one line inside the pain block in `app.js`, which wraps `results` the way `start` is wrapped; the lock records the new fingerprint, and the previous one under `painWorthClosing`. One new rules test and new checks in three browser tests (the worth line above the bridge, the closing question once on the directions screen with the flag, none without it). Removing the worth line and the closing question failed two of them. The private counts and quotes stay outside the repo.
+
 ## Not built, on purpose
 
 | What | Why not |

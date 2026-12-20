@@ -12,6 +12,13 @@ export const COPY={
  lead:"בחרו את מה שהכי קרוב. אין תשובה לא נכונה.",
  existing:"יש לי כבר כיוון שאני רוצה לבדוק",
  bridgeKicker:"מה שבחרתם",
+ // The doubt people raised right after naming the pain, in their own words: is this worth anything at all?
+ // The answer is a real case, not reassurance, so the line points to what someone already needed from you.
+ worth:"זה בכלל שווה משהו? לפני שבודקים אם זה מיוחד, נבדוק מה מישהו כבר היה צריך מכם.",
+ // The closing question, asked at the end of the directions: what would the person expect if it worked perfectly.
+ closing:"אם זה היה עובד מושלם, מה האדם שתפנו אליו היה מצפה מכם לעשות בשבילו?",
+ closingLead:"משפט אחד מספיק. הוא נשאר רק בדפדפן הזה ולא נשלח לשום מקום.",
+ closingLabel:"מה הוא היה מצפה מכם (לא חובה)",
 };
 
 // The five answers are the words customers opened with in recorded first calls (16.11 to 17.12),
@@ -73,8 +80,24 @@ export function renderPainBridge(p,id){
  box.className="pain-bridge";
  box.dataset.painChosen=x.id;
  node("p",COPY.bridgeKicker+": "+x.label,box,"small pain-chosen");
+ node("p",COPY.worth,box,"pain-worth");
  node("p",x.bridge,box,"pain-bridge-text");
  const kicker=p.querySelector(".kicker");
  if(kicker)kicker.after(box);else p.prepend(box);
+ return box;
+}
+
+/** The closing question under the directions. The answer stays in the page: not saved, not measured, not sent. */
+export function renderPainClosing(p){
+ if(p.querySelector(".pain-closing"))return null;
+ const box=node("section","",p,"next pain-closing");
+ node("h3",COPY.closing,box);
+ node("p",COPY.closingLead,box,"small");
+ const label=node("label",COPY.closingLabel,box);
+ label.htmlFor="pain-closing-text";
+ const t=node("textarea",undefined,box);
+ t.id="pain-closing-text";
+ t.maxLength=600;
+ t.rows=2;
  return box;
 }

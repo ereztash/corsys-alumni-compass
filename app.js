@@ -1048,10 +1048,11 @@ if(fastOn()){
 }
 // Pain entry (pain=1, pain-entry.js). Same place and rule as the fast road: without pain=1 start is never replaced.
 // The landing asks what is stuck before the two routes; the first question stays the same, with one line tying it to the answer.
-import {painOn,renderPainGate,renderPainBridge} from "./pain-entry.js";
+import {painOn,renderPainGate,renderPainBridge,renderPainClosing} from "./pain-entry.js";
 if(painOn()){
  let painChoice="";const baseStart=start;
  start=function(landing=false){if(landing)painChoice="";baseStart(landing);if(landing){renderPainGate(intro,{pick:id=>{painChoice=id;document.querySelector("#route-discover").click()},existing:()=>document.querySelector("#route-existing").click()});return}if(painChoice&&!p.querySelector(".pain-bridge"))renderPainBridge(p,painChoice);};
+ const baseResults=results;results=function(keep=false){baseResults(keep);if(painChoice&&p.classList.contains("results"))renderPainClosing(p);};
 }
 const clarityLabels=["ניסיון","שירות","קהל","צעד הבא"];
 const clarityCopy={

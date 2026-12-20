@@ -1392,4 +1392,6 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .pain-bridge{display:grid;gap:4px;margin-block:4px 16px;padding:12px 16px;border-inline-start:3px solid var(--teal);background:var(--sheet)}
 .pain-bridge p{margin:0}
 .pain-chosen{color:var(--muted)}
+.pain-worth{font-weight:600}
+.pain-closing textarea{width:100%;box-sizing:border-box}
 @media(max-width:760px){.pain-entry .pain-option{min-height:48px;padding:8px 12px;font-size:15px}}
