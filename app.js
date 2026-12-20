@@ -1046,6 +1046,13 @@ if(fastOn()){
  const fastJourney=()=>{if(!J){show(results);return}intro.hidden=true;p.classList.add("results");p.replaceChildren();renderFastJourney(p,J,{back:()=>show(results)});};
  results=function(keep=false){captureDiscoveryBaseline();intro.hidden=true;p.classList.add("results");p.replaceChildren();const items=deriveValue(input),model=!!modelFor(input);renderFastDirections(p,rankCandidates([...items,...combineValue(items)].filter(v=>!rejectedValue.includes(v.id)),input).filter(v=>v.assessment.status!=="excluded"),{example:kind==="example",model,unavailable:modelUnavailable,pick:v=>{J=valueSeed(v);J.fast={};J.uxProvenance=kind==="example"?"example":model?"model":"local";show(fastJourney)},own:t=>{J=journeyState({origin:"fast",title:t,deliverable:t,source:t});J.fast={};show(fastJourney)},again:()=>show(start)});};
 }
+// Pain entry (pain=1, pain-entry.js). Same place and rule as the fast road: without pain=1 start is never replaced.
+// The landing asks what is stuck before the two routes; the first question stays the same, with one line tying it to the answer.
+import {painOn,renderPainGate,renderPainBridge} from "./pain-entry.js";
+if(painOn()){
+ let painChoice="";const baseStart=start;
+ start=function(landing=false){if(landing)painChoice="";baseStart(landing);if(landing){renderPainGate(intro,{pick:id=>{painChoice=id;document.querySelector("#route-discover").click()},existing:()=>document.querySelector("#route-existing").click()});return}if(painChoice&&!p.querySelector(".pain-bridge"))renderPainBridge(p,painChoice);};
+}
 const clarityLabels=["ניסיון","שירות","קהל","צעד הבא"];
 const clarityCopy={
  input:[0,"תארו משימה אחת",""],case:[0,"חברו מצב, פעולה ותוצאה",""],clarify:[0,"בחרו פעולה שביצעתם",""],noExperience:[0,"מצאו משימה אחת",""],caseResult:[1,"בדקו איפה עוד הניסיון יכול לעזור",""],results:[1,"בחרו כיוון שתרצו לבדוק",""],confirmed:[1,"בדקו אם הכיוון מתאים לכם",""],

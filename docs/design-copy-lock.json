@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "75be4814d8a73bda305e7517f4506440ab3d46e2",
+    "app.js": "5a7681c1cfed5c595b3a2124e94d8e911046df32",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -200,5 +200,9 @@
   "fastRoad": {
     "parentApp": "3df82ba2813c77e97acd1c2960148302f4f36c4d",
     "scope": "Owner-authorized 20.12 (plan a: the three steps of the shortest road to a first conversation, in a new branch behind a flag), branch exp/fast-road-2026-12-20 only, pushed for a Vercel preview, not merged and not deployed to Production. With fast=1 only: the results screen shows at most three directions and \"none of these\", which opens one sentence in the person's own words; a choice opens two short screens: who to write to first (five ways the person knows someone, a draft for three of them, copied only by the person) and what is already known about the direction (five rungs; the first one without evidence is the next check). One block of seven added lines in app.js, between previousClaritySlot and clarityLabels, outside the context of every proposal patch and of every stretch the tests cut out of app.js: one import, and with fast=1 only, results is replaced by the directions screen, whose choice opens the two new screens; no approved line is changed or removed, and journey is not touched. Without fast=1 the block replaces nothing and no screen changes. index.html, engine.js and Production unchanged. Guarded by test/fast-road.test.mjs. Owner review required before any merge."
+  },
+  "painEntry": {
+    "parentApp": "75be4814d8a73bda305e7517f4506440ab3d46e2",
+    "scope": "Owner-authorized 21.12 (asked whether a pain question should be the entry gate, then: start from where the customer starts), branch exp/pain-entry-2026-12-21 only, from exp/fast-road-2026-12-20; not pushed, not merged, not deployed to Production. With pain=1 only: the landing hides its two routes and asks what is stuck, with six answers in the words customers used in recorded first calls; five of them put one line above the unchanged first question, tying it to what the person already did; 'something else' goes to the same question, and a quiet button opens the existing route. The answer is kept for the measured pilot only and changes no direction, no engine output and no path. One block of seven added lines in app.js, after the fast-road block; no approved line changed. index.html and api/_lib/engine.js unchanged."
   }
 }

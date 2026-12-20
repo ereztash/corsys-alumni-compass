@@ -451,6 +451,37 @@ Each screen has a way back: change the direction, or back to the draft with the 
 
 **Undo.** Without `fast=1` nothing changes. Deleting the branch `exp/fast-road-2026-12-20` returns to `5cc6558`.
 
+## D30. The pain entry: the landing asks what is stuck before anything else (21.12)
+
+The question of 21.12, from the owner: should a question about the pain be the entry gate of the whole product, so the answer can be fitted to the specific problem? The owner's reasoning: people can say what hurts before they can say how they cope with it, so the product should start where the customer starts. The evidence behind the answers: in 78 recorded calls (16.11 to 17.12) customers raised these questions themselves, in their own words and in this order: clients, the product, the niche, the price, what is special. The private count and quotes stay outside the repo.
+
+**Chosen:** a gate only, in a new branch behind a flag, with every answer logged. The branch is `exp/pain-entry-2026-12-21`, from `exp/fast-road-2026-12-20`. Fitting the rest of the road to the answer is left for later, and only for the answer people choose most.
+
+**What it does** (`pain-entry.js`). With `pain=1`:
+
+1. **The landing.** The two route buttons are hidden, and in their place: "What is most stuck for you now?" with six answers: not enough clients; not clear what exactly I sell; have not found my niche; not sure how much to ask; hard to explain what is special about me; something else or not sure. Below them, a quiet button: "I already have a direction I want to check", which opens the existing route.
+2. **The first question is unchanged.** Each of the first five answers puts one line above it: what was chosen, and why the question is about what the person already did (for clients: before looking for clients, know what to offer them; for the price: the price rests on what the client receives, and comes after someone says they need it). "Something else" goes to the same question with no line.
+
+The answer changes no direction, no engine output and no path. Back to the routes shows the question again, with the earlier answer cleared.
+
+**Why a gate and not a new road.** The core of the compass is to start from what the person already has. A road that starts from "clients" and answers about clients would drop it. Two of the answers (price, what is special) have no step of their own in the compass; the price opens only after a reported need. The lines say so instead of promising.
+
+**Measurement.** One family in `measure-codes.js`: `pain` (six ids), of kind "reported", and `pain` in the flag list. The buttons carry `data-pain`, and `measure.js` sends only ids from the closed list. A choice also presses the hidden discover route, so the funnel still counts `start:discover`, and the existing-route button presses the hidden existing route.
+
+**The locked file.** As in D27 and D29, the wiring is in `app.js`, because the owner authorized it. It is one block of seven added lines right after the fast-road block, and no approved line is changed or removed. With `pain=1` only it replaces `start` (a function declaration, called at the end of the file after the block runs) with a wrapper that calls the original and then draws the gate on the landing, or the line above the first question. The lock records the new `app.js` fingerprint, and the previous one under `painEntry`. `index.html`, `api/_lib/engine.js` and Production are unchanged. `style.css` gets rules for the new classes only.
+
+**Tests.** Seven new tests in `test/pain-entry.test.mjs`. Three check the rules: the flag, the six answers (every line leads back to what the person did, and none promises clients or money), and the closed lists. Four walk the browser: without the flag the landing and the first question are as before; with it, the gate, a choice, the line, back, "something else" with no line, and the existing route; the usual results screen after a choice; and a measured walk in which every batch passes the server's check and carries the flag. Two deliberate breaks (the flag always on, the line above the first question removed) each failed at least one of them. The whole suite on the development machine on 21.12: 494 tests, 493 pass, 0 skipped; the one failure is the `ready-390` screenshot (382x1664 to 382x1700), the same one recorded in D29.
+
+**Not covered.** The answer is not used yet to fit anything after the first question. Six answers were chosen from the calls; a person whose pain is none of them has only "something else".
+
+**Not claimed.** That the gate shortens the time to value for anyone. No participant has walked it.
+
+**Cost.** No paid model runs in the product.
+
+**Where it runs.** The branch is local only: not pushed, not merged, and Production is unchanged.
+
+**Undo.** Without `pain=1` nothing changes. Deleting the branch `exp/pain-entry-2026-12-21` returns to `dd050b3`.
+
 ## Not built, on purpose
 
 | What | Why not |
