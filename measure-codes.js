@@ -34,6 +34,9 @@ export const FAMILIES = Object.freeze({
  evidence: ["experience", "buyer", "access", "need", "ask"].flatMap(r => ["has", "sign", "unknown"].map(m => r + "_" + m)),
  // With pain=1 (pain-entry.js): what the person said is stuck, chosen on the landing before the first question.
  pain: ["clients", "offer", "niche", "price", "special", "other"],
+ // With pain=1: under the name the tool gives, the person says yes or not exactly; "words" is sent when they go on
+ // with a wording of their own. The wording itself is never sent.
+ name_fit: ["yes", "inexact", "words"],
 });
 
 // Three kinds that must never be mixed in one count:

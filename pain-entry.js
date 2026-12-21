@@ -5,11 +5,16 @@
 // With the flag the page is also lean (body.pain-lean in style.css): the reading budget is in test/_friction.mjs.
 // Without the flag app.js never calls this file, and the landing keeps its two routes.
 // Buttons that count carry data-pain="<id>"; measure.js sends only ids from measure-codes.js.
+// Under the name the tool gives, two buttons carry data-fit="<code>" (FIT below, family name_fit).
 
 export const painOn=(search=typeof location==="undefined"?"":location.search)=>new URLSearchParams(search).get("pain")==="1";
 
 export const COPY={
  legend:"מה הכי תקוע לכם עכשיו?",
+ fitYes:"כן, זה מתאר אותי",
+ fitNo:"לא בדיוק",
+ fitAsk:"אז איך הייתם אומרים?",
+ fitHint:"המילים שלכם נשארות בדפדפן, ונמשיך איתן.",
  existing:"יש לי כבר כיוון שאני רוצה לבדוק",
  echo:"בחרתם",
  // Replaces the long hint under the first question: what to write, and the one line of trust that pays for it.
@@ -170,6 +175,51 @@ export function renderPainStarters(p,box,x){
  box.addEventListener("input",sync);
  sync();
  return rows;
+}
+
+/**
+ * Under the name the tool gives (the capability line of every direction): two buttons, yes and not exactly.
+ * Only "not exactly" opens a box for the person's own words. In the owner's calls, a name the person corrected
+ * brought more exact words than a name they could only accept, so the correction is one tap away, not an
+ * optional box.
+ * pick: the label of the button that picks the direction. take(words) is called right before that button's own
+ * handler, with the person's words, or "" when they said yes or wrote nothing; the caller carries them on.
+ * The words are never measured or sent. What counts: the tap (data-fit "yes" | "inexact") and, on the picking
+ * button, that the person goes on with words of their own (data-fit "words").
+ */
+export const FIT=["yes","inexact","words"];
+export function renderPainFit(p,pick,take){
+ const made=[];
+ for(const body of p.querySelectorAll(".atlas-inference .atlas-body")){
+  if(body.querySelector(".pain-fit"))continue;
+  const card=body.closest(".value-card")||p;
+  const cta=[...card.querySelectorAll("button")].find(b=>b.textContent.trim()===pick)||null;
+  const box=node("div","",body,"pain-fit");
+  const row=node("div","",box,"pain-chips");
+  const own=node("div","",box,"pain-fit-own");
+  own.hidden=true;
+  const id="pain-fit-"+(card.dataset?.candidate||made.length);
+  node("label",COPY.fitAsk,own).htmlFor=id;
+  const t=node("textarea",undefined,own);
+  t.id=id;
+  t.maxLength=500;
+  t.rows=2;
+  node("p",COPY.fitHint,own,"small");
+  const words=()=>own.hidden?"":t.value.trim().slice(0,500);
+  const mark=()=>{if(!cta)return;if(words())cta.dataset.fit=FIT[2];else delete cta.dataset.fit;};
+  const press=(b,open)=>{for(const x of row.children)x.setAttribute("aria-pressed",String(x===b));own.hidden=!open;if(open)t.focus();mark();};
+  for(const [code,text,open] of [[FIT[0],COPY.fitYes,false],[FIT[1],COPY.fitNo,true]]){
+   const b=node("button",text,row,"chip pain-chip");
+   b.type="button";
+   b.dataset.fit=code;
+   b.setAttribute("aria-pressed","false");
+   b.onclick=()=>press(b,open);
+  }
+  t.oninput=mark;
+  if(cta)card.addEventListener("click",e=>{if(cta.contains(e.target))take(words())},true);
+  made.push(box);
+ }
+ return made;
 }
 
 /**

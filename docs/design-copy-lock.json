@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "94a5e73bf849a433f42a23a6f4f6197375b81a9b",
+    "app.js": "fa0f2a927d1e3d9b82ac12b235a298973f7e7778",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -216,5 +216,9 @@
   "painLean": {
     "parentApp": "4ceff4861b2df4bd0e769f10bf4227c3dab68cce",
     "scope": "Owner said 21.12 the pain flow is still poor and visually shows too many details, and asked for a measure of reading friction against what people get, with a word budget between rewards. Same branch, pain=1 only: app.js sets body.pain-lean, renders the per-pain first question with one echo line instead of the bridge paragraph, passes the pain to the closing question and marks the person's words and the direction as rewards. Hiding is in style.css under .pain-lean; the budget is test/_friction.mjs. No approved line of the usual flow changed; index.html and api/_lib/engine.js unchanged; not merged, not deployed to Production."
+  },
+  "painNameFit": {
+    "parentApp": "94a5e73bf849a433f42a23a6f4f6197375b81a9b",
+    "scope": "Owner-authorized 21.12 (yes to building the two buttons under the name behind the flag), branch exp/pain-entry-2026-12-21 only; pushed for a Vercel preview, not merged, not deployed to Production. With pain=1 only: under the capability line of every direction, two buttons (yes / not exactly); only the second opens a box for the person's own words, which go on as their wording of the capability (the field the ownership step already fills). app.js gains one block of nine added lines right after the pain block: it wraps results and show. No approved line changed; index.html and api/_lib/engine.js unchanged. Measured as closed codes only (family name_fit); the words are never sent."
   }
 }

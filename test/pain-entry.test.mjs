@@ -11,11 +11,13 @@
 //  - the box does not start empty: buttons write the start of the sentence (for whom, what you did), the person
 //    finishes it, and the main button waits for their own words; the price question is split, its second half
 //    comes after the person wrote, as a closed choice that ends their sentence; the buttons send nothing;
-//  - the measured version sends only closed codes for the answer.
+//  - the measured version sends only closed codes for the answer;
+//  - under the name the tool gives, two buttons: yes, or not exactly; only the second opens a box, the words go on
+//    with the person to the next screen, and the measured version sends the choice as a closed code, never the words.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {painOn,PAINS,COPY,painFor,askFor,closingFor,renderPainClosing,starterFor,wordsIn} from "../pain-entry.js";
+import {painOn,PAINS,COPY,FIT,painFor,askFor,closingFor,renderPainClosing,renderPainFit,starterFor,wordsIn} from "../pain-entry.js";
 import {FAMILIES,FLAGS,flagsFrom,kindOf,validatePayload} from "../measure-codes.js";
 import {chrome,openBrowser} from "./_browser.mjs";
 import {actions} from "./_journey.mjs";
@@ -84,6 +86,24 @@ test("measured codes: every answer is in the closed list, of kind reported",()=>
  assert.ok(src.includes('b.dataset.pain) return emit("pain", b.dataset.pain)'),"the observer reads the answer from its data mark");
 });
 
+test("the answer under the name: closed codes of kind observed, and the words are never sent",()=>{
+ assert.deepEqual(FAMILIES.name_fit,FIT);
+ assert.deepEqual(FIT,["yes","inexact","words"]);
+ for(const v of FIT)assert.equal(kindOf("name_fit",v),"observed",v+": what the page saw the person do");
+ assert.ok(validatePayload({j:"a1b2c3d4e5f6",s:"synthetic",f:["pain"],q:0,e:FIT.map(v=>["name_fit",v,5])}),"a batch with the three codes passes");
+ assert.equal(validatePayload({j:"a1b2c3d4e5f6",s:"synthetic",f:["pain"],q:0,e:[["name_fit","מסדר ידע של צוות",5]]}),null,"free text is refused");
+ const observer=readFileSync(new URL("../measure.js",import.meta.url),"utf8");
+ assert.ok(observer.includes('b.dataset.fit) return emit("name_fit", b.dataset.fit)'),"the observer reads the code from its data mark");
+ const src=readFileSync(new URL("../pain-entry.js",import.meta.url),"utf8");
+ const fn=src.slice(src.indexOf("export function renderPainFit"),src.indexOf("export function markPainRewards"));
+ assert.ok(fn.length>200&&!/fetch|localStorage|sessionStorage|emit\(/.test(fn),"the words are not saved or sent by the page");
+ assert.ok(!/dataset\.fit\s*=\s*t\.value|dataset\.\w+\s*=\s*words\(\)/.test(fn),"a data mark never holds the words");
+ assert.ok(COPY.fitYes&&COPY.fitNo&&COPY.fitAsk.trim().endsWith("?"));
+ assert.ok(COPY.fitHint.includes("בדפדפן"),"the box says where the words stay");
+ assert.ok(wordsIn(COPY.fitYes+" "+COPY.fitNo+" "+COPY.fitAsk+" "+COPY.fitHint)<=20,"short enough to stay inside the reading budget");
+ assert.equal(typeof renderPainFit,"function");
+});
+
 // In a real browser.
 const opts={skip:!chrome&&!process.env.COMPASS_REQUIRE_BROWSER,timeout:180000};
 const typeIn=(b,t)=>b.evaluate(`(()=>{const e=document.getElementById("input");e.value+=${JSON.stringify(t)};e.dispatchEvent(new Event("input",{bubbles:true}))})()`);
@@ -123,6 +143,7 @@ test("with the flag off: the two routes and the usual first question, nothing fr
   await actions(b).click("לנסות עם דוגמה");
   s=await read(b);
   assert.equal(s.closingCount,0,"no closing question without the flag");
+  assert.equal(await b.evaluate(`document.querySelectorAll(".pain-fit,[data-fit]").length`),0,"no buttons under the name without the flag");
   assert.equal(await b.evaluate(`document.querySelectorAll(".pain-chip,.pain-starters").length`),0,"no starters without the flag");
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
@@ -229,6 +250,77 @@ test("with the flag on, the box starts from buttons: the person types a few word
  }finally{await b.close();}
 });
 
+// Under the name. The words typed here are the person's; the test looks for them on the next screen and nowhere in what is sent.
+const PICK="זה מתאים לי, לבדוק הצעה";
+const fit=b=>b.evaluate(`(()=>{const v=e=>!!e&&e.getClientRects().length>0,f=document.querySelector("#panel .pain-fit");if(!f)return null;const c=[...f.querySelectorAll(".pain-chip")];return{
+ under:!!f.closest(".atlas-inference"),
+ afterName:!!f.previousElementSibling&&f.previousElementSibling.classList.contains("fact"),
+ chips:c.map(x=>x.textContent),codes:c.map(x=>x.dataset.fit),pressed:c.map(x=>x.getAttribute("aria-pressed")),
+ box:v(f.querySelector("textarea")),
+ pick:[...document.querySelectorAll("#panel button")].find(x=>x.textContent.trim()===${JSON.stringify(PICK)})?.dataset.fit||"",
+ count:document.querySelectorAll("#panel .pain-fit").length,names:document.querySelectorAll("#panel .atlas-inference").length,
+ overflow:document.documentElement.scrollWidth>innerWidth}})()`);
+const typeFit=(b,t)=>b.evaluate(`(()=>{const e=document.querySelector("#panel .pain-fit textarea");e.value=${JSON.stringify(t)};e.dispatchEvent(new Event("input",{bubbles:true}))})()`);
+const OWN="מסדר ידע של צוות כך שכל אחד מוצא אותו";
+
+test("with the flag on, under the name: yes, or not exactly and the person's own words, which go on with them",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  await b.open("pain=1",{width:390,height:844});
+  const a=actions(b);
+  await a.click(painFor("special").label);
+  await a.click("לנסות עם דוגמה");
+  let s=await fit(b);
+  assert.ok(s,"the buttons are on the directions screen");
+  assert.equal(s.under,true,"inside the step that names the capability");
+  assert.equal(s.afterName,true,"right under the name");
+  assert.equal(s.count,s.names,"one under every name");
+  assert.deepEqual(s.chips,[COPY.fitYes,COPY.fitNo]);
+  assert.deepEqual(s.codes,FIT.slice(0,2));
+  assert.deepEqual(s.pressed,["false","false"],"nothing is chosen for the person");
+  assert.equal(s.box,false,"no box until the person says not exactly");
+  await a.click(COPY.fitYes);
+  s=await fit(b);
+  assert.deepEqual(s.pressed,["true","false"]);
+  assert.equal(s.box,false,"yes opens nothing");
+  await a.click(COPY.fitNo);
+  s=await fit(b);
+  assert.deepEqual(s.pressed,["false","true"]);
+  assert.equal(s.box,true,"not exactly opens the box");
+  assert.equal(s.pick,"","an empty box is not a wording");
+  await typeFit(b,OWN);
+  s=await fit(b);
+  assert.equal(s.pick,"words","the picking button carries the code, not the words");
+  assert.equal(s.overflow,false);
+  const m=await b.evaluate(READ);
+  assert.deepEqual(over(m),[],"the directions screen stays within the reading budget with the box open: "+over(m).join("; "));
+  await a.click(COPY.fitYes);
+  assert.equal((await fit(b)).pick,"","back to yes: the words are not carried on");
+  await a.click(COPY.fitNo);
+  assert.equal((await fit(b)).pick,"words","and they are still in the box when the person returns to it");
+  await a.click(PICK);
+  assert.ok((await b.evaluate(`document.querySelector("#panel").textContent`)).includes(OWN),"the person's wording comes back on the next screen");
+  assert.equal(await b.evaluate(`document.documentElement.scrollWidth>innerWidth`),false);
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+
+test("with the flag on, a yes under the name carries no wording to the next screen",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  await b.open("pain=1",{width:390,height:844});
+  const a=actions(b);
+  await a.click(painFor("offer").label);
+  await a.click("לנסות עם דוגמה");
+  await a.click(COPY.fitNo);
+  await typeFit(b,OWN);
+  await a.click(COPY.fitYes);
+  await a.click(PICK);
+  assert.ok(!(await b.evaluate(`document.querySelector("#panel").textContent`)).includes(OWN),"the person took the name as it is");
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+
 // The reading budget, on a phone. The same three screens are measured on the usual road too: if it passed,
 // the measure would be passing anything, so it has to fail there.
 const road=async(q,typed=false)=>{
@@ -279,6 +371,28 @@ test("measured: the answer and the route are sent as closed codes, with the pain
   assert.ok(sent.every(x=>x.f.includes("pain")),"every batch carries the pain flag");
   for(const e of ["pain:niche","start:discover"])assert.ok(events.includes(e),e+" in "+events.join(","));
   for(const x of sent)assert.ok(validatePayload(x),"every batch passes the server's check");
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+test("measured: the answer under the name is sent as closed codes, and the words are in no batch",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  await b.send("Page.addScriptToEvaluateOnNewDocument",{source:KEEP_SENT});
+  await b.open("pain=1&measure=test",{width:390});
+  assert.equal(await b.evaluate(`(()=>{const x=document.getElementById("measure-consent");x.click();return x.checked})()`),true);
+  const a=actions(b);
+  await a.click(painFor("special").label);
+  await a.click("לנסות עם דוגמה");
+  await a.click(COPY.fitYes);
+  await a.click(COPY.fitNo);
+  await typeFit(b,OWN);
+  await a.click(PICK);
+  await new Promise(r=>setTimeout(r,1800));
+  const sent=await b.evaluate(`window.__sent`);
+  const events=sent.flatMap(x=>x.e.map(([f,v])=>f+":"+v));
+  for(const e of ["name_fit:yes","name_fit:inexact","name_fit:words"])assert.ok(events.includes(e),e+" in "+events.join(","));
+  for(const x of sent)assert.ok(validatePayload(x),"every batch passes the server's check");
+  assert.ok(!JSON.stringify(sent).includes(OWN.split(" ")[0]),"none of the person's words is in what was sent");
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });

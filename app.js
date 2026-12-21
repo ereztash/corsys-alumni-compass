@@ -1054,6 +1054,15 @@ if(painOn()){
  start=function(landing=false){if(landing)painChoice="";baseStart(landing);if(landing){renderPainGate(intro,{pick:id=>{painChoice=id;document.querySelector("#route-discover").click()},existing:()=>document.querySelector("#route-existing").click()});return}if(painChoice&&!p.querySelector(".pain-echo"))renderPainAsk(p,painChoice);};
  const baseResults=results;results=function(keep=false){baseResults(keep);if(painChoice&&p.classList.contains("results")){renderPainClosing(p,[...p.querySelectorAll("button")].find(b=>b.textContent.trim()==="זה מתאים לי, לבדוק הצעה")?.closest(".row"),painChoice);markPainRewards(p);}};
 }
+// The answer under the name (pain=1, pain-entry.js): yes, or not exactly and the person's own words.
+// The words go on as their wording of the capability, the same field the ownership step fills. Without pain=1 nothing is replaced.
+import {renderPainFit} from "./pain-entry.js";
+if(painOn()){
+ let painWords="";const fitResults=results;
+ results=function(keep=false){fitResults(keep);if(p.classList.contains("results"))renderPainFit(p,"זה מתאים לי, לבדוק הצעה",w=>{painWords=w});};
+ const fitShow=show;
+ show=function(f){const w=painWords;painWords="";if(w&&f===journey){J.ownCapability=w;J.ownershipStatus="same_meaning";researchEvent("ownership","same");}return fitShow(f)};
+}
 const clarityLabels=["ניסיון","שירות","קהל","צעד הבא"];
 const clarityCopy={
  input:[0,"תארו משימה אחת",""],case:[0,"חברו מצב, פעולה ותוצאה",""],clarify:[0,"בחרו פעולה שביצעתם",""],noExperience:[0,"מצאו משימה אחת",""],caseResult:[1,"בדקו איפה עוד הניסיון יכול לעזור",""],results:[1,"בחרו כיוון שתרצו לבדוק",""],confirmed:[1,"בדקו אם הכיוון מתאים לכם",""],
