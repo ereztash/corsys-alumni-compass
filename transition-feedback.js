@@ -10,6 +10,8 @@ export function transitionFeedback(view,{existing=false,editing=false,followup=f
  if(view==="ownWords"||view==="ownAsked")return {kind:"transform",label:"מהמשפט שלכם להצעה ראשונה"};
  if(view==="ways")return {kind:"review",label:"בודקים מה כל דרך דורשת"};
  if(view==="clarify"||view==="noExperience"||view==="askOne")return {kind:"review",label:"נדרש דיוק נוסף בתיאור"};
+ if(view==="answered")return {kind:"choice",label:"קראנו את התיאור. ההמשך לבחירתכם."};
+ if(view==="stopped")return {kind:"choice",label:"אפשר לעצור כאן"};
  if(view==="case")return {kind:"navigate",label:"עוברים לתיאור מקרה אחד"};
  if(view==="confirmed")return {kind:"choice",label:"נבחר סוג פעולה לבדיקה"};
  if(view==="internal")return {kind:"choice",label:"הבדיקה מותאמת למטרה ולאילוצים שתיארתם"};

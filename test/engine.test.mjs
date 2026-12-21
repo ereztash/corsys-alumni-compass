@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalize, prepareText, quoteFound, groundedQuote, toItems, parseAnswer, costUsd, SCHEMA, SYSTEM, MECHANISM_GUIDANCE, userMessage, requestReserveUsd } from "../api/_lib/engine.js";
+import { normalize, prepareText, quoteFound, groundedQuote, toItems, parseAnswer, costUsd, SCHEMA, MODEL, SYSTEM, userMessage, requestReserveUsd } from "../api/_lib/engine.js";
 import { makeHandler } from "../api/value.js";
 import { allowVisitor, addSpend, resetLimits, spentToday, PER_VISITOR_DAILY, DAILY_BUDGET_USD, reserveSpend } from "../api/_lib/limits.js";
 
@@ -196,10 +198,10 @@ test("normalized quote is returned as original source characters", () => {
   assert.ok(excerpt && text.includes(excerpt));
 });
 test("mechanism discovery instructions use one bounded hypothesis and separate buyer from evidence", () => {
-  assert.ok(SYSTEM.includes(MECHANISM_GUIDANCE));
-  assert.match(MECHANISM_GUIDANCE, /separately described abilities/);
-  assert.match(MECHANISM_GUIDANCE, /not verified market facts/);
-  assert.match(MECHANISM_GUIDANCE, /No promise of sale/);
+  assert.match(SYSTEM, /Combine two abilities only when the description shows both/);
+  assert.match(SYSTEM, /They do not show demand or willingness to pay/);
+  assert.match(SYSTEM, /first_test \(240\): one cheap, reversible action/);
+  assert.match(SYSTEM, /without promises/);
   for (const field of ["mechanism","first_test","test_signal"]) {
     assert.equal(SCHEMA.properties.directions.items.properties[field].type, "string");
     assert.ok(SCHEMA.properties.directions.items.required.includes(field));
@@ -278,4 +280,25 @@ test("a verbatim quote across two sentences is kept only when each sentence pass
   assert.equal(groundedQuote("המנהלת שלי בנתה טבלת בקרה. היו פחות טעויות.", third), null);
   assert.equal(groundedQuote(both, text.replace("משפחה. פחות", "משפחה.\nפחות")), null);
   assert.equal(groundedQuote("בניתי רשימת הכנה ושלחתי אותה מראש לכל משפחה. כן.", text + " כן."), null);
+});
+
+test("the wired prompt is byte for byte the one that was tested", () => {
+  const recorded = JSON.parse(readFileSync(new URL("../docs/prompt-opus-5-6-2026-12-21/round-2/frozen-b2.json", import.meta.url), "utf8"));
+  assert.equal(createHash("sha256").update(SYSTEM).digest("hex"), recorded.sha256.B);
+});
+
+test("the default model has a price, so a request can be reserved inside the daily budget", { skip: Boolean(process.env.COMPASS_MODEL) }, () => {
+  assert.equal(MODEL, "claude-opus-5-6");
+  const reserve = requestReserveUsd("א".repeat(4000));
+  assert.ok(Number.isFinite(reserve) && reserve < DAILY_BUDGET_USD, String(reserve));
+});
+
+test("handler discards an answer whose schema enforcement failed", async () => {
+  resetLimits();
+  const answer = { route: "direct", clarify_reason: "", directions: [direction()] };
+  const client = { messages: { create: async () => ({ stop_reason: "schema_enforcement_failed", usage: { input_tokens: 1000, output_tokens: 100 }, content: [{ type: "text", text: JSON.stringify(answer) }] }) } };
+  const res = await makeHandler({ client, env: {} })(req({ text: TEXT }));
+  assert.equal(res.status, 502);
+  assert.deepEqual(await res.json(), { error: "model" });
+  assert.ok(spentToday() > 0, "the call is still counted against the budget");
 });

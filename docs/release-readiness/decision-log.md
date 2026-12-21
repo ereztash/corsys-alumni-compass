@@ -421,6 +421,22 @@ The request of 20.12, from the owner: one version from the stopper, with measure
 
 **Undo.** Push `experiment/measured-pilot-2026-12-14` back to `a43e42b`. Closing the pull request leaves `main` as it was.
 
+## D29. The tested prompt and Opus 5.6 on the model path (21.12)
+
+**The question.** Whether the prompt written for Opus 5.6 (B2) replaces the one in `engine.js`, with the model.
+
+**Decision.** Wired on the owner's word, for Preview only, on `claude/sweet-ramanujan-g2phsb`. The two rounds, their rules and every output are in `docs/prompt-opus-5-6-2026-12-21`.
+
+**What the evidence supports.** B2 gives no direction to people who say they are not looking for one (4 of 4 new texts, against 2 of 4), and passes the 30 frozen scenarios with no hard failure (counterfactuals 6/7, as before). It is not shown to be better on ordinary descriptions: 5 blind wins to 3, one-sided p=0.363.
+
+**The screen.** The clarify screen asked "which action have you already done?" above every model answer, also one that accepted "I am not looking for anything". With a model answer it now shows the model's sentence and offers one case or a stop. The model's answer does not say which of the two situations it is, so the wording fits both. A route value of its own would be sharper, and would need the prompt tested again.
+
+**The locked files.** `app.js` and `api/_lib/engine.js` changed; the lock records both under `opus56Prompt`. `index.html`, `api/read.js` and Production are unchanged. The two waiting proposals (`early-value`, `demand-evidence`) still apply.
+
+**Where it runs.** Only where `VERCEL_ENV=preview`, `COMPASS_MODEL_PILOT=1` and a key are set. A `COMPASS_MODEL` value set there overrides the default model.
+
+**Undo.** Revert the commit. Setting `COMPASS_MODEL` alone keeps B2, which was not tested on Opus 5.5.
+
 ## Not built, on purpose
 
 | What | Why not |
