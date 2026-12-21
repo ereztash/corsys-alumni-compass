@@ -19,7 +19,19 @@ export const COPY={
  // The closing question, asked right above the button that picks a direction.
  closing:"אם זה היה עובד מושלם, מה האדם שתפנו אליו היה מצפה מכם לעשות בשבילו?",
  closingHint:"משפט אחד, לא חובה. נשאר רק בדפדפן הזה ולא נשלח.",
+ // Starters (21.12): picking is easier than recalling, so the box does not start empty. Two short rows of
+ // buttons write the start of the sentence (for whom, then what you did); the person finishes it in their words.
+ // The buttons carry no data mark, so nothing about them is measured or sent; the words stay in the box.
+ who:[["בשביל לקוח","לקוח"],["בשביל מישהו בעבודה","מישהו בעבודה"],["בשביל מישהו קרוב","מישהו קרוב"]],
+ did:["בניתי","הסברתי","סידרתי"],
+ whoGroup:"בשביל מי",
+ didGroup:"מה עשיתם",
+ saved:"זה חסך לו",
+ // The main button waits for this many words of the person's own after a starter, so a starter alone is not a case.
+ ownWords:2,
 };
+export const starterFor=(who="",did="")=>(who?"בשביל "+who+", ":"")+(did?did+" ":"");
+export const wordsIn=t=>(String(t).match(/[\p{L}\p{N}]+/gu)||[]).length;
 
 // The five answers are the words customers opened with in recorded first calls (16.11 to 17.12),
 // in the order they came up most: clients, the product, the niche, the price, what is special.
@@ -31,7 +43,9 @@ export const PAINS=[
  {id:"clients",label:"אין לי מספיק לקוחות",ask:"מי כבר ביקש מכם עזרה, ובמה?"},
  {id:"offer",label:"לא ברור לי מה בדיוק אני מוכר",ask:"מה עשיתם פעם בשביל מישהו, שהוא היה מוכן לשלם עליו?"},
  {id:"niche",label:"לא מצאתי את הנישה שלי",ask:"מי האדם האחרון שעזרתם לו, ובאיזה מצב הוא היה?"},
- {id:"price",label:"אני לא בטוח כמה לבקש",ask:"מה מישהו קיבל מכם בפעם האחרונה, ומה זה חסך לו?",closing:"אם זה היה עובד מושלם, על מה האדם שתפנו אליו היה מוכן לשלם?"},
+ // Split (21.12): the price question asked two things at once. The second half now comes after the person
+ // wrote the first, as a closed choice that finishes their sentence (then).
+ {id:"price",label:"אני לא בטוח כמה לבקש",ask:"מה מישהו קיבל מכם בפעם האחרונה?",then:{ask:"מה זה חסך לו?",options:["זמן","כסף","כאב ראש"]},closing:"אם זה היה עובד מושלם, על מה האדם שתפנו אליו היה מוכן לשלם?"},
  {id:"special",label:"קשה לי להסביר מה מיוחד בי",ask:"מתי מישהו שאל אתכם «איך עשית את זה?», ועל מה?"},
  {id:"other",label:"משהו אחר, או שאני לא בטוח",ask:""},
 ];
@@ -94,8 +108,68 @@ export function renderPainAsk(p,id){
  const hint=p.querySelector("#input-hint");
  if(hint)hint.textContent=COPY.hint;
  const box=p.querySelector("textarea#input");
- if(box)box.placeholder=COPY.example;
+ if(box){box.placeholder=COPY.example;renderPainStarters(p,box,x);}
  return echo;
+}
+
+/**
+ * The rows of starters above the box, and for a split question its second half under it.
+ * Shown only while the box is empty or holds just what the buttons wrote; once the person types their own
+ * words, the rows step aside. The main button waits for COPY.ownWords words of the person's own after a starter.
+ * Writes go through the box's own input event, so the page reads them as typed text.
+ */
+export function renderPainStarters(p,box,x){
+ if(p.querySelector(".pain-starters"))return null;
+ let who="",did="",saved="",written="",tailWritten="";
+ const rows=node("div","",null,"pain-starters");
+ box.before(rows);
+ const row=(label,items,pick)=>{
+  const g=node("div","",rows,"pain-chips");
+  g.setAttribute("role","group");g.setAttribute("aria-label",label);
+  for(const [text,value] of items){const b=node("button",text,g,"chip pain-chip");b.type="button";b.onclick=()=>pick(value);}
+  return g;
+ };
+ // The person's own words: what is in the box after what the buttons wrote, and before the second half.
+ const own=()=>{let o=box.value;if(written&&o.startsWith(written))o=o.slice(written.length);if(tailWritten&&o.endsWith(tailWritten))o=o.slice(0,-tailWritten.length);return o;};
+ // A pick rebuilds the sentence from its parts and keeps whatever the person typed.
+ const set=change=>{
+  const o=own().trimStart();
+  if("who" in change)who=change.who;
+  if("did" in change)did=change.did;
+  if("saved" in change)saved=change.saved;
+  written=starterFor(who,did);
+  // the second half is its own sentence: the person's words end with a full stop before it
+  tailWritten=saved?". "+COPY.saved+" "+saved+".":"";
+  box.value=written+(saved?o.replace(/[\s.]+$/,""):o.replace(/\s+$/,""))+tailWritten;
+  box.dispatchEvent(new Event("input",{bubbles:true}));
+ };
+ const whoRow=row(COPY.whoGroup,COPY.who,v=>set({who:v}));
+ const didRow=row(COPY.didGroup,COPY.did.map(v=>[v,v]),v=>{set({did:v});box.focus();box.setSelectionRange(box.value.length,box.value.length);});
+ let thenBox=null;
+ if(x.then){
+  thenBox=node("div","",null,"pain-then");
+  box.after(thenBox);
+  node("p",x.then.ask,thenBox,"pain-then-q").id="pain-then-q";
+  const g=node("div","",thenBox,"pain-chips");
+  g.setAttribute("role","group");g.setAttribute("aria-labelledby","pain-then-q");
+  for(const v of x.then.options){const b=node("button",v,g,"chip pain-chip");b.type="button";b.onclick=()=>set({saved:v});}
+ }
+ const main=()=>p.querySelector(".entry-actions button.primary");
+ const sync=()=>{
+  if(!box.value.trim()){who="";did="";saved="";written="";tailWritten="";}
+  // changed by hand inside what the buttons wrote: from here it is all the person's text
+  if(written&&!box.value.startsWith(written)){who="";did="";written="";}
+  if(tailWritten&&!box.value.endsWith(tailWritten)){saved="";tailWritten="";}
+  const mine=wordsIn(own());
+  whoRow.hidden=!!who||!!did||mine>0;
+  didRow.hidden=!who||!!did||mine>0;
+  rows.hidden=whoRow.hidden&&didRow.hidden;
+  if(thenBox)thenBox.hidden=mine<COPY.ownWords;
+  if(written&&mine<COPY.ownWords){const b=main();if(b)b.disabled=true;}
+ };
+ box.addEventListener("input",sync);
+ sync();
+ return rows;
 }
 
 /**

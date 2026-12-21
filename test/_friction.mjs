@@ -19,7 +19,7 @@ export const READ=`(()=>{
  const words=t=>(t.match(/[\\p{L}\\p{N}]+/gu)||[]).length;
  const top=e=>e.getBoundingClientRect().top+scrollY;
  const out=e=>!!e.closest("header,nav,footer");
- const STOP="[data-reward],.pain-option,.route-option,textarea,button.primary,.atlas-select-label";
+ const STOP="[data-reward],.pain-option,.pain-chip,.route-option,textarea,button.primary,.atlas-select-label";
  const actions=[...main.querySelectorAll("button,a[href],input:not([type=hidden]),textarea,select,summary")].filter(vis).filter(a=>!out(a));
  let fold=0,cost=0,all=0,run=0,text="";const stretches=[],texts=[];
  const close=()=>{stretches.push(run);texts.push(text.trim().slice(0,90));run=0;text=""};

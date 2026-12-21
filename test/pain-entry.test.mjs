@@ -8,11 +8,14 @@
 //    worked perfectly (for the price: what they would pay for); its answer stays in the page and is never sent;
 //  - the reading budget (test/_friction.mjs): no screen of the pain road makes people read more than the budget
 //    in a row without something they get or do, and the usual road, measured the same way, does not pass;
+//  - the box does not start empty: buttons write the start of the sentence (for whom, what you did), the person
+//    finishes it, and the main button waits for their own words; the price question is split, its second half
+//    comes after the person wrote, as a closed choice that ends their sentence; the buttons send nothing;
 //  - the measured version sends only closed codes for the answer.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {painOn,PAINS,COPY,painFor,askFor,closingFor,renderPainClosing} from "../pain-entry.js";
+import {painOn,PAINS,COPY,painFor,askFor,closingFor,renderPainClosing,starterFor,wordsIn} from "../pain-entry.js";
 import {FAMILIES,FLAGS,flagsFrom,kindOf,validatePayload} from "../measure-codes.js";
 import {chrome,openBrowser} from "./_browser.mjs";
 import {actions} from "./_journey.mjs";
@@ -39,6 +42,21 @@ test("six answers; each of the first five asks for a case that answers it, and p
  assert.equal(askFor("other"),"","something else keeps the usual question");
  assert.equal(askFor("nothing"),"");
  assert.equal(painFor("nothing"),null);
+});
+
+test("the starters write the start of a sentence, and the price question asks one thing at a time",()=>{
+ assert.equal(COPY.who.length,3,"three for whom");
+ assert.equal(COPY.did.length,3,"three verbs");
+ assert.equal(starterFor("לקוח","בניתי"),"בשביל לקוח, בניתי ");
+ assert.equal(starterFor("לקוח",""),"בשביל לקוח, ");
+ assert.equal(starterFor("",""),"");
+ for(const [label,who] of COPY.who)assert.equal(label,"בשביל "+who,"the button says what it writes");
+ assert.equal(wordsIn("בשביל לקוח, בניתי "),3);
+ assert.ok(COPY.ownWords>=2,"a starter alone is not a case");
+ const price=painFor("price");
+ assert.ok(!price.ask.includes(","),"the price question asks one thing");
+ assert.ok(price.then.ask.endsWith("?")&&price.then.options.length===3,"its second half is a closed choice");
+ assert.ok(PAINS.filter(x=>x.then).length===1,"only the question that asked two things is split");
 });
 
 test("the closing question asks what the person would expect, or pay for, and is never sent",()=>{
@@ -68,6 +86,13 @@ test("measured codes: every answer is in the closed list, of kind reported",()=>
 
 // In a real browser.
 const opts={skip:!chrome&&!process.env.COMPASS_REQUIRE_BROWSER,timeout:180000};
+const typeIn=(b,t)=>b.evaluate(`(()=>{const e=document.getElementById("input");e.value+=${JSON.stringify(t)};e.dispatchEvent(new Event("input",{bubbles:true}))})()`);
+const starters=b=>b.evaluate(`(()=>{const v=e=>!!e&&e.getClientRects().length>0,m=document.querySelector(".entry-actions button.primary");return{
+ box:document.getElementById("input")?.value??null,
+ chips:[...document.querySelectorAll(".pain-chip")].filter(v).map(x=>x.textContent),
+ marked:[...document.querySelectorAll(".pain-chip")].filter(x=>Object.keys(x.dataset).length).length,
+ then:v(document.querySelector(".pain-then")),
+ main:!!m&&!m.disabled}})()`);
 const read=b=>b.evaluate(`(()=>{const vis=e=>!!e&&e.getClientRects().length>0;return{
  routes:vis(document.querySelector("#route-discover")),
  gate:vis(document.querySelector(".pain-entry")),
@@ -98,6 +123,7 @@ test("with the flag off: the two routes and the usual first question, nothing fr
   await actions(b).click("לנסות עם דוגמה");
   s=await read(b);
   assert.equal(s.closingCount,0,"no closing question without the flag");
+  assert.equal(await b.evaluate(`document.querySelectorAll(".pain-chip,.pain-starters").length`),0,"no starters without the flag");
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });
@@ -156,9 +182,56 @@ test("with the flag on, the road after the question is the usual one (example)",
  }finally{await b.close();}
 });
 
+// The writing side of the budget: how many words the person composes for a whole case (for whom, what they did,
+// what it gave). Typed in full, the example in the box is that case; with the buttons, the person types the object.
+test("with the flag on, the box starts from buttons: the person types a few words of their own, not a whole case",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  await b.open("pain=1",{width:390,height:844});
+  const a=actions(b);
+  await a.click(painFor("price").label);
+  let s=await starters(b);
+  assert.deepEqual(s.chips,COPY.who.map(x=>x[0]),"first: for whom");
+  assert.equal(s.main,false);
+  assert.equal(s.marked,0,"the buttons carry no data mark, so nothing about them is measured");
+  await a.click(COPY.who[0][0]);
+  s=await starters(b);
+  assert.equal(s.box,starterFor(COPY.who[0][1],""));
+  assert.deepEqual(s.chips,COPY.did,"then: what you did");
+  await a.click(COPY.did[0]);
+  s=await starters(b);
+  assert.equal(s.box,starterFor(COPY.who[0][1],COPY.did[0]));
+  assert.deepEqual(s.chips,[],"the rows step aside");
+  assert.equal(s.main,false,"a starter alone does not open the main button");
+  await typeIn(b,"מדריך");
+  s=await starters(b);
+  assert.equal(s.main,false,"one word of their own is not enough");
+  assert.equal(s.then,false,"the second half waits for the first");
+  const own="מדריך לעובדים חדשים";
+  await typeIn(b," לעובדים חדשים");
+  s=await starters(b);
+  assert.equal(s.main,true);
+  assert.equal(s.then,true,"the second half of the price question comes now");
+  assert.deepEqual(s.chips,painFor("price").then.options);
+  await a.click(painFor("price").then.options[0]);
+  s=await starters(b);
+  const whole=starterFor(COPY.who[0][1],COPY.did[0])+own+". "+COPY.saved+" "+painFor("price").then.options[0]+".";
+  assert.equal(s.box,whole,"the choice ends the person's sentence and keeps what they typed");
+  const typed=wordsIn(own),inFull=wordsIn(COPY.example.replace(/^למשל:\s*/,""));
+  assert.ok(typed*3<=inFull,`the person types ${typed} words for the case, not ${inFull}`);
+  const m=await b.evaluate(READ);
+  assert.deepEqual(over(m),[],"the question screen stays within the reading budget with the second half open: "+over(m).join("; "));
+  await a.click("לגלות כיוונים מהניסיון שלי");
+  assert.ok(await b.evaluate(`document.querySelectorAll(".atlas-direction").length>0`),"the engine makes directions from the sentence");
+  assert.ok((await b.evaluate(`document.querySelector(".atlas-source")?.textContent||""`)).includes(own),"the person's own words come back");
+  assert.equal((await b.evaluate(`document.documentElement.scrollWidth>innerWidth`)),false);
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+
 // The reading budget, on a phone. The same three screens are measured on the usual road too: if it passed,
 // the measure would be passing anything, so it has to fail there.
-const road=async(q)=>{
+const road=async(q,typed=false)=>{
  const b=await openBrowser();
  try{
   await b.open(q,{width:390,height:844});
@@ -166,7 +239,10 @@ const road=async(q)=>{
   out.landing=await b.evaluate(READ);
   if(q)await a.click(painFor("price").label);else await a.press("#route-discover");
   out.question=await b.evaluate(READ);
-  await a.click("לנסות עם דוגמה");
+  if(typed){
+   await a.click(COPY.who[0][0]);await a.click(COPY.did[0]);await typeIn(b,"מדריך לעובדים חדשים");
+   await a.click("לגלות כיוונים מהניסיון שלי");
+  }else await a.click("לנסות עם דוגמה");
   out.directions=await b.evaluate(READ);
   assert.deepEqual(b.consoleErrors,[]);
   return out;
@@ -174,9 +250,11 @@ const road=async(q)=>{
 };
 test("with the flag on, no screen makes people read past the budget without something to get or do",opts,async()=>{
  const pain=await road("pain=1");
- for(const [name,m] of Object.entries(pain)){
+ // the example road, and the road a person takes: the buttons, a few words, their own directions
+ const typed=await road("pain=1",true);
+ for(const [r,screens] of [["example",pain],["typed",typed]])for(const [name,m] of Object.entries(screens)){
   const bad=over(m,undefined,{reward:name!=="landing"});
-  assert.deepEqual(bad,[],name+": "+bad.join("; ")+" | longest: "+m.texts[m.stretches.indexOf(m.stretch)]);
+  assert.deepEqual(bad,[],r+", "+name+": "+bad.join("; ")+" | longest: "+m.texts[m.stretches.indexOf(m.stretch)]);
  }
  assert.ok(pain.question.rewards.includes("echo"),"the first question shows the choice");
  assert.ok(pain.directions.rewards.includes("echo")&&pain.directions.rewards.includes("made"),"the directions show the person's words and what was made from them");
