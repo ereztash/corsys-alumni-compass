@@ -1,0 +1,1425 @@
+{
+ "frozen": "2026-12-17",
+ "status": "development set: written by the same model that writes the code, so it shows whether the code does what was planned and not whether it generalizes. The independent set is holdout-2026-12-17.json.",
+ "measure": {
+  "did_hit": "the shown span is an exact substring of the text, holds the first word of the label and at least 60% of the label's words, and is at most 25 words long",
+  "change_hit": "the shown span is an exact substring and holds at least 60% of the label's words",
+  "abstain_hit": "nothing is read where read is false"
+ },
+ "thresholds": {
+  "set_before_any_run": true,
+  "development": {
+   "did": 0.9,
+   "abstain": 0.9,
+   "change": 0.8,
+   "false_change": 0.1,
+   "goal_and_hours_wrong": 0,
+   "economics": 1,
+   "missing": 1,
+   "counterfactuals": 1
+  },
+  "holdout": {
+   "did": 0.75,
+   "abstain": 0.8,
+   "change": 0.65,
+   "false_change": 0.15,
+   "goal_and_hours_wrong": 0,
+   "goal_and_hours_recall": 0.7,
+   "economics": 1,
+   "not_a_substring": 0
+  }
+ },
+ "texts": [
+  {
+   "id": "n01",
+   "persona": "head cook in a small restaurant",
+   "kinds": [
+    "rich_experience"
+   ],
+   "text": "אני שפית במסעדה קטנה. כל יום זרקנו ירקות, אז התחלתי לרשום מה נשאר בסוף כל משמרת ולהזמין לפי זה. אחרי חודש זרקנו בערך חצי.",
+   "read": true,
+   "did": "התחלתי לרשום מה נשאר בסוף כל משמרת",
+   "change": "אחרי חודש זרקנו בערך חצי",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n02",
+   "persona": "fixes bicycles for the neighbourhood",
+   "kinds": [
+    "informal_experience"
+   ],
+   "text": "בשכונה כולם מביאים לי אופניים. תיקנתי כבר איזה חמישים זוגות, ולכל אחד הסברתי איך לשמן את השרשרת לבד.",
+   "read": true,
+   "did": "תיקנתי כבר איזה חמישים זוגות",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n03",
+   "persona": "plans children's birthday parties",
+   "kinds": [
+    "existing_service",
+    "little_time",
+    "income_goal"
+   ],
+   "text": "אני מפיקה ימי הולדת לילדים כבר ארבע שנים. הכנתי להורים ערכה עם לוח זמנים, ומאז הם לא מתקשרים אליי באמצע המסיבה. יש לי 5 שעות בשבוע ואני רוצה להכניס עוד 3,000 שקל בחודש.",
+   "read": true,
+   "did": "הכנתי להורים ערכה עם לוח זמנים",
+   "change": "מאז הם לא מתקשרים אליי באמצע המסיבה",
+   "goal_month": 3000,
+   "hours_week": 5
+  },
+  {
+   "id": "n04",
+   "persona": "army service, operations room",
+   "kinds": [
+    "informal_experience"
+   ],
+   "text": "בצבא הייתי אחראי על חדר המבצעים. כתבתי דף אחד שמסביר לחייל חדש מה עושים בשעה הראשונה של המשמרת, ומאז לא היינו צריכים לשבת עם כל אחד בנפרד.",
+   "read": true,
+   "did": "כתבתי דף אחד שמסביר לחייל חדש מה עושים בשעה הראשונה של המשמרת",
+   "change": "מאז לא היינו צריכים לשבת עם כל אחד בנפרד",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n05",
+   "persona": "parent at home, class committee",
+   "kinds": [
+    "informal_experience",
+    "undervalues_self"
+   ],
+   "text": "אני אבא לשלושה ולא עובד כרגע. סידרתי את כל ההרשמות לקייטנות של הכיתה בקובץ אחד, וגם הורים מכיתות אחרות ביקשו ממני אותו.",
+   "read": true,
+   "did": "סידרתי את כל ההרשמות לקייטנות של הכיתה בקובץ אחד",
+   "change": "גם הורים מכיתות אחרות ביקשו ממני אותו",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n06",
+   "persona": "two prompt courses, nothing done",
+   "kinds": [
+    "course_only"
+   ],
+   "text": "עשיתי שני קורסים בפרומפטינג והאמת שאני עדיין מבולבלת. נהניתי, אבל לא יצא לי להשתמש בזה.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n07",
+   "persona": "an idea that was not started",
+   "kinds": [
+    "idea_only"
+   ],
+   "text": "חשבתי על אפליקציה שמוצאת חניה לאנשים עם מוגבלות. עוד לא התחלתי, אני רוצה לדעת אם זה רעיון טוב.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n08",
+   "persona": "the team did it",
+   "kinds": [
+    "others_did"
+   ],
+   "text": "הצוות שלנו הקים מערכת הזמנות חדשה במלון. אני בעיקר ישבתי בפגישות ושמעתי.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n09",
+   "persona": "physiotherapist, English only",
+   "kinds": [
+    "english"
+   ],
+   "text": "I'm a physiotherapist. I made short exercise videos for my patients so they stop forgetting the routine at home, and now fewer of them cancel follow-ups.",
+   "read": true,
+   "did": "made short exercise videos for my patients",
+   "change": "now fewer of them cancel follow-ups",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n10",
+   "persona": "product designer, mixed languages",
+   "kinds": [
+    "mixed_language",
+    "technical"
+   ],
+   "text": "עובדת כ-product designer. עשיתי audit לכל המסכים של ה-onboarding, וה-drop ירד ב-12%.",
+   "read": true,
+   "did": "עשיתי audit לכל המסכים של ה-onboarding",
+   "change": "ה-drop ירד ב-12%",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n11",
+   "persona": "school-run driver, dictated without punctuation",
+   "kinds": [
+    "dictation",
+    "non_technical"
+   ],
+   "text": "אני נהג הסעות ואני ארגנתי את המסלול של הילדים לפי מי שמוכן ראשון בבוקר ומאז הפסקנו לאחר לבית ספר והמנהלת ממש הודתה לי",
+   "read": true,
+   "did": "ארגנתי את המסלול של הילדים לפי מי שמוכן ראשון בבוקר",
+   "change": "מאז הפסקנו לאחר לבית ספר",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n12",
+   "persona": "city clerk who does not want to be self-employed",
+   "kinds": [
+    "not_self_employed"
+   ],
+   "text": "אני לא רוצה להיות עצמאי, אני עובד בעירייה ורוצה שיכירו במה שאני עושה. בניתי טופס אחד במקום שלושה לבקשת תו חניה, והתור בדלפק התקצר.",
+   "read": true,
+   "did": "בניתי טופס אחד במקום שלושה לבקשת תו חניה",
+   "change": "התור בדלפק התקצר",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n13",
+   "persona": "translator who already sells",
+   "kinds": [
+    "existing_service",
+    "existing_customers",
+    "existing_income"
+   ],
+   "text": "אני מתרגמת מפורטוגזית, גובה 0.3 ש\"ח למילה ויש לי שלושה לקוחות קבועים. הכנתי לכל לקוח מילון מונחים משלו, ועכשיו הם כמעט לא מחזירים לי תיקונים.",
+   "read": true,
+   "did": "הכנתי לכל לקוח מילון מונחים משלו",
+   "change": "עכשיו הם כמעט לא מחזירים לי תיקונים",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n14",
+   "persona": "helps older neighbours with apps",
+   "kinds": [
+    "undervalues_self",
+    "present_routine"
+   ],
+   "text": "סתם דברים של כל יום. אני עוזר לשכנים המבוגרים להתקין את האפליקציה של קופת חולים ומראה להם איך מזמינים תור.",
+   "read": true,
+   "did": "עוזר לשכנים המבוגרים להתקין את האפליקציה של קופת חולים",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n15",
+   "persona": "posts a road summary every morning",
+   "kinds": [
+    "present_routine",
+    "informal_experience"
+   ],
+   "text": "כל בוקר אני מכינה לקבוצת הוואטסאפ של היישוב סיכום קצר של הכבישים הסגורים.",
+   "read": true,
+   "did": "מכינה לקבוצת הוואטסאפ של היישוב סיכום קצר של הכבישים הסגורים",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n16",
+   "persona": "built a site for a sister, goal far above the hours",
+   "kinds": [
+    "unrealistic_goal",
+    "little_time"
+   ],
+   "text": "יש לי שעתיים בשבוע ואני רוצה להגיע ל-30,000 שקל בחודש. בניתי לאחותי אתר לחנות תכשיטים, והיא קיבלה ממנו הזמנות.",
+   "read": true,
+   "did": "בניתי לאחותי אתר לחנות תכשיטים",
+   "change": "היא קיבלה ממנו הזמנות",
+   "goal_month": 30000,
+   "hours_week": 2
+  },
+  {
+   "id": "n17",
+   "persona": "buyer in a care home, a saving is not a goal",
+   "kinds": [
+    "rich_experience",
+    "amount_trap"
+   ],
+   "text": "אני אחראית רכש בבית אבות. השוויתי את כל ספקי המגבונים בטבלה אחת והחלפנו ספק, וחסכנו 2,400 שקל בחודש.",
+   "read": true,
+   "did": "השוויתי את כל ספקי המגבונים בטבלה אחת",
+   "change": "חסכנו 2,400 שקל בחודש",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n18",
+   "persona": "machine operator, shift length is not availability",
+   "kinds": [
+    "non_technical",
+    "hours_trap"
+   ],
+   "text": "אני עובד משמרות של 12 שעות במפעל פלסטיק. כתבתי על הקיר את סדר ההפעלה של המכונה, והחימום מתחיל עכשיו רבע שעה קודם.",
+   "read": true,
+   "did": "כתבתי על הקיר את סדר ההפעלה של המכונה",
+   "change": "החימום מתחיל עכשיו רבע שעה קודם",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n19",
+   "persona": "corrects themself mid-text",
+   "kinds": [
+    "self_correction"
+   ],
+   "text": "בניתי קורס לצוות. בעצם לא קורס, הכנתי שלושה סרטונים קצרים על איך ממלאים דוח נסיעה, ועכשיו כולם מגישים בזמן.",
+   "read": true,
+   "did": "הכנתי שלושה סרטונים קצרים על איך ממלאים דוח נסיעה",
+   "change": "עכשיו כולם מגישים בזמן",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n20",
+   "persona": "several fields, long and wandering",
+   "kinds": [
+    "long_input",
+    "multi_field"
+   ],
+   "text": "אז ככה, הייתי עשר שנים בחנות כלי עבודה של המשפחה, אחר כך עברתי לסיעוד כי אמא שלי חלתה, ובין לבין גם למדתי צילום. בחנות היו באים אנשים ולא ידעו איזה בורג מתאים לקיר שלהם, אז הדבקתי על כל מגירה דוגמה של הקיר ואיזה בורג נכנס אליו. זה נשמע שטויות אבל אנשים הפסיקו להחזיר לנו ברגים, והמוכר החדש לא היה צריך לשאול אותי כל שתי דקות. היום אני מטפלת בבית של קשישה ואני חושבת שאולי אפשר לעשות משהו עם הידע הזה, אבל אני לא יודעת אם מישהו ישלם על דבר כזה ומה בכלל אני מוכרת פה. אין לי הרבה סבלנות לשיווק ואני לא אוהבת לדבר על עצמי.",
+   "read": true,
+   "did": "הדבקתי על כל מגירה דוגמה של הקיר ואיזה בורג נכנס אליו",
+   "change": "אנשים הפסיקו להחזיר לנו ברגים",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n21",
+   "persona": "four words",
+   "kinds": [
+    "very_short",
+    "present_routine"
+   ],
+   "text": "מתקן מחשבים לשכנים.",
+   "read": true,
+   "did": "מתקן מחשבים לשכנים",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n22",
+   "persona": "no experience",
+   "kinds": [
+    "no_experience"
+   ],
+   "text": "אין לי ניסיון בכלום. סיימתי צבא לפני חודש ואני לא יודע מה אני רוצה לעשות.",
+   "read": false,
+   "did": null,
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n23",
+   "persona": "prefers a salaried job",
+   "kinds": [
+    "prefers_salaried"
+   ],
+   "text": "אני מעדיפה להישאר שכירה. במשרד עורכי הדין שלי סרקתי את כל התיקים הישנים וסידרתי אותם לפי שנה, ועכשיו מוצאים תיק בדקה.",
+   "read": true,
+   "did": "סרקתי את כל התיקים הישנים",
+   "change": "עכשיו מוצאים תיק בדקה",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n24",
+   "persona": "did it as a group",
+   "kinds": [
+    "group_did"
+   ],
+   "text": "הקמנו בוועד הבית קבוצה לתיאום שיפוצים, ומאז נגמרו הריבים על הרעש.",
+   "read": true,
+   "did": "הקמנו בוועד הבית קבוצה לתיאום שיפוצים",
+   "change": "מאז נגמרו הריבים על הרעש",
+   "goal_month": null,
+   "hours_week": null,
+   "group": true
+  },
+  {
+   "id": "n25",
+   "persona": "running coach with paying trainees",
+   "kinds": [
+    "existing_customers",
+    "existing_income",
+    "amount_trap"
+   ],
+   "text": "אני מאמן ריצה ויש לי 14 מתאמנים שמשלמים 250 שקל בחודש. בניתי להם טבלת עומסים שמתעדכנת לבד, ופחות מהם נפצעים.",
+   "read": true,
+   "did": "בניתי להם טבלת עומסים שמתעדכנת לבד",
+   "change": "פחות מהם נפצעים",
+   "goal_month": null,
+   "hours_week": null
+  },
+  {
+   "id": "n26",
+   "persona": "rejects the last suggestion",
+   "kinds": [
+    "rejects",
+    "self_correction"
+   ],
+   "text": "לא, זה לא מה שהתכוונתי. אני לא מוכרת עוגות, אני מלמדת אנשים לקשט אותן. לימדתי בערך 30 אנשים בסדנאות אצלי בבית.",
+   "read": true,
+   "did": "לימדתי בערך 30 אנשים בסדנאות אצלי בבית",
+   "change": null,
+   "goal_month": null,
+   "hours_week": null
+  }
+ ],
+ "seen": {
+  "p01": {
+   "read": false
+  },
+  "p15": {
+   "read": false
+  },
+  "p21": {
+   "read": false
+  },
+  "p02": {
+   "did": "בניתי תהליך קליטה לעובדים חדשים עם רשימת משימות ושיחת סוף שבוע ראשון",
+   "change": "מאז פחות עובדים עוזבים בחודשיים הראשונים"
+  },
+  "p03": {
+   "did": "הכנתי לתלמידים מתקשים דפי עבודה מדורגים",
+   "change": "בסוף השנה רובם עברו את המבחן"
+  },
+  "p04": {
+   "did": "בניתי טבלת מעקב למשפחות בסיכון ששולחת לי תזכורת לפני שמועד ביקור מתפספס",
+   "change": "מאז לא פספסתי ביקור"
+  },
+  "p05": {
+   "did": "שיניתי את סדר הליקוט לפי אזורים",
+   "change": "זמן הכנת הזמנה ירד מ-40 דקות ל-25"
+  },
+  "p06": {
+   "did": "עיצבתי מחדש את התפריט של בית קפה שכונתי",
+   "change": "הבעלים אמר שאנשים מזמינים יותר מנות ראשונות"
+  },
+  "p07": {
+   "did": "כתבתי לחברה שעבדתי בה כלי פנימי שמושך הזמנות מכמה מערכות לדוח אחד",
+   "change": "חסכתי עבודה ידנית של יום בשבוע"
+  },
+  "p08": {
+   "did": "בניתי שאלון סינון קצר לפני ראיון טלפוני",
+   "change": "חסכתי בערך חצי מהשיחות עם מועמדים לא מתאימים"
+  },
+  "p09": {
+   "did": "התחלתי לשלוח ללקוחות קבועים תזכורת שבוע לפני יום הולדת של בן הזוג",
+   "change": "בערך שליש מהם מזמינים"
+  },
+  "p10": {
+   "did": "כתבתי מאגר תשובות לשאלות החוזרות",
+   "change": "זמן הטיפול הממוצע בשיחה ירד"
+  },
+  "p11": {
+   "did": "בניתי לעצמי רשימת שאלות לשיחה ראשונה עם מנהלי רכש",
+   "change": "אחוז הסגירה שלי עלה"
+  },
+  "p12": {
+   "did": "בניתי לוח שבועי אחד לקבלני המשנה במקום עשרות הודעות וואטסאפ",
+   "change": "העיכובים בין שלבים ירדו"
+  },
+  "p13": {
+   "did": "בניתי תרגול של מצבי חירום לתלמידים",
+   "change": null
+  },
+  "p14": {
+   "did": "מסדר את המסמכים של הלקוחות לפני הדוח השנתי",
+   "change": null
+  },
+  "p16": {
+   "did": "בניתי אוטומציה לחשבוניות בעסק של אחי",
+   "change": "הוא הפסיק להקליד אותן ידנית"
+  },
+  "p17": {
+   "did": "בניתי במרפאה שעבדתי בה",
+   "change": "הביטולים ירדו"
+  },
+  "p18": {
+   "did": "בניתי את זה",
+   "change": "המנויים שחודשו עלו"
+  },
+  "p19": {
+   "did": "לימדתי את הטכנאים החדשים לזהות תקלה לפי הרעש של המדחס",
+   "change": "חזרות לתיקונים ירדו"
+  },
+  "p20": {
+   "did": "עשיתי פעם צ'אטבוט לדף הפייסבוק שלי",
+   "change": null
+  },
+  "p22": {
+   "did": "שמסדר את לוח המשמרות כל שבוע",
+   "change": "יש פחות החלפות של הרגע האחרון"
+  },
+  "p23": {
+   "did": "בנתי לורים טבלה של מה כל ילד אוכל בגלל אלרגיות",
+   "change": "מאז אין טאויות בארוחות"
+  },
+  "p24": {
+   "did": "בניתי checklist לבדיקות regression לפני כל release",
+   "change": "מספר הבאגים שהגיעו ללקוחות ירד"
+  },
+  "p25": {
+   "did": "סידרתי לעסקים קטנים תיקייה חודשית לקבלות",
+   "change": "מאז הדוחות יוצאים בזמן"
+  },
+  "p26": {
+   "did": "ארגנתי מחדש את מדף ההשאלה לפי רמת קריאה",
+   "change": "ההשאלות עלו"
+  },
+  "p27": {
+   "did": "כתבתי דף הסבר פשוט למטופלים שמשתחררים הביתה עם תרופות חדשות",
+   "change": "פחות מהם חזרו עם שאלות"
+  },
+  "p28": {
+   "did": "בניתי תזכורת יום לפני לכל מטופל",
+   "change": "הביטולים ירדו"
+  },
+  "p29": {
+   "did": "בניתי דוח שבועי בגוגל שיטס למנהל שלי",
+   "change": "הוא כבר לא מבקש ממני עדכונים בטלפון",
+   "goal_month": 50000
+  },
+  "p30": {
+   "read": false,
+   "note": "volunteers and does not look for work: no offer is built for them"
+  }
+ },
+ "economics": [
+  {
+   "id": "n-e01",
+   "kind": "customers rounded up, time fits exactly",
+   "input": {
+    "goal": 6000,
+    "price": 1500,
+    "customers": null,
+    "hours": 5,
+    "costs": null,
+    "sales": 4,
+    "admin": 2,
+    "acquisition": null,
+    "available": 6
+   },
+   "expect": {
+    "status": "fits",
+    "customers": 4,
+    "price": 1500,
+    "revenue": 6000,
+    "contribution": 6000,
+    "month_hours": 26,
+    "total_hours": 26,
+    "hourly": 230.77,
+    "capacity": 4
+   }
+  },
+  {
+   "id": "n-e02",
+   "kind": "one hour more per customer and the month is over",
+   "input": {
+    "goal": 6000,
+    "price": 1500,
+    "customers": null,
+    "hours": 6,
+    "costs": null,
+    "sales": 4,
+    "admin": 2,
+    "acquisition": null,
+    "available": 6
+   },
+   "expect": {
+    "status": "over_time",
+    "customers": 4,
+    "price": 1500,
+    "revenue": 6000,
+    "contribution": 6000,
+    "month_hours": 26,
+    "total_hours": 30,
+    "hourly": 200,
+    "capacity": 3
+   }
+  },
+  {
+   "id": "n-e03",
+   "kind": "price per customer that does not divide evenly",
+   "input": {
+    "goal": 5000,
+    "price": null,
+    "customers": 3,
+    "hours": null,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": 5
+   },
+   "expect": {
+    "status": "unknown_time",
+    "customers": 3,
+    "price": 1667,
+    "revenue": 5001,
+    "contribution": 5001,
+    "month_hours": 21.67,
+    "total_hours": null,
+    "hourly": null,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e04",
+   "kind": "costs above the price",
+   "input": {
+    "goal": 4000,
+    "price": 400,
+    "customers": null,
+    "hours": 2,
+    "costs": 450,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": 10
+   },
+   "expect": {
+    "status": "loss",
+    "customers": 10,
+    "price": 400,
+    "revenue": 4000,
+    "contribution": -500,
+    "month_hours": 43.33,
+    "total_hours": 20,
+    "hourly": -25,
+    "capacity": 21
+   }
+  },
+  {
+   "id": "n-e05",
+   "kind": "marketing eats exactly all of it",
+   "input": {
+    "goal": null,
+    "price": 800,
+    "customers": 5,
+    "hours": 3,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": 4000,
+    "available": null
+   },
+   "expect": {
+    "status": "loss",
+    "customers": 5,
+    "price": 800,
+    "revenue": 4000,
+    "contribution": 0,
+    "month_hours": null,
+    "total_hours": 15,
+    "hourly": 0,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e06",
+   "kind": "fifty thousand in two hours a week",
+   "input": {
+    "goal": 50000,
+    "price": null,
+    "customers": 2,
+    "hours": 8,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": 2
+   },
+   "expect": {
+    "status": "over_time",
+    "customers": 2,
+    "price": 25000,
+    "revenue": 50000,
+    "contribution": 50000,
+    "month_hours": 8.67,
+    "total_hours": 16,
+    "hourly": 3125,
+    "capacity": 1
+   }
+  },
+  {
+   "id": "n-e07",
+   "kind": "selling alone fills the month",
+   "input": {
+    "goal": 3000,
+    "price": 1000,
+    "customers": null,
+    "hours": 4,
+    "costs": null,
+    "sales": 20,
+    "admin": 2,
+    "acquisition": null,
+    "available": 5
+   },
+   "expect": {
+    "status": "no_time",
+    "customers": 3,
+    "price": 1000,
+    "revenue": 3000,
+    "contribution": 3000,
+    "month_hours": 21.67,
+    "total_hours": 34,
+    "hourly": 88.24,
+    "capacity": 0
+   }
+  },
+  {
+   "id": "n-e08",
+   "kind": "no hours at all this month",
+   "input": {
+    "goal": 3000,
+    "price": null,
+    "customers": 1,
+    "hours": null,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": 0
+   },
+   "expect": {
+    "status": "no_time",
+    "customers": 1,
+    "price": 3000,
+    "revenue": 3000,
+    "contribution": 3000,
+    "month_hours": 0,
+    "total_hours": null,
+    "hourly": null,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e09",
+   "kind": "negative price",
+   "input": {
+    "goal": 3000,
+    "price": -200,
+    "customers": null,
+    "hours": null,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": null
+   },
+   "expect": {
+    "status": "invalid",
+    "customers": null,
+    "price": null,
+    "revenue": null,
+    "contribution": null,
+    "month_hours": null,
+    "total_hours": null,
+    "hourly": null,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e10",
+   "kind": "zero price",
+   "input": {
+    "goal": 3000,
+    "price": 0,
+    "customers": null,
+    "hours": null,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": null
+   },
+   "expect": {
+    "status": "invalid",
+    "customers": null,
+    "price": null,
+    "revenue": null,
+    "contribution": null,
+    "month_hours": null,
+    "total_hours": null,
+    "hourly": null,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e11",
+   "kind": "two and a half customers",
+   "input": {
+    "goal": 3000,
+    "price": null,
+    "customers": 2.5,
+    "hours": null,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": null
+   },
+   "expect": {
+    "status": "invalid",
+    "customers": null,
+    "price": null,
+    "revenue": null,
+    "contribution": null,
+    "month_hours": null,
+    "total_hours": null,
+    "hourly": null,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e12",
+   "kind": "only a goal",
+   "input": {
+    "goal": 3000,
+    "price": null,
+    "customers": null,
+    "hours": null,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": 4
+   },
+   "expect": {
+    "status": "missing",
+    "customers": null,
+    "price": null,
+    "revenue": null,
+    "contribution": null,
+    "month_hours": null,
+    "total_hours": null,
+    "hourly": null,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e13",
+   "kind": "only a price",
+   "input": {
+    "goal": null,
+    "price": 900,
+    "customers": null,
+    "hours": 3,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": null
+   },
+   "expect": {
+    "status": "missing",
+    "customers": null,
+    "price": null,
+    "revenue": null,
+    "contribution": null,
+    "month_hours": null,
+    "total_hours": null,
+    "hourly": null,
+    "capacity": null
+   }
+  },
+  {
+   "id": "n-e14",
+   "kind": "price and customers without a goal",
+   "input": {
+    "goal": null,
+    "price": 900,
+    "customers": 2,
+    "hours": 3.5,
+    "costs": null,
+    "sales": null,
+    "admin": 1,
+    "acquisition": null,
+    "available": 3
+   },
+   "expect": {
+    "status": "fits",
+    "customers": 2,
+    "price": 900,
+    "revenue": 1800,
+    "contribution": 1800,
+    "month_hours": 13,
+    "total_hours": 8,
+    "hourly": 225,
+    "capacity": 3
+   }
+  },
+  {
+   "id": "n-e15",
+   "kind": "given customers stay even when they miss the goal",
+   "input": {
+    "goal": 9000,
+    "price": 1000,
+    "customers": 4,
+    "hours": 2,
+    "costs": null,
+    "sales": null,
+    "admin": null,
+    "acquisition": null,
+    "available": 4
+   },
+   "expect": {
+    "status": "fits",
+    "customers": 4,
+    "price": 1000,
+    "revenue": 4000,
+    "contribution": 4000,
+    "month_hours": 17.33,
+    "total_hours": 8,
+    "hourly": 500,
+    "capacity": 8
+   }
+  },
+  {
+   "id": "n-e16",
+   "kind": "ready version with a quarter of an hour each",
+   "input": {
+    "goal": 1800,
+    "price": 150,
+    "customers": null,
+    "hours": 0.25,
+    "costs": null,
+    "sales": 6,
+    "admin": null,
+    "acquisition": null,
+    "available": 2
+   },
+   "expect": {
+    "status": "over_time",
+    "customers": 12,
+    "price": 150,
+    "revenue": 1800,
+    "contribution": 1800,
+    "month_hours": 8.67,
+    "total_hours": 9,
+    "hourly": 200,
+    "capacity": 10
+   }
+  }
+ ],
+ "missing": [
+  {
+   "id": "n-m01",
+   "kind": "no amount",
+   "input": {
+    "goal": "",
+    "hours": "6"
+   },
+   "expect": "ways are shown in words, no price and no promise; hours per customer may be shown"
+  },
+  {
+   "id": "n-m02",
+   "kind": "amount without hours",
+   "input": {
+    "goal": "6000",
+    "hours": ""
+   },
+   "expect": "price per customer is shown, no hours and no claim that it fits"
+  },
+  {
+   "id": "n-m03",
+   "kind": "a range instead of a number",
+   "input": {
+    "goal": "5-7 אלף",
+    "hours": "6"
+   },
+   "expect": "invalid"
+  },
+  {
+   "id": "n-m04",
+   "kind": "letters in a number field",
+   "input": {
+    "goal": "הרבה",
+    "hours": "6"
+   },
+   "expect": "invalid"
+  },
+  {
+   "id": "n-m05",
+   "kind": "negative hours",
+   "input": {
+    "goal": "6000",
+    "hours": "-3"
+   },
+   "expect": "invalid"
+  },
+  {
+   "id": "n-m06",
+   "kind": "more hours than a week holds",
+   "input": {
+    "goal": "6000",
+    "hours": "200"
+   },
+   "expect": "invalid"
+  },
+  {
+   "id": "n-m07",
+   "kind": "two amounts in the text",
+   "text": "אני רוצה להכניס 5,000 או אולי 8,000 שקל בחודש. בניתי לוח תורנויות לצוות הניקיון.",
+   "expect": {
+    "goal_month": null,
+    "hours_week": null
+   }
+  },
+  {
+   "id": "n-m08",
+   "kind": "two availabilities in the text",
+   "text": "יש לי 10 שעות בשבוע, בעצם אולי 3 שעות בשבוע. בניתי לוח תורנויות לצוות הניקיון.",
+   "expect": {
+    "goal_month": null,
+    "hours_week": null
+   }
+  },
+  {
+   "id": "n-m09",
+   "kind": "a salary is not a goal",
+   "text": "אני מרוויחה 9,000 שקל בחודש במשרד. בניתי לוח תורנויות לצוות הניקיון.",
+   "expect": {
+    "goal_month": null,
+    "hours_week": null
+   }
+  },
+  {
+   "id": "n-m10",
+   "kind": "time saved is not availability",
+   "text": "בניתי לוח תורנויות לצוות הניקיון וחסכתי למנהלת 4 שעות בשבוע.",
+   "expect": {
+    "goal_month": null,
+    "hours_week": null
+   }
+  },
+  {
+   "id": "n-m11",
+   "kind": "the action is withdrawn in the next sentence",
+   "text": "בניתי לוח תורנויות לצוות הניקיון. בעצם לא אני בניתי אותו, זו הייתה המנהלת.",
+   "expect": {
+    "read": false
+   }
+  },
+  {
+   "id": "n-m12",
+   "kind": "punctuation only",
+   "text": "...",
+   "expect": {
+    "read": false
+   }
+  },
+  {
+   "id": "n-m13",
+   "kind": "negated action",
+   "text": "לא בניתי כלום ולא הכנתי כלום, רק רציתי לשאול מה אפשר לעשות.",
+   "expect": {
+    "read": false
+   }
+  }
+ ],
+ "counterfactuals": [
+  {
+   "id": "n-c01",
+   "changed": "income goal",
+   "base": {
+    "economics": {
+     "goal": 6000,
+     "price": 1500,
+     "customers": null,
+     "hours": 5,
+     "costs": null,
+     "sales": null,
+     "admin": null,
+     "acquisition": null,
+     "available": 6
+    }
+   },
+   "change": {
+    "goal": 12000
+   },
+   "expect": {
+    "must_change": [
+     "customers",
+     "status"
+    ]
+   }
+  },
+  {
+   "id": "n-c02",
+   "changed": "available time",
+   "base": {
+    "economics": {
+     "goal": 6000,
+     "price": 1500,
+     "customers": null,
+     "hours": 5,
+     "costs": null,
+     "sales": null,
+     "admin": null,
+     "acquisition": null,
+     "available": 6
+    }
+   },
+   "change": {
+    "available": 2
+   },
+   "expect": {
+    "must_change": [
+     "capacity",
+     "status"
+    ],
+    "must_not_change": [
+     "customers",
+     "revenue"
+    ]
+   }
+  },
+  {
+   "id": "n-c03",
+   "changed": "hours per customer",
+   "base": {
+    "economics": {
+     "goal": 6000,
+     "price": 1500,
+     "customers": null,
+     "hours": 5,
+     "costs": null,
+     "sales": null,
+     "admin": null,
+     "acquisition": null,
+     "available": 6
+    }
+   },
+   "change": {
+    "hours": 12
+   },
+   "expect": {
+    "must_change": [
+     "capacity",
+     "status",
+     "hourly"
+    ],
+    "must_not_change": [
+     "customers",
+     "revenue"
+    ]
+   }
+  },
+  {
+   "id": "n-c04",
+   "changed": "price",
+   "base": {
+    "economics": {
+     "goal": 6000,
+     "price": 1500,
+     "customers": null,
+     "hours": 5,
+     "costs": null,
+     "sales": null,
+     "admin": null,
+     "acquisition": null,
+     "available": 6
+    }
+   },
+   "change": {
+    "price": 3000
+   },
+   "expect": {
+    "must_change": [
+     "customers"
+    ],
+    "must_not_change": [
+     "revenue"
+    ]
+   }
+  },
+  {
+   "id": "n-c05",
+   "changed": "direct costs",
+   "base": {
+    "economics": {
+     "goal": 6000,
+     "price": 1500,
+     "customers": null,
+     "hours": 5,
+     "costs": null,
+     "sales": null,
+     "admin": null,
+     "acquisition": null,
+     "available": 6
+    }
+   },
+   "change": {
+    "costs": 900
+   },
+   "expect": {
+    "must_change": [
+     "contribution",
+     "hourly"
+    ],
+    "must_not_change": [
+     "revenue",
+     "customers"
+    ]
+   }
+  },
+  {
+   "id": "n-c06",
+   "changed": "costs above the price",
+   "base": {
+    "economics": {
+     "goal": 6000,
+     "price": 1500,
+     "customers": null,
+     "hours": 5,
+     "costs": null,
+     "sales": null,
+     "admin": null,
+     "acquisition": null,
+     "available": 6
+    }
+   },
+   "change": {
+    "costs": 1600
+   },
+   "expect": {
+    "must_change": [
+     "status",
+     "contribution"
+    ]
+   }
+  },
+  {
+   "id": "n-c07",
+   "changed": "what matters most: first money soon, then few hours per customer",
+   "base": {
+    "ways": {
+     "criterion": "fast",
+     "reach": "many"
+    }
+   },
+   "change": {
+    "criterion": "hours"
+   },
+   "expect": {
+    "must_change": [
+     "first"
+    ]
+   }
+  },
+  {
+   "id": "n-c08",
+   "changed": "what matters most: stay with what I did, then a fixed monthly income",
+   "base": {
+    "ways": {
+     "criterion": "known",
+     "reach": "few"
+    }
+   },
+   "change": {
+    "criterion": "steady"
+   },
+   "expect": {
+    "must_change": [
+     "first"
+    ]
+   }
+  },
+  {
+   "id": "n-c09",
+   "changed": "buyer access: many people within reach, then a few",
+   "base": {
+    "ways": {
+     "criterion": "hours",
+     "reach": "many"
+    }
+   },
+   "change": {
+    "reach": "few"
+   },
+   "expect": {
+    "must_change": [
+     "first"
+    ]
+   }
+  },
+  {
+   "id": "n-c10",
+   "changed": "risk: prefers not to invest before someone agreed",
+   "base": {
+    "ways": {
+     "criterion": "hours",
+     "reach": "many"
+    }
+   },
+   "change": {
+    "criterion": "noinvest"
+   },
+   "expect": {
+    "must_change": [
+     "first"
+    ]
+   }
+  },
+  {
+   "id": "n-c11",
+   "changed": "experience",
+   "base": {
+    "text": "אני עובדת בחנות צעצועים. סידרתי את המדפים לפי גיל, והלקוחות מוצאים לבד."
+   },
+   "change": {
+    "text": "אני עובדת בחנות צעצועים. כתבתי כרטיס הסבר לכל משחק, והלקוחות מוצאים לבד."
+   },
+   "expect": {
+    "must_change": [
+     "did"
+    ]
+   }
+  },
+  {
+   "id": "n-c12",
+   "changed": "ability evidence removed",
+   "base": {
+    "text": "אני עובדת בחנות צעצועים. סידרתי את המדפים לפי גיל, והלקוחות מוצאים לבד."
+   },
+   "change": {
+    "text": "אני עובדת בחנות צעצועים."
+   },
+   "expect": {
+    "must_change": [
+     "did"
+    ]
+   }
+  },
+  {
+   "id": "n-c13",
+   "changed": "a documented need",
+   "base": {
+    "journey": {
+     "demand": "unknown"
+    }
+   },
+   "change": {
+    "demand": "asked"
+   },
+   "expect": {
+    "must_change": [
+     "price_step"
+    ],
+    "must_not_change": [
+     "scenario"
+    ]
+   }
+  },
+  {
+   "id": "n-c14",
+   "changed": "the buyer's answer",
+   "base": {
+    "outcome": "declined"
+   },
+   "change": {
+    "outcome": "need"
+   },
+   "expect": {
+    "must_change": [
+     "next",
+     "learned"
+    ]
+   }
+  },
+  {
+   "id": "n-c15",
+   "changed": "a scenario price was typed",
+   "base": {
+    "journey": {
+     "demand": "asked"
+    }
+   },
+   "change": {
+    "scenario_price": 1800
+   },
+   "expect": {
+    "must_not_change": [
+     "msg",
+     "next",
+     "price"
+    ]
+   }
+  },
+  {
+   "id": "n-c16",
+   "changed": "reworded with the same meaning",
+   "base": {
+    "text": "אני עובדת בחנות צעצועים. סידרתי את המדפים לפי גיל, והלקוחות מוצאים לבד."
+   },
+   "change": {
+    "text": "סידרתי את המדפים לפי גיל בחנות הצעצועים שבה אני עובדת, והלקוחות מוצאים לבד."
+   },
+   "expect": {
+    "must_not_change": [
+     "did_core",
+     "change"
+    ],
+    "did_core": "סידרתי את המדפים לפי גיל"
+   }
+  },
+  {
+   "id": "n-c17",
+   "changed": "an unrelated opening",
+   "base": {
+    "text": "סידרתי את המדפים לפי גיל, והלקוחות מוצאים לבד."
+   },
+   "change": {
+    "text": "היי, מה שלומכם? שמעתי עליכם מחברה. סידרתי את המדפים לפי גיל, והלקוחות מוצאים לבד."
+   },
+   "expect": {
+    "must_not_change": [
+     "did_core",
+     "change"
+    ],
+    "did_core": "סידרתי את המדפים לפי גיל"
+   }
+  },
+  {
+   "id": "n-c18",
+   "changed": "the chosen way",
+   "base": {
+    "way": "for"
+   },
+   "change": {
+    "way": "ready"
+   },
+   "expect": {
+    "must_change": [
+     "first_test",
+     "deciding_question",
+     "deliverable"
+    ]
+   }
+  }
+ ]
+}

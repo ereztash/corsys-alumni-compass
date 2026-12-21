@@ -29,7 +29,7 @@ All three must hold:
 ## Three kinds, never mixed
 
 - Observed: what the page saw the person do (screens, buttons, page hidden).
-- Reported: what the person said about the world (`access`, `demand`, `field`, prior outreach, grounded support). `kindOf` in `measure-codes.js`.
+- Reported: what the person said about the world (`access`, `demand`, `field`, prior outreach, grounded support, and from 20.12 `stopper`: with `stopper=1`, which of seven fixed answers the person chose for what stopped a buyer). `kindOf` in `measure-codes.js`.
 - Verified: an outcome checked outside the tool. The tool never produces it. It is coded only in `field_coding_local.csv` in the private analysis folder.
 
 ## Release conditions (owner, 14.12)
@@ -65,6 +65,8 @@ vercel env pull .env.measure.local --environment=preview --git-branch=experiment
 node scripts/funnel.mjs --blob --env .env.measure.local --source real --out report.md --json report.json
 node scripts/funnel.mjs --blob --env .env.measure.local --source synthetic --save <private folder>
 ```
+
+Time to value (added 20.12, no new event): every event already carries active visible seconds in 5-second buckets, so the report prints, per version, the time to the directions (first value), and per route the time to the next step (full value) and to a copy (value used). Each is the first event at or past that stage, the same rule as "reached at least this far". It is the median with the fastest and slowest, a journey that never got there is counted and given no time, and a journey with a lost batch or at the batch cap is left out of the times. Hidden-page time is not counted, so this is not clock time.
 
 ## Deleting the records
 

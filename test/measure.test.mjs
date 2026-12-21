@@ -19,7 +19,7 @@ test("separation: removing the one measure tag gives the pilot's index.html byte
  const html = read("index.html").toString("utf8");
  assert.equal(html.split(TAG).length - 1, 1, "exactly one measure tag");
  assert.ok(html.indexOf(TAG) < html.indexOf('src="/app.js"'), "measure.js loads before app.js");
- assert.equal(blobSha(Buffer.from(html.replace(TAG, ""), "utf8")), lock.measuredPilot.parentIndex);
+ assert.equal(blobSha(Buffer.from(html.replace(TAG, ""), "utf8")), lock.fieldCall?.parentIndex ?? lock.releaseReadiness?.parentIndex ?? lock.measuredPilot.parentIndex, "index.html is its parent plus one measure tag");
  assert.equal(blobSha(read("app.js")), lock.sourceFiles["app.js"], "app.js unchanged");
  assert.equal(blobSha(read("api/_lib/engine.js")), lock.sourceFiles["api/_lib/engine.js"], "engine unchanged");
 });
@@ -67,6 +67,15 @@ test("version flags come only from the closed flag list", () => {
  assert.deepEqual(flagsFrom("?ux=1&model=1&measure=1&name=dana&atlas=static"), ["model", "ux", "atlas_static"]);
  assert.deepEqual(flagsFrom("?ux=0"), []);
  assert.ok(FLAGS.every(f => /^[a-z_]+$/.test(f)));
+ assert.deepEqual(flagsFrom("?measure=1&model=1&ux=1&stopper=1"), ["model", "ux", "stopper"]);
+});
+
+test("stopper answers: the measured list is exactly the page's seven ids, and they count as reported", async () => {
+ const { STOPPERS } = await import("../demand-stopper.js");
+ assert.deepEqual(FAMILIES.stopper, STOPPERS.map(s => s.id));
+ for (const v of FAMILIES.stopper) assert.equal(kindOf("stopper", v), "reported");
+ assert.ok(validatePayload({ j: "0123456789ab", s: "synthetic", f: ["stopper"], q: 0, e: [["stopper", "trust", 10]] }));
+ assert.equal(validatePayload({ j: "0123456789ab", s: "synthetic", f: ["stopper"], q: 0, e: [["stopper", "money", 10]] }), null);
 });
 
 const req = (body, headers = {}) => new Request("https://compass.test/api/event", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers: { origin: "https://compass.test", host: "compass.test", "content-type": "application/json", ...headers } });
@@ -212,6 +221,28 @@ test("funnel: furthest stage, stop point, lost batches, and reported kept apart"
  assert.ok(md.includes("לא נרשם"), "records without a deployment id say so");
  assert.ok(md.includes("אין השוואה בין הטבלאות"));
  for (const line of NOT_MEASURABLE) assert.ok(md.includes(line));
+});
+
+test("time to value: first event at or past a stage, never imputed, lost batches left out", () => {
+ const rec = (j, q, e) => ({ schema: 1, j, s: "synthetic", f: [], q, e, v: "abcdef1", b: "x", r: "2026-12-14T10:00Z" });
+ const js = buildJourneys([
+  rec("aaaaaaaaaaaa", 0, [["arrive", "new", 0], ["start", "discover", 5], ["screen", "input", 10], ["screen", "results", 40], ["route", "local", 40], ["screen", "ready", 120], ["copy", "draft", 130]]),
+  rec("bbbbbbbbbbbb", 0, [["arrive", "new", 0], ["start", "discover", 5], ["screen", "input", 10], ["screen", "results", 60], ["route", "local", 60]]),
+  rec("cccccccccccc", 0, [["arrive", "new", 0], ["start", "discover", 5]]),
+  rec("dddddddddddd", 0, [["arrive", "new", 0]]),
+  rec("dddddddddddd", 2, [["screen", "ready", 90]]),
+ ]);
+ const [a] = js;
+ assert.equal(a.at.results, 40);
+ assert.equal(a.at.ready, 120);
+ assert.equal(a.at.copy, 130);
+ const [g] = funnel(js);
+ assert.deepEqual(g.time.results, { n: 2, median: 50, min: 40, max: 60, notReached: 1, incomplete: 1 }, "the journey that never got there has no time; the one with a lost batch is left out");
+ const local = g.routes.find(r => r.route === "local");
+ assert.deepEqual([local.time.ready.n, local.time.ready.notReached, local.time.copy.median], [1, 1, 130]);
+ const md = renderMarkdown(js, "synthetic", { versions: () => ({ engine: "e1", interface: "i1", measurement: "m1" }) });
+ assert.ok(md.includes("זמן עד ערך") && md.includes("לא זמן שעון") && md.includes("40 עד 60"));
+ assert.ok(!md.includes("—") && !md.includes("!"));
 });
 
 test("endings come only from signals that were sent; silence is unknown", () => {

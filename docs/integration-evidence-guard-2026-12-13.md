@@ -1,0 +1,3 @@
+# Evidence guard reconciliation
+Source: #31 in parallel lineage 891532189909f5abc5121e4db60d037b1b97d72a; current parent 9dea358851758ff869295d0b4d7494c1a3b2068d.
+Port only additional explicit rehearsal, hypothetical and retraction patterns and reported-speech guard. Retain current literal multi-sentence quote recovery, schema, userMessage, mechanism guidance and all provider/consent controls. Keep original 14 constructed contrasts and add combined cross-sentence regression. The rule is conservative, not a general entailment or truth check. Preserve actual work in teaching and action requested by a manager; defer subtle attribution or ambiguity to clarification. No provider calls or changed credentials. No production.

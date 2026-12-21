@@ -115,7 +115,13 @@ export function buildJourneys(records) {
    (kindOf(family, value) === "reported" ? reported : observed).push([family, value, t]);
   }
   const last = events[events.length - 1] || null;
-  const j = { j: x.j, s: x.s, v: x.v, d: [...x.d].sort(), f: x.f, events, observed, reported, stages: [...stages], furthest, lastScreen, last, seconds: last ? last[2] : 0, batches: seqs.length, missing, capped: max === LIMITS.maxSeq };
+  // Active seconds at the first event at or past each stage, the same "at least this far" rule as reached.
+  const at = {};
+  for (const [k] of STAGES) {
+   const e = events.find(([family, value]) => { const st = stageOf(family, value); return st && RANK[st] >= RANK[k]; });
+   if (e) at[k] = e[2];
+  }
+  const j = { j: x.j, s: x.s, v: x.v, d: [...x.d].sort(), f: x.f, events, observed, reported, stages: [...stages], furthest, lastScreen, last, seconds: last ? last[2] : 0, at, batches: seqs.length, missing, capped: max === LIMITS.maxSeq };
   j.route = routeOf(events);
   j.outcome = outcomeOf(j);
   out.push(j);
@@ -135,6 +141,21 @@ function stageCounts(list) {
  return { seen, reached, lastMeasured };
 }
 
+/** Time to a stage over journeys whose batches all arrived. One that never got there is counted, never given a time. */
+export function timeTo(list, stage) {
+ const whole = list.filter(j => !j.missing.length && !j.capped);
+ const times = whole.filter(j => stage in j.at).map(j => j.at[stage]).sort((a, b) => a - b);
+ const n = times.length, mid = Math.floor(n / 2);
+ return {
+  n,
+  median: n ? (n % 2 ? times[mid] : (times[mid - 1] + times[mid]) / 2) : null,
+  min: n ? times[0] : null,
+  max: n ? times[n - 1] : null,
+  notReached: whole.length - n,
+  incomplete: list.length - whole.length,
+ };
+}
+
 /** Per version: stage counts for everyone up to the directions, then per route from the directions on,
  *  how journeys ended, what was reported, and lost batches. Routes are never added together. */
 export function funnel(journeys) {
@@ -150,7 +171,7 @@ export function funnel(journeys) {
   const routes = [];
   for (const [route] of ROUTES) {
    const sub = list.filter(j => j.furthest !== null && RANK[j.furthest] >= VALUE_RANK && j.route === route);
-   if (sub.length) routes.push({ route, n: sub.length, ...stageCounts(sub) });
+   if (sub.length) routes.push({ route, n: sub.length, ...stageCounts(sub), time: { ready: timeTo(sub, "ready"), copy: timeTo(sub, "copy") } });
   }
   const outcomes = {};
   for (const j of list) {
@@ -164,7 +185,7 @@ export function funnel(journeys) {
    reportedCounts[key] = (reportedCounts[key] || 0) + 1;
   }
   const deployments = [...new Set(list.flatMap(j => j.d))].sort();
-  result.push({ version, commit: list[0].v, n: list.length, deployments, ...all, routes, outcomes, reportedCounts, lostBatches: list.reduce((a, j) => a + j.missing.length, 0), capped: list.filter(j => j.capped).length });
+  result.push({ version, commit: list[0].v, n: list.length, deployments, ...all, time: { results: timeTo(list, "results") }, routes, outcomes, reportedCounts, lostBatches: list.reduce((a, j) => a + j.missing.length, 0), capped: list.filter(j => j.capped).length });
  }
  return result;
 }
@@ -198,6 +219,9 @@ export function measuredFamilies(journeys) {
 
 const ROUTE_LABEL = Object.fromEntries(ROUTES);
 const OUTCOME_LABEL = Object.fromEntries(OUTCOMES);
+const TIME_NOTE = "שניות שבהן הדף היה גלוי, בקפיצות של 5, מהכניסה לדף ועד האירוע הראשון בתחנה הזו או אחריה. זמן שבו הדף הוסתר לא נספר, ולכן זה לא זמן שעון. מסע שלא הגיע נספר ב«לא הגיעו» ולא מקבל זמן משוער. מסע שאבדה בו אצווה, או שהגיע לתקרת האצוות, לא נכלל בזמנים, כי ייתכן שהתחנה הייתה בחלק שלא נשמר.";
+const TIME_HEAD = "| עד | הגיעו | חציון שניות | הכי מהר עד הכי לאט | לא הגיעו | לא נכללו (אצווה חסרה) |";
+const timeRow = (label, t) => `| ${label} | ${t.n} | ${t.median ?? "-"} | ${t.n ? t.min + " עד " + t.max : "-"} | ${t.notReached} | ${t.incomplete} |`;
 const DEPLOY_LABEL = d => d === "not_recorded" ? "לא נרשם (רשומה מלפני שהפריסה נרשמה)" : d === "unknown" ? "לא ידוע" : d;
 
 export function renderMarkdown(journeys, source, opts = {}) {
@@ -223,6 +247,9 @@ export function renderMarkdown(journeys, source, opts = {}) {
   }
   if (g.lastMeasured.none) lines.push(`| בלי אף תחנה | 0 | 0 | ${g.lastMeasured.none} |`);
   lines.push("");
+  lines.push("### זמן עד ערך (נצפה)", "", TIME_NOTE, "");
+  lines.push(TIME_HEAD, "|---|---|---|---|---|---|");
+  lines.push(timeRow("עד הכיוונים (הערך הראשון)", g.time.results), "");
   lines.push("### מקבלת הכיוונים והלאה, לפי מסלול", "", "כל מסלול הוא מוצר אחר: המסלול המקומי והמודל כותבים כיוונים שונים. אין השוואה בין הטבלאות ואין סכום שלהן.", "");
   if (!g.routes.length) lines.push("אף מסע בגרסה הזו לא הגיע לכיוונים.", "");
   for (const r of g.routes) {
@@ -232,6 +259,8 @@ export function renderMarkdown(journeys, source, opts = {}) {
     const i = RANK[k];
     lines.push(`| ${label} | ${r.seen[i]} | ${r.reached[i]} | ${r.lastMeasured[k] || 0} |`);
    }
+   lines.push("", "זמן מהכניסה לדף, רק במסעות של המסלול הזה:", "", TIME_HEAD, "|---|---|---|---|---|---|");
+   lines.push(timeRow("עד הצעד הבא (הערך המלא)", r.time.ready), timeRow("עד העתקה (הערך בשימוש)", r.time.copy));
    lines.push("");
   }
   lines.push("מסך הקהל ומסך היכולת מופיעים רק בחלק מהמסלולים, ולכן «התקדמו לפחות עד כאן» יכול להיות גדול מ«ראו בפועל».", "");
