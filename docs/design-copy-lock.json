@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "c161f66ecf58b7a4f1b8445c4231c84bbc2b2909",
+    "app.js": "fe236bfe26e530b9a421cba8053478a68ecd5708",
     "api/_lib/engine.js": "41060d9d8636d1ca4d094a4cde58a902b538e1b0"
   },
   "experiment": {
@@ -197,9 +197,37 @@
     "parentApp": "af98de19051308cf1b7f66351ab4fe69c50f8e7f",
     "scope": "Owner-authorized 19.12 (option a of three: build the three calibration steps in a new branch behind a flag), branch exp/demand-stopper-2026-12-19 only; pushed on 19.12 on the owner's word for a Vercel preview, not merged and not deployed to Production. With stopper=1 only: after the demand answer on the direct-access path, one question asks what stopped a buyer from this audience (seven answers, one of them \"not seen yet\"); the answer is kept in the journey for that audience and adds one line with a matching next step to the visible next-step box; the public-case brief (no-access path, asset pilot) gets one line asking to keep what the person said before buying or walking away, before the closing caution. Five places in app.js: one import, one condition in nextGap, one call after the demand choices, one call on the next-step card, one wrapper around researchBrief. Without stopper=1 every function returns at once and no screen changes. index.html, engine.js and Production unchanged. Guarded by test/demand-stopper.test.mjs. Owner review required before any merge."
   },
+  "fastRoad": {
+    "parentApp": "3df82ba2813c77e97acd1c2960148302f4f36c4d",
+    "scope": "Owner-authorized 20.12 (plan a: the three steps of the shortest road to a first conversation, in a new branch behind a flag), branch exp/fast-road-2026-12-20 only, pushed for a Vercel preview, not merged and not deployed to Production. With fast=1 only: the results screen shows at most three directions and \"none of these\", which opens one sentence in the person's own words; a choice opens two short screens: who to write to first (five ways the person knows someone, a draft for three of them, copied only by the person) and what is already known about the direction (five rungs; the first one without evidence is the next check). One block of seven added lines in app.js, between previousClaritySlot and clarityLabels, outside the context of every proposal patch and of every stretch the tests cut out of app.js: one import, and with fast=1 only, results is replaced by the directions screen, whose choice opens the two new screens; no approved line is changed or removed, and journey is not touched. Without fast=1 the block replaces nothing and no screen changes. index.html, engine.js and Production unchanged. Guarded by test/fast-road.test.mjs. Owner review required before any merge."
+  },
+  "painEntry": {
+    "parentApp": "75be4814d8a73bda305e7517f4506440ab3d46e2",
+    "scope": "Owner-authorized 21.12 (asked whether a pain question should be the entry gate, then: start from where the customer starts), branch exp/pain-entry-2026-12-21 only, from exp/fast-road-2026-12-20; not pushed, not merged, not deployed to Production. With pain=1 only: the landing hides its two routes and asks what is stuck, with six answers in the words customers used in recorded first calls; five of them put one line above the unchanged first question, tying it to what the person already did; 'something else' goes to the same question, and a quiet button opens the existing route. The answer is kept for the measured pilot only and changes no direction, no engine output and no path. One block of seven added lines in app.js, after the fast-road block; no approved line changed. index.html and api/_lib/engine.js unchanged."
+  },
+  "painWorthClosing": {
+    "parentApp": "5a7681c1cfed5c595b3a2124e94d8e911046df32",
+    "scope": "Owner-authorized 21.12 (yes to both changes and to a push for a preview), branch exp/pain-entry-2026-12-21 only; pushed for a Vercel preview, not merged, not deployed to Production. With pain=1 only: one line above every bridge answers the doubt 'is this worth anything?' by pointing to what someone already needed, and a closing question at the end of the directions asks what the person would expect if it worked perfectly; its answer stays in the page and is not saved, measured or sent. In app.js the import line gains one name and one line is added inside the pain block (results is wrapped like start); no approved line changed. index.html and api/_lib/engine.js unchanged."
+  },
+  "painClosingPlace": {
+    "parentApp": "3b5951d51f937f614d9df75a456fdeb5d772954d",
+    "scope": "Owner asked 21.12 to open the preview and walk the flow; the walk showed the closing question at the very bottom, under the follow-up tools. Same branch, pain=1 only: the one pain line in app.js now passes the row of the button that picks a direction, and the closing question is drawn right above it. No approved line changed; index.html and api/_lib/engine.js unchanged; not merged, not deployed to Production."
+  },
+  "painLean": {
+    "parentApp": "4ceff4861b2df4bd0e769f10bf4227c3dab68cce",
+    "scope": "Owner said 21.12 the pain flow is still poor and visually shows too many details, and asked for a measure of reading friction against what people get, with a word budget between rewards. Same branch, pain=1 only: app.js sets body.pain-lean, renders the per-pain first question with one echo line instead of the bridge paragraph, passes the pain to the closing question and marks the person's words and the direction as rewards. Hiding is in style.css under .pain-lean; the budget is test/_friction.mjs. No approved line of the usual flow changed; index.html and api/_lib/engine.js unchanged; not merged, not deployed to Production."
+  },
+  "painNameFit": {
+    "parentApp": "94a5e73bf849a433f42a23a6f4f6197375b81a9b",
+    "scope": "Owner-authorized 21.12 (yes to building the two buttons under the name behind the flag), branch exp/pain-entry-2026-12-21 only; pushed for a Vercel preview, not merged, not deployed to Production. With pain=1 only: under the capability line of every direction, two buttons (yes / not exactly); only the second opens a box for the person's own words, which go on as their wording of the capability (the field the ownership step already fills). app.js gains one block of nine added lines right after the pain block: it wraps results and show. No approved line changed; index.html and api/_lib/engine.js unchanged. Measured as closed codes only (family name_fit); the words are never sent."
+  },
   "opus56Prompt": {
     "parentApp": "3df82ba2813c77e97acd1c2960148302f4f36c4d",
     "parentEngine": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f",
     "scope": "Owner-authorized 21.12 (wire the tested prompt and model, Preview only), branch claude/sweet-ramanujan-g2phsb only; not merged, not deployed to Production. engine.js: default model claude-opus-5-6 with its price, and the prompt B2 from docs/prompt-opus-5-6-2026-12-21/round-2, byte for byte (guarded by its sha256 in test/engine.test.mjs); schema and quote check unchanged. value.js treats schema_enforcement_failed like a refusal. app.js: when the model answers without a direction, the screen shows its sentence and offers one case or a stop, instead of asking which action the person did; one new stop screen. Without a model answer no screen changes. index.html unchanged. Guarded by test/answered-browser.test.mjs. Owner review required before any merge."
+  },
+  "shortRoad": {
+    "parentApp": "ff337c042f046b5dbe90bbb6f754f81dd76fe137",
+    "scope": "Owner-authorized 21.12 (narrow mandate: one version, one short road), branch claude/sweet-ramanujan-g2phsb only; not merged, not deployed to Production. It joins opus56Prompt with fastRoad and the pain entries. Three changes inside the flag blocks of app.js, none in an approved line: with fast=1, a model answer without a direction opens the screen that offers one case or a stop; with fast=1 the closing question of pain=1 is not drawn, because its answer goes nowhere; with pain=1 and model=1 the hint says the text is sent to Claude only after approval, instead of saying it stays in the browser. Guarded by test/short-road-browser.test.mjs. Owner review required before any merge."
   }
 }

@@ -1365,3 +1365,51 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 [data-ux-pilot="1"] .sig-checks{margin:var(--ux-8) 0 0;padding-inline-start:20px;color:var(--ux-secondary)}
 [data-ux-pilot="1"] .sig-chosen:empty{display:none}
 [data-ux-pilot="1"] .sig-chosen{margin-block-start:var(--ux-12);padding:var(--ux-8) var(--ux-12);border-radius:var(--ux-radius);background:var(--ux-selection-bg);color:var(--ux-selection)}
+
+/* Fast road (fast=1, fast-road.js). Scoped to its own classes, so no other screen changes. */
+.fast-directions{display:grid;gap:16px}
+.fast-direction{display:grid;gap:8px}
+.fast-own{display:grid;gap:8px}
+.fast-direction-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-block:0 16px}
+.fast-step{display:grid;gap:8px;margin-block-start:24px}
+.fast-step textarea{width:100%;resize:vertical}
+.fast-draft{margin:0}
+.fast-status:empty{display:none}
+.fast-rung{border:0;border-block-start:1px solid var(--rule);padding:12px 0 0;margin:0;min-width:0}
+.fast-rung legend{padding:0;font-weight:700;margin-block-end:8px}
+.fast-marks{display:flex;flex-wrap:wrap;gap:8px}
+.fast-marks button{flex:1 1 0;min-width:88px;min-height:44px;padding:8px 10px;white-space:normal}
+.fast-marks button[aria-pressed="true"]{border:2px solid var(--teal);background:var(--desk);color:var(--teal)}
+.fast-next{display:grid;gap:8px;margin-block:24px 16px;padding:16px;border:2px solid var(--teal);background:var(--sheet)}
+.fast-next h3{margin:0}
+/* Pain entry (pain=1, pain-entry.js): new classes only. */
+.pain-options{display:grid;gap:8px;margin-block:8px 12px}
+.pain-entry .pain-option{display:flex;align-items:center;justify-content:flex-start;text-align:start;background:var(--sheet);color:var(--ink);border:1px solid #777789;border-radius:12px;min-height:52px;padding:10px 16px;font-size:16px;font-weight:500;line-height:1.45;box-shadow:none;white-space:normal}
+@media(hover:hover){.pain-entry .pain-option:hover{border-color:var(--teal);background:#E1E8E8}}
+.pain-entry .pain-option:active{background:#D6E5E2;border-color:var(--teal)}
+.pain-entry .pain-option:focus-visible{outline:3px solid var(--teal);outline-offset:3px;background:#E1E8E8}
+.pain-entry .pain-existing{margin-block:0 16px}
+.pain-echo{margin:4px 0 8px;font-weight:600;color:var(--teal)}
+.pain-closing h3{margin-block:0 8px}
+.pain-starters[hidden],.pain-chips[hidden],.pain-then[hidden]{display:none}
+.pain-chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:4px 8px}
+.pain-chips .pain-chip{min-height:44px;padding:6px 16px;border-radius:999px}
+.pain-then-q{margin:12px 0 4px;font-weight:600}
+.pain-closing textarea{width:100%;box-sizing:border-box}
+.pain-fit{margin-block:8px 0}
+.pain-fit .pain-chips{margin-block:0 4px}
+.pain-fit-own[hidden]{display:none}
+.pain-fit-own label{display:block;margin-block:8px 4px;font-weight:600}
+.pain-fit-own textarea{width:100%;box-sizing:border-box}
+.pain-fit-own .small{margin-block:4px 0}
+/* Lean pain entry (body.pain-lean, set only with pain=1): fewer words between what the person gets.
+   Everything hidden here stays in the usual flow; with the flag off none of these rules match. */
+.pain-lean #intro .outcome-intro,.pain-lean #intro .outcome-list,.pain-lean #intro .lead,.pain-lean #intro .entry-time,.pain-lean #intro .example-sheet{display:none}
+.pain-lean #panel .clarity-lens,.pain-lean #panel .entry-more,.pain-lean #panel .research-basis,.pain-lean #privacy-notice,.pain-lean #panel .entry-secondary>button:not(:first-child){display:none}
+.pain-lean #panel .atlas-header>:not(:first-child),.pain-lean #panel .discovery-bridge>p.small,.pain-lean #panel .value-card>p.small,.pain-lean #panel .transfer-compare,.pain-lean #panel .atlas-variants,.pain-lean #panel .field-report,.pain-lean #panel .related,.pain-lean #panel .recall-more{display:none}
+/* On the fast road the quote in the card is the person's own words, so it stays. */
+.pain-lean #panel .fast-direction>p.quote.small{display:block}
+/* The consent screen: the policy link, the label and the buttons do not touch. */
+.pain-lean #panel label[for="review-text"]{display:block;margin-block-start:12px}
+.pain-lean #panel #review-text~button{margin-block-start:8px;margin-inline-end:8px}
+@media(max-width:760px){.pain-entry .pain-option{min-height:48px;padding:8px 12px;font-size:15px}}

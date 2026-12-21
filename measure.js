@@ -187,6 +187,12 @@ function boot(source) {
   if (b.id === "route-existing") return emit("start", "existing");
   // The stopper answers (demand-stopper.js) carry their id; emit() drops anything outside the closed list.
   if (b.dataset && b.dataset.stopper) return emit("stopper", b.dataset.stopper);
+  // The fast road (fast-road.js, fast=1) marks its buttons "family:value"; emit() drops anything outside the closed list.
+  // The pain answers (pain-entry.js, pain=1) carry their id; emit() drops anything outside the closed list.
+  if (b.dataset && b.dataset.pain) return emit("pain", b.dataset.pain);
+  // The answer under the name (pain-entry.js, pain=1) carries its code; emit() drops anything outside the closed list.
+  if (b.dataset && b.dataset.fit) return emit("name_fit", b.dataset.fit);
+  if (b.dataset && b.dataset.fast) { const [family, value] = b.dataset.fast.split(":"); emit(family, value); return soon(); }
   const label = (b.textContent || "").trim();
   if (EXAMPLE_LABELS.includes(label)) return discovery("example");
   if (PERSONAL_LABELS.includes(label)) return discovery("personal");

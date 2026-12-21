@@ -1047,6 +1047,30 @@ const discoveryRoute=function discoveryRoute(raw){
  button("לתאר משימה אחת שעשיתי",()=>{clarifySkipped=true;show(guidedCase)},p,"primary");button("לחזור לבחירה",()=>show(clarification),p,"text-action");renderFieldReport(p,"offer",{fieldStatus:""});optionalHelp();
 };const p=document.querySelector('#panel'),intro=document.querySelector('#intro');let input='',kind='description',hits=[],ah=[],s=[],a=[],chosen=null,answer=null,skip=[],goal='';function el(t,v,par=p,c=''){let e=document.createElement(t);e.className=c;if(v!==undefined)e.textContent=v;par.append(e);return e}function button(t,f,par=p,c=''){let b=el('button',t,par,c);b.type='button';b.onclick=f;return b}function link(t,url,par=p){let l=el('a',t,par);l.href=url;l.target='_blank';l.rel='noopener noreferrer';return l}// Clarity Lens: navigational state, never a score or estimate of business success.
 let previousClaritySlot=null,previousClarityView="";
+// Fast road (fast=1, fast-road.js). Placed between two approved statements, outside the context of every proposal patch and of every stretch the tests cut out.
+// Without fast=1 results is never replaced, and every screen stays as it is. journey is a constant and is not touched.
+import {fastOn,renderFastDirections,renderFastJourney} from "./fast-road.js";
+if(fastOn()){
+ const fastJourney=()=>{if(!J){show(results);return}intro.hidden=true;p.classList.add("results");p.replaceChildren();renderFastJourney(p,J,{back:()=>show(results)});};
+ results=function(keep=false){captureDiscoveryBaseline();if(modelFor(input)?.reason&&!modelFor(input).items.length){clarification();return;}intro.hidden=true;p.classList.add("results");p.replaceChildren();const items=deriveValue(input),model=!!modelFor(input);renderFastDirections(p,rankCandidates([...items,...combineValue(items)].filter(v=>!rejectedValue.includes(v.id)),input).filter(v=>v.assessment.status!=="excluded"),{example:kind==="example",model,unavailable:modelUnavailable,pick:v=>{J=valueSeed(v);J.fast={};J.uxProvenance=kind==="example"?"example":model?"model":"local";show(fastJourney)},own:t=>{J=journeyState({origin:"fast",title:t,deliverable:t,source:t});J.fast={};show(fastJourney)},again:()=>show(start)});};
+}
+// Pain entry (pain=1, pain-entry.js). Same place and rule as the fast road: without pain=1 start is never replaced.
+// The landing asks what is stuck before the two routes; the first question stays the same, with one line tying it to the answer.
+import {painOn,renderPainGate,renderPainAsk,renderPainClosing,markPainRewards} from "./pain-entry.js";
+if(painOn()){
+ document.body.classList.add("pain-lean");let painChoice="";const baseStart=start;
+ start=function(landing=false){if(landing)painChoice="";baseStart(landing);if(landing){renderPainGate(intro,{pick:id=>{painChoice=id;document.querySelector("#route-discover").click()},existing:()=>document.querySelector("#route-existing").click()});return}if(painChoice&&!p.querySelector(".pain-echo"))renderPainAsk(p,painChoice,{model:modelPilot()});};
+ const baseResults=results;results=function(keep=false){baseResults(keep);if(painChoice&&!fastOn()&&p.classList.contains("results")){renderPainClosing(p,[...p.querySelectorAll("button")].find(b=>b.textContent.trim()==="זה מתאים לי, לבדוק הצעה")?.closest(".row"),painChoice);markPainRewards(p);}};
+}
+// The answer under the name (pain=1, pain-entry.js): yes, or not exactly and the person's own words.
+// The words go on as their wording of the capability, the same field the ownership step fills. Without pain=1 nothing is replaced.
+import {renderPainFit} from "./pain-entry.js";
+if(painOn()){
+ let painWords="";const fitResults=results;
+ results=function(keep=false){fitResults(keep);if(p.classList.contains("results"))renderPainFit(p,"זה מתאים לי, לבדוק הצעה",w=>{painWords=w});};
+ const fitShow=show;
+ show=function(f){const w=painWords;painWords="";if(w&&f===journey){J.ownCapability=w;J.ownershipStatus="same_meaning";researchEvent("ownership","same");}return fitShow(f)};
+}
 const clarityLabels=["ניסיון","שירות","קהל","צעד הבא"];
 const clarityCopy={
  input:[0,"תארו משימה אחת",""],case:[0,"חברו מצב, פעולה ותוצאה",""],clarify:[0,"בחרו פעולה שביצעתם",""],answered:[0,"בחרו אם להמשיך או לעצור",""],stopped:[0,"אפשר לסיים",""],noExperience:[0,"מצאו משימה אחת",""],caseResult:[1,"בדקו איפה עוד הניסיון יכול לעזור",""],results:[1,"בחרו כיוון שתרצו לבדוק",""],confirmed:[1,"בדקו אם הכיוון מתאים לכם",""],
