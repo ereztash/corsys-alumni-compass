@@ -13,11 +13,14 @@
 //    comes after the person wrote, as a closed choice that ends their sentence; the buttons send nothing;
 //  - the measured version sends only closed codes for the answer;
 //  - under the name the tool gives, two buttons: yes, or not exactly; only the second opens a box, the words go on
-//    with the person to the next screen, and the measured version sends the choice as a closed code, never the words.
+//    with the person to the next screen, and the measured version sends the choice as a closed code, never the words;
+//  - the bridge: when the text holds no case, the chosen pain's second question takes the place of the three
+//    fixed actions (they move under "more options"); the answer goes through the same engine; it is asked once;
+//    the measured version sends one closed code, never the words.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {painOn,PAINS,COPY,FIT,painFor,askFor,closingFor,renderPainClosing,renderPainFit,starterFor,wordsIn} from "../pain-entry.js";
+import {painOn,PAINS,COPY,FIT,BRIDGE,painFor,askFor,bridgeFor,closingFor,renderPainBridge,renderPainClosing,renderPainFit,starterFor,wordsIn} from "../pain-entry.js";
 import {FAMILIES,FLAGS,flagsFrom,kindOf,validatePayload} from "../measure-codes.js";
 import {chrome,openBrowser} from "./_browser.mjs";
 import {actions} from "./_journey.mjs";
@@ -104,6 +107,33 @@ test("the answer under the name: closed codes of kind observed, and the words ar
  assert.equal(typeof renderPainFit,"function");
 });
 
+test("the bridge: a second question for each pain, one closed code of kind observed, and the words are never sent",()=>{
+ for(const x of PAINS.filter(x=>x.id!=="other")){
+  assert.ok(x.bridge&&x.bridge.trim().endsWith("?"),x.id+" asks a question");
+  assert.equal(bridgeFor(x.id),x.bridge);
+  assert.ok(wordsIn(x.bridge)<=14,x.id+": short enough to read in one go");
+  assert.ok(!/בידול|הצעת ערך/.test(x.bridge),x.id+": no term the person did not use");
+ }
+ assert.equal(bridgeFor("other"),COPY.bridge,"something else gets the general question");
+ assert.equal(new Set(PAINS.map(x=>bridgeFor(x.id))).size,PAINS.length,"each answer asks its own question");
+ assert.deepEqual(FAMILIES.bridge,BRIDGE);
+ assert.deepEqual(BRIDGE,["go"]);
+ assert.equal(kindOf("bridge","go"),"observed");
+ assert.ok(validatePayload({j:"a1b2c3d4e5f6",s:"synthetic",f:["pain"],q:0,e:[["bridge","go",5]]}),"a bridge batch passes");
+ assert.equal(validatePayload({j:"a1b2c3d4e5f6",s:"synthetic",f:["pain"],q:0,e:[["bridge","הכנתי מדריך",5]]}),null,"free text is refused");
+ const observer=readFileSync(new URL("../measure.js",import.meta.url),"utf8");
+ assert.ok(observer.includes('b.dataset.bridge) return emit("bridge", b.dataset.bridge)'),"the observer reads the code from its data mark");
+ const src=readFileSync(new URL("../pain-entry.js",import.meta.url),"utf8");
+ const fn=src.slice(src.indexOf("export function renderPainBridge"),src.indexOf("export function markPainRewards"));
+ assert.ok(fn.length>200&&!/fetch|localStorage|sessionStorage|emit\(/.test(fn),"the words are not saved or sent by the page");
+ assert.ok(!/dataset\.\w+\s*=\s*(?:t\.value|words\(\))/.test(fn),"a data mark never holds the words");
+ assert.ok(COPY.bridgeHint.includes("בדפדפן")&&COPY.bridgeHint.includes("בעצמכם"),"the box says where the words stay and asks for the person's own action");
+ const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
+ assert.ok(app.includes('import {renderPainBridge,pickedPain} from "./pain-entry.js";\nif(painOn()){'),"the wiring sits inside the flag");
+ assert.ok(app.includes('if(!bridged&&pickedPain()&&kind==="description"&&discoveryRoute(input)==="clarify")'),"asked once, only for a description with no case");
+ assert.equal(typeof renderPainBridge,"function");
+});
+
 // In a real browser.
 const opts={skip:!chrome&&!process.env.COMPASS_REQUIRE_BROWSER,timeout:180000};
 const typeIn=(b,t)=>b.evaluate(`(()=>{const e=document.getElementById("input");e.value+=${JSON.stringify(t)};e.dispatchEvent(new Event("input",{bubbles:true}))})()`);
@@ -145,6 +175,15 @@ test("with the flag off: the two routes and the usual first question, nothing fr
   assert.equal(s.closingCount,0,"no closing question without the flag");
   assert.equal(await b.evaluate(`document.querySelectorAll(".pain-fit,[data-fit]").length`),0,"no buttons under the name without the flag");
   assert.equal(await b.evaluate(`document.querySelectorAll(".pain-chip,.pain-starters").length`),0,"no starters without the flag");
+  await b.open("",{width:390});
+  await actions(b).press("#route-discover");
+  await typeIn(b,NO_CASE);
+  await actions(b).press(".entry-actions button.primary");
+  const plain=await bridge(b);
+  assert.equal(plain.view,"clarify");
+  assert.equal(plain.q,USUAL_Q,"without the flag the usual question stays");
+  assert.equal(plain.marks,0,"no bridge without the flag");
+  assert.equal(plain.fixedOpen,3,"the three fixed actions stay in the open");
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });
@@ -393,6 +432,110 @@ test("measured: the answer under the name is sent as closed codes, and the words
   for(const e of ["name_fit:yes","name_fit:inexact","name_fit:words"])assert.ok(events.includes(e),e+" in "+events.join(","));
   for(const x of sent)assert.ok(validatePayload(x),"every batch passes the server's check");
   assert.ok(!JSON.stringify(sent).includes(OWN.split(" ")[0]),"none of the person's words is in what was sent");
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+
+// The bridge. A text that tells no case, an answer the engine can read, and an answer it cannot.
+const NO_CASE="אני רוצה להבין מי ירצה את מה שאני יודע לעשות";
+const CASE="הכנתי מדריך לעובדים חדשים עם כל מה שצריך לדעת, וזה חסך למנהלת שעה ביום";
+const NO_CASE_AGAIN="עוד אין לי, יש רק רעיון כללי כזה";
+const USUAL_Q="איזו פעולה כבר עשיתם בעצמכם?";
+const typeBridge=(b,t)=>b.evaluate(`(()=>{const e=document.getElementById("pain-bridge-text");e.value=${JSON.stringify(t)};e.dispatchEvent(new Event("input",{bubbles:true}))})()`);
+const bridge=b=>b.evaluate(`(()=>{const p=document.getElementById("panel"),v=e=>!!e&&e.getClientRects().length>0,box=p.querySelector(".pain-bridge"),go=box?box.querySelector("button"):null;return{
+ view:p.dataset.designView||"",
+ q:[...p.querySelectorAll("h2")].filter(v).map(e=>e.textContent.trim()).join(" | "),
+ echo:[...p.querySelectorAll(".pain-echo")].filter(v).map(e=>e.textContent).join(" | "),
+ box:v(box),go:!!go&&!go.disabled,mark:go?go.dataset.bridge||"":"",
+ marks:p.querySelectorAll(".pain-bridge,[data-bridge]").length,
+ fixedOpen:[...p.querySelectorAll("section.clarify-options button")].filter(v).length,
+ fixedUnder:p.querySelectorAll("details.optional-help .clarify-options button").length,
+ openLabels:[...p.querySelectorAll("section.clarify-options button")].filter(v).map(e=>e.textContent.trim()),
+ underLabels:[...p.querySelectorAll("details.optional-help .clarify-options button")].map(e=>e.textContent.trim()),
+ outside:[...p.querySelectorAll("button")].filter(e=>e.checkVisibility()).filter(e=>!e.closest(".pain-bridge")).map(e=>e.textContent.trim()),
+ closing:p.querySelectorAll(".pain-closing").length,
+ names:[...p.querySelectorAll(".atlas-inference .fact")].filter(v).length,
+ fit:[...p.querySelectorAll("[data-fit]")].filter(v).length,
+ overflow:document.documentElement.scrollWidth>innerWidth}})()`);
+const toBridge=async(b,pain,query="pain=1")=>{
+ await b.open(query,{width:390,height:844});
+ if(query.includes("measure"))assert.equal(await b.evaluate(`(()=>{const x=document.getElementById("measure-consent");x.click();return x.checked})()`),true);
+ const a=actions(b);
+ await a.click(painFor(pain).label);
+ await typeIn(b,NO_CASE);
+ await a.press(".entry-actions button.primary");
+ return a;
+};
+test("with the flag on, a text with no case gets the pain's second question in place of the three fixed actions",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  // the same text without the flag: which three actions are in the open, and how many wait under more options
+  await b.open("",{width:390,height:844});
+  await actions(b).press("#route-discover");
+  await typeIn(b,NO_CASE);
+  await actions(b).press(".entry-actions button.primary");
+  const usual=await bridge(b);
+  assert.equal(usual.openLabels.length,3);
+  const a=await toBridge(b,"niche");
+  let s=await bridge(b);
+  assert.equal(s.view,"clarify");
+  assert.equal(s.q,bridgeFor("niche"),"the heading is the question asked for that pain");
+  assert.equal(s.echo,COPY.echo+": "+painFor("niche").label,"the line above repeats the choice");
+  assert.equal(s.box,true);
+  assert.equal(s.mark,"go");
+  assert.equal(s.go,false,"the button waits for the person's words");
+  assert.equal(s.fixedOpen,0,"the three fixed actions are no longer in the open");
+  assert.deepEqual(s.underLabels.slice(0,3),usual.openLabels,"the same three, first under more options");
+  assert.equal(s.fixedUnder,usual.fixedUnder+4,"with the rest, and the exit that says none of these fits");
+  assert.ok(!s.outside.includes(s.underLabels.at(-1)),"that exit is no longer in the open");
+  assert.ok(s.outside.includes(usual.outside.find(x=>x.startsWith("אין לי עדיין"))),"the exit for a person with no case yet stays in the open");
+  assert.equal(s.closing,0,"one question on the screen, not two");
+  assert.equal(s.overflow,false);
+  const m=await b.evaluate(READ);
+  assert.deepEqual(over(m),[],"the bridge screen stays within the reading budget: "+over(m).join("; "));
+  await typeBridge(b,"שלוש מילים בלבד");
+  assert.equal((await bridge(b)).go,false,"three words are not a case");
+  await typeBridge(b,CASE);
+  assert.equal((await bridge(b)).go,true);
+  await a.click(COPY.bridgeGo);
+  s=await bridge(b);
+  assert.notEqual(s.view,"clarify","the answer went through the engine and a direction was found");
+  assert.ok(s.names>0,"the directions screen names what the person does");
+  assert.ok(s.fit>0,"with the two buttons under the name");
+  assert.equal(s.marks,0,"the bridge is gone");
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+test("with the flag on, the bridge is asked once: an answer with no case goes on to the usual question",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  const a=await toBridge(b,"other");
+  let s=await bridge(b);
+  assert.equal(s.q,COPY.bridge,"something else gets the general question");
+  assert.equal(s.echo,"","and no line, as on its first question");
+  await typeBridge(b,NO_CASE_AGAIN);
+  await a.click(COPY.bridgeGo);
+  s=await bridge(b);
+  assert.equal(s.view,"clarify");
+  assert.equal(s.q,USUAL_Q,"the usual question, not the bridge again");
+  assert.equal(s.marks,0);
+  assert.equal(s.fixedOpen,3,"with the three fixed actions in the open");
+  assert.deepEqual(b.consoleErrors,[]);
+ }finally{await b.close();}
+});
+test("measured: the bridge is sent as one closed code, and the words are in no batch",opts,async()=>{
+ const b=await openBrowser();
+ try{
+  await b.send("Page.addScriptToEvaluateOnNewDocument",{source:KEEP_SENT});
+  const a=await toBridge(b,"price","pain=1&measure=test");
+  await typeBridge(b,CASE);
+  await a.click(COPY.bridgeGo);
+  await new Promise(r=>setTimeout(r,1800));
+  const sent=await b.evaluate(`window.__sent`);
+  const events=sent.flatMap(x=>x.e.map(([f,v])=>f+":"+v));
+  for(const e of ["pain:price","bridge:go"])assert.ok(events.includes(e),e+" in "+events.join(","));
+  for(const x of sent)assert.ok(validatePayload(x),"every batch passes the server's check");
+  for(const w of ["מדריך","למנהלת","להבין"])assert.ok(!JSON.stringify(sent).includes(w),"none of the person's words is in what was sent: "+w);
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
 });

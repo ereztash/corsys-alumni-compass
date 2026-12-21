@@ -513,6 +513,15 @@ The wiring is one block of nine added lines in `app.js`, right after the pain bl
 
 **Undo.** Without `pain=1` nothing changes. Reverting this commit returns the branch to `2d3f996`.
 
+**The bridge: a second question when the text holds no case (21.12, owner-approved).** A person who arrives with a thing they built and the question "who would want it" writes no case. Until now they met the screen "one question to sharpen" with three fixed actions, the same three whatever they wrote. With `pain=1` only:
+
+1. **One question, by the answer picked on the landing.** The heading of that screen becomes the chosen pain's second question (for the niche: who is the one person who was already helped, and in what state they were before), with a box and one button. The line above it repeats the choice. The three fixed actions move under "more options", together with the exit that refers to them ("none of these fits"); nothing is removed, and the exit for a person with no case yet stays in the open.
+2. **The answer goes through the same engine.** The words become the description and run locally, by the same rules. A direction is found only when the answer tells an action of the person's own; the hint under the box asks for that.
+3. **Asked once.** An answer the engine cannot read goes on to the usual question with the three actions. The screen is left alone when it already offers the person a sentence of their own to go on from.
+4. **Measurement.** One family in `measure-codes.js`: `bridge` (`go`), of kind "observed". The button carries `data-bridge`. The words are never measured, saved or sent; a test types a case and checks that no part of it is in any batch.
+
+The wiring is one block of eight added lines in `app.js`, before the clarity labels: it wraps `start` and `results`. No approved line is changed; the lock records the new fingerprint, and the previous one under `painBridge`. `index.html` and `api/_lib/engine.js` are unchanged. `style.css` gets two rules for the new class. One new rules test and three new browser tests in `test/pain-entry.test.mjs`, and one more walk in the flag-off test; a deliberate break (the three actions left where they were) fails the new walk. Whole suite on this machine: 503 tests, 501 pass. One fails as on the parent commit, the known `ready-390` screenshot; one browser walk in `test/value-first-browser.test.mjs` was cancelled at its time limit while a second browser ran beside the suite, and passes when run alone. What is not known: whether visitors answer the second question with an action of their own, or with a description of the other person, which the engine does not read as a case.
+
 ## Not built, on purpose
 
 | What | Why not |

@@ -192,6 +192,8 @@ function boot(source) {
   if (b.dataset && b.dataset.pain) return emit("pain", b.dataset.pain);
   // The answer under the name (pain-entry.js, pain=1) carries its code; emit() drops anything outside the closed list.
   if (b.dataset && b.dataset.fit) return emit("name_fit", b.dataset.fit);
+  // The bridge question (pain-entry.js, pain=1): its button carries a code; emit() drops anything outside the closed list.
+  if (b.dataset && b.dataset.bridge) return emit("bridge", b.dataset.bridge);
   if (b.dataset && b.dataset.fast) { const [family, value] = b.dataset.fast.split(":"); emit(family, value); return soon(); }
   const label = (b.textContent || "").trim();
   if (EXAMPLE_LABELS.includes(label)) return discovery("example");

@@ -1063,6 +1063,14 @@ if(painOn()){
  const fitShow=show;
  show=function(f){const w=painWords;painWords="";if(w&&f===journey){J.ownCapability=w;J.ownershipStatus="same_meaning";researchEvent("ownership","same");}return fitShow(f)};
 }
+// The bridge (pain=1, pain-entry.js): when the text holds no case, the chosen pain's second question takes the place
+// of the three fixed actions. The answer becomes the description and goes through the same engine. Asked once. Without pain=1 nothing is replaced.
+import {renderPainBridge,pickedPain} from "./pain-entry.js";
+if(painOn()){
+ let bridged=false;const bridgeStart=start,bridgeResults=results;
+ start=function(landing=false){if(landing)bridged=false;bridgeStart(landing)};
+ results=function(keep=false){bridgeResults(keep);if(!bridged&&pickedPain()&&kind==="description"&&discoveryRoute(input)==="clarify")renderPainBridge(p,pickedPain(),w=>{bridged=true;input=w;runDiscovery(true)});};
+}
 const clarityLabels=["ניסיון","שירות","קהל","צעד הבא"];
 const clarityCopy={
  input:[0,"תארו משימה אחת",""],case:[0,"חברו מצב, פעולה ותוצאה",""],clarify:[0,"בחרו פעולה שביצעתם",""],noExperience:[0,"מצאו משימה אחת",""],caseResult:[1,"בדקו איפה עוד הניסיון יכול לעזור",""],results:[1,"בחרו כיוון שתרצו לבדוק",""],confirmed:[1,"בדקו אם הכיוון מתאים לכם",""],

@@ -37,6 +37,8 @@ export const FAMILIES = Object.freeze({
  // With pain=1: under the name the tool gives, the person says yes or not exactly; "words" is sent when they go on
  // with a wording of their own. The wording itself is never sent.
  name_fit: ["yes", "inexact", "words"],
+ // With pain=1: the person answered the bridge question (asked when their first text held no case). The answer is never sent.
+ bridge: ["go"],
 });
 
 // Three kinds that must never be mixed in one count:

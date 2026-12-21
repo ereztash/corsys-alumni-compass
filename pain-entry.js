@@ -6,6 +6,8 @@
 // Without the flag app.js never calls this file, and the landing keeps its two routes.
 // Buttons that count carry data-pain="<id>"; measure.js sends only ids from measure-codes.js.
 // Under the name the tool gives, two buttons carry data-fit="<code>" (FIT below, family name_fit).
+// When the text holds no case, the bridge question takes the place of the three fixed actions; its button
+// carries data-bridge="go" (BRIDGE below, family bridge).
 
 export const painOn=(search=typeof location==="undefined"?"":location.search)=>new URLSearchParams(search).get("pain")==="1";
 
@@ -15,6 +17,12 @@ export const COPY={
  fitNo:"לא בדיוק",
  fitAsk:"אז איך הייתם אומרים?",
  fitHint:"המילים שלכם נשארות בדפדפן, ונמשיך איתן.",
+ // The bridge (21.12): asked once, when what the person wrote holds no case of their own.
+ bridge:"מי כבר נעזר במה שתיארתם, או בכם, ומה השתנה אצלו?",
+ bridgeHint:"כתבו מה עשיתם בעצמכם ומה השתנה. בלי שמות, והתיאור נשאר בדפדפן.",
+ bridgeGo:"להמשיך עם המקרה הזה",
+ // The button waits for this many words: a name of a person or a thing alone is not a case.
+ bridgeWords:4,
  existing:"יש לי כבר כיוון שאני רוצה לבדוק",
  echo:"בחרתם",
  // Replaces the long hint under the first question: what to write, and the one line of trust that pays for it.
@@ -45,18 +53,24 @@ export const wordsIn=t=>(String(t).match(/[\p{L}\p{N}]+/gu)||[]).length;
 // Lean (21.12): the long bridge paragraph and the "is it worth anything" line were read in a row with nothing
 // to get; the pain now shows only in the question itself and in one line that echoes the choice.
 export const PAINS=[
- {id:"clients",label:"אין לי מספיק לקוחות",ask:"מי כבר ביקש מכם עזרה, ובמה?"},
- {id:"offer",label:"לא ברור לי מה בדיוק אני מוכר",ask:"מה עשיתם פעם בשביל מישהו, שהוא היה מוכן לשלם עליו?"},
- {id:"niche",label:"לא מצאתי את הנישה שלי",ask:"מי האדם האחרון שעזרתם לו, ובאיזה מצב הוא היה?"},
+ // bridge (21.12): the second question, for a person whose first answer held no case. It starts from what they
+ // wrote (a thing they built, an idea, a question) and asks for one person it already reached.
+ {id:"clients",label:"אין לי מספיק לקוחות",ask:"מי כבר ביקש מכם עזרה, ובמה?",bridge:"מי האדם האחרון שנעזר בכם, גם בלי לשלם, ומה השתנה אצלו?"},
+ {id:"offer",label:"לא ברור לי מה בדיוק אני מוכר",ask:"מה עשיתם פעם בשביל מישהו, שהוא היה מוכן לשלם עליו?",bridge:"מה מישהו כבר קיבל מכם בפועל, גם בחינם, ומה השתנה אצלו?"},
+ {id:"niche",label:"לא מצאתי את הנישה שלי",ask:"מי האדם האחרון שעזרתם לו, ובאיזה מצב הוא היה?",bridge:"מי האדם האחד שכבר נעזר במה שתיארתם, ובאיזה מצב הוא היה לפני?"},
  // Split (21.12): the price question asked two things at once. The second half now comes after the person
  // wrote the first, as a closed choice that finishes their sentence (then).
- {id:"price",label:"אני לא בטוח כמה לבקש",ask:"מה מישהו קיבל מכם בפעם האחרונה?",then:{ask:"מה זה חסך לו?",options:["זמן","כסף","כאב ראש"]},closing:"אם זה היה עובד מושלם, על מה האדם שתפנו אליו היה מוכן לשלם?"},
- {id:"special",label:"קשה לי להסביר מה מיוחד בי",ask:"מתי מישהו שאל אתכם «איך עשית את זה?», ועל מה?"},
+ {id:"price",label:"אני לא בטוח כמה לבקש",ask:"מה מישהו קיבל מכם בפעם האחרונה?",then:{ask:"מה זה חסך לו?",options:["זמן","כסף","כאב ראש"]},closing:"אם זה היה עובד מושלם, על מה האדם שתפנו אליו היה מוכן לשלם?",bridge:"מי כבר קיבל מכם משהו מזה, גם בחינם, ומה זה שינה לו?"},
+ {id:"special",label:"קשה לי להסביר מה מיוחד בי",ask:"מתי מישהו שאל אתכם «איך עשית את זה?», ועל מה?",bridge:"מי כבר נעזר בדרך שבה אתם עובדים, ומה יצא לו מזה?"},
  {id:"other",label:"משהו אחר, או שאני לא בטוח",ask:""},
 ];
 export const painFor=id=>PAINS.find(x=>x.id===id)||null;
 export const askFor=id=>painFor(id)?.ask||"";
 export const closingFor=id=>painFor(id)?.closing||COPY.closing;
+export const bridgeFor=id=>painFor(id)?.bridge||COPY.bridge;
+// The answer picked on the landing, kept here so a later screen can ask its bridge. Cleared when the gate is drawn.
+let picked="";
+export const pickedPain=()=>picked;
 
 function node(tag,text,parent,cls=""){
  const e=document.createElement(tag);
@@ -74,6 +88,7 @@ function node(tag,text,parent,cls=""){
 export function renderPainGate(intro,h){
  const routes=intro.querySelector(".route-choice");
  let gate=intro.querySelector(".pain-entry");
+ picked="";
  if(routes)routes.hidden=true;
  if(gate){gate.hidden=false;return gate;}
  gate=document.createElement("fieldset");
@@ -85,7 +100,7 @@ export function renderPainGate(intro,h){
   const b=node("button",x.label,list,"route-option pain-option");
   b.type="button";
   b.dataset.pain=x.id;
-  b.onclick=()=>h.pick(x.id);
+  b.onclick=()=>{picked=x.id;h.pick(x.id)};
  }
  const other=node("button",COPY.existing,gate,"text-action pain-existing");
  other.type="button";
@@ -220,6 +235,53 @@ export function renderPainFit(p,pick,take){
   made.push(box);
  }
  return made;
+}
+
+/**
+ * The bridge, on the "one question" screen (the text held no case the tool could read): the chosen pain's second
+ * question takes the heading, with a box and one button, and the three fixed actions move under "more options".
+ * A person who comes with a thing they built and the question "who would want it" wrote no case, and the
+ * three fixed actions are not about what they wrote. The second question is the way from that thing to one
+ * person it reached. The line above it repeats the choice, so the screen says something about the person.
+ * Left alone when the screen already offers the person a sentence of their own to go on from.
+ * go(words) gets the answer; the caller runs it through the same engine as a first description.
+ * The words are never measured or sent; the button carries data-bridge "go".
+ */
+export const BRIDGE=["go"];
+export function renderPainBridge(p,id,go){
+ const first=p.querySelector("section.clarify-options"),h=p.querySelector("h2");
+ if(!first||!h||p.querySelector(".pain-bridge")||p.querySelector(".spoken-review,.resume-ai"))return null;
+ h.textContent=bridgeFor(id);
+ h.id="pain-bridge-q";
+ const x=painFor(id);
+ if(x&&x.ask){const echo=node("p",COPY.echo+": "+x.label,null,"pain-echo");echo.dataset.reward="echo";h.before(echo);}
+ // the line that said what was missing: the question now says it
+ for(let e=h.nextElementSibling;e&&e!==first;e=e.nextElementSibling)if(e.tagName==="P"&&!e.classList.contains("small"))e.hidden=true;
+ p.querySelector(".pain-closing")?.remove();
+ const box=node("section","",null,"next pain-bridge");
+ first.before(box);
+ const t=node("textarea",undefined,box);
+ t.id="pain-bridge-text";
+ t.setAttribute("aria-labelledby","pain-bridge-q");
+ t.maxLength=600;
+ t.rows=3;
+ node("p",COPY.bridgeHint,box,"small");
+ const b=node("button",COPY.bridgeGo,box,"primary");
+ b.type="button";
+ b.dataset.bridge=BRIDGE[0];
+ b.disabled=true;
+ const words=()=>t.value.trim().slice(0,600);
+ t.oninput=()=>{b.disabled=wordsIn(words())<COPY.bridgeWords||words().length<12;};
+ b.onclick=()=>go(words());
+ // the fixed actions are still there, one tap away, under "more options"
+ const rest=p.querySelector("details.optional-help .clarify-options");
+ if(rest){
+  rest.prepend(...first.children);first.hidden=true;
+  // the exit that says "none of these" is about the actions, so it goes where they went
+  const row=rest.closest("details").nextElementSibling,none=row&&row.classList.contains("row")?row.querySelector("button"):null;
+  if(none)rest.append(none);
+ }
+ return box;
 }
 
 /**
