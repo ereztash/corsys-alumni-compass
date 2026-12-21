@@ -44,3 +44,16 @@
 **What the chat does worse.** It gives prices and quantities the person did not write. The Compass gave none. The count in `score` includes list numbers, so it is not a count of invented facts.
 
 **Not shown.** That people send more messages after a chat. Only the five sessions can show that.
+
+# Correction by the owner (21.12, after the run)
+
+The comparison assumes the person knows what to ask. That may be the difficulty itself.
+
+- The chat's question was written by the author of the test. It already joined what is stuck, one case, what to offer and whom to approach first.
+- Both sides got a finished case. Getting to that case was not tested, and it is what the first two screens of the Compass are for.
+
+**What the result does support.** Given a good question and a case, the chat's answer is better than the Compass's three screens.
+
+**What it does not support.** That a person alone with a chat gets there, or that the Compass is not needed. "Development stops" was wider than the evidence. The rule was locked, but it was the wrong rule for that question.
+
+**What is open.** Where the difficulty is: in asking, in finding the case, or in sending. The five sessions now check it (`five-people-kit.md`).

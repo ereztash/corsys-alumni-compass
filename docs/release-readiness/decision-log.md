@@ -554,13 +554,15 @@ The wiring is one block of nine added lines in `app.js`, right after the pain bl
 
 **Undo.** Without the flags in the address nothing changes for a visitor.
 
-## D33. The chat won, so development stops (21.12)
+## D33. The chat gives a better answer to a good question (21.12)
 
 **The result.** The locked comparison ran on the owner's word: the chat was better in 11 of 11 texts, p=0.0005 (`docs/chat-comparison-2026-12-21`). It has one flaw that counts against the Compass, written there.
 
 **Decision, by the rule locked before the run.** The five people get a ready question to paste into a chat. Development of the Compass stops until a person's behaviour says otherwise. The fixes of D32 stay on the draft branch.
 
 **What is no longer needed.** Opening the model on another Vercel branch, a share link for the five, and the push to `experiment/measured-pilot-2026-12-14`.
+
+**Corrected the same day by the owner.** The comparison gave the chat a ready question and a finished case, so it did not test the difficulty of knowing what to ask. "Development stops" is withdrawn as a conclusion. What holds: the answer screens of the Compass lose to a chat's answer. What is open: whether its value is in the questions that come before. Nothing is built until the five sessions show where people get stuck; they now start with the person asking alone.
 
 **Undo.** A participant's behaviour, or the owner's word, reopens it.
 
