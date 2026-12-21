@@ -1,4 +1,4 @@
-# The short road against a plain chat (locked 21.12, not run)
+# The short road against a plain chat (locked and run 21.12)
 
 **The decision it serves.** What five people get in the field test: the Compass link, or a ready question to paste into a chat. If nothing separates them, no more is built before the five sessions.
 
@@ -26,3 +26,21 @@
 **Cost.** 33 calls. Estimate 0.7 USD, from the prices of the two earlier rounds; the script stops at 1.2 USD.
 
 **Fingerprints.** `compare-chat.mjs` sha256 `38cd94d012462cbae9addc28eae9dab360e933d3849224eecc7b8915e6feb96f`. Inputs, prompts and models: `08ef3b69f397dc9fd00e330a6f567d5b0abc0c5aa832c25dcecf1e1fef3a4a08`, checked by the script on every run.
+
+---
+
+# Result (21.12)
+
+**The chat was better in 11 of 11 texts, in both orders.** One-sided p=0.0005, the smallest possible with 11 texts. 33 calls, no errors, 0.80 USD (the estimate was 0.7). The script and the inputs are the locked ones.
+
+**By the rule:** the five get the ready question, not the link, and development of the Compass stops.
+
+**Prediction score.** I gave "chat better" 0.45. Brier 0.30 on that outcome.
+
+**What the reader said, again and again.** The chat names whom to write to first, and gives one message in the person's own voice with their own facts. The Compass gives three drafts to choose from, stiff, that quote a problem nobody told the person about.
+
+**A flaw in the measurement, against the Compass.** On the page a draft shows only after the person picks how they know someone, so "you told me about it" shows only to those who were told. The reader saw all three drafts at once, and that is part of the complaint. The other reasons stay: no named first person, not the person's voice, not their facts. It is also the third blind reading that prefers the chat. The rule is not changed after the fact.
+
+**What the chat does worse.** It gives prices and quantities the person did not write. The Compass gave none. The count in `score` includes list numbers, so it is not a count of invented facts.
+
+**Not shown.** That people send more messages after a chat. Only the five sessions can show that.

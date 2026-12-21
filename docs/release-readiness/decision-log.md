@@ -554,6 +554,16 @@ The wiring is one block of nine added lines in `app.js`, right after the pain bl
 
 **Undo.** Without the flags in the address nothing changes for a visitor.
 
+## D33. The chat won, so development stops (21.12)
+
+**The result.** The locked comparison ran on the owner's word: the chat was better in 11 of 11 texts, p=0.0005 (`docs/chat-comparison-2026-12-21`). It has one flaw that counts against the Compass, written there.
+
+**Decision, by the rule locked before the run.** The five people get a ready question to paste into a chat. Development of the Compass stops until a person's behaviour says otherwise. The fixes of D32 stay on the draft branch.
+
+**What is no longer needed.** Opening the model on another Vercel branch, a share link for the five, and the push to `experiment/measured-pilot-2026-12-14`.
+
+**Undo.** A participant's behaviour, or the owner's word, reopens it.
+
 ## Not built, on purpose
 
 | What | Why not |
