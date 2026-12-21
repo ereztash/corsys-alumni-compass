@@ -1389,9 +1389,12 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .pain-entry .pain-option:active{background:#D6E5E2;border-color:var(--teal)}
 .pain-entry .pain-option:focus-visible{outline:3px solid var(--teal);outline-offset:3px;background:#E1E8E8}
 .pain-entry .pain-existing{margin-block:0 16px}
-.pain-bridge{display:grid;gap:4px;margin-block:4px 16px;padding:12px 16px;border-inline-start:3px solid var(--teal);background:var(--sheet)}
-.pain-bridge p{margin:0}
-.pain-chosen{color:var(--muted)}
-.pain-worth{font-weight:600}
+.pain-echo{margin:4px 0 8px;font-weight:600;color:var(--teal)}
+.pain-closing h3{margin-block:0 8px}
 .pain-closing textarea{width:100%;box-sizing:border-box}
+/* Lean pain entry (body.pain-lean, set only with pain=1): fewer words between what the person gets.
+   Everything hidden here stays in the usual flow; with the flag off none of these rules match. */
+.pain-lean #intro .outcome-intro,.pain-lean #intro .outcome-list,.pain-lean #intro .lead,.pain-lean #intro .entry-time,.pain-lean #intro .example-sheet{display:none}
+.pain-lean #panel .clarity-lens,.pain-lean #panel .entry-more,.pain-lean #panel .research-basis,.pain-lean #privacy-notice,.pain-lean #panel .entry-secondary>button:not(:first-child){display:none}
+.pain-lean #panel .atlas-header>:not(:first-child),.pain-lean #panel .discovery-bridge>p.small,.pain-lean #panel .value-card>p.small,.pain-lean #panel .transfer-compare,.pain-lean #panel .atlas-variants,.pain-lean #panel .field-report,.pain-lean #panel .related{display:none}
 @media(max-width:760px){.pain-entry .pain-option{min-height:48px;padding:8px 12px;font-size:15px}}

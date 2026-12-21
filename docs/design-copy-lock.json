@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "4ceff4861b2df4bd0e769f10bf4227c3dab68cce",
+    "app.js": "94a5e73bf849a433f42a23a6f4f6197375b81a9b",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -212,5 +212,9 @@
   "painClosingPlace": {
     "parentApp": "3b5951d51f937f614d9df75a456fdeb5d772954d",
     "scope": "Owner asked 21.12 to open the preview and walk the flow; the walk showed the closing question at the very bottom, under the follow-up tools. Same branch, pain=1 only: the one pain line in app.js now passes the row of the button that picks a direction, and the closing question is drawn right above it. No approved line changed; index.html and api/_lib/engine.js unchanged; not merged, not deployed to Production."
+  },
+  "painLean": {
+    "parentApp": "4ceff4861b2df4bd0e769f10bf4227c3dab68cce",
+    "scope": "Owner said 21.12 the pain flow is still poor and visually shows too many details, and asked for a measure of reading friction against what people get, with a word budget between rewards. Same branch, pain=1 only: app.js sets body.pain-lean, renders the per-pain first question with one echo line instead of the bridge paragraph, passes the pain to the closing question and marks the person's words and the direction as rewards. Hiding is in style.css under .pain-lean; the budget is test/_friction.mjs. No approved line of the usual flow changed; index.html and api/_lib/engine.js unchanged; not merged, not deployed to Production."
   }
 }
