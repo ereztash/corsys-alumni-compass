@@ -87,10 +87,15 @@ export function renderPainBridge(p,id){
  return box;
 }
 
-/** The closing question under the directions. The answer stays in the page: not saved, not measured, not sent. */
-export function renderPainClosing(p){
+/**
+ * The closing question on the directions screen, right above the button that picks a direction, so it is read
+ * at the moment of choosing and not under the follow-up tools. before: that button's row; without it, at the end.
+ * The answer stays in the page: not saved, not measured, not sent.
+ */
+export function renderPainClosing(p,before=null){
  if(p.querySelector(".pain-closing"))return null;
- const box=node("section","",p,"next pain-closing");
+ const box=node("section","",null,"next pain-closing");
+ if(before)before.before(box);else p.append(box);
  node("h3",COPY.closing,box);
  node("p",COPY.closingLead,box,"small");
  const label=node("label",COPY.closingLabel,box);

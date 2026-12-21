@@ -1052,7 +1052,7 @@ import {painOn,renderPainGate,renderPainBridge,renderPainClosing} from "./pain-e
 if(painOn()){
  let painChoice="";const baseStart=start;
  start=function(landing=false){if(landing)painChoice="";baseStart(landing);if(landing){renderPainGate(intro,{pick:id=>{painChoice=id;document.querySelector("#route-discover").click()},existing:()=>document.querySelector("#route-existing").click()});return}if(painChoice&&!p.querySelector(".pain-bridge"))renderPainBridge(p,painChoice);};
- const baseResults=results;results=function(keep=false){baseResults(keep);if(painChoice&&p.classList.contains("results"))renderPainClosing(p);};
+ const baseResults=results;results=function(keep=false){baseResults(keep);if(painChoice&&p.classList.contains("results"))renderPainClosing(p,[...p.querySelectorAll("button")].find(b=>b.textContent.trim()==="זה מתאים לי, לבדוק הצעה")?.closest(".row"));};
 }
 const clarityLabels=["ניסיון","שירות","קהל","צעד הבא"];
 const clarityCopy={

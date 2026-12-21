@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "sourceFiles": {
     "index.html": "e06d126cede853c04df920ffc9183deca5b57e5b",
-    "app.js": "3b5951d51f937f614d9df75a456fdeb5d772954d",
+    "app.js": "4ceff4861b2df4bd0e769f10bf4227c3dab68cce",
     "api/_lib/engine.js": "a9b07e0142eb5a1baf20b34e1ae1a05a1af15f6f"
   },
   "experiment": {
@@ -208,5 +208,9 @@
   "painWorthClosing": {
     "parentApp": "5a7681c1cfed5c595b3a2124e94d8e911046df32",
     "scope": "Owner-authorized 21.12 (yes to both changes and to a push for a preview), branch exp/pain-entry-2026-12-21 only; pushed for a Vercel preview, not merged, not deployed to Production. With pain=1 only: one line above every bridge answers the doubt 'is this worth anything?' by pointing to what someone already needed, and a closing question at the end of the directions asks what the person would expect if it worked perfectly; its answer stays in the page and is not saved, measured or sent. In app.js the import line gains one name and one line is added inside the pain block (results is wrapped like start); no approved line changed. index.html and api/_lib/engine.js unchanged."
+  },
+  "painClosingPlace": {
+    "parentApp": "3b5951d51f937f614d9df75a456fdeb5d772954d",
+    "scope": "Owner asked 21.12 to open the preview and walk the flow; the walk showed the closing question at the very bottom, under the follow-up tools. Same branch, pain=1 only: the one pain line in app.js now passes the row of the button that picks a direction, and the closing question is drawn right above it. No approved line changed; index.html and api/_lib/engine.js unchanged; not merged, not deployed to Production."
   }
 }

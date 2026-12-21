@@ -489,6 +489,8 @@ The answer changes no direction, no engine output and no path. Back to the route
 
 The wiring adds one name to the import line and one line inside the pain block in `app.js`, which wraps `results` the way `start` is wrapped; the lock records the new fingerprint, and the previous one under `painWorthClosing`. One new rules test and new checks in three browser tests (the worth line above the bridge, the closing question once on the directions screen with the flag, none without it). Removing the worth line and the closing question failed two of them. The private counts and quotes stay outside the repo.
 
+**Moved after a walk on the preview (21.12).** On the preview the closing question sat at the very bottom of the directions screen, under the button that picks a direction and under the follow-up tools, so a person who picks a direction never reaches it. It is now drawn right above that button's row, and a browser test checks that order; with the old place the test fails.
+
 ## Not built, on purpose
 
 | What | Why not |

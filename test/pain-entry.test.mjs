@@ -71,6 +71,7 @@ const read=b=>b.evaluate(`(()=>{const vis=e=>!!e&&e.getClientRects().length>0;re
  worth:document.querySelector("#panel .pain-bridge .pain-worth")?.textContent||"",
  closing:vis(document.querySelector("#panel .pain-closing")),
  closingCount:document.querySelectorAll("#panel .pain-closing").length,
+ closingBeforePick:(()=>{const c=document.querySelector("#panel .pain-closing"),b=[...document.querySelectorAll("#panel button")].find(x=>x.textContent.trim()==="זה מתאים לי, לבדוק הצעה");return!!c&&!!b&&!!(c.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)&&c.nextElementSibling===b.closest(".row")})(),
  chosen:document.querySelector("#panel .pain-bridge")?.dataset.painChosen||"",
  heading:[...document.querySelectorAll("#panel h2,#panel label.entry-label")].filter(vis).map(e=>e.textContent.trim()).join(" | "),
  overflow:document.documentElement.scrollWidth>innerWidth,
@@ -140,6 +141,7 @@ test("with the flag on, the road after the line is the usual one (example)",opts
   const s=await read(b);
   assert.equal(s.closing,true,"the closing question is on the directions screen");
   assert.equal(s.closingCount,1,"once");
+  assert.equal(s.closingBeforePick,true,"right above the button that picks the direction, not under the follow-up tools");
   assert.equal(s.overflow,false);
   assert.deepEqual(b.consoleErrors,[]);
  }finally{await b.close();}
