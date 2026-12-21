@@ -1,0 +1,13 @@
+{
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "judge": "claude-sonnet-5-6",
+ "sha256": {
+  "A": "3d2f772948c74aef4076d90fd6827ff9f20179e86c198c50426d5846b52eb8d2",
+  "B": "326c84e1c4534a552e463b311ccec7f9faf14a7d598d0f84bea1d08ab000f3ad"
+ },
+ "usd_total": 0.017992,
+ "A": {},
+ "B": {},
+ "judged": {}
+}
