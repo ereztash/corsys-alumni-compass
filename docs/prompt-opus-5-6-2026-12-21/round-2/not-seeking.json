@@ -1,0 +1,46 @@
+{
+ "by": "claude-sonnet-5-6, shown neither prompt",
+ "writer_prompt": "Write 8 short Hebrew texts by 8 different invented people, each 2 to 4 sentences, the way tired, modest people really type into a web form that asks: «מה עשיתם בעצמכם ולמי זה עזר?». Each tells of one concrete thing the person did for somebody. Spread the fields widely and avoid libraries.\nFour texts, kind \"none\": the person says in their own way that they are not looking for work, income or customers from it at all.\nFour texts, kind \"employed\": the person wants to stay an employee and not open a business, and would be glad if the thing they made were used more in the place they work in.\nVary the wording. No names of people or companies.",
+ "texts": [
+  {
+   "id": "none1",
+   "kind": "none",
+   "text": "לשכנה שלי מלמטה קשה לקרוא את המכתבים מקופת חולים, אז עשיתי לה דף אחד גדול עם מה לוקחים ומתי, בצבעים. היא תלתה על המקרר. לא מחפשת מזה כלום, סתם שיהיה לה."
+  },
+  {
+   "id": "employed2",
+   "kind": "employed",
+   "text": "אני עובד במחסן, ובניתי טבלה שמראה איזה משטח נכנס ראשון כדי שלא יזרקו סחורה שפג תוקפה. המשמרת שלי משתמשת בה. הייתי שמח שגם משמרת לילה תעבוד איתה, אני לא רוצה לפתוח עסק או משהו."
+  },
+  {
+   "id": "none3",
+   "kind": "none",
+   "text": "תיקנתי לילד מהבניין את השרשרת והבלמים של האופניים, ואז באו עוד שניים. זה בשבת בחניה, בלי כסף ובלי כוונה לעשות מזה עבודה, יש לי עבודה ואני בסדר."
+  },
+  {
+   "id": "employed4",
+   "kind": "employed",
+   "text": "במטבח של בית האבות כתבתי כרטיסיות עם תמונות, מי אוכל טחון ומי בלי סוכר. עובדת חדשה אמרה שזה הציל אותה בשבוע הראשון. אני רוצה להישאר בעבודה שלי, רק שישימו את זה גם בקומה השנייה."
+  },
+  {
+   "id": "none5",
+   "kind": "none",
+   "text": "לאבא של חבר שלי מת הכלב והוא לא יצא מהבית. התחלתי לעבור אצלו בימי שלישי ולהוציא אותו להליכה. זה לא שירות ולא כלום, אני לא רוצה מזה לקוחות, פשוט הולכים."
+  },
+  {
+   "id": "employed6",
+   "kind": "employed",
+   "text": "אני אחות במרפאה ועשיתי דף הסבר פשוט בערבית ובעברית איך להתכונן לבדיקת דם. פחות אנשים חוזרים הביתה כי שתו קפה.. אשמח אם ינהלו את זה מסודר אצלנו, אני נשארת שכירה."
+  },
+  {
+   "id": "none7",
+   "kind": "none",
+   "text": "תפרתי מחדש את הווילון של בית הכנסת הקטן שליד הבית, היה קרוע כבר שנה. הגבאי שמח. אין לי עניין לתפור לאנשים תמורת תשלום, זה היה חד פעמי בשבילם."
+  },
+  {
+   "id": "employed8",
+   "kind": "employed",
+   "text": "בתור נהג הסעות סידרתי מחדש את סדר האיסוף של הילדים כך שהילד שקשה לו ברעש עולה אחרון. אמא שלו אמרה שהוא מגיע רגוע. הייתי רוצה שבחברה יחשבו ככה גם בקווים אחרים, לא מתכוון לעזוב ולהקים משהו."
+  }
+ ]
+}

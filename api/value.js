@@ -103,7 +103,7 @@ async function handle(request, deps) {
       messages: [{ role: "user", content: userMessage(text) }],
     });
     usd = costUsd(MODEL, message.usage);
-    if (message.stop_reason === "refusal" || message.stop_reason === "max_tokens") {
+    if (["refusal", "max_tokens", "schema_enforcement_failed"].includes(message.stop_reason)) {
       outcome = message.stop_reason;
       return json({ error: "model" }, 502);
     }

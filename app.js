@@ -1003,8 +1003,10 @@ const discoveryRoute=function discoveryRoute(raw){
  let j=valueSeed(v);j.origin="confirmed";j.source=v.span;j.valueEvidence="בחירה עצמית של סוג הפעולה; טרם תואר מקרה או תוצאה.";return j;
 };const clarification=function clarification(){
  intro.hidden=true;p.classList.add("results");p.replaceChildren();
- el("p","שאלה אחת כדי לדייק",p,"kicker");
- el("h2","איזו פעולה כבר עשיתם בעצמכם?");clarityLens("clarify");if(modelUnavailable)el("p",modelCancelled?"בחרתם להמשיך מקומית. נבדוק את התיאור לפי כללים בדפדפן.":"Claude לא זמין כרגע. נמשיך לפי כללים מקומיים, בלי להציג את התוצאה כאילו התקבלה מהמודל.",p,"small");
+ // The model answers without a direction in two cases: something is missing, or the person is not looking for one. The screen fits both.
+ const answered=Boolean(modelFor(input)?.reason);
+ el("p",answered?"מה עלה מהתיאור שלכם":"שאלה אחת כדי לדייק",p,"kicker");
+ el("h2",answered?"מה תרצו לעשות עכשיו?":"איזו פעולה כבר עשיתם בעצמכם?");clarityLens(answered?"answered":"clarify");if(modelUnavailable)el("p",modelCancelled?"בחרתם להמשיך מקומית. נבדוק את התיאור לפי כללים בדפדפן.":"Claude לא זמין כרגע. נמשיך לפי כללים מקומיים, בלי להציג את התוצאה כאילו התקבלה מהמודל.",p,"small");
  el("p",modelFor(input)?.reason?modelFor(input).reason:ownershipConcern(input)?"בתיאור שלכם ייתכן שחלק מהפעולות שייכות למישהו אחר או שנלמדו בקורס. בחרו רק פעולה שביצעתם בעצמכם.":"עוד לא זיהינו מספיק בבירור מה השתנה בזכות העבודה שלכם. בחרו פעולה אחת שאתם מזהים מתוך הניסיון שלכם.");
  if(profilePilot())renderStateAid(p,"clarify");
  const review=spokenReview(input);
@@ -1017,15 +1019,21 @@ const discoveryRoute=function discoveryRoute(raw){
   el("p","עדיין לא הסקנו מכך יכולת, תוצאה או ביקוש.",d,"small");
  }
  const unresolved=unresolvedResumeAction(input,[]);if(unresolved&&!review){const d=el("section",undefined,p,"resume-ai");fact("פעולה שדורשת בירור",unresolved,d);el("p","איזו החלטה קיבלתם בעצמכם בפעולה הזאת, ועל סמך מה?",d);button("לתאר מקרה אחד מהפעולה",()=>show(guidedCase),d,"secondary");}
+ if(answered){const row=el("div","",p,"row");if(!review)button("לתאר מקרה אחד",()=>{clarifySkipped=true;show(guidedCase)},row,"primary");button("לעצור כאן",()=>show(stopHere),row,"secondary");}
  const opts=questionOptions(input);
  let first=el("section","",p,"clarify-options");
  function add(o,par){button(o.label,()=>{let v=selectedValue(o.id,input);if(v){show(()=>confirmedDirection(v))}},par,"secondary");}
- if(!review)for(const o of opts.slice(0,3))add(o,first);
- let more=el("details",undefined,p,"optional-help");el("summary","אפשרויות נוספות",more);let rest=el("div","",more,"clarify-options");for(const o of (review?opts:opts.slice(3)))add(o,rest);
- let actions=el("div","",p,"row");button("אף אחת לא מתאימה, אתאר מקרה אחד",()=>{clarifySkipped=true;show(guidedCase)},actions,"text-action");
+ if(!review&&!answered)for(const o of opts.slice(0,3))add(o,first);
+ let more=el("details",undefined,p,"optional-help");el("summary","אפשרויות נוספות",more);let rest=el("div","",more,"clarify-options");for(const o of (review||answered?opts:opts.slice(3)))add(o,rest);
+ let actions=el("div","",p,"row");if(!answered)button("אף אחת לא מתאימה, אתאר מקרה אחד",()=>{clarifySkipped=true;show(guidedCase)},actions,"text-action");
  button("אין לי עדיין מקרה או ניסיון כזה",()=>show(noExperience),actions,"text-action");
  let original=el("details",undefined,p);el("summary","הטקסט שסיפרתם",original);el("p",input,original,"quote");
  button("לחזור לעריכת התיאור",()=>show(start),p,"text-action");renderFieldReport(p,"offer",{fieldStatus:""});optionalHelp();
+};const stopHere=function stopHere(){
+ intro.hidden=true;p.classList.add("results");p.replaceChildren();
+ el("h2","אפשר לעצור כאן");clarityLens("stopped");
+ el("p","אין צורך לקבוע מועד, להשאיר פרטים או להתחייב לפעולה. אפשר לחזור לכאן מתי שתרצו.");
+ button("לחזור לעריכת התיאור",()=>show(start),p,"text-action");
 };const confirmedDirection=function confirmedDirection(v){
  intro.hidden=true;p.classList.add("results");p.replaceChildren();
  el("p","כיוון לפי הבחירה שלכם",p,"kicker");el("h2",v.title);clarityLens("confirmed");
@@ -1039,9 +1047,33 @@ const discoveryRoute=function discoveryRoute(raw){
  button("לתאר משימה אחת שעשיתי",()=>{clarifySkipped=true;show(guidedCase)},p,"primary");button("לחזור לבחירה",()=>show(clarification),p,"text-action");renderFieldReport(p,"offer",{fieldStatus:""});optionalHelp();
 };const p=document.querySelector('#panel'),intro=document.querySelector('#intro');let input='',kind='description',hits=[],ah=[],s=[],a=[],chosen=null,answer=null,skip=[],goal='';function el(t,v,par=p,c=''){let e=document.createElement(t);e.className=c;if(v!==undefined)e.textContent=v;par.append(e);return e}function button(t,f,par=p,c=''){let b=el('button',t,par,c);b.type='button';b.onclick=f;return b}function link(t,url,par=p){let l=el('a',t,par);l.href=url;l.target='_blank';l.rel='noopener noreferrer';return l}// Clarity Lens: navigational state, never a score or estimate of business success.
 let previousClaritySlot=null,previousClarityView="";
+// Fast road (fast=1, fast-road.js). Placed between two approved statements, outside the context of every proposal patch and of every stretch the tests cut out.
+// Without fast=1 results is never replaced, and every screen stays as it is. journey is a constant and is not touched.
+import {fastOn,renderFastDirections,renderFastJourney} from "./fast-road.js";
+if(fastOn()){
+ const fastJourney=()=>{if(!J){show(results);return}intro.hidden=true;p.classList.add("results");p.replaceChildren();renderFastJourney(p,J,{back:()=>show(results)});};
+ results=function(keep=false){captureDiscoveryBaseline();if(modelFor(input)?.reason&&!modelFor(input).items.length){clarification();return;}intro.hidden=true;p.classList.add("results");p.replaceChildren();const items=deriveValue(input),model=!!modelFor(input);renderFastDirections(p,rankCandidates([...items,...combineValue(items)].filter(v=>!rejectedValue.includes(v.id)),input).filter(v=>v.assessment.status!=="excluded"),{example:kind==="example",model,unavailable:modelUnavailable,pick:v=>{J=valueSeed(v);J.fast={};J.uxProvenance=kind==="example"?"example":model?"model":"local";show(fastJourney)},own:t=>{J=journeyState({origin:"fast",title:t,deliverable:t,source:t});J.fast={};show(fastJourney)},again:()=>show(start)});};
+}
+// Pain entry (pain=1, pain-entry.js). Same place and rule as the fast road: without pain=1 start is never replaced.
+// The landing asks what is stuck before the two routes; the first question stays the same, with one line tying it to the answer.
+import {painOn,renderPainGate,renderPainAsk,renderPainClosing,markPainRewards} from "./pain-entry.js";
+if(painOn()){
+ document.body.classList.add("pain-lean");let painChoice="";const baseStart=start;
+ start=function(landing=false){if(landing)painChoice="";baseStart(landing);if(landing){renderPainGate(intro,{pick:id=>{painChoice=id;document.querySelector("#route-discover").click()},existing:()=>document.querySelector("#route-existing").click()});return}if(painChoice&&!p.querySelector(".pain-echo"))renderPainAsk(p,painChoice,{model:modelPilot()});};
+ const baseResults=results;results=function(keep=false){baseResults(keep);if(painChoice&&!fastOn()&&p.classList.contains("results")){renderPainClosing(p,[...p.querySelectorAll("button")].find(b=>b.textContent.trim()==="זה מתאים לי, לבדוק הצעה")?.closest(".row"),painChoice);markPainRewards(p);}};
+}
+// The answer under the name (pain=1, pain-entry.js): yes, or not exactly and the person's own words.
+// The words go on as their wording of the capability, the same field the ownership step fills. Without pain=1 nothing is replaced.
+import {renderPainFit} from "./pain-entry.js";
+if(painOn()){
+ let painWords="";const fitResults=results;
+ results=function(keep=false){fitResults(keep);if(p.classList.contains("results"))renderPainFit(p,"זה מתאים לי, לבדוק הצעה",w=>{painWords=w});};
+ const fitShow=show;
+ show=function(f){const w=painWords;painWords="";if(w&&f===journey){J.ownCapability=w;J.ownershipStatus="same_meaning";researchEvent("ownership","same");}return fitShow(f)};
+}
 const clarityLabels=["ניסיון","שירות","קהל","צעד הבא"];
 const clarityCopy={
- input:[0,"תארו משימה אחת",""],case:[0,"חברו מצב, פעולה ותוצאה",""],clarify:[0,"בחרו פעולה שביצעתם",""],noExperience:[0,"מצאו משימה אחת",""],caseResult:[1,"בדקו איפה עוד הניסיון יכול לעזור",""],results:[1,"בחרו כיוון שתרצו לבדוק",""],confirmed:[1,"בדקו אם הכיוון מתאים לכם",""],
+ input:[0,"תארו משימה אחת",""],case:[0,"חברו מצב, פעולה ותוצאה",""],clarify:[0,"בחרו פעולה שביצעתם",""],answered:[0,"בחרו אם להמשיך או לעצור",""],stopped:[0,"אפשר לסיים",""],noExperience:[0,"מצאו משימה אחת",""],caseResult:[1,"בדקו איפה עוד הניסיון יכול לעזור",""],results:[1,"בחרו כיוון שתרצו לבדוק",""],confirmed:[1,"בדקו אם הכיוון מתאים לכם",""],
  offer:[1,"הגדירו תוצר ומצב שהוא ישפר",""],support:[0,"בחרו על מה תוכלו להסתמך",""],buyer:[2,"בחרו אדם או סוג עסק",""],access:[2,"בדקו אם יש דרך להגיע אליו",""],demand:[2,"בחרו מה קרה בפועל",""],ability:[1,"בדקו מה תוכלו לספק",""]
 };
 function claritySnapshot(view,j=null){
@@ -1068,7 +1100,7 @@ function clarityLens(view,j=null,after=null){
  const lens=el("section",undefined,p,"clarity-lens");p.dataset.designView=view;lens.dataset.view=view;lens.dataset.slot=String(state.slot);
  lens.setAttribute("aria-label","מפת ההתמצאות: מה ידוע ומה בודקים");
  const line=el("div",undefined,lens,"clarity-caption");el("span","עכשיו: "+state.focus,line,"clarity-now");
- const compact=uxPilot()||["input","case","clarify","noExperience","results","confirmed","caseResult","ready"].includes(view);
+ const compact=uxPilot()||["input","case","clarify","answered","stopped","noExperience","results","confirmed","caseResult","ready"].includes(view);
  const context=el(compact?"details":"div",undefined,lens,"clarity-context");
  if(compact)el("summary","מה כבר ידוע?",context);
  const rail=el("ol",undefined,context,"clarity-track");
@@ -1232,6 +1264,7 @@ function renderJourneyShell(){
  let label="",back=null;
  if(view==="privacy"||view==="waiting"){/* Consent and cancellation controls remain inside their screen. */}
  else if(view==="input"||(view==="offer"&&uxRoute==="existing"&&!j?.uxEditing&&!j?.uxFollowup)){label="לבחירת מסלול";back=returnToRoutes;}
+ else if(view==="answered"||view==="stopped"){label="חזרה לעריכת התיאור";back=()=>show(start);}
  else if(view==="decision"){label="חזרה לעריכת הכיוון";back=editCurrentDirection;}
  else if(state.optional&&j?.deliverable){label="חזרה לסיכום ההכרעה";back=openDecision;}
  else if(view==="caseResult"||(view==="resume"&&p.querySelector(".facts"))){label="חזרה לעריכת המקרה";back=()=>show(guidedCase);}

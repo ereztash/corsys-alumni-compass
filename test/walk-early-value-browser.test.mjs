@@ -134,7 +134,8 @@ test("one missing sentence is asked in place, and the first step never carries t
  for(const x of ["עוד מחכים","התקבלה תשובה","עוצרים כאן","נקבעה שיחה","בחרתי לעצור כאן"])assert.ok(list.includes(x),x);assert.ok(!list.includes("התקבל תשלום"));
  await w.click("פניתי, עדיין אין תשובה");assert.match(await w.text("#panel"),/מה זה מלמד[\s\S]*אי אפשר ללמוד[\s\S]*מה לקחת לפעם הבאה/);
  // A date goes into a file that a calendar can open. Nothing is sent.
- await w.fill("#five-day","2026-12-21");await w.fill("#five-time","10:30");await w.click("לשמור מועד ביומן");
+ // The day is a week from now: a fixed day stopped being saved on the morning it passed.
+ await w.fill("#five-day",new Date(Date.now()+7*864e5).toISOString().slice(0,10));await w.fill("#five-time","10:30");await w.click("לשמור מועד ביומן");
  const file=await w.ev("window.__blobs.at(-1)");assert.ok(file.startsWith("BEGIN:VCALENDAR\r\n")&&file.endsWith("END:VCALENDAR\r\n"));assert.ok(!file.includes("\\r"));
  await w.click("שמירת מפת ההזדמנות");const map=await w.ev("window.__blobs.at(-1)");
  assert.ok(map.includes("חשבון שלכם, לא תחזית ולא מחיר שנאמר לקונה."));assert.match(map,/מחיר לכל לקוח: 1,000 ₪ \(חישוב\)/);assert.match(map,/מה לקחת לפעם הבאה/);

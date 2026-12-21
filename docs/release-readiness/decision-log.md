@@ -421,6 +421,151 @@ The request of 20.12, from the owner: one version from the stopper, with measure
 
 **Undo.** Push `experiment/measured-pilot-2026-12-14` back to `a43e42b`. Closing the pull request leaves `main` as it was.
 
+## D29. The fast road: from one sentence to a draft for one person, in three screens (20.12)
+
+The question of 20.12, from the owner: the compass asks for too much before it returns anything, and the first thing it returns is not yet a step toward a conversation. The plan: keep the engine and the default path, and behind one flag show the shortest road from a sentence to a first conversation: one direction, one person, one next check.
+
+**Chosen:** the owner asked on 20.12 for steps 2 and 3 in a new branch behind a flag, and then for step 1 as well. The branch is `exp/fast-road-2026-12-20`, from `release/compass-2026-12-20`.
+
+**What it does** (`fast-road.js`). With `fast=1`:
+
+1. **Directions.** The results screen shows at most three directions, each with what the client gets and the sentence it came from, and one button to choose it. "None of these" opens one field for a sentence in the person's own words, and the road goes on from it. When no direction fits, the field shows at once.
+2. **Who to write to first.** Five ways the person knows someone: told me about such a difficulty, knows people who deal with it, knows my work, no one comes to mind, asked not to be contacted. Each gives one step and its reason, and the first three give a draft whose topic is filled from the direction (the state it would improve, else what the client gets) and can be changed. The steps, reasons and drafts are the ones on the public first-contact page, word for word. The draft is only copied by the person; nothing is sent.
+3. **What is already known.** Five rungs, lowest first: done it before for someone, know who needs it, have one person to write to, someone described the difficulty in their own words, someone asked for help or paid for something similar. Each is marked "evidence", "first sign" or "unknown". The first rung without evidence sets the next check: what to do, and what counts as evidence. The choice on the previous screen marks the rungs it implies, and the screen says so.
+
+Each screen has a way back: change the direction, or back to the draft with the topic kept.
+
+**Measurement.** Three families in `measure-codes.js`: `fast` (pick, none, own), `relation` (the five ways) and `evidence` (rung and mark), the last two of kind "reported"; and `fast` in the flag list. The buttons carry `data-fast`, and `measure.js` sends only values from the closed lists. The typed topic and the person's own sentence are never sent. The two new screens report the screen codes of the nearest existing screens (`ready` and `demand`), so the funnel report places them, and it labels the version with `+fast`, so these visits are not mixed with the default path.
+
+**The locked file.** As in D27, the wiring is in `app.js`, because the owner authorized it. It is one block of seven added lines just before `clarityLabels`, and no approved line is changed or removed. The block imports the fast road, and with `fast=1` only it replaces `results` (a function declaration) with the directions screen, whose choice opens the two new screens through the existing `show`. `journey` is a constant and is not touched. The place was chosen by the tests: a condition inside `results` or a line at the end of the file broke `early-value.patch`, whose last hunk changes `results` and ends on the last line of the file, and an import near the top broke its first hunks. Between `rankCandidates` and `valueSection` it broke a test that runs the stretch from `AI_METHODS` to `valueSection` outside a module. Where it is now, no hunk of `early-value.patch`, `demand-evidence.patch` or `reading-offer.patch` has context and no test cuts the file, and the first two patches still apply in order. The lock records the new `app.js` fingerprint, and the previous one under `fastRoad`. `index.html`, `api/_lib/engine.js` and Production are unchanged. `style.css` gets rules for the new classes only.
+
+**Tests.** Eleven new tests in `test/fast-road.test.mjs`. Six check the rules and the measured codes: the flag, the five ways and their drafts (none says a word about money), the topic, the order of the rungs, the prefilled marks, and the closed lists. Five walk the browser: without the flag the results screen is as before; with it, the whole road from the example (a direction, a person, copy, a mark, the next check, back to the draft, change the direction); "none of these" with a sentence of one's own; a personal sentence; and a measured walk, in which every batch passes the server's check, carries the flag, and never holds the typed topic. Six deliberate breaks (the flag always on, the block in `app.js` ignoring the flag, the wrong rung first, the choice of a direction not measured, the draft ignoring the typed topic, no prefilled marks) each failed at least one of them. The whole suite on the development machine on 20.12: 484 tests, 483 pass, 0 skipped; the one failure is the `ready-390` screenshot (382x1664 to 382x1700), the same one waiting for the owner since #51.
+
+**Not covered.** The topic is taken from the direction and can read oddly in a draft; the person can change it. The prefilled marks follow from the person's own choice, not from evidence. The bridge from the next check to a priced first case is one line, not a screen.
+
+**Not claimed.** That the road shortens the time to a first conversation for anyone. No participant has walked it.
+
+**Cost.** No paid model runs in the product. The model reading of the sentence is the same as before and runs only where it was already on.
+
+**Where it runs.** The branch is pushed for a Vercel preview only. It is not merged, and Production is unchanged. Sending a link to anyone is the owner's decision.
+
+**Undo.** Without `fast=1` nothing changes. Deleting the branch `exp/fast-road-2026-12-20` returns to `5cc6558`.
+
+## D30. The pain entry: the landing asks what is stuck before anything else (21.12)
+
+The question of 21.12, from the owner: should a question about the pain be the entry gate of the whole product, so the answer can be fitted to the specific problem? The owner's reasoning: people can say what hurts before they can say how they cope with it, so the product should start where the customer starts. The evidence behind the answers: in 78 recorded calls (16.11 to 17.12) customers raised these questions themselves, in their own words and in this order: clients, the product, the niche, the price, what is special. The private count and quotes stay outside the repo.
+
+**Chosen:** a gate only, in a new branch behind a flag, with every answer logged. The branch is `exp/pain-entry-2026-12-21`, from `exp/fast-road-2026-12-20`. Fitting the rest of the road to the answer is left for later, and only for the answer people choose most.
+
+**What it does** (`pain-entry.js`). With `pain=1`:
+
+1. **The landing.** The two route buttons are hidden, and in their place: "What is most stuck for you now?" with six answers: not enough clients; not clear what exactly I sell; have not found my niche; not sure how much to ask; hard to explain what is special about me; something else or not sure. Below them, a quiet button: "I already have a direction I want to check", which opens the existing route.
+2. **The first question is unchanged.** Each of the first five answers puts one line above it: what was chosen, and why the question is about what the person already did (for clients: before looking for clients, know what to offer them; for the price: the price rests on what the client receives, and comes after someone says they need it). "Something else" goes to the same question with no line.
+
+The answer changes no direction, no engine output and no path. Back to the routes shows the question again, with the earlier answer cleared.
+
+**Why a gate and not a new road.** The core of the compass is to start from what the person already has. A road that starts from "clients" and answers about clients would drop it. Two of the answers (price, what is special) have no step of their own in the compass; the price opens only after a reported need. The lines say so instead of promising.
+
+**Measurement.** One family in `measure-codes.js`: `pain` (six ids), of kind "reported", and `pain` in the flag list. The buttons carry `data-pain`, and `measure.js` sends only ids from the closed list. A choice also presses the hidden discover route, so the funnel still counts `start:discover`, and the existing-route button presses the hidden existing route.
+
+**The locked file.** As in D27 and D29, the wiring is in `app.js`, because the owner authorized it. It is one block of seven added lines right after the fast-road block, and no approved line is changed or removed. With `pain=1` only it replaces `start` (a function declaration, called at the end of the file after the block runs) with a wrapper that calls the original and then draws the gate on the landing, or the line above the first question. The lock records the new `app.js` fingerprint, and the previous one under `painEntry`. `index.html`, `api/_lib/engine.js` and Production are unchanged. `style.css` gets rules for the new classes only.
+
+**Tests.** Seven new tests in `test/pain-entry.test.mjs`. Three check the rules: the flag, the six answers (every line leads back to what the person did, and none promises clients or money), and the closed lists. Four walk the browser: without the flag the landing and the first question are as before; with it, the gate, a choice, the line, back, "something else" with no line, and the existing route; the usual results screen after a choice; and a measured walk in which every batch passes the server's check and carries the flag. Two deliberate breaks (the flag always on, the line above the first question removed) each failed at least one of them. The whole suite on the development machine on 21.12: 494 tests, 493 pass, 0 skipped; the one failure is the `ready-390` screenshot (382x1664 to 382x1700), the same one recorded in D29.
+
+**Not covered.** The answer is not used yet to fit anything after the first question. Six answers were chosen from the calls; a person whose pain is none of them has only "something else".
+
+**Not claimed.** That the gate shortens the time to value for anyone. No participant has walked it.
+
+**Cost.** No paid model runs in the product.
+
+**Where it runs.** The branch is local only: not pushed, not merged, and Production is unchanged.
+
+**Undo.** Without `pain=1` nothing changes. Deleting the branch `exp/pain-entry-2026-12-21` returns to `dd050b3`.
+
+**Added the same day, after the owner read the replies of the chat model in his own early conversations.** Two changes, owner-approved, with `pain=1` only:
+
+1. **The worth line.** Right after naming what hurts, the next doubt in those conversations was "is this worth anything at all?", and the replies answered it with large figures that did not settle it. One line now sits above every bridge: "Is this worth anything? Before checking whether it is special, we check what someone already needed from you." It answers the doubt with a real case, not with reassurance.
+2. **The closing question.** In the one conversation about a real client, the reply ended by asking what the client would expect if it worked perfectly. The same question now closes the directions screen: "If it worked perfectly, what would the person you approach expect you to do for them?", with an optional box whose text stays in the page and is not saved, measured or sent.
+
+The wiring adds one name to the import line and one line inside the pain block in `app.js`, which wraps `results` the way `start` is wrapped; the lock records the new fingerprint, and the previous one under `painWorthClosing`. One new rules test and new checks in three browser tests (the worth line above the bridge, the closing question once on the directions screen with the flag, none without it). Removing the worth line and the closing question failed two of them. The private counts and quotes stay outside the repo.
+
+**Moved after a walk on the preview (21.12).** On the preview the closing question sat at the very bottom of the directions screen, under the button that picks a direction and under the follow-up tools, so a person who picks a direction never reaches it. It is now drawn right above that button's row, and a browser test checks that order; with the old place the test fails.
+
+**Made lean, with a reading budget (21.12).** After the walk the owner said the flow was still poor and showed too many details, and asked for a measure that weighs the friction we build against what people get: people have a budget of words to read, and each stretch has to end in something they get, or they lose focus. Measured on a phone (390 by 844) with `test/_friction.mjs`: a stop is something the person gets or does (a line about their choice or their own words, something made for them, an answer to pick, the text box, the main button, a direction to choose); a stretch is the words read from one stop to the next. Before, with `pain=1`, the longest stretch was 79 words on the landing, 120 on the first question and 121 on the directions, longer than without the flag (70, 74 and 88). Changes, with `pain=1` only:
+
+1. **The first question is asked for the pain.** Each of the first five answers now changes the question itself (for the price: what someone got from you last time, and what it saved them), under one line that echoes the choice. The bridge paragraph and the worth line are gone; the long hint is one line that keeps "the text stays in the browser"; the example in the box answers the new questions.
+2. **Less to read.** Under `body.pain-lean` in `style.css`: on the landing, the list of outcomes, the lead, the time line and the example sheet; on the first question, the progress lens, the optional boxes, the long privacy notice (the privacy details stay), two of the three help links and the research basis; on the directions, the disclaimers under the trace, the comparison, the AI picker, the field report and the follow-up tools. The usual flow keeps all of them.
+3. **The closing question** is a heading and a box, and for the price it asks what the person would pay for.
+
+After: the longest stretch is 19, 19 and 25 words, the words to read in the first screenful that are neither a choice nor about the person are 34, 32 and 37, and the main button on the directions moved from 1764 to 1281 pixels down. The budget (25 in a row, 45 in the first screenful, 8 things to click) is a hypothesis, not a finding; the first-screenful rule was changed after the first measure to leave out the labels of choices and the person's own words, which are counted as choices and rewards. A new test holds the budget on the three screens of the pain road and checks that the usual road fails it, so the measure cannot pass everything; with the lean rules turned off it fails on the landing (70 words in a row).
+
+**The box starts from buttons (21.12).** The owner asked whether answers should be open or closed. The answer taken: closed to start and to finish the sentence, open for the part only the person knows. Picking is easier than recalling, and the empty box was the heaviest step left. With `pain=1` only (`pain-entry.js`, `renderPainStarters`): above the box, three buttons for whom («בשביל לקוח», «בשביל מישהו בעבודה», «בשביל מישהו קרוב»), then three verbs («בניתי», «הסברתי», «סידרתי»); each writes the start of the sentence into the box through its own input event, and the rows step aside once the person types. The main button waits for two words of the person's own after a starter. The price question asked two things; it now asks one, and its second half («מה זה חסך לו?», with זמן, כסף, כאב ראש) appears after the person wrote and ends their sentence. The buttons carry no data mark: nothing about them is measured or sent. Writing cost, for the same case as the example in the box: 3 words typed instead of 14. The budget test now walks the road with the buttons too; on it the directions screen read 29 words in a row at the bottom, because one more optional link («נזכרתם בעוד משהו שעשיתם?») shows after typed text, so the lean page hides it. Seen, not fixed: the engine shows the first sentence as the person's words, so «זה חסך לו זמן» is in the description but not on the directions screen. Not merged, not deployed.
+
+**Under the name: yes, or not exactly (21.12, owner-approved).** From the owner's own work: a name a person can correct brings more exact words than a name they can only accept. The tool gives a name too (the capability line of every direction), and until now a person could only take it, or open an optional box that showed with other flags. With `pain=1` only:
+
+1. **Two buttons right under the name:** "yes, this describes me" and "not exactly". Nothing is chosen for the person. Only "not exactly" opens a box that asks how they would say it.
+2. **The words go on with the person.** When they pick the direction with words in the box, the next screen opens with their wording, in the field the ownership step already fills (`ownCapability`, status `same_meaning`). The direction itself is not changed. A yes, or an empty box, carries nothing.
+3. **Measurement.** One family in `measure-codes.js`: `name_fit` (`yes`, `inexact`, `words`), of kind "observed". The two buttons carry `data-fit`, and the button that picks the direction carries `data-fit="words"` while the box holds words. The words themselves are never measured, saved or sent; a test types a sentence and checks that no part of it is in any batch.
+
+The wiring is one block of nine added lines in `app.js`, right after the pain block: it wraps `results` (to draw the buttons) and `show` (to put the words on the journey before the next screen is drawn). No approved line is changed; the lock records the new fingerprint, and the previous one under `painNameFit`. `index.html` and `api/_lib/engine.js` are unchanged. `style.css` gets rules for the new classes only. One new rules test and three new browser tests in `test/pain-entry.test.mjs` (the buttons and the wording on the next screen; a yes carries nothing; the measured walk), and one more check in the flag-off test. The directions screen stays inside the reading budget with the box open. Whole suite on this machine: 499 tests, 498 pass. The one that fails is the known `ready-390` screenshot, which fails the same way on the parent commit. One older walk in `test/walk-early-value-browser.test.mjs` filled a fixed day (21.12, 10:30) into the calendar step, and the page does not save a time that has passed, so it failed from that morning on, on the parent commit too; the test now fills a day a week ahead. Removing the line that hands the words on makes the new browser test fail.
+
+**Not claimed.** That people correct the name, or that a corrected name is kept. No participant has walked it; the codes are there so the first walks can show it. The name is still the capability, not the source of the pain the person chose.
+
+**Undo.** Without `pain=1` nothing changes. Reverting this commit returns the branch to `2d3f996`.
+
+## D31. The tested prompt and Opus 5.6 on the model path (21.12)
+
+**The question.** Whether the prompt written for Opus 5.6 (B2) replaces the one in `engine.js`, with the model.
+
+**Decision.** Wired on the owner's word, for Preview only, on `claude/sweet-ramanujan-g2phsb`. The two rounds, their rules and every output are in `docs/prompt-opus-5-6-2026-12-21`.
+
+**What the evidence supports.** B2 gives no direction to people who say they are not looking for one (4 of 4 new texts, against 2 of 4), and passes the 30 frozen scenarios with no hard failure (counterfactuals 6/7, as before). It is not shown to be better on ordinary descriptions: 5 blind wins to 3, one-sided p=0.363.
+
+**The screen.** The clarify screen asked "which action have you already done?" above every model answer, also one that accepted "I am not looking for anything". With a model answer it now shows the model's sentence and offers one case or a stop. The model's answer does not say which of the two situations it is, so the wording fits both. A route value of its own would be sharper, and would need the prompt tested again.
+
+**The locked files.** `app.js` and `api/_lib/engine.js` changed; the lock records both under `opus56Prompt`. `index.html`, `api/read.js` and Production are unchanged. The two waiting proposals (`early-value`, `demand-evidence`) still apply.
+
+**Where it runs.** Only where `VERCEL_ENV=preview`, `COMPASS_MODEL_PILOT=1` and a key are set. A `COMPASS_MODEL` value set there overrides the default model.
+
+**Undo.** Revert the commit. Setting `COMPASS_MODEL` alone keeps B2, which was not tested on Opus 5.5.
+
+## D32. One version and one short road for a field test (21.12)
+
+**The question.** The owner gave a narrow mandate: make the Compass ready as an entry to the paid guidance. One version, one short road, a comparison with a plain chat, the operational checks, and a test with five people.
+
+**Chosen.** `exp/pain-entry-2026-12-21` (with the fast road inside it) is merged into `claude/sweet-ramanujan-g2phsb`, next to the tested prompt (D31). The road is `?pain=1&fast=1&model=1`: what is stuck, one case, consent, a direction, a person, a draft.
+
+**What the first joint walk found.** The flags were built and tested apart. Together, on a phone, with recorded model answers:
+
+1. Drafts were broken. The direction's situation is a whole sentence in the buyer's voice, and the draft put it after "our talk about". Every draft now quotes it, the rule the default path already has (`outreachVoice`). The field that holds it takes 140 characters, so none is cut.
+2. A person who said they are not looking for anything was told their words fit no direction, and was asked to write again. They now see the model's sentence and may stop.
+3. The first screen said the text stays in the browser while its main button leads to sending it to Claude. It now says the text is sent only after approval.
+4. The person's own words were hidden on the direction card, and a closing question asked for an answer that went nowhere. The first is shown, the second is not drawn.
+
+**Measured** with `test/_friction.mjs`: 466 words over six screens to a draft that can be copied, with six clicks. The path with `model=1` alone showed 718 words over five screens and had not reached a draft. The consent, person and evidence screens are over the reading budget of D30.
+
+**Checked.** The whole suite on this machine: 509 tests, 508 pass, 0 skipped. The one failure is the approved screenshots, as before. When the model fails, the person is told and can go on from one sentence. Nothing is sent before the approval.
+
+**Not checked.** A real model answer through this page. A screen reader. A link that opens without a Vercel login. That the API organization allows the 30-day retention the model needs.
+
+**Open pull requests.** 17 of the 20 are inside this branch with nothing left out: 36 to 45, 47, 49, 51, 52, 53, 55 and 57. Proposed: close them, and keep the branches. #54 (2 commits) and #56 (3 commits) hold work that is not here; keep them until the five sessions are done. Nothing was closed.
+
+**Next.** The locked comparison in `docs/chat-comparison-2026-12-21`, and `five-people-kit.md`.
+
+**Undo.** Without the flags in the address nothing changes for a visitor.
+
+## D33. The chat gives a better answer to a good question (21.12)
+
+**The result.** The locked comparison ran on the owner's word: the chat was better in 11 of 11 texts, p=0.0005 (`docs/chat-comparison-2026-12-21`). It has one flaw that counts against the Compass, written there.
+
+**Decision, by the rule locked before the run.** The five people get a ready question to paste into a chat. Development of the Compass stops until a person's behaviour says otherwise. The fixes of D32 stay on the draft branch.
+
+**What is no longer needed.** Opening the model on another Vercel branch, a share link for the five, and the push to `experiment/measured-pilot-2026-12-14`.
+
+**Corrected the same day by the owner.** The comparison gave the chat a ready question and a finished case, so it did not test the difficulty of knowing what to ask. "Development stops" is withdrawn as a conclusion. What holds: the answer screens of the Compass lose to a chat's answer. What is open: whether its value is in the questions that come before. Nothing is built until the five sessions show where people get stuck; they now start with the person asking alone.
+
+**Undo.** A participant's behaviour, or the owner's word, reopens it.
+
 ## Not built, on purpose
 
 | What | Why not |
