@@ -70,7 +70,8 @@ export function makeHandler(deps = {}) {
 }
 
 // Fail closed. Activation requires explicit operator configuration in Preview only.
-export function pilotEnabled(env=process.env){return env.VERCEL_ENV==="preview"&&env.COMPASS_MODEL_PILOT==="1";}
+// Preview opens with COMPASS_MODEL_PILOT; production only with its own flag, COMPASS_MODEL_PUBLIC (owner, 22.12).
+export function pilotEnabled(env=process.env){return (env.VERCEL_ENV==="preview"&&env.COMPASS_MODEL_PILOT==="1")||(env.VERCEL_ENV==="production"&&env.COMPASS_MODEL_PUBLIC==="1");}
 export function makePilotHandler(deps={}){return request=>pilotEnabled(deps.env||process.env)?handle(request,{...deps,requireConsent:true}):json({error:"local_only"},503);}
 export const POST=makePilotHandler();
 
