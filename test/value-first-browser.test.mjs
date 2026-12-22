@@ -26,6 +26,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
  });
  await new Promise(r=>server.listen(0,"127.0.0.1",r));
  const url="http://127.0.0.1:"+server.address().port+"/";
+const localUrl=url+"?model=0" // The model is on by default since 22.12; local-path tests ask for model=0.
  const proc=spawn(chrome,["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--disable-gpu","--no-first-run","--no-default-browser-check","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","pipe"]});
  let chromeErrors="";proc.stderr.on("data",x=>{chromeErrors=(chromeErrors+x.toString()).slice(-4000)});proc.on("error",e=>{chromeErrors=(chromeErrors+"\n"+e.message).slice(-4000)});
  let ws;
@@ -62,7 +63,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
 
   // Real browser flow on the existing example; no model or personal data.
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:820,deviceScaleFactor:1,mobile:false});
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   const evaluate=async(expression)=>{
    const q=await send("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});
    assert.ok(!q.exceptionDetails,q.exceptionDetails?.exception?.description||q.exceptionDetails?.text);
@@ -219,7 +220,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(unknown.draft,false);assert.equal(unknown.price,false);
   assert.match(unknown.text,/בחרו אדם אחד שכבר נעזר בכם בעבר/);
   assert.match(unknown.text,/עדיין אין קהל ממוקד/);
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
@@ -250,7 +251,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("שלחתי פנייה בפועל");
   const report=await evaluate('document.querySelector(".field-status").textContent');
   assert.match(report,/שלחתי פנייה בפועל/);assert.doesNotMatch(report,/ChatGPT|מנהלי צוות/);
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-existing").click()');
   await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");await fill("j-buyer","מנהלי צוות");
@@ -267,7 +268,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
   await click("בדקתי דוגמה קטנה בעצמי");
   assert.match(await evaluate('document.querySelector(".field-status").textContent'),/שלב 1/);
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input","כל פעם שהגיע עובד חדש הוא היה בא אליי עם אותן שאלות, אז עשיתי לו דף אחד עם כל מה שצריך לדעת. למדתי ChatGPT.");
@@ -284,7 +285,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector("#j-buyer").value'),/קליטת לקוחות/);
   assert.equal(await evaluate('document.querySelector("#j-aiUse").value'),"");
   // Purpose is explicit, optional, and never grants commercial readiness.
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-existing").click()');
   assert.equal(await evaluate('document.querySelector("#j-purpose").value'),"");
@@ -301,7 +302,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.equal(await evaluate('!!document.querySelector("#j-outreach")||!!document.querySelector("#j-price")'),false);
   // A user-authored criterion is optional, local and not treated as evidence.
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input","אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים. למדתי ChatGPT בקורס AI.");
@@ -319,7 +320,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await fill("j-deliverable","תוצר אחר");
   assert.equal(await evaluate('!!document.querySelector(".judgment-review")'),false);
   // Matched static variant: identical semantic content, no animation or delay.
-  await send("Page.navigate",{url:url+"?atlas=static"});
+  await send("Page.navigate",{url:localUrl+"&atlas=static"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await click("לנסות עם דוגמה");
@@ -329,7 +330,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".atlas-featured .atlas-direction"),x=>x.textContent)'),animatedDirections);
   await click("זה מתאים לי, לבדוק הצעה");
   assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),animatedDeliverable);
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await click("קשה להיזכר? תארו מקרה אחד");
@@ -340,7 +341,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לראות את מבנה הניסיון שלי");
   assert.equal((await lensState()).view,"caseResult");assert.equal((await lensState()).status[1],"unknown");
   // Resume discovery has one active proposal, with all other directions accessible on demand.
-  await send("Page.navigate",{url:url+"?demo=resume"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
   assert.equal(await evaluate('document.querySelectorAll(".quiet-stage").length'),1);
   assert.equal(await evaluate('document.querySelector(".quiet-alternatives").open'),false);
@@ -376,7 +377,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
   // Opt-in variant: same source and proposal, visible mechanism, no duplicate.
-  await send("Page.navigate",{url:url+"?demo=resume&bridge=1"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume&bridge=1"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-bridge"))'))break;await delay(100)}
   assert.equal(await evaluate('document.querySelector(".quiet-stage").dataset.candidate'),"monitor");
   assert.equal(await evaluate('document.querySelectorAll(".quiet-bridge").length'),1);
@@ -389,11 +390,11 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await visual("resume-bridge390");
   await click("לבדוק את הכיוון הזה");
   assert.ok(await evaluate('Boolean(document.querySelector("#j-deliverable"))'));
-  await send("Page.navigate",{url:url+"?demo=resume"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
   assert.equal(await evaluate('document.querySelectorAll(".quiet-bridge").length'),0);
   // Five local wins: use the ordinary landing example and its actual journey.
-  await send("Page.navigate",{url:url+"?aarrr=1"});
+  await send("Page.navigate",{url:localUrl+"&aarrr=1"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".example-try"))'))break;await delay(100)}
   assert.equal(await evaluate('document.querySelector(".example-try").getBoundingClientRect().height>=44'),true);
   await visual("five-acquisition390");
@@ -431,15 +432,15 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await visual("five-retention390");
   await evaluate('document.querySelector(".five-share").scrollIntoView({block:"start"})');
   await visual("five-referral-revenue390");
-  await send("Page.navigate",{url:url+"?demo=resume&aarrr=1"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume&aarrr=1"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-bridge"))'))break;await delay(100)}
   assert.ok(await evaluate('document.querySelector(".quiet-bridge").getBoundingClientRect().height>0'));
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   assert.equal(await evaluate('Boolean(document.querySelector(".example-try"))'),false);
   // Independent semantic-ownership and local research flags; no forced interaction.
-  await send("Page.navigate",{url:url+"?demo=resume&ownership=1&research=1&gate=1"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume&ownership=1&research=1&gate=1"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".ownership-control textarea"))'))break;await delay(100)}
   assert.ok(await evaluate('Boolean(document.querySelector(".local-research input"))'));
   assert.equal(await evaluate('document.querySelector(".local-research input").checked'),false);
@@ -465,7 +466,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await evaluate('document.querySelector(".local-research input").click()');
   assert.equal(await evaluate('document.querySelector(".local-research button").disabled'),true);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
-  await send("Page.navigate",{url:url+"?demo=resume&ownership=1"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume&ownership=1"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".ownership-control textarea"))'))break;await delay(100)}
   const sameId=await evaluate('document.querySelector(".ownership-control textarea").id');
   const oldOffer=await evaluate('document.querySelector(".quiet-offer").textContent');
@@ -475,10 +476,10 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector("#j-deliverable").value'),oldOffer);
   assert.match(await evaluate('document.querySelector(".journey-question").textContent'),/הגדרה מדויקת יותר/);
   assert.equal(await evaluate('Boolean(document.querySelector(".local-research"))'),false);
-  await send("Page.navigate",{url:url+"?demo=resume"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
   assert.equal(await evaluate('Boolean(document.querySelector(".ownership-control"))'),false);
-  await send("Page.navigate",{url:url+"?demo=resume&ownership=1&remap=1&access=1"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume&ownership=1&remap=1&access=1"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".ownership-control textarea"))'))break;await delay(100)}
   await fill(await evaluate('document.querySelector(".ownership-control textarea").id'),"לזהות פערי הבנה של עובדים");
   await evaluate('document.querySelector(".ownership-control input[value=reframe]").click()');
@@ -501,7 +502,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   // Reuse an action already taken for the same offer, without promoting commercial evidence.
-  await send("Page.navigate",{url:url+"?demo=resume&history=1"});
+  await send("Page.navigate",{url:localUrl+"&demo=resume&history=1"});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector(".quiet-stage"))'))break;await delay(100)}
   await click("לבדוק את הכיוון הזה");
   await click("זה כיוון שאני רוצה לבדוק");
@@ -520,7 +521,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"demand");
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   // No lexical match: abstain rather than rank unrelated offers, but preserve input.
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await click("קשה להיזכר? תארו מקרה אחד");
@@ -543,7 +544,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"support");
   // Spoken input: correction must not promote an earlier retracted action.
   const reportedAction="אספתי תשובות של עובדים ותיקים והפכתי אותן למדריך לנציגים חדשים.";
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction+" רגע, לא אני.");
@@ -552,7 +553,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לדייק את הפעולה שלי");
   assert.equal(await evaluate('document.querySelector("#case-action").value'),"");
   assert.match(await evaluate('document.querySelector(".case-original").textContent'),/רגע, לא אני/);
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input","המנהל שלי עשה את המצגת. "+reportedAction);
@@ -565,7 +566,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   // Illustrative claims cannot become capabilities; explicitly ordered unfamiliar
   // experience is kept verbatim and does not require typing the three fields again.
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input","נניח ש"+reportedAction);
@@ -573,7 +574,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.match(await evaluate('document.querySelector(".spoken-review").textContent'),/האם זה קרה בפועל/);
   await click("לתאר מה קרה בפועל");
   assert.equal(await evaluate('document.querySelector("#case-action").value'),"");
-  await send("Page.navigate",{url});
+  await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');
   const spokenCase=["לפני כן הכלי היה כבד.","הכנתי כלי עבודה חדש.","אחר כך הוא היה קל יותר."];
@@ -588,7 +589,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   assert.ok(await evaluate('Boolean(document.querySelector(".case-unmatched"))'));
   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true);
   // New attention pilot: isolated flag, local flow and actual Chromium layout.
-  const uxUrl=url+"?ux=1";
+  const uxUrl=localUrl+"&ux=1",uxModelUrl=url+"?ux=1";
   const navigateUx=async(target)=>{await send("Page.navigate",{url:target});for(let i=0;i<100;i++){if(await evaluate(`location.href===${JSON.stringify(target)}&&document.readyState==="complete"&&document.documentElement?.dataset.uxPilot==="1"&&Boolean(document.querySelector("#input"))`))return;await delay(100)}throw Error("UX navigation did not complete: "+target);};
   const inventory=async(name)=>{const data=await evaluate(`(()=>{const root=document.querySelector("#panel");const host=root.hidden?document.querySelector(".hero-copy"):root;const visible=e=>e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden";const controls=[...host.querySelectorAll("button,summary,a,input,textarea,select")].filter(visible);const primary=controls.filter(e=>e.matches("button.primary"));return {view:root.hidden?"landing":root.dataset.designView,controls:controls.length,primary:primary.length,headings:[...host.querySelectorAll("h1,h2,h3")].filter(visible).length,disclosures:controls.filter(e=>e.tagName==="SUMMARY").length,hiddenLeaks:[...host.querySelectorAll("[hidden]")].filter(visible).length,unlabeled:controls.filter(e=>e.matches("textarea,input:not([type=file]),select")&&!e.labels?.length&&!e.getAttribute("aria-label")&&!e.getAttribute("aria-labelledby")).length,overflow:document.documentElement.scrollWidth>innerWidth+1,primaryBottom:primary.length?Math.round(primary[0].getBoundingClientRect().bottom):null};})()`);t.diagnostic("ATOM_INVENTORY "+name+" "+JSON.stringify(data));assert.equal(data.hiddenLeaks,0);assert.equal(data.overflow,false);return data;};
   for(const width of [320,390,1280]){
@@ -725,7 +726,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("להוסיף את המקרה");
   assert.match(await evaluate('document.querySelector(".decision-basis").textContent'),/הכנתי מדריך/);
   assert.equal(await evaluate('document.querySelector(".ux-return-tool[data-tool=proof]")===null'),true);
-  await navigateUx(uxUrl+"&model=1");
+  await navigateUx(uxModelUrl+"&model=1");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);
   await click("לנתח עם Claude");
@@ -746,7 +747,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
   await click("לנתח עם Claude");
   await click("להמשיך מקומית בלי שליחה");
   assert.ok(await evaluate('Boolean(document.querySelector(".quiet-title"))'));
-  await navigateUx(uxUrl+"&model=1&case=cancel");
+  await navigateUx(uxModelUrl+"&model=1&case=cancel");
   await evaluate('document.querySelector("#route-discover").click()');
   await fill("input",reportedAction);
   await click("לנתח עם Claude");

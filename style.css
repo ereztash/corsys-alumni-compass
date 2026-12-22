@@ -1123,3 +1123,10 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 
 /* Closed recap must have no rendered descendants, including fieldset layout boxes. */
 [data-ux-pilot="1"] .ux-completed-recap:not([open]) > :not(summary){display:none!important}
+/* Model on for every visitor (owner, 22.12): the longer headline pushes the entry routes below the first screen, so only spacing tightens here. */
+html[data-model-on] main.wrap:has(.hero:not([hidden])){padding-block-start:32px}
+html[data-model-on] .hero-copy{padding-block-start:0}
+html[data-model-on] .hero-copy h1{margin-block:4px 8px}
+html[data-model-on] .hero-copy .outcome-list{margin-block:8px 12px}
+html[data-model-on] .hero-copy .entry-time{margin-block:4px 12px}
+@media(max-width:760px){html[data-model-on] main.wrap:has(.hero:not([hidden])){padding-block-start:12px;gap:12px}html[data-model-on] .hero-copy .lead{margin-block-start:8px}html[data-model-on] .hero-copy .route-label{margin-block-end:4px}html[data-model-on] .example-sheet>h2{margin-block-end:12px}html[data-model-on] .example-input{margin-block-end:12px}}
