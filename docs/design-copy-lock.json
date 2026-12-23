@@ -2,10 +2,10 @@
   "schema": 1,
   "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
-  "authorizedChange": "23.12, owner: Opus 5.6 as the default model, and the optional price field also opens after a reported reply or meeting for the same offer. app.js rebaselined from e6befa0b49fa346459152204fd32be82b579f1d2, engine.js from 965c946d3b60adec3b4a9e6c24b4d3e226917cd4.",
+  "authorizedChange": "23.12, owner mandate to close what would stop the first ten participants: a sentence that says a price in the talk, a continuation link, drafts that open with the person's own deed, a working experience button, the report shown first on return, and a true sentence about the language model. app.js rebaselined from 5a06381bacd20c17c1ba68eb2f95af8915b1fa61.",
   "sourceFiles": {
     "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
-    "app.js": "5a06381bacd20c17c1ba68eb2f95af8915b1fa61",
+    "app.js": "d5c4feed6320985a0b3b6ab15d3bcc29ac720f71",
     "api/_lib/engine.js": "205f55fa1a1f17712aa9d79ba5d2f2faeb84fc45"
   },
   "experiment": {

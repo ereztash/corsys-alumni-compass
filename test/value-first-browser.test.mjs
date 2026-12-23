@@ -373,7 +373,10 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await evaluate('document.querySelector(".quiet-alternatives").open=true;[...document.querySelectorAll(".quiet-alternative-list button")].find(b=>b.textContent.includes("הטמעת שינוי")).click()');
   await click("לבדוק את הכיוון הזה");
   await click("זה כיוון שאני רוצה לבדוק");
-  assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
+  await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").click()');
+  assert.match(await evaluate('document.querySelector(".support-need").textContent'),/כתבו כאן במשפט אחד מה עשיתם/,"claiming experience without a case explains what is missing");
+  assert.equal(await evaluate('document.activeElement.id'),"j-supportEvidence");
+  assert.equal(await evaluate('document.querySelectorAll(".support-options button").length>0'),true,"the step does not advance without a case");
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
   // Opt-in variant: same source and proposal, visible mechanism, no duplicate.
@@ -459,7 +462,10 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await fill("j-deliverable","בדיקת הדרכה אחת");
   await fill("j-pain","עובדים מתקשים לבצע פעולה");
   await click("זה כיוון שאני רוצה לבדוק");
-  assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
+  await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").click()');
+  assert.match(await evaluate('document.querySelector(".support-need").textContent'),/כתבו כאן במשפט אחד מה עשיתם/,"claiming experience without a case explains what is missing");
+  assert.equal(await evaluate('document.activeElement.id'),"j-supportEvidence");
+  assert.equal(await evaluate('document.querySelectorAll(".support-options button").length>0'),true,"the step does not advance without a case");
   await click("אני רוצה קודם לנסות להכין דוגמה");
   assert.match(await evaluate('document.querySelector(".action-gate").textContent'),/אין מספיק מידע/);
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
@@ -496,7 +502,10 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   assert.equal(await evaluate('document.querySelector(".early-access input:checked").value'),"unknown");
   await evaluate('document.querySelector(".early-access input[value=intro]").click()');
   await click("זה כיוון שאני רוצה לבדוק");
-  assert.equal(await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").disabled'),true);
+  await evaluate('[...document.querySelectorAll(".support-options button")].find(b=>b.textContent==="כן, יש לי ניסיון רלוונטי שאוכל לספר עליו").click()');
+  assert.match(await evaluate('document.querySelector(".support-need").textContent'),/כתבו כאן במשפט אחד מה עשיתם/,"claiming experience without a case explains what is missing");
+  assert.equal(await evaluate('document.activeElement.id'),"j-supportEvidence");
+  assert.equal(await evaluate('document.querySelectorAll(".support-options button").length>0'),true,"the step does not advance without a case");
   await click("אני רוצה קודם להבין מה הלקוח צריך");
   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
   assert.equal(await evaluate('!!document.querySelector("#j-price")'),false);
@@ -759,6 +768,29 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   assert.equal(await evaluate('window.__cancelProbe'),1);
   assert.match(await evaluate('document.querySelector("#panel").textContent'),/בחרתם להמשיך מקומית/);
   assert.match(await evaluate('document.querySelector(".ux-provenance").textContent'),/כללים מקומיים/);
+  // A continuation link brings a person back to the same action screen, with the report first and the price sentence filled in.
+  await evaluate('location.href='+JSON.stringify(localUrl+"&case=link"));await delay(300);
+  for(let i=0;i<60;i++){if(await evaluate('document.readyState==="complete"&&Boolean(document.querySelector("#input"))'))break;await delay(100)}
+  await evaluate('document.querySelector("#route-existing").click()');
+  await fill("j-deliverable","סדר תזכורות לשבוע אחד");await fill("j-pain","תורים שמתבטלים ברגע האחרון");await fill("j-buyer","מנהלות מרפאה קטנה");
+  await click("זה כיוון שאני רוצה לבדוק");await fill("j-supportEvidence","סידרתי יומן תורים במרפאה.");await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
+  await evaluate('[...document.querySelectorAll("#panel button")].find(b=>b.textContent.startsWith("אני מכיר/ה אדם מהקהל")).click()');
+  await evaluate('[...document.querySelectorAll("#panel button")].find(b=>b.textContent.startsWith("עדיין אין לי עדות")).click()');
+  assert.equal(await evaluate('document.querySelector(".prior-action").open'),false);
+  assert.match(await evaluate('document.querySelector("#call-say").textContent'),/המחיר הוא ____/);
+  assert.equal(await evaluate('Boolean(document.querySelector("#j-price"))'),false);
+  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async x=>{window.__link=x}}});[...document.querySelectorAll(".resume-link button")].find(b=>b.textContent==="העתקת קישור להמשך").click()');
+  for(let i=0;i<30&&!(await evaluate('Boolean(window.__link)'));i++)await delay(100);
+  const back=await evaluate('window.__link');assert.match(back,/#c=[zb][A-Za-z0-9_-]+$/);
+  const open=async(to,ready)=>{await send("Page.navigate",{url:"about:blank"});await send("Page.navigate",{url:to});for(let i=0;i<60;i++){await delay(100);if(await evaluate('Boolean(document.querySelector('+JSON.stringify(ready)+'))'))return;}assert.fail("not opened: "+ready);};
+  await open(back,".prior-action");
+  assert.equal(await evaluate('location.hash'),"","the link content leaves the address bar");
+  assert.equal(await evaluate('document.querySelector(".prior-action").open'),true);
+  assert.match(await evaluate('document.querySelector("#j-outreach").value'),/^היי, סידרתי יומן תורים במרפאה\./);
+  await evaluate('document.querySelector("#prior-response").value="meeting"');await click("לעדכן לפי הפנייה שכבר ביצעתי");
+  await fill("j-price","450");assert.match(await evaluate('document.querySelector("#call-say").textContent'),/המחיר הוא 450\. מתאים לך/);
+  await open(back.slice(0,-20),".resume-failed");
+  assert.ok(await evaluate('Boolean(document.querySelector("#route-existing"))'),"a broken link still leaves the entry usable");
   t.diagnostic("UX pilot browser passed: 320/390/1280, both routes, missing evidence, hold/stop, source and consent review, local fallback");
   t.diagnostic("browser journey passed: single proposal, optional alternatives, independent drafts, source disclosure, safe practice and original flows");
  }finally{ws?.close();proc.kill("SIGTERM");await new Promise(r=>server.close(r));await delay(250);try{rmSync(profile,{recursive:true,force:true})}catch{}}

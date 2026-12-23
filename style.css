@@ -1130,3 +1130,14 @@ html[data-model-on] .hero-copy h1{margin-block:4px 8px}
 html[data-model-on] .hero-copy .outcome-list{margin-block:8px 12px}
 html[data-model-on] .hero-copy .entry-time{margin-block:4px 12px}
 @media(max-width:760px){html[data-model-on] main.wrap:has(.hero:not([hidden])){padding-block-start:12px;gap:12px}html[data-model-on] .hero-copy .lead{margin-block-start:8px}html[data-model-on] .hero-copy .route-label{margin-block-end:4px}html[data-model-on] .example-sheet>h2{margin-block-end:12px}html[data-model-on] .example-input{margin-block-end:12px}}
+/* What to say in the talk, and the link that brings the person back to this screen. */
+.call-script,.resume-link{border-block-start:1px solid var(--rule);padding-block:16px 8px;margin-block-start:16px}
+.call-script h3,.resume-link h3{margin-block:0 8px}
+.call-label{font-weight:600;margin-block:8px 0}
+.support-need:empty{display:none}.support-need{color:var(--ink);font-weight:600}
+.resume-link .text-action{display:block;margin-block:8px}
+.resume-file summary{font-size:15px}
+.resume-failed{border-inline-start:3px solid var(--copper);padding-inline-start:12px;font-weight:600}
+.prior-action label{display:block;margin-block:12px 4px}
+.prior-action select{display:block;width:100%;min-height:44px;font:inherit;margin-block-end:12px}
+.journey-question #j-outreach{field-sizing:content;max-height:70vh}
