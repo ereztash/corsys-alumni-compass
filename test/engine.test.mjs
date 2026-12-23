@@ -71,6 +71,7 @@ test("parseAnswer reads the first text block", () => {
 test("costUsd prices input and output tokens", () => {
   assert.equal(costUsd("claude-opus-5-5", { input_tokens: 1_000_000, output_tokens: 0 }), 4);
   assert.equal(costUsd("claude-opus-5-5", { input_tokens: 0, output_tokens: 1_000_000 }), 20);
+  assert.equal(costUsd("claude-opus-5-6", { input_tokens: 1_000_000, output_tokens: 1_000_000 }), 24);
 });
 
 const HOST = "compass.test";

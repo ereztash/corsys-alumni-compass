@@ -126,8 +126,8 @@ function invalidateOfferContext(j){
  j.helpFocus="none";j.priorAction=null;
 }
 const commercialReady=function commercialReady(j){return j.confirmed&&j.supportMode==="grounded"&&!!supportBasis(j)&&buyerSpecified(j)&&!!j.pain.trim()&&!!j.deliverable.trim()&&["asked","paid"].includes(j.demand)&&j.ability==="tested"&&j.access==="direct";};
-// The price field opens once a buyer is named and a need was reported (asked or paid). Before that the next step is discovery, not pricing; never in practice.
-const priceStepOpen=j=>buyerSpecified(j)&&j.supportMode!=="practice"&&["asked","paid"].includes(j.demand);
+// The price field opens once a buyer is named and a need was reported (asked or paid), or the person reported a reply or a meeting for this same offer. A price already written stays after "price said", so the saved map keeps it. Before that the next step is discovery, not pricing; never in practice.
+const priceStepOpen=j=>buyerSpecified(j)&&j.supportMode!=="practice"&&(["asked","paid"].includes(j.demand)||["received","meeting",...(j.price?["price_said"]:[])].includes(priorActionPlan(j)?.response));
 const journeyOutput=function journeyOutput(j){
  let ready=commercialReady(j);
  const offer="טיוטת שירות לבדיקה: "+j.deliverable+" עבור "+(j.buyer||"קהל שטרם נבחר")+". המצב שנרצה לשפר: "+j.pain+".";
