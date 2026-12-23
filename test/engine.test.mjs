@@ -280,3 +280,11 @@ test("a verbatim quote across two sentences is kept only when each sentence pass
   assert.equal(groundedQuote(both, text.replace("משפחה. פחות", "משפחה.\nפחות")), null);
   assert.equal(groundedQuote("בניתי רשימת הכנה ושלחתי אותה מראש לכל משפחה. כן.", text + " כן."), null);
 });
+
+test("the first test starts with a conversation, and shared work is named as shared", () => {
+  assert.match(MECHANISM_GUIDANCE, /start with the conversation itself/);
+  assert.match(MECHANISM_GUIDANCE, /nothing prepared/);
+  assert.match(MECHANISM_GUIDANCE, /every direction, including the second and third/);
+  assert.ok(SYSTEM.includes("יחד עם הצוות"));
+  assert.ok(SYSTEM.includes("החלק שלכם בזה עוד לא מופיע בתיאור"));
+});
