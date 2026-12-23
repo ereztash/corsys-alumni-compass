@@ -2,11 +2,11 @@
   "schema": 1,
   "scope": "Design-only iterations. These non-CSS source files are frozen byte-for-byte; change only through a separately authorized copy/logic change, with evidence and review. Updating this lock is not an allowed part of a design-only iteration.",
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
-  "authorizedChange": "22.12, owner: model on for every visitor (model=0 turns it off) plus a data-model-on hook for spacing. app.js rebaselined from b998a9b5415d3c4632fe04042148dd0e897e350f.",
+  "authorizedChange": "23.12, owner: Opus 5.6 as the default model, and the optional price field also opens after a reported reply or meeting for the same offer. app.js rebaselined from e6befa0b49fa346459152204fd32be82b579f1d2, engine.js from 965c946d3b60adec3b4a9e6c24b4d3e226917cd4.",
   "sourceFiles": {
     "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
-    "app.js": "e6befa0b49fa346459152204fd32be82b579f1d2",
-    "api/_lib/engine.js": "965c946d3b60adec3b4a9e6c24b4d3e226917cd4"
+    "app.js": "5a06381bacd20c17c1ba68eb2f95af8915b1fa61",
+    "api/_lib/engine.js": "205f55fa1a1f17712aa9d79ba5d2f2faeb84fc45"
   },
   "experiment": {
     "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",

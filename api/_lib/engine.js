@@ -8,7 +8,7 @@ import { INPUT_LIMIT } from "../../privacy.js";
  * Files under api/_lib are not turned into endpoints by Vercel.
  */
 
-export const MODEL = process.env.COMPASS_MODEL || "claude-opus-5-5";
+export const MODEL = process.env.COMPASS_MODEL || "claude-opus-5-6";
 export const EFFORT = process.env.COMPASS_EFFORT || "low";
 export const MAX_CHARS = INPUT_LIMIT;
 export const MIN_CHARS = 12;
@@ -16,13 +16,14 @@ export const MAX_DIRECTIONS = 3;
 
 /** USD per million tokens, from the model table in the claude-api reference (6.12.2026). */
 const PRICES = {
+  "claude-opus-5-6": { in: 4, out: 20 },
   "claude-opus-5-5": { in: 4, out: 20 },
   "claude-sonnet-5-5": { in: 2, out: 10 },
   "claude-haiku-5-5": { in: 0.1, out: 0.5 },
 };
 
 export function costUsd(model, usage) {
-  const p = PRICES[model] || PRICES["claude-opus-5-5"];
+  const p = PRICES[model] || PRICES["claude-opus-5-6"];
   const input = (usage?.input_tokens || 0) + (usage?.cache_creation_input_tokens || 0) + (usage?.cache_read_input_tokens || 0);
   return (input * p.in + (usage?.output_tokens || 0) * p.out) / 1_000_000;
 }
