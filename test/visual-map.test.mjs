@@ -6,7 +6,7 @@ const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
 const start=app.indexOf("function groupVisualMap(");
 const end=app.indexOf("const knowledgeMap=",start);
 const group=vm.runInNewContext("("+app.slice(start,end).trim()+")");
-const labels=["ניסיון מקצועי","כיוון ותוצר","קונה ומצב","אות שוק","צורך בפועל","יכולת אספקה","הגעה לקונה","ערך כלכלי","מי סופג את ההפסד","הפעלה"];
+const labels=["ניסיון מקצועי","כיוון ותוצר","קונה ומצב","מקור על השוק","צורך בפועל","מה תוכלו לספק","הגעה לקונה","ערך כלכלי","מי סופג את ההפסד","הפעלה"];
 const rows=labels.map((k,i)=>[k,["דיווח עצמי","נבחר לבדיקה","השערה","מקור לבדיקה","אין עדות","טרם נוסה","טרם זוהה אדם","טרם כומת","טרם ידוע","טיוטה; לא נשלחה"][i]]);
 test("visual grouping retains all ten source labels and statuses verbatim",()=>assert.equal(JSON.stringify(group(rows).flatMap(g=>g.rows)),JSON.stringify(rows)));
 test("unknown, missing, duplicate or nontext fields fail closed",()=>{assert.equal(group(rows.slice(1)),null);assert.equal(group([...rows.slice(0,9),rows[0]]),null);assert.equal(group([...rows.slice(0,9),["חדש","?"]]),null);assert.equal(group([...rows.slice(0,9),["הפעלה",null]]),null)});

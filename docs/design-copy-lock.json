@@ -4,8 +4,8 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "authorizedChange": "23.12, owner mandate to close what would stop the first ten participants: a sentence that says a price in the talk, a continuation link, drafts that open with the person's own deed, a working experience button, the report shown first on return, and a true sentence about the language model. app.js rebaselined from 5a06381bacd20c17c1ba68eb2f95af8915b1fa61. 24.12, same mandate: engine.js instructions only. The first test starts with a conversation and nothing prepared, and shared work is named as shared. Two model readers on 65 directions from 45 invented cases: no severe attribution error, relevant 63 and 64, cheap first test 64 and 65 (before: 33 and 27 of 36). Model readers, not a human reader. engine.js rebaselined from 205f55fa1a1f.",
   "sourceFiles": {
-    "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
-    "app.js": "4b8f6d58e2818118087d26cda25463b15de239b0",
+    "index.html": "bb20a0b051aad7b5f4266a5bbd8a0b63b766f954",
+    "app.js": "7dab233c46c5bbf2d3547f0a0a53a8a853dd207d",
     "api/_lib/engine.js": "9ecb0645688c0cf81d033d59b966665e00fbcedc"
   },
   "experiment": {
@@ -103,7 +103,7 @@
     "scope": "Owner-authorized composition, completion and reversible review; opt-in only."
   },
   "measuredPilot": {
-    "parentIndex": "70eaea6c26bf6fca9cdf8c64b3c888944a0e5dfa",
+    "parentIndex": "32970be6a6d4414ad11d6762f0d2a63077591f74",
     "pilotCommit": "e74987a580954fec16a42a8d5951e519121eab75",
     "scope": "Owner-authorized measurement build (14.12), separate branch only: index.html gains exactly one script tag for measure.js; app.js and engine.js unchanged. Never merged into the pilot branch or Production."
   },
@@ -115,5 +115,10 @@
     "parentApp": "d5c4feed6320985a0b3b6ab15d3bcc29ac720f71",
     "parentEngine": "2d27f178ebd96b9c022bbb6474f370f6a723d084",
     "scope": "Pilot readiness fix (25.12), separate branch: a need written in the buyer's first person is quoted inside the drafted message instead of reading as the sender's own problem; the quoted deed is preferred as the opening; the AI note no longer says the use is undecided when the described deed already includes it; one field label says whose words it holds; a direction the person approved, backed by their own quoted deed, skips the screen that asked for that deed again; a shorter hint on the story screen; one back button instead of two; a local calendar reminder that holds the resume link; the introduction request names the buyer as an example instead of after a one-letter preposition; a deed told after its situation also opens the message; the edit screen asks for the person's own wording and folds the optional AI field; the next step names one action; the story screen says why its buttons are off. No prompt, schema or index change; merge only on the owner's word."
+  },
+  "designPass": {
+    "parentApp": "4b8f6d58e2818118087d26cda25463b15de239b0",
+    "parentIndex": "8872a939a6d93d2a17606d4069113fe025ee68b2",
+    "scope": "Design pass (25.12), separate branch: one progress bar that is always open and says step N of 4; every secondary block of a screen sits in one folded row at its end; text of at least 15px and folded rows and footer links of at least 44px; one button width per screen; the product name in the header; a price field next to the sentence that is said in the conversation, which changes that sentence only and never the message; one question fewer when the person already knows someone from the audience, or was already asked or paid for the work; plainer wording for official phrases; a level-one heading for screen readers on every screen; during the work the footer keeps the legal links, the site and WhatsApp, and the other links stay on the first screen. The ?ux=1 comparison keeps its own layout. No prompt, schema or model change."
   }
 }

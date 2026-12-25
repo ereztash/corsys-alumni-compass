@@ -17,7 +17,7 @@ test("combined, edited and unknown sources never manufacture evidence or a named
 });
 test("stage reasons track existing decision across every combination and no-buyer",()=>{
  for(const demand of ["unknown","known","asked","paid"])for(const ability of ["learned","untested","tested"])for(const access of ["none","intro","direct"]){
-  const j={...f.journeyState({buyer:"קונה",pain:"בעיה",deliverable:"תוצר"}),confirmed:true,supportMode:"grounded",supportEvidence:"הכנתי מדריך.",demand,ability,access};const o=f.journeyOutput(j),why=f.stageReason("ready",j);assert.ok(why.length>20);if(o.ready)assert.match(why,/פיילוט/);else assert.doesNotMatch(why,/אפשר לברר היקף של פיילוט/);
+  const j={...f.journeyState({buyer:"קונה",pain:"בעיה",deliverable:"תוצר"}),confirmed:true,supportMode:"grounded",supportEvidence:"הכנתי מדריך.",demand,ability,access};const o=f.journeyOutput(j),why=f.stageReason("ready",j);assert.ok(why.length>20);if(o.ready)assert.match(why,/מציעים מקרה אחד/);else assert.doesNotMatch(why,/מציעים מקרה אחד/);
  }
  const j={...f.journeyState({buyer:f.UNSPECIFIED_BUYER,pain:"בעיה",deliverable:"תוצר"}),confirmed:true,demand:"paid",ability:"tested",access:"direct"};assert.match(f.stageReason("ready",j),/אין קהל ממוקד/);assert.equal(f.journeyOutput(j).msg,"");
  for(const g of ["offer","buyer","demand","ability","access"])assert.ok(f.stageReason(g,j));
