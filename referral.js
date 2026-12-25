@@ -74,6 +74,7 @@ export function renderReferral(parent,j,ui){
  const copy=ui.el("div",undefined,box,"referral-copy");
  ui.copyLine(copy,"העתקת הודעה לחבר",async()=>friendText(j,base()+await encodeAsk(j)),"ההודעה הועתקה. שלחו אותה למי שמכיר אנשים כאלה.");
  ui.el("p","בקישור יש רק את המשפט, הרגע ומה שאתם מציעים. כשמישהו יענה, תקבלו ממנו קישור עם התשובה שלו.",box,"small");
+ const n=ui.el("p","כבר עשיתם את זה למישהו? ",box,"small"),a=ui.el("a","ספרו מה יצא, ובדקו מי צריך את זה עכשיו",n);a.href="/connect.html?side=offer";n.append(".");
  notes();return box;
 }
 /** Buyer side. The question comes first; what is offered is shown after the answer, so it does not lead it. */
@@ -93,6 +94,7 @@ function renderBuyer(ask,ui){
   const copy=ui.el("div",undefined,rest,"referral-copy");
   ui.copyLine(copy,"העתקת התשובה שלי",async()=>buyerText(k,words,base()+await encodeAnswer(ask,k,words)),"התשובה הועתקה. שלחו אותה למי ששלח לכם את הקישור.");
   copy.querySelector("button").disabled=k!=="no";
+  if(k==="other"){const n=ui.el("p","ואפשר גם ",rest,"small"),a=ui.el("a","לבדוק מי כבר פתר דבר כזה",n);a.href="/connect.html?side=need";n.append(".");}
  }
 }
 /** Back to the seller: the sentence they expected, next to the one that was said. */
