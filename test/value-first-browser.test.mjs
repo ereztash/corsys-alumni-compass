@@ -205,7 +205,7 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
   assert.match(await evaluate('document.querySelector(".next-focus").innerText'),/הצעד הבא שלכם/);
-  assert.match(result.text,/עוד לא ידוע אם מישהו ביקש את זה או שילם על זה/);
+  assert.match(await evaluate('document.querySelector("#panel .stage-reason").textContent'),/עוד לא ידוע אם מישהו ביקש את זה או שילם על זה/);
   assert.match(result.text,/זו התנסות בדוגמה/);
   assert.equal(await evaluate('!!document.querySelector(".field-options")'),false);
   assert.ok(result.draft?.length>20);assert.equal(result.price,false);
@@ -224,7 +224,7 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   assert.match(await evaluate('document.querySelector(".journey-map").textContent'),/טרם הוגדר קהל ממוקד/);
   assert.equal(unknown.draft,false);assert.equal(unknown.price,false);
   assert.match(unknown.text,/בחרו אדם אחד שכבר נעזר בכם בעבר/);
-  assert.match(unknown.text,/עדיין אין קהל ממוקד/);
+  assert.match(await evaluate('document.querySelector("#panel .stage-reason").textContent'),/עדיין אין קהל ממוקד/);
   await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-discover").click()');

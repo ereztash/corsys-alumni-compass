@@ -1195,3 +1195,8 @@ body:has(#intro[hidden]) .footer-links a:is([href*="insights"],[href*="linkedin.
 .call-script input{width:100%;min-height:48px}
 @media(max-width:350px){.brand svg{display:none}html[data-model-on] .hero-copy .lead{margin-block:4px}html[data-model-on] .hero-copy .entry-time{margin-block:2px 6px}.hero-copy .author-credit{margin-block:4px 0}.example-sheet .example-input p{margin-block:0}.example-sheet{padding-block-start:10px}}
 @media(max-width:760px){.example-sheet h2{margin-block-end:8px}.example-sheet .example-input{margin-block-end:8px;padding-block-end:4px}.example-sheet .example-output{gap:6px}.product-name{font-size:17px;padding-inline-start:10px}.header-links a:first-child{display:none}}
+/* The direct path: the hint under the deliverable takes no room until it has something to say. */
+.deliverable-tip:empty{display:none}
+/* The one case is typed under "yes"; its button is the only filled one in that box. */
+.support-basis .support-case button.primary{justify-content:center;text-align:center;background:var(--ink);border-color:var(--ink);color:#fff}
+.support-basis .support-case button.primary:not(:disabled):hover{background:#2E2D44;border-color:#2E2D44}
