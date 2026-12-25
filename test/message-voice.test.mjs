@@ -7,7 +7,7 @@ import {toItems} from "../api/_lib/engine.js";
 // Invented cases. The need is written as the buyer would say it; the message is sent by someone else.
 const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
 const ctx=vm.createContext({priorActionPlan,priorOutcomeEnabled:()=>true});
-vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,journeyOutput,buyerSpeaks}",ctx);
+vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,journeyOutput,buyerSpeaks,ownDeed}",ctx);
 const f=ctx.f,said="אני מגיע לפניות מהאתר רק בערב, ולא יודע מה היה דחוף",plain="תורים שמתבטלים ברגע האחרון";
 const state=(extra={})=>Object.assign(f.journeyState({origin:"existing",buyer:"בעלי עסקים קטנים",deliverable:"תהליך שממיין פניות",pain:said}),{confirmed:true,supportMode:"explore",demand:"known",ability:"unknown",access:"direct"},extra);
 const all=[["direct",{}],["intro",{access:"intro"}],["none",{access:"none"}],["ready",{supportMode:"grounded",supportEvidence:"סידרתי יומן תורים במרפאה",demand:"paid",ability:"tested"}]];
@@ -33,4 +33,20 @@ test("the reminder is a valid calendar file two days ahead, with the whole link 
  const url="https://example.test/#c="+"aB9_-".repeat(100),ics=c.r(url,new Date(2026,11,30,18,5));
  assert.ok(ics.split("\r\n").every(x=>Buffer.byteLength(x)<=75));const flat=ics.replace(/\r\n /g,"");
  assert.ok(flat.includes("DESCRIPTION:"+url+"\r\n"));assert.match(flat,/DTSTART:20270101T100000\r\nDTEND:20270101T101000/);assert.match(flat,/^BEGIN:VCALENDAR[\s\S]*END:VCALENDAR\r\n$/);
+});
+test("a request for an introduction reads the same for any buyer, singular or plural",()=>{
+ for(const buyer of ["מנהלת משרד בארגון שמחזיק ארכיון בנייר","בעלים של חוות סוסים","בעלי עסקים קטנים"]){
+  const intro=f.journeyOutput(state({access:"intro",buyer})).msg,none=f.journeyOutput(state({access:"none",buyer})).msg;
+  assert.ok(intro.includes("עולה לך מישהו שזה קורה אצלו, למשל "+buyer+"?"),intro);assert.ok(none.includes("שמכיר מקרוב אנשים כאלה, למשל "+buyer+"?"),none);
+  assert.ok(!intro.includes("מישהו מ"+buyer));
+ }
+});
+test("a deed told after its situation opens the message, in the person's exact words",()=>{
+ const own=x=>f.ownDeed(state({supportMode:"grounded",supportEvidence:x}));
+ for(const [told,deed] of [
+  ["הספקים הגיעו בשעות לא נכונות, אז בניתי לוח זמנים שכל ספק מאשר יום לפני.","בניתי לוח זמנים שכל ספק מאשר יום לפני"],
+  ["בסוף כתבתי מדריך של עמוד אחד, ומאז חדשים מסתדרים לבד.","כתבתי מדריך של עמוד אחד, ומאז חדשים מסתדרים לבד"],
+  ["התחלתי לשלוח לכל מתאמן חדש הודעה אחרי האימון השלישי.","התחלתי לשלוח לכל מתאמן חדש הודעה אחרי האימון השלישי"],
+  ["ואני התקשרתי לכל משפחה לפני המפגש הראשון","אני התקשרתי לכל משפחה לפני המפגש הראשון"]]){assert.equal(own(told),deed,told);assert.ok(told.includes(deed));}
+ for(const x of ["חסרו תמיד שלושה מסמכים, אז ביקשתי אותם מראש","התחלתי לעשות איתם שיחה שבוע לפני","התחלתי ללמוד לבנות אוטומציות","היה קשה, אז רציתי לסדר את היומן","בצוות שלנו בנינו תהליך חדש","הייתי טכנאי שירות של מכונות קפה","נמאס לי, אז בעצם מישהו אחר כתב תוכנית"])assert.equal(own(x),"",x);
 });

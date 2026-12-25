@@ -196,7 +196,7 @@ const clip = (s, n) => {
 };
 
 // When two passages were quoted, the one that opens with what the person did ("בניתי", "ריכזתי") is the one a message can open with.
-const OWN_DEED = /^(?:אני\s+)?[א-ת]{2,}תי\s/;
+const OWN_DEED = /^(?:(?:אני|ואני|בסוף|לבסוף|ואז)\s+)?[א-ת]{2,}תי\s/;
 
 /**
  * Turns the model's answer into the cards the page already knows how to show.
