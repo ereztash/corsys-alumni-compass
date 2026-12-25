@@ -1141,3 +1141,12 @@ html[data-model-on] .hero-copy .entry-time{margin-block:4px 12px}
 .prior-action label{display:block;margin-block:12px 4px}
 .prior-action select{display:block;width:100%;min-height:44px;font:inherit;margin-block-end:12px}
 .journey-question #j-outreach{field-sizing:content;max-height:70vh}
+/* One question to a buyer and the answer back to the seller. Shown only with ?refer=1. */
+.referral{border-block-start:1px solid var(--rule);padding-block:16px 8px;margin-block-start:16px}
+.referral h3{margin-block:0 8px}.referral summary{font-weight:600}
+.referral label,.referral-options+div label{display:block;font-weight:600;margin-block:12px 4px}
+.referral-gaps:empty{display:none}.referral-gaps{margin-block:12px;padding-inline-start:20px;color:var(--ink)}
+.referral-options{display:grid;gap:8px;margin-block:16px}.referral-options button{width:100%;text-align:start}
+.referral-options button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.referral-pair{display:grid;gap:16px;margin-block:16px}@media(min-width:760px){.referral-pair{grid-template-columns:1fr 1fr}}
+.referral-copy{margin-block-start:12px}
