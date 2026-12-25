@@ -28,3 +28,9 @@ test("of two quoted passages, the deed is the one a message can open with; both 
  const r=toItems({route:"direct",clarify_reason:"",directions:[d]},text);
  assert.equal(r.items.length,1);assert.equal(r.items[0].span,d.quotes[1]);assert.deepEqual(r.items[0].evidence,d.quotes);
 });
+test("the reminder is a valid calendar file two days ahead, with the whole link inside",()=>{
+ const c=vm.createContext({TextEncoder});vm.runInContext(app.slice(app.indexOf("const reminderFile="),app.indexOf("const resumeUrl="))+";globalThis.r=reminderFile",c);
+ const url="https://example.test/#c="+"aB9_-".repeat(100),ics=c.r(url,new Date(2026,11,30,18,5));
+ assert.ok(ics.split("\r\n").every(x=>Buffer.byteLength(x)<=75));const flat=ics.replace(/\r\n /g,"");
+ assert.ok(flat.includes("DESCRIPTION:"+url+"\r\n"));assert.match(flat,/DTSTART:20270101T100000\r\nDTEND:20270101T101000/);assert.match(flat,/^BEGIN:VCALENDAR[\s\S]*END:VCALENDAR\r\n$/);
+});
