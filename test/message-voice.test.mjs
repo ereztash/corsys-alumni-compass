@@ -41,6 +41,13 @@ test("a request for an introduction reads the same for any buyer, singular or pl
   assert.ok(!intro.includes("מישהו מ"+buyer));
  }
 });
+test("the opening never says her or them before the reader knows who that is",()=>{
+ const own=x=>f.ownDeed(state({supportMode:"grounded",supportEvidence:x}));
+ assert.equal(own("בניתי לה טבלה אחת שכל פנייה נכנסת אליה עם תאריך לחזרה"),"בניתי טבלה אחת שכל פנייה נכנסת אליה עם תאריך לחזרה");
+ assert.equal(own("הפניות נעלמו, אז שלחתי להם הודעה אחת יום לפני ההגעה"),"שלחתי הודעה אחת יום לפני ההגעה");
+ assert.equal(own("הדרכתי אותם לפני כל משמרת ראשונה"),"");
+ assert.equal(own("בניתי לוח זמנים שכל ספק מאשר יום לפני"),"בניתי לוח זמנים שכל ספק מאשר יום לפני");
+});
 test("a deed told after its situation opens the message, in the person's exact words",()=>{
  const own=x=>f.ownDeed(state({supportMode:"grounded",supportEvidence:x}));
  for(const [told,deed] of [

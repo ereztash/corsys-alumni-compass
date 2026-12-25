@@ -1145,3 +1145,21 @@ html[data-model-on] .hero-copy .entry-time{margin-block:4px 12px}
 /* Review before sending, on the regular address: the label, the link and the three buttons each get their own line. */
 label[for="review-text"]{display:block;margin-block:16px 8px}
 #review-text~button{display:flex;margin-block:12px}
+
+/* Goal question: three visible choices instead of a dropdown. */
+.purpose-title{font-weight:600;margin-block:20px 8px}
+.purpose-options{display:flex;flex-wrap:wrap;gap:8px;margin-block-end:20px}
+.purpose-options button.chip{font-size:16px;line-height:1.35}
+.purpose-hint{margin-block:-8px 20px}.purpose-hint:empty{display:none}
+@media(max-width:560px){.purpose-options{display:grid}.purpose-options button.chip{width:100%;justify-content:flex-start;text-align:start}}
+/* Remaining dropdowns match the other fields, closed and open. Browsers without a styleable list keep their own. */
+select,.value-card select{font:inherit;width:100%;max-width:100%;min-height:48px;padding:8px 14px;border:1px solid #777789;border-radius:3px;background-color:var(--sheet);color:var(--ink)}
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select:not([hidden]){display:flex!important;align-items:center;justify-content:space-between;gap:12px}
+ select::picker-icon{color:var(--teal);margin-inline-start:auto}
+ select::picker(select){margin-block:4px;padding:4px;border:1px solid #777789;border-radius:3px;background:var(--sheet);color:var(--ink);box-shadow:0 16px 32px -16px rgb(28 28 46/.45)}
+ select option{min-height:44px;padding:8px 12px;border-radius:2px;white-space:normal;line-height:1.4}
+ select option:hover,select option:focus-visible{background:var(--desk);outline:0}
+ select option:checked{font-weight:700;color:#215957}
+}

@@ -130,10 +130,12 @@ const commercialReady=function commercialReady(j){return j.confirmed&&j.supportM
 // The price field opens once a buyer is named and a need was reported (asked or paid), or the person reported a reply or a meeting for this same offer. A price already written stays after "price said", so the saved map keeps it. Before that the next step is discovery, not pricing; never in practice.
 const priceStepOpen=j=>buyerSpecified(j)&&j.supportMode!=="practice"&&(["asked","paid"].includes(j.demand)||["received","meeting",...(j.price?["price_said"]:[])].includes(priorActionPlan(j)?.response));
 // The draft may open with one deed, in the exact words the person wrote and chose to rely on. Anything that is not a plain first-person deed, mentions payment, or corrects itself stays out.
-const POINTS_BACK=/^(?:\S+\s+){1,3}(?:אותם|אותן|אותו|אותה|איתם|איתן|איתו|איתה|להם|להן|זה|זאת)(?![א-ת])/;
-const ownDeed=j=>{const s=j.supportMode==="grounded"?supportBasis(j):"";if(!s||/בעצם|מישהו אחר|לא אני|₪|ש"ח|שקל|מחיר|שיל(?:ם|מ)|תשלום/.test(s))return "";const first=s.split(/[.!?\n]/)[0].trim(),told=first=>first.length>=12&&first.length<=160&&/^(?:אני\s+)?(?!(?:רציתי|חשבתי|תכננתי|ניסיתי|העברתי|הייתי|למדתי|קיוויתי|שקלתי|התחלתי|השתתפתי|ראיתי|צפיתי|שמעתי|קראתי|קיבלתי|נתקלתי|נכשלתי|התקשיתי)\s)[א-ת]{2,}תי\s/.test(first)||first.length>=12&&first.length<=160&&/^(?:אני\s+)?התחלתי\s+ל(?!למוד|הבין|חשוב|התעניין|קרוא|צפות|השתתף|עבוד|חפש|הכיר|רצות)[א-ת]{3,}\s/.test(first);
- // The deed can follow the situation that led to it ("X happened, so I built Y"). Only an exact run of the person's own words is used, and not one that opens by pointing back ("I asked for them").
- if(told(first))return /^(?:אני\s+)?התחלתי\s/.test(first)&&POINTS_BACK.test(first)?"":first;const later=(first.match(/(?:^(?:בסוף|לבסוף|ואז)\s+|,\s*(?:אז|לכן|ולכן|ואז)\s+|^ו(?=אני\s))(.+)$/)||[])[1]||"";return told(later)&&!POINTS_BACK.test(later)?later:"";};
+const POINTS_BACK=/^(?:\S+\s+){1,3}(?:אותם|אותן|אותו|אותה|איתם|איתן|איתו|איתה|להם|להן|לה|לו|זה|זאת)(?![א-ת])/;
+// "I built her a table" reads as a riddle to someone who never heard who "her" is, so the recipient word is dropped.
+const withoutPointer=x=>x.replace(/^((?:אני\s+)?[א-ת]{2,}תי)\s+(?:להם|להן|לה|לו)\s+(?=\S+\s+\S)/,"$1 ");
+const ownDeed=j=>{const s=j.supportMode==="grounded"?supportBasis(j):"";if(!s||/בעצם|מישהו אחר|לא אני|₪|ש"ח|שקל|מחיר|שיל(?:ם|מ)|תשלום/.test(s))return "";const first=withoutPointer(s.split(/[.!?\n]/)[0].trim()),told=first=>first.length>=12&&first.length<=160&&/^(?:אני\s+)?(?!(?:רציתי|חשבתי|תכננתי|ניסיתי|העברתי|הייתי|למדתי|קיוויתי|שקלתי|התחלתי|השתתפתי|ראיתי|צפיתי|שמעתי|קראתי|קיבלתי|נתקלתי|נכשלתי|התקשיתי)\s)[א-ת]{2,}תי\s/.test(first)||first.length>=12&&first.length<=160&&/^(?:אני\s+)?התחלתי\s+ל(?!למוד|הבין|חשוב|התעניין|קרוא|צפות|השתתף|עבוד|חפש|הכיר|רצות)[א-ת]{3,}\s/.test(first);
+ // The deed can follow the situation that led to it ("X happened, so I built Y"). Only the person's own words are used, and not a run that opens by pointing back ("I asked for them").
+ if(told(first))return POINTS_BACK.test(first)?"":first;const later=withoutPointer((first.match(/(?:^(?:בסוף|לבסוף|ואז)\s+|,\s*(?:אז|לכן|ולכן|ואז)\s+|^ו(?=אני\s))(.+)$/)||[])[1]||"");return told(later)&&!POINTS_BACK.test(later)?later:"";};
 const noStop=x=>String(x||"").trim().replace(/[.\s]+$/,"");
 // The need is written in the words the buyer would use, so it often speaks as the buyer ("I only reach the enquiries at night"). Inside a message the person sends, that reads as the sender's own problem. There it is quoted, and the sentence says who would say it.
 const buyerSpeaks=x=>/(?:^|[^א-ת])[ושכה]?(?:אני|אנחנו|לי|לנו|שלי|שלנו|אצלי|אצלנו|אותי|אותנו|אליי|אלינו|ממני|מאיתנו)(?![א-ת])/.test(String(x||""));
@@ -269,11 +271,12 @@ const fromCase=function fromCase(d,f){
  let purposeHint=null;
  if(J.origin==="existing"){
   const purposeHost=existingUx?el("details",undefined,q,"ux-optional-purpose"):q;if(existingUx)el("summary","מטרה נוספת להמשך (לא חובה)",purposeHost);
-  let lab=el("label","מה תרצו להשיג כרגע? (לא חובה)",purposeHost);lab.htmlFor="j-purpose";
-  let ps=el("select",undefined,purposeHost);ps.id="j-purpose";el("option","בלי בחירה, להמשיך במסלול הרגיל",ps).value="";
-  for(const [key,label] of Object.entries(PURPOSE_OPTIONS))el("option",label,ps).value=key;
-  ps.value=J.purpose;purposeHint=el("p",PURPOSE_HINTS[J.purpose]||"",purposeHost,"small");purposeHint.setAttribute("aria-live","polite");
-  ps.onchange=()=>{J.purpose=ps.value;purposeHint.textContent=PURPOSE_HINTS[J.purpose]||"";draftOnly.hidden=J.purpose!=="offer";refreshJourneyLens(g,J);};
+  const lab=el("p","מה תרצו להשיג כרגע? (לא חובה)",purposeHost,"purpose-title");lab.id="j-purpose-title";
+  const group=el("div",undefined,purposeHost,"purpose-options");group.id="j-purpose";group.setAttribute("role","group");group.setAttribute("aria-labelledby",lab.id);
+  purposeHint=el("p","",purposeHost,"small purpose-hint");purposeHint.setAttribute("aria-live","polite");
+  const showPurpose=()=>{for(const b of group.children)b.setAttribute("aria-pressed",String(b.dataset.purpose===J.purpose));purposeHint.textContent=J.purpose?PURPOSE_HINTS[J.purpose]+" לחיצה נוספת מבטלת את הבחירה.":"";};
+  for(const [key,label] of Object.entries(PURPOSE_OPTIONS))button(label,()=>{J.purpose=J.purpose===key?"":key;showPurpose();draftOnly.hidden=J.purpose!=="offer";refreshJourneyLens(g,J);},group,"chip").dataset.purpose=key;
+  showPurpose();
  }
  if(J.judgmentAnswer){let jbox=el("details",undefined,q,"judgment-review");el("summary","דרך השיפוט שתיארתם",jbox);fact(J.judgmentQuestion,J.judgmentAnswer,jbox);el("p","בדקו אם ההבחנה מתאימה גם לשירות הזה. אם עורכים את הכיוון, התשובה לא תישמר עבורו אוטומטית.",jbox,"small");}
  if(remapEnabled()&&J.origin==="reauthored"&&J.remapOptions?.length){
