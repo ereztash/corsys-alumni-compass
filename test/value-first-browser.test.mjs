@@ -288,14 +288,16 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await send("Page.navigate",{url:localUrl});
   for(let i=0;i<60;i++){if(await evaluate('Boolean(document.querySelector("#input"))'))break;await delay(100)}
   await evaluate('document.querySelector("#route-existing").click()');
-  assert.equal(await evaluate('document.querySelector("#j-purpose").value'),"");
-  await evaluate('(()=>{const x=document.querySelector("#j-purpose");x.value="offer";x.dispatchEvent(new Event("change"));return true})()');
+  assert.equal(await evaluate('document.querySelectorAll("#j-purpose [aria-pressed=true]").length'),0);
+  await click("להגיע ללקוח אפשרי");await click("להגיע ללקוח אפשרי");
+  assert.equal(await evaluate('document.querySelectorAll("#j-purpose [aria-pressed=true]").length'),0,"a second press clears the goal");
+  await click("לנסח שירות ברור");
   assert.equal(await evaluate('[...document.querySelectorAll("#panel button")].find(b=>b.textContent==="לשמור טיוטת שירות ולעצור כאן").disabled'),true);
   await fill("j-deliverable","מדריך קליטה");await fill("j-pain","שאלות חוזרות");
   const saved=await evaluate(`(async()=>{let b=[...document.querySelectorAll("#panel button")].find(b=>b.textContent==="לשמור טיוטת שירות ולעצור כאן");let blob;const u=URL.createObjectURL,c=HTMLAnchorElement.prototype.click;try{URL.createObjectURL=x=>{blob=x;return u.call(URL,x)};HTMLAnchorElement.prototype.click=function(){};b.click();return await blob.text()}finally{URL.createObjectURL=u;HTMLAnchorElement.prototype.click=c}})()`);
   assert.match(saved,/טרם נבדקו צורך, יכולת אספקה או גישה לקונה/);
   assert.equal(await evaluate('!!document.querySelector("#j-price")||!!document.querySelector("#j-outreach")'),false);
-  await evaluate('(()=>{const x=document.querySelector("#j-purpose");x.value="practice";x.dispatchEvent(new Event("change"));return true})()');
+  await click("לבדוק מה אני מסוגל/ת לספק");
   assert.equal(await evaluate('[...document.querySelectorAll("#panel button")].find(b=>b.textContent==="לשמור טיוטת שירות ולעצור כאן").hidden'),true);
   await click("זה כיוון שאני רוצה לבדוק");
   assert.match(await evaluate('document.querySelector(".support-basis").innerText'),/בחרתם לבדוק יכולת אספקה/);
