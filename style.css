@@ -1141,3 +1141,7 @@ html[data-model-on] .hero-copy .entry-time{margin-block:4px 12px}
 .prior-action label{display:block;margin-block:12px 4px}
 .prior-action select{display:block;width:100%;min-height:44px;font:inherit;margin-block-end:12px}
 .journey-question #j-outreach{field-sizing:content;max-height:70vh}
+
+/* Review before sending, on the regular address: the label, the link and the three buttons each get their own line. */
+label[for="review-text"]{display:block;margin-block:16px 8px}
+#review-text~button{display:flex;margin-block:12px}

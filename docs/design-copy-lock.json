@@ -5,8 +5,8 @@
   "authorizedChange": "23.12, owner mandate to close what would stop the first ten participants: a sentence that says a price in the talk, a continuation link, drafts that open with the person's own deed, a working experience button, the report shown first on return, and a true sentence about the language model. app.js rebaselined from 5a06381bacd20c17c1ba68eb2f95af8915b1fa61. 24.12, same mandate: engine.js instructions only. The first test starts with a conversation and nothing prepared, and shared work is named as shared. Two model readers on 65 directions from 45 invented cases: no severe attribution error, relevant 63 and 64, cheap first test 64 and 65 (before: 33 and 27 of 36). Model readers, not a human reader. engine.js rebaselined from 205f55fa1a1f.",
   "sourceFiles": {
     "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
-    "app.js": "d5c4feed6320985a0b3b6ab15d3bcc29ac720f71",
-    "api/_lib/engine.js": "2d27f178ebd96b9c022bbb6474f370f6a723d084"
+    "app.js": "a94c50015e396b32da4b6cac5610fe743fa705fd",
+    "api/_lib/engine.js": "67978719582c041bf831b7ceebe85b278e0d3c7f"
   },
   "experiment": {
     "baselineApp": "8efc045bbe70db23af8c4bbe9f6249ac1f1ce140",
@@ -110,5 +110,10 @@
   "behavioralFix": {
     "parentApp": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
     "scope": "Owner-authorized behavioral fix (16.12), local branch fix/behavioral-2026-12-16 only: price said in the commercial draft and never asked of the buyer; optional price field once a buyer is named and a need was reported (asked or paid), never before discovery or in practice; meeting and price-said outcomes; outcome step on by default (?history=0 turns it off); continuation file saved and loaded by the person, no browser storage. Not pushed, merged or deployed."
+  },
+  "messageVoice": {
+    "parentApp": "d5c4feed6320985a0b3b6ab15d3bcc29ac720f71",
+    "parentEngine": "2d27f178ebd96b9c022bbb6474f370f6a723d084",
+    "scope": "Pilot readiness fix (25.12), separate branch: a need written in the buyer's first person is quoted inside the drafted message instead of reading as the sender's own problem; the quoted deed is preferred as the opening; the AI note no longer says the use is undecided when the described deed already includes it; one field label says whose words it holds. No prompt, schema or index change; merge only on the owner's word."
   }
 }

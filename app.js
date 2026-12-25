@@ -132,6 +132,9 @@ const priceStepOpen=j=>buyerSpecified(j)&&j.supportMode!=="practice"&&(["asked",
 // The draft may open with one deed, in the exact words the person wrote and chose to rely on. Anything that is not a plain first-person deed, mentions payment, or corrects itself stays out.
 const ownDeed=j=>{const s=j.supportMode==="grounded"?supportBasis(j):"";if(!s||/בעצם|מישהו אחר|לא אני|₪|ש"ח|שקל|מחיר|שיל(?:ם|מ)|תשלום/.test(s))return "";const first=s.split(/[.!?\n]/)[0].trim();return first.length>=12&&first.length<=160&&/^(?:אני\s+)?(?!(?:רציתי|חשבתי|תכננתי|ניסיתי|העברתי|הייתי|למדתי|קיוויתי|שקלתי|התחלתי|השתתפתי|ראיתי|צפיתי|שמעתי|קראתי|קיבלתי|נתקלתי|נכשלתי|התקשיתי)\s)[א-ת]{2,}תי\s/.test(first)?first:"";};
 const noStop=x=>String(x||"").trim().replace(/[.\s]+$/,"");
+// The need is written in the words the buyer would use, so it often speaks as the buyer ("I only reach the enquiries at night"). Inside a message the person sends, that reads as the sender's own problem. There it is quoted, and the sentence says who would say it.
+const buyerSpeaks=x=>/(?:^|[^א-ת])[ושכה]?(?:אני|אנחנו|לי|לנו|שלי|שלנו|אצלי|אצלנו|אותי|אותנו|אליי|אלינו|ממני|מאיתנו)(?![א-ת])/.test(String(x||""));
+const helpWith=x=>buyerSpeaks(x)?"לעזור למי שאומר: \""+noStop(x)+"\"":"לעזור במצב הזה: "+noStop(x);
 // What to say in the talk itself. The price is said only after the person described a real case; until one is written the place stays open.
 const callScript=j=>{
  const r=j.priorAction?priorActionPlan(j)?.response:"";
@@ -142,16 +145,16 @@ const callScript=j=>{
 const callText=c=>"קודם שואלים: "+c.ask+"\nאם עלה מקרה אמיתי, אומרים: "+c.say;
 const journeyOutput=function journeyOutput(j){
  let ready=commercialReady(j);
- const offer="טיוטת שירות לבדיקה: "+j.deliverable+" עבור "+(j.buyer||"קהל שטרם נבחר")+". המצב שנרצה לשפר: "+j.pain+".";
+ const offer="טיוטת שירות לבדיקה: "+j.deliverable+" עבור "+(j.buyer||"קהל שטרם נבחר")+". המצב שנרצה לשפר"+(buyerSpeaks(j.pain)?", במילים של הקונה: \""+noStop(j.pain)+"\"":": "+j.pain)+".";
  const review=j.priorAction?priorActionPlan(j):null;
  if(review)return {offer,next:review.next,mode:"review",msg:"",ready:false,review};
  let next,mode,msg;const deed=ownDeed(j),hello="היי, "+(deed?deed+". ":"");
  if(j.supportMode==="practice"){mode="practice";next=supportPlan(j).test;msg="";}
  else if(!buyerSpecified(j)){mode="locate";next="בחרו אדם אחד שכבר נעזר בכם בעבר. בדקו מי עוד נמצא היום במצב דומה, לפני שמנסחים פנייה לקהל.";msg="";}
- else if(j.access==="none"){mode="locate";next="בחרו אדם אחד שמכיר את הקהל, ובקשו היכרות. אין צורך לבנות מוצר כדי להתחיל.";msg=hello+"אני רוצה לעזור במצב הזה: "+noStop(j.pain)+". עולה לך מישהו שמכיר מקרוב "+noStop(j.buyer)+"? אם כן, אפשר לשאול אותו קודם אם מתאים לו שנכיר.";}
- else if(j.access==="intro"){mode="intro";next="בקשו מהמכר לבדוק אם אדם מתאים מעוניין בהיכרות. אל תשלחו פנייה לאדם שלא הסכים לקבל אותה.";msg=hello+"אני רוצה לעזור במצב הזה: "+noStop(j.pain)+". עולה לך מישהו מ"+noStop(j.buyer)+" שזה קורה אצלו? אם כן, אפשר לשאול אותו קודם אם מתאים לו שנכיר.";}
- else if(ready){mode="pilot";const price=String(j.price||"").trim();next=price?"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים, ואמרו את המחיר שבחרתם: "+price+".":"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.";msg="היי, רציתי לחזור לנושא של "+j.pain+". אני בוחן/ת פיילוט קטן: "+j.deliverable+"."+(price?" המחיר לפיילוט כזה: "+price+".":"")+" מתאים לדבר על מקרה אחד כדי לבדוק מה יהיה שימושי ומה כלול?";}
- else {mode="discovery";next=j.ability==="tested"?"בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.":"בררו צורך אמיתי בשיחה; אם יש התאמה, התנסו בתוצר מצומצם על מידע לא חסוי לפני התחייבות.";msg=hello+"אני רוצה להבין איך אפשר לעזור במצב הזה: "+noStop(j.pain)+". זה קורה גם אצלך? אם כן, אשמח לשמוע מתי זה קרה לאחרונה ומה עושים עם זה היום. מתאים לדבר עשר דקות?";}
+ else if(j.access==="none"){mode="locate";next="בחרו אדם אחד שמכיר את הקהל, ובקשו היכרות. אין צורך לבנות מוצר כדי להתחיל.";msg=hello+"אני רוצה "+helpWith(j.pain)+". עולה לך מישהו שמכיר מקרוב "+noStop(j.buyer)+"? אם כן, אפשר לשאול אותו קודם אם מתאים לו שנכיר.";}
+ else if(j.access==="intro"){mode="intro";next="בקשו מהמכר לבדוק אם אדם מתאים מעוניין בהיכרות. אל תשלחו פנייה לאדם שלא הסכים לקבל אותה.";msg=hello+"אני רוצה "+helpWith(j.pain)+". עולה לך מישהו מ"+noStop(j.buyer)+" שזה קורה אצלו? אם כן, אפשר לשאול אותו קודם אם מתאים לו שנכיר.";}
+ else if(ready){mode="pilot";const price=String(j.price||"").trim();next=price?"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים, ואמרו את המחיר שבחרתם: "+price+".":"בדקו עם הקונה מקרה אחד, תוצר, תנאי קבלה ולוח זמנים. בחרו מחיר ראשוני משלכם ואמרו אותו בשיחה, במקום לבקש מהקונה לנקוב בו.";msg="היי, רציתי לחזור לנושא "+(buyerSpeaks(j.pain)?"הזה: \""+noStop(j.pain)+"\"":"של "+j.pain)+". אני בוחן/ת פיילוט קטן: "+j.deliverable+"."+(price?" המחיר לפיילוט כזה: "+price+".":"")+" מתאים לדבר על מקרה אחד כדי לבדוק מה יהיה שימושי ומה כלול?";}
+ else {mode="discovery";next=j.ability==="tested"?"בררו תחילה מה קורה אצל הקונה בפועל ומה מחיר הבעיה, לפני הצעת מחיר.":"בררו צורך אמיתי בשיחה; אם יש התאמה, התנסו בתוצר מצומצם על מידע לא חסוי לפני התחייבות.";msg=hello+"אני רוצה להבין איך אפשר "+helpWith(j.pain)+". זה קורה גם אצלך? אם כן, אשמח לשמוע מתי זה קרה לאחרונה ומה עושים עם זה היום. מתאים לדבר עשר דקות?";}
  if(j.outreach!==null&&buyerSpecified(j)&&mode!=="practice")msg=j.outreach;
  return {offer,next,mode,msg,ready};
 };function fieldStage(g){
@@ -286,7 +289,7 @@ const fromCase=function fromCase(d,f){
  const directionField=field("deliverable",existingUx?"הכיוון שלכם":"מה הלקוח יקבל?");if(existingUx)directionField.placeholder="למשל: הכנת מדריכי קליטה לעובדים חדשים";
  if(existingUx){const l=el("label","איזה מקרה מהניסיון שלכם קשור לכיוון? (אם יש)",q);l.htmlFor="ux-existing-evidence";evidenceField=el("textarea",undefined,q);evidenceField.id="ux-existing-evidence";evidenceField.maxLength=500;evidenceField.value=J.supportEvidence;evidenceField.placeholder="מה עשיתם בעצמכם, ולמי זה עזר? בלי פרטים מזהים.";evidenceField.oninput=()=>{J.supportEvidence=evidenceField.value;resetDecision(J);J.supportMode=null;J.ability=null;J.outreach=null;};}
  const extraOffer=existingUx?el("details",undefined,q,"ux-optional-offer"):q;if(existingUx){el("summary","קהל וערך אפשרי (אם כבר ידועים)",extraOffer);extraOffer.open=!!(J.pain||J.buyer||J.uxEditing);}
- field("pain",existingUx?"מה זה עשוי לשפר עבור מישהו? (אם ידוע)":"באיזה מצב זה יכול לעזור?",500,extraOffer);field("buyer","למי זה עשוי להתאים? (אפשר להשאיר ריק ולבחור בהמשך)",500,extraOffer);
+ field("pain",existingUx?"מה זה עשוי לשפר עבור מישהו? (אם ידוע)":"באיזה מצב זה יכול לעזור? (במילים של הקונה)",500,extraOffer);field("buyer","למי זה עשוי להתאים? (אפשר להשאיר ריק ולבחור בהמשך)",500,extraOffer);
  if(earlyAccessEnabled()){
   const box=el("details",undefined,q,"early-access clarity-secondary");
   el("summary","האם כבר יש לכם דרך להגיע לקונה כזה? (לא חובה)",box);
@@ -661,7 +664,7 @@ function assessCandidate(v,raw,capabilities=raw){
  const combined=v.type==="combined";
  const status=combined||!variants.length?"clarify":"test";
  const named=!variants.length&&aiEvidence(capabilities).length>0;
- return {status,reason:combined?"החיבור בין הפעולות דורש בדיקת התאמה משותפת.":!variants.length?(named?"ציינתם שימוש ב-AI. איך לשלב אותו בכיוון הזה עוד לא נקבע, ואפשר לבחור בעצמכם.":"טרם זוהה כלי AI רלוונטי שתיארתם; אפשר לבחור בעצמכם."):"יש מקור בתיאור ושימוש אפשרי ביכולת AI שציינתם. הביקוש והאספקה עדיין לא אומתו.",variants,priority:(combined?0:2)+(variants.length?2:0)+(v.context?1:0)};
+ return {status,reason:combined?"החיבור בין הפעולות דורש בדיקת התאמה משותפת.":!variants.length?(aiEvidence(ev.join(" ")).length>0?"ה-AI כבר חלק ממה שתיארתם. בשיחה כדאי לדבר על מה שהשתנה אצל מי שנעזר בכם.":named?"ציינתם שימוש ב-AI. איך לשלב אותו בכיוון הזה עוד לא נקבע, ואפשר לבחור בעצמכם.":"טרם זוהה כלי AI רלוונטי שתיארתם; אפשר לבחור בעצמכם."):"יש מקור בתיאור ושימוש אפשרי ביכולת AI שציינתם. הביקוש והאספקה עדיין לא אומתו.",variants,priority:(combined?0:2)+(variants.length?2:0)+(v.context?1:0)};
 }
 function rankCandidates(items,raw,capabilities=raw){
  return items.map((v,i)=>({...v,assessment:assessCandidate(v,raw,capabilities),originalOrder:i}))

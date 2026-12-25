@@ -195,6 +195,9 @@ const clip = (s, n) => {
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 };
 
+// When two passages were quoted, the one that opens with what the person did ("בניתי", "ריכזתי") is the one a message can open with.
+const OWN_DEED = /^(?:אני\s+)?[א-ת]{2,}תי\s/;
+
 /**
  * Turns the model's answer into the cards the page already knows how to show.
  * A direction is dropped if any quote fails source or conservative context checks.
@@ -221,7 +224,7 @@ export function toItems(answer, text) {
       id: `m${items.length + 1}`,
       family: "model",
       title: clip(d.title, 90),
-      span: found[0],
+      span: found.find((q) => OWN_DEED.test(q)) || found[0],
       buyer: clip(d.buyer, 120),
       pain: clip(d.pain, 140),
       deliverable: clip(d.deliverable, 140),
