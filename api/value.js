@@ -1,14 +1,17 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { inspectText } from "../privacy.js";
 import { EFFORT, MODEL, SCHEMA, SYSTEM, costUsd, parseAnswer, prepareText, toItems, userMessage, requestReserveUsd } from "./_lib/engine.js";
+import { DIRECTION_SCHEMA, DIRECTION_SYSTEM, toDirection } from "./_lib/direction.js";
 import { DAILY_BUDGET_USD, addSpend, allowVisitor, hashVisitor, spentToday, reserveSpend } from "./_lib/limits.js";
 
 /*
- * POST /api/value  { text }  ->  { route, items, reason }
+ * POST /api/value  { text }                     ->  { route, items, reason }
+ * POST /api/value  { text, kind: "direction" }  ->  { route: "draft", draft } or { route: "clarify", reason }
  *
  * Reads a description of work experience with Claude and returns up to three directions,
- * each resting on a sentence the visitor wrote. The text is sent to the model and is
- * not stored or logged anywhere by this route.
+ * each resting on a sentence the visitor wrote. With kind "direction" the visitor already has a
+ * service in mind, and gets back wording for it. The text is sent to the model and is
+ * not stored or logged anywhere by this route. Both kinds share the same budget and visitor limit.
  *
  * When there is no key, the budget is spent, or the model fails, the route answers with an
  * error code and the page falls back to its own rules in the browser.
@@ -47,7 +50,7 @@ function visitorAddress(request) {
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-async function readText(request, requireConsent = false) {
+async function readInput(request, requireConsent = false) {
   const declared = Number(request.headers.get("content-length") || "0");
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return null;
   let raw;
@@ -58,7 +61,11 @@ async function readText(request, requireConsent = false) {
   }
   if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return null;
   try {
-    const body=JSON.parse(raw);if(requireConsent&&body?.consent!==true)return null;return prepareText(body?.text);
+    const body = JSON.parse(raw);
+    if (requireConsent && body?.consent !== true) return null;
+    if (body?.kind !== undefined && body.kind !== "direction") return null;
+    const text = prepareText(body?.text);
+    return text ? { text, kind: body.kind || "discovery" } : null;
   } catch {
     return null;
   }
@@ -77,8 +84,9 @@ export const POST=makePilotHandler();
 
 async function handle(request, deps) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
-  const text = await readText(request, deps.requireConsent);
-  if (!text) return json({ error: "bad_input" }, 400);
+  const input = await readInput(request, deps.requireConsent);
+  if (!input) return json({ error: "bad_input" }, 400);
+  const { text, kind } = input, direction = kind === "direction";
   if (inspectText(text).findings.length) return json({error:"remove_identifiers"},400);
 
   const env = deps.env || process.env;
@@ -99,14 +107,19 @@ async function handle(request, deps) {
     const message = await client.messages.create({
       model: MODEL,
       max_tokens: 6000,
-      system: SYSTEM,
-      output_config: { effort: EFFORT, format: { type: "json_schema", schema: SCHEMA } },
+      system: direction ? DIRECTION_SYSTEM : SYSTEM,
+      output_config: { effort: EFFORT, format: { type: "json_schema", schema: direction ? DIRECTION_SCHEMA : SCHEMA } },
       messages: [{ role: "user", content: userMessage(text) }],
     });
     usd = costUsd(MODEL, message.usage);
     if (message.stop_reason === "refusal" || message.stop_reason === "max_tokens" || message.stop_reason === "schema_enforcement_failed") {
       outcome = message.stop_reason;
       return json({ error: "model" }, 502);
+    }
+    if (direction) {
+      const result = toDirection(parseAnswer(message), text);
+      outcome = result.route;
+      return result.route === "error" ? json({ error: "model" }, 502) : json(result);
     }
     const result = toItems(parseAnswer(message), text);
     counts = result.counts;
@@ -122,7 +135,7 @@ async function handle(request, deps) {
     addSpend(usd, now);
     release();
     console.log(
-      `[value] done ${outcome} ms=${Date.now() - started} usd=${usd.toFixed(4)} chars=${text.length} kept=${counts?.kept ?? 0} dropped=${counts?.dropped ?? 0} quotes_dropped=${counts?.quotes_dropped ?? 0}`,
+      `[value] done ${outcome} kind=${kind} ms=${Date.now() - started} usd=${usd.toFixed(4)} chars=${text.length} kept=${counts?.kept ?? 0} dropped=${counts?.dropped ?? 0} quotes_dropped=${counts?.quotes_dropped ?? 0}`,
     );
   }
 }
