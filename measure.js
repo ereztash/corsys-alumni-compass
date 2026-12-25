@@ -53,10 +53,10 @@ export const FOCUS_REVIEW = "בירור תוצאה לפני פנייה נוספ�
 export const ACTION_PREFIXES = [
  ["בחרו אדם אחד שכבר נעזר", "locate"],
  ["בחרו אדם אחד שמכיר את הקהל", "locate"],
- ["בקשו מהמכר לבדוק", "intro"],
+ ["שלחו את ההודעה שלמטה למי שיכול לחבר", "intro"],
  ["בדקו עם הקונה מקרה אחד", "pilot"],
  ["בררו תחילה מה קורה", "discovery"],
- ["בררו צורך אמיתי בשיחה", "discovery"],
+ ["בחרו אדם אחד שאתם מכירים ושלחו", "discovery"],
 ];
 
 export function resultsBucket(seconds) {
