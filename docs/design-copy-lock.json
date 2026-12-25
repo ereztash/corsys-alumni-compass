@@ -5,7 +5,7 @@
   "authorizedChange": "23.12, owner mandate to close what would stop the first ten participants: a sentence that says a price in the talk, a continuation link, drafts that open with the person's own deed, a working experience button, the report shown first on return, and a true sentence about the language model. app.js rebaselined from 5a06381bacd20c17c1ba68eb2f95af8915b1fa61. 24.12, same mandate: engine.js instructions only. The first test starts with a conversation and nothing prepared, and shared work is named as shared. Two model readers on 65 directions from 45 invented cases: no severe attribution error, relevant 63 and 64, cheap first test 64 and 65 (before: 33 and 27 of 36). Model readers, not a human reader. engine.js rebaselined from 205f55fa1a1f.",
   "sourceFiles": {
     "index.html": "8872a939a6d93d2a17606d4069113fe025ee68b2",
-    "app.js": "d5c4feed6320985a0b3b6ab15d3bcc29ac720f71",
+    "app.js": "d44d489cbeaed34720ae868f4f7625bb2e89a2aa",
     "api/_lib/engine.js": "2d27f178ebd96b9c022bbb6474f370f6a723d084"
   },
   "experiment": {
@@ -110,5 +110,9 @@
   "behavioralFix": {
     "parentApp": "e0ba5707486f45d43eb7b1b5b46da0464e3413bf",
     "scope": "Owner-authorized behavioral fix (16.12), local branch fix/behavioral-2026-12-16 only: price said in the commercial draft and never asked of the buyer; optional price field once a buyer is named and a need was reported (asked or paid), never before discovery or in practice; meeting and price-said outcomes; outcome step on by default (?history=0 turns it off); continuation file saved and loaded by the person, no browser storage. Not pushed, merged or deployed."
+  },
+  "referralBridge": {
+    "parentApp": "d5c4feed6320985a0b3b6ab15d3bcc29ac720f71",
+    "scope": "25.12, owner request to build what the compass lacks toward its purpose: the buyer's side and the link between the two. Opt-in behind ?refer=1 only: the seller gets a link with one problem sentence, the buyer answers in their own words before any offer is shown, and the answer returns to the seller by link. No server, storage or automatic sending. Default unchanged; no engine/index change; no production merge without the owner."
   }
 }
