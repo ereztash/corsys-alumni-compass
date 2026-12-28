@@ -15,11 +15,11 @@ const lock = JSON.parse(read("docs/design-copy-lock.json").toString("utf8"));
 const TAG = '<script type="module" src="/measure.js"></script>';
 const good = () => ({ j: "0123456789ab", s: "synthetic", f: ["ux"], q: 0, e: [["arrive", "new", 0], ["screen", "input", 5]] });
 
-test("separation: removing the one measure tag gives the pilot's index.html byte for byte", () => {
+test("separation: removing the one measure tag gives the P0 index.html byte for byte", () => {
  const html = read("index.html").toString("utf8");
  assert.equal(html.split(TAG).length - 1, 1, "exactly one measure tag");
  assert.ok(html.indexOf(TAG) < html.indexOf('src="/app.js"'), "measure.js loads before app.js");
- assert.equal(blobSha(Buffer.from(html.replace(TAG, ""), "utf8")), lock.measuredPilot.parentIndex);
+ assert.equal(blobSha(Buffer.from(html.replace(TAG, ""), "utf8")), lock.p0Journey.indexWithoutMeasurement);
  assert.equal(blobSha(read("app.js")), lock.sourceFiles["app.js"], "app.js unchanged");
  assert.equal(blobSha(read("api/_lib/engine.js")), lock.sourceFiles["api/_lib/engine.js"], "engine unchanged");
 });
