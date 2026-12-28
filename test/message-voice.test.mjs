@@ -34,6 +34,34 @@ test("the reminder is a valid calendar file two days ahead, with the whole link 
  assert.ok(ics.split("\r\n").every(x=>Buffer.byteLength(x)<=75));const flat=ics.replace(/\r\n /g,"");
  assert.match(flat,/DESCRIPTION:מה קרה עם ההודעה ששלחתם\? [^\r]*\\n\\n/);assert.ok(flat.split("DESCRIPTION:")[1].split("\r\n")[0].endsWith(url),"the words come first and the link last, whole");assert.match(flat,/DTSTART:20270101T100000\r\nDTEND:20270101T101000/);assert.match(flat,/^BEGIN:VCALENDAR[\s\S]*END:VCALENDAR\r\n$/);
 });
+const cal=vm.createContext({TextEncoder,priorActionPlan,priorOutcomeEnabled:()=>true});
+vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+app.slice(app.indexOf("const reminderFile="),app.indexOf("const resumeUrl="))+";globalThis.f={journeyState,journeyOutput,planFile,plannedAt,reminderFile}",cal);
+const unfold=x=>x.replace(/\r\n /g,""),line=(ics,k)=>unfold(ics).split("\r\n").find(x=>x.startsWith(k+":")).slice(k.length+1);
+test("the time a person sets becomes a valid calendar file that says who, and holds the message",()=>{
+ const now=new Date(2026,11,30,18,5),url="https://example.test/#c=zAb9_-",j=state({planWho:"נועם",planDay:"2027-01-03",planTime:"09:30"}),msg=f.journeyOutput(j).msg;
+ const ics=cal.f.planFile(j,url,now);
+ assert.ok(ics.split("\r\n").every(x=>Buffer.byteLength(x)<=75));assert.ok(!/[^\r]\n/.test(ics),"every line ends the way a calendar reads it");
+ assert.match(ics,/^BEGIN:VCALENDAR\r\n[\s\S]*END:VCALENDAR\r\n$/);assert.match(line(ics,"DTSTAMP"),/^\d{8}T\d{6}Z$/);
+ assert.equal(line(ics,"DTSTART"),"20270103T093000");assert.equal(line(ics,"DTEND"),"20270103T094000");
+ assert.equal(line(ics,"SUMMARY"),"אמרתם שתכתבו היום לנועם");
+ const wa="https://wa.me/?text="+encodeURIComponent(msg);assert.equal(line(ics,"URL"),wa);assert.ok(line(ics,"DESCRIPTION").endsWith("לפתוח את ההודעה בוואטסאפ:\\n"+wa));
+ assert.equal(line(cal.f.planFile(state({planWho:"Noa",planDay:"2027-01-03",planTime:"09:30"}),url,now),"SUMMARY"),"אמרתם שתכתבו היום ל-Noa");
+ assert.equal(line(cal.f.planFile(state({planDay:"2027-01-03",planTime:"09:30"}),url,now),"SUMMARY"),"אמרתם שתכתבו היום");
+});
+test("a message too long for a link stays in the calendar as text, and a name cannot break the file",()=>{
+ const now=new Date(2026,11,30,18,5),url="https://example.test/#c=zAb9_-",ics=cal.f.planFile(state({outreach:"שלום, ".repeat(300),planWho:"א\r\nEND:VEVENT",planDay:"2027-01-03",planTime:"09:30"}),url,now);
+ assert.equal(line(ics,"URL"),url);assert.equal(unfold(ics).split("\r\n").filter(x=>x==="END:VEVENT").length,1);
+});
+test("no file for a time that passed or was not filled in; a step without a message gets its own words",()=>{
+ const now=new Date(2026,11,30,18,5),url="https://example.test/#c=z";
+ for(const x of [{},{planDay:"2026-12-30",planTime:"18:00"},{planDay:"2027-01-03"},{planTime:"09:30"},{planDay:"מחר",planTime:"09:30"}])assert.equal(cal.f.planFile(state(x),url,now),null,JSON.stringify(x));
+ const ics=cal.f.planFile(state({supportMode:"practice",planWho:"נועם",planDay:"2027-01-03",planTime:"09:30"}),url,now);
+ assert.equal(line(ics,"SUMMARY"),"אמרתם שתעשו היום את הצעד הבא");assert.equal(line(ics,"URL"),url);assert.ok(!ics.includes("נועם"));
+});
+test("the question of what happened comes two days after the time that was set, not before the message went out",()=>{
+ const now=new Date(2026,11,30,18,5),j=state({planDay:"2027-01-03",planTime:"09:30"});
+ assert.equal(line(cal.f.reminderFile("https://example.test/",now,cal.f.plannedAt(j,now)),"DTSTART"),"20270105T100000");
+});
 test("a request for an introduction reads the same for any buyer, singular or plural",()=>{
  for(const buyer of ["מנהלת משרד בארגון שמחזיק ארכיון בנייר","בעלים של חוות סוסים","בעלי עסקים קטנים"]){
   const intro=f.journeyOutput(state({access:"intro",buyer})).msg,none=f.journeyOutput(state({access:"none",buyer})).msg;

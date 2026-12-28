@@ -104,6 +104,18 @@ test("browser: free text, a draft to edit, one case, and a message that opens in
   await run('window.__opened=[];window.open=(...x)=>{window.__opened.push(x);return null}');
   await press("לפתוח את ההודעה בוואטסאפ");
   const opened=await run("window.__opened");assert.equal(opened.length,1);assert.equal(decodeURIComponent(opened[0][0]),"https://wa.me/?text="+msg);
+  // Not sending now: who, a day and an hour, on the regular address. The file goes only to the person's own calendar.
+  const plan='[...document.querySelectorAll(".five-plan button")].find(b=>b.textContent==="לשמור ביומן")',calls=sent.length;
+  await run('window.__files=[];HTMLAnchorElement.prototype.click=function(){const n=this.download;fetch(this.href).then(async r=>window.__files.push([n,r.headers.get("content-type"),await r.text()]))}');
+  assert.equal(await run(plan+".disabled"),true);await type("#five-who","נועם");assert.equal(await run(plan+".disabled"),true,"a name alone is not a time");
+  await type("#five-day","2020-01-02");await type("#five-time","10:30");assert.equal(await run(plan+".disabled"),true);assert.match(await run('document.querySelector(".five-plan [role=status]").textContent'),/כבר עבר/);
+  assert.match(await run('document.querySelector("#resume-remind").textContent'),/בעוד יומיים/);
+  await type("#five-day","2099-01-02");assert.equal(await run(plan+".disabled"),false);assert.match(await run('document.querySelector("#resume-when").textContent'),/^יומיים אחרי המועד/);
+  await press("לשמור ביומן");await until("window.__files.length===1");await press("תזכורת ליומן, יומיים אחרי המועד");await until("window.__files.length===2");await run('document.querySelector(".resume-more").open=true');await press("שמירת קובץ להמשך");await until("window.__files.length===3");await run('document.querySelector(".resume-more").open=false');
+  const files=await run("window.__files"),flat=files.map(x=>x[2].replace(/\r\n /g,""));
+  assert.match(files[0][0],/\.ics$/);assert.match(files[0][1],/^text\/calendar/);assert.match(flat[0],/DTSTART:20990102T103000\r\n/);assert.match(flat[0],/SUMMARY:אמרתם שתכתבו היום לנועם\r\n/);assert.ok(flat[0].includes(encodeURIComponent(msg)));
+  assert.match(flat[1],/DTSTART:20990104T100000\r\n/);for(const x of flat.slice(1))assert.ok(!x.includes("נועם"),"the name is only in the entry for sending");
+  assert.equal(sent.length,calls,"the name and the time are not sent anywhere");
   assert.equal(await run('document.querySelector(".resume-more").open'),false,"the long link stays folded");
   assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
   // Opening previous answers must not erase a hand-edited draft or an agreed scope.

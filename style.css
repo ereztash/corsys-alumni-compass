@@ -845,6 +845,10 @@ body:has(.panel[data-design-view="resume"]){background:var(--sheet)}
 .five-plan-fields label{font-size:15px;margin:0}
 .five-plan-fields input{min-width:0;width:100%;margin:0;padding:8px;font-size:15px;min-height:44px}
 .five-plan button{min-height:44px}
+.five-plan h3{margin-block:0 8px}
+.five-plan-fields #five-who{grid-column:2/-1}
+:root:not([data-ux-pilot="1"]) .five-plan>button{width:100%;min-height:56px;margin-block:8px}
+.five-plan-fields input[type=date],.five-plan-fields input[type=time]{background:var(--sheet);color:var(--ink);border:1px solid #777789;border-radius:4px;font-family:inherit}
 .five-plan>.small:empty{display:none}
 .five-share .five-share-preview{font-size:15px;color:var(--muted);border-inline-start:2px solid var(--rule);padding-inline-start:10px}
 @media(max-width:420px){.five-plan-fields{grid-template-columns:auto minmax(0,1fr)}}
