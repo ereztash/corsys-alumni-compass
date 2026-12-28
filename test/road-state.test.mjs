@@ -136,7 +136,7 @@ test("an idea that was already done once stops being called an idea", () => {
 });
 test("the message beside the choices is the message itself, and says what is still missing", () => {
   const s = open("26_example"); assert.equal(R.sketch(R.newState()), null);
-  R.branch(s).choice = "o1"; assert.match(R.sketch(s).text, /^היי,\nבניתי/); assert.match(R.sketch(s).next, /שאלה אחת/);
+  R.branch(s).choice = "o1"; assert.match(R.sketch(s).text, /^היי,\nעשיתי לבעל מסעדה טבלה/); assert.match(R.sketch(s).next, /שאלה אחת/);
   R.setPick(s, { buyer: "b0" }); assert.ok(R.sketch(s).text.endsWith(R.audience(s).question)); assert.equal(R.sketch(s).next, "");
   R.setLink(s, "through"); assert.equal(R.sketch(s).text, R.message(s));
 });
@@ -178,7 +178,7 @@ test("the calendar entry holds the message, a link that opens it, and only a tim
 test("the privacy page names the button that sends, the way to send nothing, and what a return link holds", () => {
   const page = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
   const privacy = page("privacy.html"), screen = page("index.html") + page("road.js");
-  for (const label of ["למצוא מה להציע", "להמשיך בלי לשלוח, ולמלא לבד", "לפתוח בוואטסאפ", "לבדוק מחדש לפי התיקון"]) {
+  for (const label of ["למצוא מה להציע", "למלא לבד, בלי Claude", "לפתוח בוואטסאפ", "לבדוק מחדש לפי התיקון"]) {
     assert.ok(privacy.includes("«" + label + "»"), label);
     assert.ok(screen.includes(label), label);
   }

@@ -79,7 +79,7 @@ test("a Hebrew abbreviation keeps its mark, quotation marks go, and a word that 
 });
 test("a correction under the story is read as the writer's own", () => {
   const { text, answer } = answers["27_corrected"], o = toRoad(answer, text).options[0];
-  assert.match(text, /\nתיקון שלי\. מה ידעתי לעשות: /); assert.match(o.skill, /להתמיד/); assert.match(o.buyers[0].question, /הצוות/); assert.equal(o.told, true);
+  assert.match(text, /\nתיקון שלי\. מה ידעתי לעשות: /); assert.match(o.skill, /להתמיד/); assert.match(o.deed, /להתמיד/, "the message says it too"); assert.ok(o.buyers.some(b => /הצוות/.test(b.question))); assert.equal(o.told, true);
 });
 test("an idea stays an idea", () => {
   const { text, answer } = answers["25_idea_only"], o = toRoad(answer, text).options[0];

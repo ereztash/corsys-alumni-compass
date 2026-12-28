@@ -40,6 +40,11 @@ export function offer(s) {
   return { ...EMPTY, ...suggested(s), ...(b.edits[b.choice] || {}) };
 }
 export const editOffer = (s, fields) => { const b = branch(s); b.edits[b.choice] = { ...(b.edits[b.choice] || {}), ...fields }; };
+/** What these fields hold before a correction, and a way to put exactly them back when it is given up in the middle. */
+export function hold(s, fields) {
+  const b = branch(s), at = b.choice, kept = { ...(b.edits[at] || {}) };
+  return () => { const e = (b.edits[at] ||= {}); for (const k of fields) if (Object.hasOwn(kept, k)) e[k] = kept[k]; else delete e[k]; };
+}
 /** A field that was emptied goes back to what was there. Only the sentence about the past may stay empty: maybe it did not happen. */
 export function tidy(s) {
   const b = branch(s), e = b.edits[b.choice], base = suggested(s);

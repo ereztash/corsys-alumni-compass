@@ -79,8 +79,9 @@ input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{bor
 .chain p.said{color:var(--ink)}
 .chain .skill>p{font:500 22px/1.4 var(--serif)}
 .chain .fix{padding-block:4px 12px}
-.chain .fix .field{margin-block-end:16px}
-.chain .fix .hint{margin-block-end:8px}
+.fix .field{margin-block-end:0}
+.fix .field+.field,.fix .act{margin-block-start:16px}
+.fix .plain{margin-inline-start:8px;font-size:16px}
 .side .chain h3{padding-block:12px 2px}
 .paper{margin-block-start:8px;padding:20px 24px;background:var(--sheet);border-radius:2px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 10px 24px -12px rgb(28 28 46/.28)}
 .paper p{margin:0;white-space:pre-line;line-height:1.65}
@@ -102,7 +103,9 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .row strong{display:block;font-weight:600}
 .row.big strong{font:500 22px/1.35 var(--serif)}
 .row span{display:block}
-.row .said{margin-block-start:4px}
+.row .maybe{margin-block-start:4px;color:var(--muted)}
+.rename{margin-block:-8px 8px}
+.rename .fix{margin-block:16px}
 .row:has(input:checked){background:var(--sheet);box-shadow:0 0 0 8px var(--sheet);border-color:transparent}
 .row:has(input:checked)+.row,.row:has(input:checked)+:not(.row)+.row{border-color:transparent}
 .row:has(input:checked) .gives{display:none}

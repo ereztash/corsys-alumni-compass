@@ -78,7 +78,7 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await p.press("בעבודה הכנתי…"); assert.equal(await p.value("ask-text"), "בעבודה הכנתי "); await p.type("ask-text", "עוד לא קרה לי אף פעם"); await p.press("למצוא מה להציע");
       await p.until("document.querySelector('#ask-label').textContent.includes('הייתם רוצים לעשות')"); assert.doesNotMatch(first, /הייתם רוצים לעשות/);
       await p.type("ask-text", "אין לי עדיין מושג"); await p.press("למצוא מה להציע"); await p.until("document.querySelector('#story-status').textContent.includes('להמשיך לבד')"); assert.equal(await p.run("document.activeElement.id"), "story-alone");
-      await p.press("להמשיך בלי לשלוח, ולמלא לבד"); await arrive("מה אתם רוצים"); assert.match(await p.text(), /כתבתם:/);
+      await p.press("למלא לבד, בלי Claude"); await arrive("מה אתם רוצים"); assert.match(await p.text(), /כתבתם:/);
     });
     await t.test("a beginning of a sentence is not a story", async () => {
       const before = calls(); await start(); await p.press("לא יודעים איך להתחיל?"); await p.press("לחבר שלי סידרתי…"); await p.press("למצוא מה להציע"); assert.match(await p.text(), /השלימו את המשפט/); assert.equal(calls(), before);
@@ -87,8 +87,25 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await start(); await tell(story("26_example")); await arrive("אפשר להציע");
       assert.deepEqual(await p.run("[...document.querySelectorAll('#view .chain > li')].map(e=>e.className+':'+e.dataset.from)"), ["deed:yours", "skill:read", "problem:yours", "gives:offered", "who:guess"]);
       assert.equal((await part("deed")).tag, "המילים שלכם"); assert.equal((await part("who")).tag, "ניחוש"); assert.ok(story("26_example").includes((await part("problem")).text.replace(/״/g, "")));
-      await fix("gives"); await p.type("o-name", "טבלה למטבח"); await p.type("o-gives", "טבלה אחת לכל ערב"); await p.press("לשמור"); assert.match(await p.title(), /טבלה למטבח/); assert.equal((await part("gives")).tag, "המילים שלכם");
+      await p.press("לשנות את השם"); assert.equal(await p.run("document.activeElement.id"), "o-name"); await p.type("o-name", "טבלה למטבח"); await p.press("לשמור"); assert.match(await p.title(), /טבלה למטבח/); assert.equal(await p.run("document.activeElement.textContent"), "לשנות את השם");
+      await fix("gives"); await p.type("o-gives", "טבלה אחת לכל ערב"); await p.press("לשמור"); assert.equal((await part("gives")).tag, "המילים שלכם");
       assert.equal(await p.run("document.activeElement.dataset.fix"), "gives"); assert.doesNotMatch(await p.text(), /לבדוק מחדש/, "a new wording does not question the rest");
+    });
+    await t.test("while something is being corrected there is one thing to press, and giving up puts back exactly what was there", async () => {
+      await start(); await tell(story("26_example")); await arrive("אפשר להציע"); const main = () => p.run("[...document.querySelectorAll('#view .go')].filter(b=>b.checkVisibility()).map(b=>b.textContent)");
+      assert.deepEqual(await main(), ["זה מתאים, הלאה"]); const was = await part("skill"); await fix("skill"); assert.deepEqual(await main(), ["לשמור"]);
+      await p.type("o-skill", "משהו אחר לגמרי"); await p.press("ביטול"); assert.deepEqual(await part("skill"), was); assert.deepEqual(await main(), ["זה מתאים, הלאה"]); assert.equal(await p.run("document.activeElement.dataset.fix"), "skill");
+      await fix("skill"); await p.type("o-skill", "לגרום לצוות להתמיד"); await p.press("לשמור"); await fix("skill"); await p.type("o-skill", "טעות"); await p.press("ביטול"); assert.match((await part("skill")).text, /להתמיד/, "an earlier correction is not lost");
+      const first = await p.title(); await p.press("לשנות את השם"); await p.type("o-name", "שם אחר"); await p.press("ביטול"); assert.equal(await p.title(), first); assert.match((await part("skill")).text, /להתמיד/);
+    });
+    await t.test("what we guess that people would say never looks like something they said", async () => {
+      await p.press("זה מתאים, הלאה"); await arrive("יכול לעזור"); const guesses = await p.run("[...document.querySelectorAll('#buyers .maybe')].map(e=>e.textContent)");
+      assert.equal(guesses.length, 3); for (const g of guesses) assert.match(g, /^אולי יגידו: [^״"]+$/); assert.equal(await p.run("document.querySelectorAll('#buyers .said').length"), 0);
+      assert.equal(await p.run("getComputedStyle(document.querySelector('#buyers .maybe')).fontFamily===getComputedStyle(document.body).fontFamily"), true);
+    });
+    await t.test("an answer that already came can be told before anything was sent from here", async () => {
+      await toMessage(); await arrive("הודעה אחת"); await p.press("כבר ענו לי"); await arrive("מה ענו"); await p.run("history.back()"); await arrive("הודעה אחת");
+      await p.press("להעתיק"); assert.equal(await p.run("[...document.querySelectorAll('#view button')].filter(b=>b.checkVisibility()&&/ענו/.test(b.textContent)).length"), 1, "one way in, not two");
     });
     await t.test("correcting what the person knew how to do sends nothing until asked, then brings a new offer, and the first one waits", async () => {
       await start(); await tell(story("26_example")); await arrive("אפשר להציע"); const before = calls(), first = await p.title();
@@ -132,7 +149,7 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await p.size(390); assert.equal(await p.run("!!document.querySelector('#so-far')?.checkVisibility()"), false);
     });
     await t.test("without the model: the same road, written alone, with no request", async () => {
-      const before = calls(); await start(); await p.press("להמשיך בלי לשלוח, ולמלא לבד"); await arrive("מה אתם רוצים"); await p.press("הלאה"); assert.match(await p.text(), /מלאו את השדה/);
+      const before = calls(); await start(); await p.press("למלא לבד, בלי Claude"); await arrive("מה אתם רוצים"); await p.press("הלאה"); assert.match(await p.text(), /מלאו את השדה/);
       await p.type("o-name", "סרטוני הדרכה"); await p.type("o-gives", "סרטון של דקה לכל מוצר"); await p.press("הלאה"); await arrive("יכול לעזור");
       await p.type("w-own", "בעלי חנויות קטנות"); await p.press("לכתוב את ההודעה"); assert.match(await p.text(), /סמנו תשובה אחת/); await p.pick("link", "know"); await p.press("לכתוב את ההודעה"); await arrive("הודעה אחת");
       assert.match(await p.value("msg"), /עוד לא עשיתי את זה/); assert.equal(calls(), before);
