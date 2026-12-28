@@ -145,6 +145,11 @@ test("whoever knows nobody asks a group: one question, nothing personal, and no 
   assert.equal(R.message(s), text, "a group has no name"); assert.match(text, /^היי,\nשאלה לבעלי מסעדות/);
   assert.equal(text.split("?").length, 2, "one question only"); assert.doesNotMatch(text, /מחיר|להציע/);
   const idea = R.message(at("25_idea_only", { link: "group" })); assert.match(idea, /רעיון/); assert.doesNotMatch(idea, /עשיתי|בניתי/);
+  // Filled in alone, the question is the general one and says "this": what "this" is comes before it.
+  for (const deed of ["צילמתי לחבר סרטון הדרכה", ""]) {
+    const own = R.newState(); R.openOwn(own, ""); R.editOffer(own, { name: "סרטוני הדרכה", gives: "סרטון של דקה לכל מוצר", deed }); R.setPick(own, { buyer: "own", who: "בעלי חנויות" }); R.setLink(own, "group");
+    const lines = R.message(own).split("\n"); assert.match(lines[1], deed ? /^צילמתי/ : /^יש לי רעיון: סרטון/); assert.match(lines[2], /^שאלה לבעלי חנויות: .*\?$/);
+  }
 });
 test("the way back also holds what was understood, what is still a guess, and the group", async () => {
   const s = at("26_example", { link: "group" }), o = R.offer(s), back = R.fromLink(await decodeJourney(await encodeJourney(R.toLink(s))));

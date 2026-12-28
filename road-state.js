@@ -127,7 +127,13 @@ export function draft(s) {
     return [hi, o.deed ? dot(o.deed) : "יש לי רעיון: " + dot(o.gives) + never, plan, a.question].join("\n");
   }
   // To many people at once: no name and nothing personal, one question that can be answered on the spot.
-  if (how === "group") return [hi, "שאלה ל" + glue(a.who) + ": " + a.question, o.deed ? dot(o.deed) : "", job ? next + ", וחשוב לי להבין איך זה נראה במקומות אחרים." : o.deed ? "אני רוצה להבין אם זה קורה גם אצל אחרים." : "יש לי רעיון שקשור לזה, ואני רוצה להבין קודם איך זה נראה אצל אחרים.", "תשובה קצרה כאן או בפרטי תעזור לי מאוד."].filter(Boolean).join("\n");
+  if (how === "group") {
+    const ask = "שאלה ל" + glue(a.who) + ": " + a.question, end = "תשובה קצרה כאן או בפרטי תעזור לי מאוד.";
+    // The general question says "this", so what "this" is has to come first.
+    if (a.question === ANY_QUESTION) return [hi, o.deed ? dot(o.deed) : "יש לי רעיון: " + dot(o.gives), ask, end].join("\n");
+    const why = job ? next + ", וחשוב לי להבין איך זה נראה במקומות אחרים." : o.deed ? "אני רוצה להבין אם זה קורה גם אצל אחרים." : "יש לי רעיון שקשור לזה, ואני רוצה להבין קודם איך זה נראה אצל אחרים.";
+    return [hi, ask, o.deed ? dot(o.deed) : "", why, end].filter(Boolean).join("\n");
+  }
   // To someone who could introduce them: say exactly who they are looking for.
   const meet = "יש לך מישהו כזה להכיר לי?";
   if (how === "past" && o.deed) return [hi, "יש לי שאלה על מה ש" + (o.basis === "shared" ? "עשינו" : "עשיתי") + " אז: " + dot(o.name), "מה זה שינה אצלך מאז, אם בכלל?", (job ? next + ", ולכן חשוב לי לדבר עם " + a.who : "אני רוצה להציע את זה גם ל" + glue(a.who)) + ". " + meet].join("\n");
