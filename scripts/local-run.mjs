@@ -2,7 +2,9 @@
  * Runs the compass's model step on this machine through the Claude Code CLI, with the same
  * instructions, answer shape and quote check as the deployed route. No API key needed.
  *
- *   node scripts/local-run.mjs cases.json [--effort low|medium|high]
+ *   node scripts/local-run.mjs cases.json [--effort low|medium|high] [--direction]
+ *
+ * --direction runs the question of the "I have a direction" route instead (api/_lib/direction.js).
  *
  * cases.json: { "name": "description text", ... }  (invented descriptions only, never a real person's)
  * Writes runs_local/<timestamp>.json and prints the directions per case.
@@ -12,10 +14,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { MODEL, SCHEMA, SYSTEM, prepareText, toItems, userMessage } from "../api/_lib/engine.js";
+import { DIRECTION_SCHEMA, DIRECTION_SYSTEM, toDirection } from "../api/_lib/direction.js";
 
 const EXE = path.join(os.homedir(), "AppData/Roaming/npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe");
 const argv = process.argv.slice(2);
 const casesFile = argv.find((a) => !a.startsWith("--"));
+const direction = argv.includes("--direction");
 const effortAt = argv.indexOf("--effort");
 const effort = effortAt >= 0 ? argv[effortAt + 1] : process.env.COMPASS_EFFORT || "low";
 if (!casesFile) {
@@ -26,13 +30,13 @@ if (!casesFile) {
 const tmp = path.join(os.tmpdir(), "alumni-compass-local");
 mkdirSync(tmp, { recursive: true });
 const sysFile = path.join(tmp, `sys-${process.pid}.txt`);
-writeFileSync(sysFile, SYSTEM, "utf8");
+writeFileSync(sysFile, direction ? DIRECTION_SYSTEM : SYSTEM, "utf8");
 
 function runCli(user) {
   const args = [
     "-p", "--safe-mode", "--no-session-persistence", "--output-format", "json",
     "--model", MODEL, "--effort", effort, "--system-prompt-file", sysFile,
-    "--tools", "", "--json-schema", JSON.stringify(SCHEMA),
+    "--tools", "", "--json-schema", JSON.stringify(direction ? DIRECTION_SCHEMA : SCHEMA),
   ];
   const started = Date.now();
   return new Promise((resolve) => {
@@ -76,7 +80,7 @@ const results = await Promise.all(
     const text = prepareText(raw);
     if (!text) return { name, error: "too_short" };
     const run = await runCli(userMessage(text));
-    const shaped = run.answer ? toItems(run.answer, text) : null;
+    const shaped = run.answer ? (direction ? toDirection : toItems)(run.answer, text) : null;
     return { name, seconds: run.seconds, usd: run.usd, error: run.error, raw: run.answer, ...shaped };
   }),
 );

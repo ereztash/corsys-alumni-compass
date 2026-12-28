@@ -32,7 +32,7 @@ test("the reminder is a valid calendar file two days ahead, with the whole link 
  const c=vm.createContext({TextEncoder});vm.runInContext(app.slice(app.indexOf("const reminderFile="),app.indexOf("const resumeUrl="))+";globalThis.r=reminderFile",c);
  const url="https://example.test/#c="+"aB9_-".repeat(100),ics=c.r(url,new Date(2026,11,30,18,5));
  assert.ok(ics.split("\r\n").every(x=>Buffer.byteLength(x)<=75));const flat=ics.replace(/\r\n /g,"");
- assert.ok(flat.includes("DESCRIPTION:"+url+"\r\n"));assert.match(flat,/DTSTART:20270101T100000\r\nDTEND:20270101T101000/);assert.match(flat,/^BEGIN:VCALENDAR[\s\S]*END:VCALENDAR\r\n$/);
+ assert.match(flat,/DESCRIPTION:מה קרה עם ההודעה ששלחתם\? [^\r]*\\n\\n/);assert.ok(flat.split("DESCRIPTION:")[1].split("\r\n")[0].endsWith(url),"the words come first and the link last, whole");assert.match(flat,/DTSTART:20270101T100000\r\nDTEND:20270101T101000/);assert.match(flat,/^BEGIN:VCALENDAR[\s\S]*END:VCALENDAR\r\n$/);
 });
 test("a request for an introduction reads the same for any buyer, singular or plural",()=>{
  for(const buyer of ["מנהלת משרד בארגון שמחזיק ארכיון בנייר","בעלים של חוות סוסים","בעלי עסקים קטנים"]){
