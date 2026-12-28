@@ -21,7 +21,7 @@ h1:focus{outline:0}
 .page{max-width:960px;margin:auto;padding:0 20px 72px}
 main{max-width:620px;min-height:60vh}
 
-.steps ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0 0 32px;padding:0;border-block-end:1px solid var(--rule)}
+.steps ol{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:8px;list-style:none;margin:0 0 32px;padding:0;border-block-end:1px solid var(--rule)}
 .steps button{width:100%;min-height:48px;padding:8px 0;border:0;border-block-end:3px solid transparent;margin-block-end:-1px;background:none;color:var(--teal);font:500 15px/1.3 var(--sans);text-align:start;cursor:pointer}
 .steps b{font-weight:500;margin-inline-end:6px}
 .steps small{display:none}
@@ -40,7 +40,7 @@ legend{font:500 22px/1.35 var(--serif);margin-block-end:8px}
 .hint{color:var(--muted);font-size:15px;line-height:1.5;margin-block-end:8px}
 textarea,input[type=text],input[type=date],input[type=time]{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--edge);border-radius:4px;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans)}
 textarea{resize:vertical}
-[aria-invalid=true]{border-color:var(--alert);border-width:2px}
+input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{border-color:var(--alert);border-width:2px}
 .field{margin-block-end:20px}
 .error{color:var(--alert);font-size:15px;font-weight:500;margin:8px 0}
 .error:empty,.status:empty{margin:0}
@@ -59,7 +59,7 @@ figcaption{color:var(--muted);font-size:13px}
 blockquote,.said{margin:0;font:400 17px/1.55 var(--serif)}
 details{margin-block-start:12px}
 summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;font-size:16px;cursor:pointer}
-details ul{margin:0;padding-inline-start:20px}
+#starts .act{margin:0;gap:0;flex-direction:column;align-items:flex-start}
 .ask{margin-block-start:20px;padding:16px;background:var(--sheet);border-inline-start:3px solid var(--teal)}
 
 .seen{margin:0 0 28px;padding-inline-start:16px;border-inline-start:3px solid var(--teal)}
@@ -86,6 +86,7 @@ details ul{margin:0;padding-inline-start:20px}
 .later{margin-block-start:8px}
 .later>.hint{margin-block-start:4px}
 .part{margin-block-start:32px;padding-block-start:24px;border-block-start:1px solid var(--rule)}
+.two+details{margin-block:0 16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}
 

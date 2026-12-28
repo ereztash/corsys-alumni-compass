@@ -15,17 +15,17 @@ test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome u
   const start = async (path = "") => { await p.open(site.url + path); };
   const tell = async (text) => { await p.type("story-text", text); await p.press("למצוא מה להציע"); };
   const arrive = (words) => p.until(`(document.querySelector("#view:not([hidden]) h1")||document.querySelector("#story:not([hidden]) h1"))?.textContent.includes(${JSON.stringify(words)})`, words);
-  const toMessage = async (name = "04_restaurant", how = "know") => { await start(); await tell(story(name)); await arrive("אפשר להציע"); await p.press("זה מתאים, הלאה"); await arrive("מי עוד"); await p.pick("buyers", "b0"); await p.pick("link", how); await p.press("לכתוב את ההודעה"); };
+  const toMessage = async (name = "04_restaurant", how = "know") => { await start(); await tell(story(name)); await arrive("אפשר להציע"); await p.press("זה מתאים, הלאה"); await arrive("יכול לעזור"); await p.pick("buyers", "b0"); await p.pick("link", how); await p.press("לכתוב את ההודעה"); };
   await p.size(390);
   try {
     await t.test("from a story to a message, with one model call", async () => {
       const before = calls(); await toMessage(); await arrive("הודעה אחת"); await p.type("m-person", "דנה");
-      const msg = await p.value("msg"); assert.match(msg, /^היי דנה,\nהכנתי/); assert.equal(calls() - before, 1);
+      const msg = await p.value("msg"); assert.match(msg, /^היי דנה,\nבניתי/); assert.equal(calls() - before, 1);
       await p.run("window.open=(u)=>{window.__wa=u;return null}"); await p.press("לפתוח בוואטסאפ");
       assert.equal(decodeURIComponent((await p.run("window.__wa")).split("text=")[1]), msg);
     });
     await t.test("back, forward and the step list keep everything and ask the model nothing", async () => {
-      const before = calls(); await p.type("msg", "היי דנה,\nהנוסח שלי"); await p.run("history.back()"); await arrive("מי עוד");
+      const before = calls(); await p.type("msg", "היי דנה,\nהנוסח שלי"); await p.run("history.back()"); await arrive("יכול לעזור");
       await p.run("history.back()"); await arrive("אפשר להציע"); await p.run("history.back()"); await arrive("ספרו"); assert.equal(await p.value("story-text"), story("04_restaurant"));
       await p.run("history.go(3)"); await arrive("הודעה אחת"); assert.equal(await p.value("msg"), "היי דנה,\nהנוסח שלי");
       await p.press("הסיפור"); await arrive("ספרו"); await p.press("למצוא מה להציע"); await arrive("אפשר להציע");
@@ -34,7 +34,7 @@ test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome u
     await t.test("another audience opens clean, and the first one comes back with its message", async () => {
       await p.press("למי"); await p.pick("buyers", "b1"); assert.equal(await p.run("document.querySelector('input[name=link]:checked')"), null);
       assert.ok(await p.run("document.querySelector('[data-step=message]').disabled"));
-      await p.press("לכתוב את ההודעה"); assert.match(await p.text(), /סמנו אם אתם מכירים/);
+      await p.press("לכתוב את ההודעה"); assert.match(await p.text(), /סמנו תשובה אחת/);
       await p.pick("buyers", "b0"); await p.press("לכתוב את ההודעה"); await arrive("הודעה אחת"); assert.match(await p.value("msg"), /הנוסח שלי/);
     });
     await t.test("a changed detail says the edited message did not follow, and offers the new one", async () => {
@@ -67,10 +67,21 @@ test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome u
       await p.press("למצוא מה להציע"); assert.match(await p.text(), /כתבו משפט אחד בתשובה/); assert.equal(calls(), before);
       await p.type("ask-text", story("04_restaurant")); await p.press("למצוא מה להציע"); await arrive("אפשר להציע"); assert.equal(calls(), before + 1);
     });
+    await t.test("whoever has helped nobody is not asked the same thing again: an idea is enough, and then the way out is shown", async () => {
+      await start(); await tell(story("09_course_only")); await p.until("!document.querySelector('#ask').hidden"); const first = await p.run("document.querySelector('#ask-label').textContent");
+      assert.ok(await p.run("document.querySelector('#starts').open"), "beginnings are offered");
+      await p.press("בעבודה הכנתי…"); assert.equal(await p.value("ask-text"), "בעבודה הכנתי "); await p.type("ask-text", "עוד לא קרה לי אף פעם"); await p.press("למצוא מה להציע");
+      await p.until("document.querySelector('#ask-label').textContent.includes('הייתם רוצים לעשות')"); assert.doesNotMatch(first, /הייתם רוצים לעשות/);
+      await p.type("ask-text", "אין לי עדיין מושג"); await p.press("למצוא מה להציע"); await p.until("document.querySelector('#story-status').textContent.includes('להמשיך לבד')"); assert.equal(await p.run("document.activeElement.id"), "story-alone");
+      await p.press("להמשיך בלי לשלוח, ולמלא לבד"); await arrive("מה אתם רוצים"); assert.match(await p.text(), /כתבתם:/);
+    });
+    await t.test("a beginning of a sentence is not a story", async () => {
+      const before = calls(); await start(); await p.press("לא יודעים איך להתחיל?"); await p.press("לחבר שלי סידרתי…"); await p.press("למצוא מה להציע"); assert.match(await p.text(), /השלימו את המשפט/); assert.equal(calls(), before);
+    });
     await t.test("without the model: the same road, written alone, with no request", async () => {
       const before = calls(); await start(); await p.press("להמשיך בלי לשלוח, ולמלא לבד"); await arrive("מה אתם רוצים"); await p.press("הלאה"); assert.match(await p.text(), /מלאו את השדה/);
-      await p.type("o-name", "סרטוני הדרכה"); await p.type("o-gives", "סרטון של דקה לכל מוצר"); await p.press("הלאה"); await arrive("מי עוד");
-      await p.type("w-own", "בעלי חנויות קטנות"); await p.press("לכתוב את ההודעה"); assert.match(await p.text(), /סמנו אם/); await p.pick("link", "know"); await p.press("לכתוב את ההודעה"); await arrive("הודעה אחת");
+      await p.type("o-name", "סרטוני הדרכה"); await p.type("o-gives", "סרטון של דקה לכל מוצר"); await p.press("הלאה"); await arrive("יכול לעזור");
+      await p.type("w-own", "בעלי חנויות קטנות"); await p.press("לכתוב את ההודעה"); assert.match(await p.text(), /סמנו תשובה אחת/); await p.pick("link", "know"); await p.press("לכתוב את ההודעה"); await arrive("הודעה אחת");
       assert.match(await p.value("msg"), /עוד לא עשיתי את זה/); assert.equal(calls(), before);
     });
     await t.test("someone who was already asked writes an offer, and it leaves only with a scope, a time and a price", async () => {
@@ -85,6 +96,20 @@ test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome u
       }
       await p.pick("news", "story"); await p.press("מה עכשיו"); await arrive("יש על מה"); await p.press("לכתוב הצעה עם מחיר"); await arrive("הצעה אחת");
     });
+    await t.test("after a price the answers are about the price, and a yes ends in one line to send", async () => {
+      await toMessage("04_restaurant", "asked"); await arrive("הצעה אחת"); await p.type("p-until", "יום חמישי"); await p.type("p-price", "600"); await p.press("להעתיק"); await p.press("מה ענו לכם?"); await arrive("מה ענו");
+      assert.equal(await p.run("document.querySelector('input[name=news][value=price]')"), null);
+      for (const [answer, title] of [["yes", "סיכמתם"], ["change", "רוצים את זה"], ["dear", "מחלק אחד"], ["no", "לדעת למה"], ["silence", "עוד לא תשובה"], ["stop", "גם זו החלטה"]]) {
+        await p.pick("news", answer); await p.press("מה עכשיו"); await arrive(title); assert.ok(await p.run("document.querySelectorAll('#view .act button').length") >= 1, answer);
+        if (answer === "yes") assert.match(await p.text(), /סיכמנו: .*עד יום חמישי, במחיר 600/); await p.run("history.back()"); await arrive("מה ענו");
+      }
+    });
+    await t.test("on a short phone, a mistake is explained where it is and the second question comes into sight", async () => {
+      await p.size(390, 664); const inSight = (sel) => p.until(`(()=>{const r=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()`, sel).then(() => true);
+      await toMessage("04_restaurant", "asked"); await arrive("הצעה אחת"); await p.press("לפתוח בוואטסאפ"); assert.ok(await inSight("#msg-error")); assert.ok(await inSight("#p-until"));
+      const red = await p.run("getComputedStyle(document.querySelector('#p-until')).borderTopColor"); assert.notEqual(red, await p.run("getComputedStyle(document.querySelector('#p-price')).borderTopColor"));
+      await start(); await tell(story("04_restaurant")); await arrive("אפשר להציע"); await p.press("זה מתאים, הלאה"); await arrive("יכול לעזור"); await p.pick("buyers", "b0"); assert.ok(await inSight("#link .row")); await p.size(390);
+    });
     await t.test("a job seeker is never asked for a price", async () => {
       await toMessage("17_job_seeker"); await arrive("הודעה אחת"); await p.press("למי"); assert.equal(await p.run("document.querySelector('input[name=link][value=asked]')"), null);
     });
@@ -95,7 +120,7 @@ test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome u
       await start(); await p.run("document.querySelector('#story-text').focus()"); await p.send("Input.insertText", { text: story("04_restaurant") });
       const tabTo = async (check) => { for (let i = 0; i < 25; i++) { await p.key("Tab", "Tab", 9); if (await p.run(check)) return; } throw Error("not reached by Tab: " + check); };
       await tabTo("document.activeElement.id==='story-go'"); await p.key("Enter", "Enter", 13); await arrive("אפשר להציע"); assert.equal(await p.run("document.activeElement.id"), "view-h");
-      await tabTo("document.activeElement.textContent==='זה מתאים, הלאה'"); await p.key("Enter", "Enter", 13); await arrive("מי עוד");
+      await tabTo("document.activeElement.textContent==='זה מתאים, הלאה'"); await p.key("Enter", "Enter", 13); await arrive("יכול לעזור");
       await tabTo("document.activeElement.name==='buyers'"); await p.key(" ", "Space", 32); await tabTo("document.activeElement.name==='link'"); await p.key(" ", "Space", 32);
       await tabTo("document.activeElement.textContent==='לכתוב את ההודעה'"); await p.key("Enter", "Enter", 13); await arrive("הודעה אחת");
       const ring = await p.run("(()=>{document.querySelector('#m-person').focus();return getComputedStyle(document.activeElement).outlineStyle})()"); assert.equal(ring, "solid");
@@ -107,7 +132,7 @@ test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome u
         labels:[...document.querySelectorAll("#steps button")].filter(b=>b.scrollWidth>b.clientWidth+1).length}})()`;
       for (const width of [320, 375, 390, 430, 768, 1280, 1440]) {
         await p.size(width); const check = async (where) => { const r = await p.run(look); assert.deepEqual(r, { wide: 0, cut: [], small: [], nameless: [], labels: 0 }, where + " at " + width); };
-        await start(); await check("story"); await tell(story("08_projects_vary")); await arrive("מה מזה"); await p.pick("options", "o1"); await check("offer"); await p.press("הלאה"); await arrive("מי עוד"); await p.pick("buyers", "b0"); await p.pick("link", "asked"); await check("who");
+        await start(); await check("story"); await tell(story("08_projects_vary")); await arrive("מה מזה"); await p.pick("options", "o1"); await check("offer"); await p.press("הלאה"); await arrive("יכול לעזור"); await p.pick("buyers", "b0"); await p.pick("link", "asked"); await check("who");
         await p.press("לכתוב את ההודעה"); await arrive("הצעה אחת"); await p.press("לא עכשיו? לקבוע ביומן מתי"); await check("message"); assert.ok(await p.run("document.querySelector('#msg').scrollHeight<=document.querySelector('#msg').clientHeight+2"), "the whole message is visible at " + width);
       }
     });

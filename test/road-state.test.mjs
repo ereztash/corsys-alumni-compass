@@ -13,7 +13,8 @@ const at = (name, { choice = "o1", buyer = "b0", link = "know" } = {}) => { cons
 test("the message opens with what the person did, says it is an offer, and ends with one question", () => {
   const s = at("04_restaurant"), lines = R.message(s).split("\n"), o = R.offer(s);
   assert.equal(lines[1], o.deed.replace(/\.$/, "") + ".");
-  assert.match(lines[2], /^אני רוצה להציע את זה גם ל/);
+  assert.match(lines[2], /^אני רוצה להציע את זה לעוד אנשים, ורציתי לשאול אותך קודם:$/);
+  assert.ok(!R.message(s).includes(o.buyers[0].who), "whoever could be the client is spoken to, not described to themselves");
   assert.equal(lines[3], o.buyers[0].question);
   assert.equal(R.message(s).split("?").length, 2, "one question only");
 });
@@ -24,9 +25,29 @@ test("no message says that something was done when it was not", () => {
     assert.doesNotMatch(text, /שעשיתי אז/, link);
   }
 });
-test("someone looking for a job gets no offer for sale", () => {
+test("a sentence that was dropped on the way never becomes a claim that it did not happen", () => {
+  const s = at("04_restaurant"); R.editOffer(s, { deed: "" });
+  for (const link of ["know", "through", "asked"]) { R.setLink(s, link); assert.doesNotMatch(R.message(s), /עוד לא עשיתי|הפעם הראשונה/, link); }
+});
+test("an offer with a price says it is a first time, or that it was done with others", () => {
+  const first = at("25_idea_only", { link: "asked" }); assert.match(R.message(first), /הפעם הראשונה שאני עושה את זה/);
+  const done = at("04_restaurant", { link: "asked" }); assert.doesNotMatch(R.message(done), /הפעם הראשונה|יחד עם אחרים/);
+  R.branch(done).result.options[0].basis = "shared"; assert.match(R.message(done), /קודם יחד עם אחרים/);
+});
+test("after a yes there is one line that repeats what was agreed", () => {
+  const s = at("04_restaurant", { link: "asked" }); assert.equal(R.agreed(s), "מתי נוח לך להתחיל?");
+  R.setScope(s, { ready: "טבלה אחת.", until: "עד יום חמישי", price: "600" });
+  assert.equal(R.agreed(s), 'סיכמנו: טבלה אחת, עד יום חמישי, במחיר 600 ש"ח. מתי נוח לך להתחיל?');
+});
+test("filling it in alone does not reopen the answer it replaces, and both are kept", () => {
+  const s = at("04_restaurant"), text = s.text; R.openOwn(s, text);
+  assert.equal(R.offer(s).name, ""); assert.equal(R.reach(s), 1);
+  R.openBranch(s, text); assert.equal(R.reach(s), 3);
+});
+test("someone looking for a job gets no offer for sale, and whoever could introduce them hears to whom", () => {
   const text = R.message(at("17_job_seeker"));
   assert.match(text, /במשרה הבאה/); assert.doesNotMatch(text, /להציע/);
+  for (const link of ["through", "past"]) { const s = at("17_job_seeker", { link }); assert.ok(R.message(s).includes(R.audience(s).who), link); }
 });
 test("every recorded offer and audience makes a whole message, with no gap and no long dash", () => {
   for (const name of Object.keys(answers)) for (const o of answers[name].answer.options) {
@@ -94,4 +115,16 @@ test("the calendar entry holds the message, a link that opens it, and only a tim
   assert.match(ics, /SUMMARY:לכתוב לדנה/); assert.match(ics, /DTSTART:20261229T093000/); assert.match(ics, /שאלה\\; אחת/); assert.match(ics, /URL:https:\/\/wa\.me/);
   const ask = askFile({ from: when, back: "https://example.test/#c=1", now });
   assert.match(ask, /DTSTART:20261231T100000/); for (const l of ask.split("\r\n")) assert.ok(new TextEncoder().encode(l).length <= 75);
+});
+
+test("the privacy page names the button that sends, the way to send nothing, and what a return link holds", () => {
+  const page = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
+  const privacy = page("privacy.html"), screen = page("index.html") + page("road.js");
+  for (const label of ["למצוא מה להציע", "להמשיך בלי לשלוח, ולמלא לבד", "לפתוח בוואטסאפ"]) {
+    assert.ok(privacy.includes("«" + label + "»"), label);
+    assert.ok(screen.includes(label), label);
+  }
+  assert.match(privacy, /הטקסט נשלח רק בלחיצה עליו/);
+  assert.match(privacy, /מכיל את מה שכתבתם, בלי שם הנמען/);
+  assert.match(privacy, /הדף הראשי לא מודד מה אתם עושים בו/);
 });

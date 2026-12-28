@@ -38,7 +38,7 @@ const plain = (text, onclick) => h("button", { type: "button", className: "plain
 const status = () => h("p", { className: "status", role: "status" });
 const error = (id) => h("p", { className: "error", id, role: "alert" });
 function field(id, label, { hint, value = "", rows, type = "text", oninput, max = 200, ...rest } = {}) {
-  const props = { id, value, oninput: (e) => { e.target.removeAttribute("aria-invalid"); oninput?.(e.target.value); }, maxLength: type === "text" ? max : undefined, "aria-describedby": hint ? id + "-hint" : undefined, autocomplete: "off", ...rest };
+  const props = { id, value, oninput: (e) => { e.target.removeAttribute("aria-invalid"); e.target.closest(".field").querySelector(".error")?.replaceChildren(); oninput?.(e.target.value); }, maxLength: type === "text" ? max : undefined, "aria-describedby": hint ? id + "-hint" : undefined, autocomplete: "off", ...rest };
   return h("div", { className: "field" }, h("label", { htmlFor: id }, label), hint && h("p", { className: "hint", id: id + "-hint" }, hint), rows ? h("textarea", { ...props, rows }) : h("input", { ...props, type }));
 }
 function rows(name, legend, items, current, onpick, hint) {
@@ -47,8 +47,14 @@ function rows(name, legend, items, current, onpick, hint) {
       h("input", { type: "radio", name, value, checked: current === value, onchange: () => onpick(value) }), h("span", {}, h("strong", {}, title), more)))));
 }
 const said = (text) => h("span", { className: "said" }, "״" + text + "״");
-/** Marks the first empty field, explains it once, and moves there. */
-function complain(box, text, input) { box.textContent = text; if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); } }
+/** Marks the first empty field, explains it right there, and moves to it. */
+function complain(box, text, input) {
+  box.textContent = text;
+  const group = input?.closest("#view .field, #view fieldset");
+  if (group?.matches("fieldset")) group.querySelector("legend").after(box); else group?.append(box);
+  if (input && input.type !== "radio") input.setAttribute("aria-invalid", "true");
+  input?.focus();
+}
 function save(text, name) { const url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" })); const a = h("a", { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 async function copy(text, note, done) {
   try { await navigator.clipboard.writeText(text); note.textContent = done; }
@@ -111,8 +117,9 @@ async function submitStory(event) {
   const box = $("story-text"), more = $("ask").hidden ? "" : $("ask-text").value.trim();
   $("story-error").textContent = ""; $("story-status").textContent = ""; box.removeAttribute("aria-invalid");
   if (!$("ask").hidden && !more && box.value.trim() === S.askedFor) { complain($("story-error"), "כתבו משפט אחד בתשובה לשאלה.", $("ask-text")); return; }
-  const joined = more ? box.value.trim() + "\n" + more : box.value.trim(), { cleaned, findings } = inspectText(joined);
+  const joined = [box.value.trim(), more].filter(Boolean).join("\n"), { cleaned, findings } = inspectText(joined);
   if (joined.length < 12) { complain($("story-error"), "כתבו משפט אחד לפחות: מה קרה, ומה עשיתם.", box); return; }
+  if (STARTS.includes(joined)) { complain($("story-error"), "השלימו את המשפט במילים שלכם.", more ? $("ask-text") : box); return; }
   if (findings.length) { box.value = cleaned; asking(""); complain($("story-error"), "הורדנו מהטקסט פרט מזהה, כמו מייל או טלפון. בדקו ולחצו שוב.", box); return; }
   if (more) box.value = joined;
   S.text = joined;
@@ -130,17 +137,39 @@ async function submitStory(event) {
   if (sending !== run) return;
   sending = null; busy(false); $("story-status").textContent = "";
   if (fail) { if (fail === "stopped") $("story-status").textContent = "עצרנו. הטקסט נשאר כאן."; else $("story-error").textContent = fail; return; }
-  if (answer.route === "ask") { S.askedFor = joined; asking(answer.ask); $("story-status").textContent = "חסר דבר אחד."; $("ask-text").focus(); return; }
-  asking(""); R.openBranch(S, joined, answer);
+  if (answer.route === "ask") { askAgain(joined, answer.ask); return; }
+  S.asks = 0; asking(""); R.openBranch(S, joined, answer);
   if (view === "story") show("offer"); else paintSteps();
 }
-function alone() { S.text = $("story-text").value.trim(); R.openBranch(S, S.text || " "); show("offer"); }
+/**
+ * Asked once, the model's own question. Asked twice, the page stops looking for a past case and takes an idea instead:
+ * whoever finished a course and has helped nobody yet must not hear the same request again and again.
+ */
+function askAgain(joined, question) {
+  S.askedFor = joined; S.asks = (S.asks || 0) + 1;
+  if (S.asks > 2) { asking(""); $("story-status").textContent = "מזה עוד לא מצאנו הצעה. אפשר להמשיך לבד, ומה שכתבתם יופיע שם."; $("story-alone").focus(); return; }
+  asking(S.asks === 1 ? question : "ואם זה עוד לא קרה: מה הייתם רוצים לעשות בשביל מישהו שאתם מכירים?");
+  $("starts").open = S.asks === 1;
+  $("story-status").textContent = "חסר דבר אחד.";
+  $("ask-text").focus();
+}
+/** The beginning of a sentence, for whoever does not know where to begin. They finish it. */
+const STARTS = [...document.querySelectorAll("#starts button")].map((b) => b.dataset.start);
+$("starts").addEventListener("click", (e) => {
+  const b = e.target.closest("button"), to = $("ask").hidden ? $("story-text") : $("ask-text");
+  if (!b || to.readOnly) return;
+  const was = to.value.trim();
+  to.value = (was && !STARTS.includes(was) ? was + "\n" : "") + b.dataset.start + " ";
+  to.focus(); to.setSelectionRange(to.value.length, to.value.length);
+  follow();
+});
+function alone() { S.text = $("story-text").value.trim(); R.openOwn(S, S.text); show("offer"); }
 $("story-form").addEventListener("submit", submitStory);
 $("story-stop").addEventListener("click", () => { sending?.abort(); $("story-go").focus(); });
 $("story-alone").addEventListener("click", () => { sending?.abort(); alone(); });
 
 /* ---------- 2. what to offer ---------- */
-const BASIS = { shared: "עשיתם את זה יחד עם אחרים, וכך זה ייכתב בהודעה.", new: "זה רעיון שעוד לא ניסיתם, וכך זה ייכתב בהודעה." };
+const BASIS = { shared: "עשיתם את זה יחד עם אחרים, וכך זה ייכתב בהודעה. בדקו שתוכלו לעשות את זה לבד.", new: "זה רעיון שעוד לא ניסיתם, וכך זה ייכתב בהודעה." };
 function offerFields() {
   const o = R.offer(S), set = (k) => (v) => { R.editOffer(S, { [k]: v }); paintSteps(); };
   return [
@@ -153,11 +182,11 @@ function offerScreen() {
   const b = R.branch(S), options = b.result?.options || [], err = error("offer-error"), fields = h("div", { hidden: true });
   const open = () => { fields.replaceChildren(...offerFields()); fields.hidden = false; };
   const next = () => {
-    if (!b.choice) { err.textContent = "סמנו אחת מהאפשרויות."; $("options")?.querySelector("input").focus(); return; }
+    if (!b.choice) { complain(err, "סמנו אחת מהאפשרויות.", $("options").querySelector("input")); return; }
     if (!R.offerReady(S)) { if (fields.hidden) open(); const empty = ["o-name", "o-gives"].map($).find((x) => !x.value.trim()); complain(err, "מלאו את השדה הזה כדי להמשיך.", empty); return; }
     show("who");
   };
-  if (!options.length) { b.choice = "own"; open(); return [head("מה אתם רוצים להציע?"), fields, err, h("div", { className: "act" }, go("הלאה", next))]; }
+  if (!options.length) { b.choice = "own"; open(); return [head("מה אתם רוצים להציע?"), S.text && h("p", { className: "seen" }, h("span", {}, "כתבתם:"), S.text.length > 220 ? S.text.slice(0, 220).replace(/\s\S*$/, "") + "…" : S.text), fields, err, h("div", { className: "act" }, go("הלאה", next))]; }
   const seen = b.result.noticed && h("p", { className: "seen" }, h("span", {}, "פרט מהסיפור שקל לדלג עליו:"), b.result.noticed + ".");
   const detail = (o) => [h("span", {}, o.gives + "."), o.quote && h("span", { className: "said" }, "כתבתם: ״" + o.quote + "״"), BASIS[o.basis] && h("span", { className: "mark" }, BASIS[o.basis])];
   if (options.length === 1) {
@@ -186,30 +215,30 @@ function whoScreen() {
   const own = field("w-own", "מי הם?", { value: p.who, hint: "סוג של אנשים או עסקים. למשל: בעלי בתי קפה קטנים.", oninput: (v) => { R.setPick(S, { buyer: "own", who: v }); paintSteps(); }, max: 80 });
   const drawLink = () => {
     const past = !!o.deed;
-    second.replaceChildren(rows("link", R.isJob(S) ? "מכירים מישהו כזה?" : "מכירים מישהו כזה בשם?", [
+    second.replaceChildren(rows("link", "יש לכם מישהו כזה שאפשר לכתוב לו?", [
       ["know", "כן, ועוד לא דיברנו על זה", h("span", {}, "נכתוב לו שאלה אחת.")],
       !R.isJob(S) && ["asked", "כן, וכבר ביקשו ממני את זה", h("span", {}, "נכתוב הצעה עם היקף ומחיר.")],
       ["through", "לא, אבל מישהו יכול לחבר", h("span", {}, "נבקש היכרות.")],
       ["past", "עוד לא", h("span", {}, past ? "נתחיל ממי שכבר עזרתם לו." : "נתחיל ממישהו שמכיר הרבה אנשים.")],
     ].filter(Boolean), R.link(S), (v) => { R.setLink(S, v); err.textContent = ""; paintSteps(); }));
   };
-  const picked = (v) => { R.setPick(S, { buyer: v }); ownBox.hidden = v !== "own"; err.textContent = ""; drawLink(); paintSteps(); };
+  const picked = (v) => { R.setPick(S, { buyer: v }); ownBox.hidden = v !== "own"; err.textContent = ""; const first = !second.firstChild; drawLink(); paintSteps(); if (first) second.querySelector(".row").scrollIntoView({ block: "nearest" }); };
   const ownBox = h("div", { className: o.buyers.length ? "under" : "", hidden: o.buyers.length > 0 && p.buyer !== "own" }, own);
   if (!o.buyers.length) R.setPick(S, { buyer: "own" });
   if (R.pick(S).buyer) drawLink();
   const next = () => {
-    if (!R.pick(S).buyer) { err.textContent = "סמנו למי זה מתאים."; $("buyers").querySelector("input").focus(); return; }
+    if (!R.pick(S).buyer) { complain(err, "סמנו למי זה מתאים.", $("buyers").querySelector("input")); return; }
     if (!R.audience(S)) { complain(err, "כתבו מי הם, בכמה מילים.", $("w-own")); return; }
-    if (!R.link(S)) { err.textContent = "סמנו אם אתם מכירים מישהו כזה."; $("link").querySelector("input").focus(); return; }
+    if (!R.link(S)) { complain(err, "סמנו תשובה אחת.", $("link").querySelector("input")); return; }
     show(R.link(S) === "asked" ? "price" : "message");
   };
-  return [head("מי עוד נתקע באותו מקום?"), summary(),
-    o.buyers.length ? rows("buyers", "ניחושים, לפי הסיפור", [...o.buyers.map((x, i) => ["b" + i, x.who, x.moment && said(x.moment)]), ["own", "מישהו אחר"]], p.buyer, picked, "הציטוטים הם ניחוש של מה שהם אומרים ביום כזה. סמנו את מי שאתם מכירים הכי טוב.") : null,
+  return [head("למי זה יכול לעזור?"), summary(),
+    o.buyers.length ? rows("buyers", "סמנו את מי שאתם מכירים הכי טוב", [...o.buyers.map((x, i) => ["b" + i, x.who, x.moment && said(x.moment)]), ["own", "מישהו אחר"]], p.buyer, picked, "אלה ניחושים לפי הסיפור. ניחשנו גם מה הם היו אומרים.") : null,
     ownBox, second, err, h("div", { className: "act" }, go("לכתוב את ההודעה", next))];
 }
 
 /* ---------- 4. the message ---------- */
-const TO = { know: (w) => "מישהו אחד שאתם מכירים, מבין " + w, through: (w) => "מישהו שמכיר " + w, past: () => "מישהו שכבר עזרתם לו", asked: () => "מי שביקש את זה" };
+const TO = { know: (w) => "מישהו אחד שאתם מכירים, מבין " + w, through: (w) => "מישהו שמכיר " + w, past: () => (R.offer(S).deed ? "מישהו שכבר עזרתם לו" : "מישהו שמכיר הרבה אנשים"), asked: () => (S.told ? "מי שסיפר לכם מה קרה לו" : "מי שביקש את זה") };
 function messageScreen() {
   const how = R.link(S), a = R.audience(S), sale = how === "asked";
   const fit = () => { msg.style.height = "auto"; msg.style.height = msg.scrollHeight + 4 + "px"; };
@@ -240,7 +269,7 @@ function messageScreen() {
       if (!at) { planNote.textContent = "בחרו יום ושעה שעוד לא עברו."; return; }
       save(sendFile({ at, person: S.person, message: R.message(S), wa: R.waLink(R.message(S)), back: await backLink() }), "מצפן-לכתוב.ics");
       planNote.textContent = "הקובץ ירד. פתחו אותו כדי להוסיף ליומן."; sent();
-    }), planNote);
+    }), plain("להעתיק קישור שמחזיר לכאן", keepLink(() => planNote)), planNote);
   const signs = h("section", { className: "part" }, h("h2", {}, "מה התשובה תגיד לכם"), h("dl", {}, sale
     ? [h("dt", {}, "כן, או בקשה לשנות משהו"), h("dd", {}, "אפשר לסכם היקף ולהתחיל."), h("dt", {}, "יקר לי, או שתיקה"), h("dd", {}, "שאלו איזה חלק הכי דחוף, והציעו רק אותו.")]
     : how === "know" ? [h("dt", {}, "סיפרו על מקרה שקרה להם"), h("dd", {}, "יש על מה לדבר. חזרו לכאן ונכתוב הצעה עם מחיר."), h("dt", {}, "אמרו רעיון יפה, בלי מקרה"), h("dd", {}, "זו מחמאה. עוד לא יודעים אם צריך את זה.")]
@@ -248,15 +277,16 @@ function messageScreen() {
   const backNote = status();
   const after = h("section", { className: "part", hidden: !S.sent }, h("h2", {}, "ואחרי ששלחתם"), h("div", { className: "act" },
     also("מה ענו לכם?", () => show("news")),
-    plain("תזכורת ליומן, בעוד יומיים", async () => { save(askFile({ from: plannedAt(S.day, S.time) || new Date(), back: await backLink() }), "מצפן-מה-ענו.ics"); backNote.textContent = "הקובץ ירד. ביומן יהיה קישור שמחזיר לכאן."; }),
+    remind(() => backNote),
     plain("להעתיק קישור לחזרה", keepLink(() => backNote))), backNote);
-  requestAnimationFrame(() => refresh(false));
+  queueMicrotask(() => refresh(false));
   const wa = go("לפתוח בוואטסאפ", () => { if (!ready()) return; const u = R.waLink(msg.value); if (!u) { note.textContent = "ההודעה ארוכה מדי לקישור. העתיקו אותה."; return; } window.open(u, "_blank", "noopener"); note.textContent = "וואטסאפ נפתח עם ההודעה. שם בוחרים למי לשלוח."; S.sent = true; sent(); });
   return [head(sale ? "הצעה אחת, עם מחיר." : "הודעה אחת, לאדם אחד."), h("p", { className: "sum" }, "למי: ", h("b", {}, TO[how](a.who))),
-    price, field("m-person", "שם פרטי", { value: S.person, hint: "השם נשאר במכשיר שלכם.", oninput: (v) => { R.setPerson(S, v); refresh(); }, max: 40 }),
+    price, field("m-person", "איך קוראים למי שתכתבו לו?", { value: S.person, hint: "השם לא נשלח אלינו.", oninput: (v) => { R.setPerson(S, v); refresh(); }, max: 40 }),
     h("div", { className: "field" }, h("label", { htmlFor: "msg" }, "ההודעה"), h("p", { className: "hint" }, "שנו מה שלא נשמע כמוכם."), msg, old, redo), err,
-    h("div", { className: "act" }, wa, also("להעתיק", async () => { if (!ready()) return; await copy(msg.value, note, "ההודעה הועתקה."); S.sent = true; sent(); })), note, plan, signs, after];
+    h("div", { className: "act" }, wa, also("להעתיק", async () => { if (!ready()) return; await copy(msg.value, note, "ההודעה הועתקה."); S.sent = true; sent(); })), note, after, plan, signs];
 }
+const remind = (note) => plain("תזכורת ליומן, בעוד יומיים", async () => { save(askFile({ from: plannedAt(S.day, S.time) || new Date(), back: await backLink() }), "מצפן-מה-ענו.ics"); note().textContent = "הקובץ ירד. ביומן יהיה קישור שמחזיר לכאן."; });
 /** The link holds what was written, so it is made only on a press. From then on a refresh returns here too. */
 const keepLink = (note) => async () => {
   const url = await backLink();
@@ -267,33 +297,43 @@ const keepLink = (note) => async () => {
 
 /* ---------- coming back with an answer ---------- */
 const NEWS = [["story", "סיפרו על מקרה שקרה להם"], ["price", "שאלו כמה זה עולה, או ביקשו את זה"], ["praise", "אמרו שזה רעיון יפה, ולא סיפרו על מקרה"], ["name", "נתנו לי שם של מישהו"], ["notus", "זה לא קורה אצלם"], ["silence", "עוד לא ענו"], ["notsent", "עוד לא שלחתי"], ["stop", "החלטתי לעצור"]];
+/** After a price the answers are different ones. */
+const SALE_NEWS = [["yes", "הסכימו"], ["change", "רוצים, עם שינוי"], ["dear", "אמרו שזה יקר"], ["no", "אמרו שזה לא מתאים להם"], ...NEWS.slice(-3)];
 function newsScreen() {
   const err = error("news-error"), how = R.link(S);
-  const list = NEWS.filter(([k]) => (k === "name" ? how === "through" || how === "past" : k === "price" ? !R.isJob(S) : true));
+  const list = how === "asked" ? SALE_NEWS : NEWS.filter(([k]) => (k === "name" ? how === "through" || how === "past" : k === "price" ? !R.isJob(S) : true));
+  if (!list.some(([k]) => k === S.news)) S.news = "";
   return [head("מה ענו לכם?"), summary(), rows("news", "סמנו את מה שהכי קרוב", list, S.news, (v) => { S.news = v; err.textContent = ""; }), err,
-    h("div", { className: "act" }, go("מה עכשיו", () => { if (!S.news) { err.textContent = "סמנו תשובה אחת."; $("news").querySelector("input").focus(); return; } show("result"); }))];
+    h("div", { className: "act" }, go("מה עכשיו", () => { if (!S.news) { complain(err, "סמנו תשובה אחת.", $("news").querySelector("input")); return; } show("result"); }))];
 }
-const another = () => { R.setPerson(S, ""); S.sent = false; S.day = S.time = ""; show("message"); };
+const another = () => { if (R.link(S) === "asked") R.setLink(S, "know"); R.setPerson(S, ""); S.sent = false; S.day = S.time = ""; show("message"); };
 const others = () => show("who");
-const toPrice = () => { R.setLink(S, "asked"); show("price"); };
+const toPrice = () => { S.told = S.news === "story"; S.sent = false; R.setLink(S, "asked"); show("price"); };
 function resultScreen() {
   const sale = R.link(S) === "asked", job = R.isJob(S), note = status();
   const act = (...b) => h("div", { className: "act" }, ...b);
+  const may = "תודה שסיפרת. אפשר לשלוח לך הצעה קצרה, עם מה שזה כולל וכמה זה עולה?", part = "איזה חלק מזה הכי דחוף לך עכשיו?", why = "תודה שאמרת. מה חסר בזה, או מה לא מתאים?", deal = R.agreed(S);
   const more = "תודה, זה עוזר לי. מתי בפעם האחרונה זה קרה אצלך, ומה עשית אז?";
   const R1 = {
     story: job ? ["יש על מה לדבר.", ["הם תיארו מקרה אמיתי. בקשו שיחה של רבע שעה, וספרו מה אתם עשיתם במקרה דומה."], () => act(go("לכתוב לעוד מישהו", another))]
-      : ["יש על מה לדבר.", ["הם תיארו מקרה אמיתי, אז אפשר להציע לפתור אותו. עוד לא אמרו שישלמו, ואת זה תגלו רק כשתציעו מחיר."], () => act(go("לכתוב הצעה עם מחיר", toPrice), plain("לשאול קודם עוד מישהו", another))],
+      : ["יש על מה לדבר.", ["הם תיארו מקרה אמיתי, אז אפשר להציע לפתור אותו. עוד לא אמרו שישלמו. לפני ששולחים מחיר, שאלו אם הם רוצים לראות אותו:", may], () => act(go("לכתוב הצעה עם מחיר", toPrice), also("להעתיק את השאלה", () => copy(may, note, "השאלה הועתקה.")), plain("לשאול קודם עוד מישהו", another))],
     price: ["הגיע הזמן למחיר.", ["כתבו מה יהיה מוכן, עד מתי וכמה זה עולה. חלק ראשון קטן מספיק."], () => act(go("לכתוב הצעה עם מחיר", toPrice))],
     praise: ["זו מחמאה, ועוד אין מקרה.", ["שאלו שאלה אחת נוספת:", more], () => act(go("להעתיק את השאלה", () => copy(more, note, "השאלה הועתקה.")), plain("לכתוב לעוד מישהו", another))],
     name: ["עכשיו כותבים לאדם הזה.", ["אותה הצעה, והפעם שאלה אחת ישירות למי שזה קורה לו. ספרו מי חיבר ביניכם."], () => act(go("לכתוב לו", () => { R.setLink(S, "know"); another(); }))],
     notus: ["תשובה אחת, וכבר יודעים יותר.", ["אדם אחד עוד לא מייצג את כולם. אם גם השני יגיד שזה לא קורה לו, חפשו אנשים אחרים."], () => act(go("לשאול עוד מישהו", another), plain("לבחור אנשים אחרים", others))],
-    silence: ["שקט הוא עוד לא תשובה.", ["תנו לזה יומיים מיום השליחה. בינתיים כתבו לעוד אדם אחד."], () => act(go("לכתוב לעוד מישהו", another))],
+    silence: ["שקט הוא עוד לא תשובה.", ["תנו לזה יומיים מיום השליחה. בינתיים כתבו לעוד אדם אחד."], () => act(go("לכתוב לעוד מישהו", another), remind(() => note))],
     notsent: ["מה עצר אתכם?", ["בחרו את מה שהכי קרוב."], () => act(also("ההודעה לא נשמעת כמוני", () => { show("message"); $("msg").focus(); }), also("אין לי למי לשלוח", others), also("לא עכשיו", () => { show("message"); $("later").open = true; $("m-day").focus(); }))],
     stop: ["גם זו החלטה.", ["אם שאלתם וראיתם שלא צריכים את זה, גיליתם את זה לפני שבניתם. הסיפור הבא יכול להוביל למקום אחר."], () => act(go("לספר על פעם אחרת", () => { $("story-text").value = ""; show("story"); }))],
   };
-  if (sale && S.news === "silence") R1.silence = ["שקט הוא עוד לא תשובה.", ["אחרי יומיים שאלו איזה חלק הכי דחוף להם, והציעו רק אותו."], () => act(go("לשנות את ההצעה", () => show("price")))];
+  if (sale) Object.assign(R1, {
+    yes: ["סיכמתם.", ["שלחו להם את מה שסוכם, כדי שתתחילו מאותו מקום:", deal], () => act(go("להעתיק את הסיכום", () => copy(deal, note, "הסיכום הועתק.")))],
+    change: ["הם רוצים את זה.", ["שנו את ההיקף, את המועד או את המחיר, ושלחו שוב. אם המחיר יורד, גם העבודה צריכה לרדת."], () => act(go("לשנות את ההצעה", () => show("price")))],
+    dear: ["אפשר להתחיל מחלק אחד.", ["שאלו אותם:", part], () => act(go("להעתיק את השאלה", () => copy(part, note, "השאלה הועתקה.")), also("להציע רק חלק", () => show("price")))],
+    no: ["כדאי לדעת למה.", ["שאלו אותם:", why], () => act(go("להעתיק את השאלה", () => copy(why, note, "השאלה הועתקה.")), plain("לכתוב לעוד מישהו", another))],
+    silence: ["שקט הוא עוד לא תשובה.", ["תנו לזה יומיים מיום השליחה, ואז שאלו איזה חלק הכי דחוף להם. הציעו רק אותו."], () => act(go("לשנות את ההצעה", () => show("price")), remind(() => note))],
+  });
   const [title, lines, buttons] = R1[S.news];
-  return [head(title), ...lines.map((x) => h("p", { className: x === more ? "said seen" : "lead" }, x)), buttons(), note];
+  return [head(title), ...lines.map((x) => h("p", { className: [more, may, part, why, deal].includes(x) ? "said seen" : "lead" }, x)), buttons(), note];
 }
 
 /* ---------- opening ---------- */
