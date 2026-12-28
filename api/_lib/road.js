@@ -21,14 +21,14 @@ How to read:
 
 aim: "job" only when they write that they look for a job and not for clients, otherwise "clients".
 
-noticed: one sentence of up to 18 words, in the plural ("בדקתם", "ישבתם"), that hands back to the writer one specific action from the text that made the difference and that people tend to skip over when they tell it. Name the action itself and what it came before or made possible in the text. No praise, no adjectives about the writer, no general lesson. When the text has no action, return "".
+noticed: one sentence of up to 18 words, in the plural ("בדקתם", "ישבתם"), that hands back to the writer one specific action from the text that made the difference and that people tend to skip over when they tell it. Name the action itself and what it came before or made possible in the text. No praise, no adjectives about the writer, no general lesson. The page also shows the quote of each option, so when the sentence would only say the same thing again, return "". When the text has no action, return "".
 
-options: one to three, the strongest first. Return a second or third only when it differs in what the client gets, not in wording. One good option is better than three.
-- name: what a person would call it when telling a friend, 2 to 6 words, a noun phrase. No slogan, no "פתרון", "ייעוץ", "אופטימיזציה", "אוטומציה" or "AI" unless nothing else says it. Example: "הצעת מחיר בכמה דקות".
+options: one to three, the strongest first. Return a second or third only when it differs in what the client gets, not in wording. One good option is better than three. When the work was shared and the text says what the writer's own part was, the first option is that part, something they can do alone.
+- name: what a person would call it when telling a friend, 2 to 6 words, a noun phrase. No slogan, no "פתרון", "ייעוץ", "אופטימיזציה", "אוטומציה" or "AI" unless nothing else says it. Example: "הצעת מחיר בכמה דקות". It and gives must fit every kind of buyer you list, so drop a word that belongs only to the one client in the story.
 - gives: what exists or works for the client at the end, starting with a noun, up to 14 words, one thing with a clear end, small enough for a first job. A free download, a post or a call is not something they get at the end.
 - basis: "did" when the writer already did this for someone, "shared" when the text says it was done with others ("בנינו", "הצוות", "יחד"), "new" when it is an idea or something only learned.
 - quote: the passage the option rests on, copied character for character, including mistakes, up to 140 characters, cut at a natural point. For "new", the passage with the idea.
-- deed: one sentence of up to 20 words in which the writer tells an acquaintance what they already did, in the first person and the past ("בניתי", "ליוויתי"). For "shared" keep the others in it ("יחד עם הצוות בניתי" or "בנינו"). Only facts from the text. Say for whom in general words, with no names. When the text says what changed, add it. Leave out anything private, about the writer or about the person helped: health, feelings, family, money trouble. Clear to someone who never heard the story, so no "לה", "אותם" or "זה" without what they stand for. For "new" return "".
+- deed: one sentence of up to 20 words in which the writer tells an acquaintance what they already did, in the first person and the past ("בניתי", "ליוויתי"). For "shared" the sentence must say "יחד עם" and with whom ("יחד עם הצוות בניתי"), or use a plural verb ("בנינו"), and then the writer's own part; without one of these it is thrown away. Only facts from the text. Say for whom in general words, with no names. When the text says what changed, add it. Leave out anything private, about the writer or about the person helped: health, feelings, family, money trouble. When the text does not show whether the writer is a man or a woman, use only past forms, which are the same for both. Clear to someone who never heard the story, so no "לה", "אותם" or "זה" without what they stand for. For "new" return "".
 - buyers: two or three kinds of people who get stuck in the same place and could decide to pay for it, the closest to the story first. Think of people the writer might already know, and prefer a small business or a private person over a large organisation, unless the story is about organisations.
   - who: up to 6 words, plural, without the definite article, so it can follow "גם ל". Example: "בעלי נגריות קטנות".
   - moment: what such a person says out loud on the day it bothers them, first person, up to 14 words, spoken Hebrew. Do not name the service, the tool or AI.
@@ -58,19 +58,26 @@ const digits = (x) => String(x).match(/\d+/g) || [];
 const FIRST_PERSON = /(?:^|\s)[א-ת]{2,}(?:תי|נו)(?=\s|,|$)/;
 const TOGETHER = /יחד|ביחד|(?:^|\s)[א-ת]{2,}נו(?=\s|,|$)/;
 /** Somewhere in the story the writer speaks about themselves. A story only about someone else proves nothing about them. */
-const OWN_VOICE = /(?:^|[\s"(])(?:ו|ש|כש)?(?:אני|אנחנו)(?=\s)|(?:^|[\s"(])[א-ת]{2,}(?:תי|נו)(?=[\s,.;:!?)"]|$)/;
+const OWN_VOICE = /(?:^|[\s"(])(?:ו|ש|כש)?(?:אני|אנחנו)(?=\s)|(?:^|[\s"(])[א-ת]{2,}(?:תי|נו)(?=[\s,.;:!?)"]|$)|(?:^|[.!?\n]\s*)(?:I|We|(?:Built|Made|Created|Helped|Wrote|Designed)(?! by))\s/;
 const DEFAULT_ASK = "ספרו על פעם אחת שעזרתם למישהו: מה הוא ניסה לעשות, ומה אתם עשיתם בשבילו?";
 
+/** "and it was not me who wrote it": groundedQuote knows the denial only without the "and" in front of it. */
+const DENIED = /(?:^|[\s,])[וש]לא\s+(?:אני\s+)?(?:עשיתי|בניתי|הכנתי|כתבתי|אספתי|יצרתי|עזרתי|צילמתי|ניהלתי|פיתחתי|הקמתי|עיצבתי)(?=[\s,.]|$)/;
+function grounded(quote, text) {
+  const q = groundedQuote(quote, text);
+  return q && !DENIED.test((text.match(/[^.!?;\n]+/g) || []).filter((x) => x.includes(quote.trim())).join(" ") || quote) ? q : null;
+}
 /**
- * groundedQuote reads whole sentences, so "my brother built it and I wrote all the texts" loses the half that is theirs.
+ * grounded reads whole sentences, so "my brother built it and I wrote all the texts" loses the half that is theirs.
  * This accepts such a half only when it speaks in the first person past, is clean on its own, is not opened by a
- * negation or a wish, and nothing after it takes it back.
+ * negation or a wish, and nothing after it takes it back. When the quote holds both halves, only the one from "I" on is kept.
  */
 function ownHalf(quote, text) {
-  const q = String(quote || "").trim(), at = text.indexOf(q);
-  if (q.length < 8 || at < 0 || !/(?:^|\s)ו?[א-ת]{2,}תי(?=\s|,|\.|$)/.test(q) || !groundedQuote(q, q)) return null;
+  const whole = String(quote || "").trim(), mine = whole.search(/(?<=(?:^|\s)ו?)אני\s/);
+  const q = mine > 0 ? whole.slice(mine) : whole, at = text.indexOf(whole) < 0 ? -1 : text.indexOf(whole) + Math.max(mine, 0);
+  if (q.length < 8 || at < 0 || !/(?:^|\s)ו?[א-ת]{2,}תי(?=\s|,|\.|$)/.test(q) || !grounded(q, q)) return null;
   const before = text.slice(0, at).split(/[\s,.;:]+/).filter(Boolean).slice(-3).join(" ");
-  if (/(?:^|\s)(?:לא|רוצה|רציתי|אולי|כאילו|חלמתי|אם|הלוואי|מתכנ[א-ת]+)(?:\s|$)/.test(before)) return null;
+  if (/(?:^|\s)[וש]?(?:לא|רוצה|רציתי|אולי|כאילו|חלמתי|אם|הלוואי|מתכנ[א-ת]+)(?:\s|$)/.test(before)) return null;
   return /בעצם|למעשה|לא אני|טעיתי/.test(text.slice(at + q.length, at + q.length + 90)) ? null : q;
 }
 
@@ -94,10 +101,10 @@ export function toRoad(answer, source) {
       .filter((b) => b.who && b.moment && b.question.endsWith("?") && honest(b.who + b.moment + b.question));
     const claims = basis === "did" || basis === "shared";
     if (claims && !OWN_VOICE.test(source)) { counts.dropped += 1; continue; }
-    const quote = claims ? groundedQuote(o?.quote, source) || ownHalf(o?.quote, source) || "" : quoteFound(o?.quote, source) ? String(o.quote).trim().slice(0, 200) : "";
+    const quote = claims ? grounded(o?.quote, source) || ownHalf(o?.quote, source) || "" : quoteFound(o?.quote, source) ? String(o.quote).trim().slice(0, 200) : "";
     if (!name || !gives || !honest(name + gives) || !buyers.length || !["did", "shared", "new"].includes(basis) || (claims && !quote)) { counts.dropped += 1; continue; }
     let deed = claims ? line(o.deed, 190) : "";
-    if (deed && !(honest(deed) && FIRST_PERSON.test(deed) && groundedQuote(deed, deed) && (basis !== "shared" || TOGETHER.test(deed)))) deed = "";
+    if (deed && !(honest(deed) && FIRST_PERSON.test(deed) && grounded(deed, deed) && (basis !== "shared" || TOGETHER.test(deed)))) deed = "";
     options.push({ id: "o" + (options.length + 1), name, gives, basis, quote, deed, buyers });
   }
   counts.kept = options.length;

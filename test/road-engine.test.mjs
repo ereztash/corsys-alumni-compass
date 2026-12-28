@@ -28,7 +28,23 @@ test("a number that the person did not write never reaches the page", () => {
 });
 test("a correction inside a sentence counts: the half that holds is taken, the half that was withdrawn is not", () => {
   const { text, answer } = answers["11_correction"], r = toRoad(answer, text);
-  assert.equal(r.route, "options"); assert.equal(r.options[0].basis, "did"); assert.ok(text.includes(r.options[0].quote));
+  assert.equal(r.route, "options"); assert.notEqual(r.options[0].basis, "new"); assert.ok(text.includes(r.options[0].quote));
+  assert.doesNotMatch(r.options[0].deed, /(?:^|\s)בניתי/);
+});
+test("a quote that holds someone else's half and the writer's half keeps only the writer's", () => {
+  const { text, answer } = answers["11_correction"], o = answer.options[0], half = "אני רק כתבתי את כל הטקסטים וצילמתי את הזרים";
+  const start = text.lastIndexOf(" בנה ", text.indexOf(half)), wide = text.slice(text.lastIndexOf(" ", start - 5) + 1, text.indexOf(half) + half.length);
+  assert.ok(wide.length > half.length + 4 && text.includes(wide));
+  const kept = toRoad(reply([{ ...o, quote: wide }]), text).options;
+  assert.equal(kept.length, 1); assert.equal(kept[0].quote, half);
+  const denied = "אתר לחנות של חבר. הוא אמר שזה שלי, ולא אני כתבתי את כל הטקסטים.";
+  for (const quote of ["הוא אמר שזה שלי, ולא אני כתבתי את כל הטקסטים", "אני כתבתי את כל הטקסטים"])
+    assert.equal(toRoad(reply([option({ quote })]), denied).route, "ask", quote);
+});
+test("a story that starts in English is heard as the writer's own, unless someone else built it", () => {
+  const { text, answer } = answers["16_mixed_english"];
+  assert.equal(toRoad(answer, text).route, "options");
+  assert.equal(toRoad(answer, text.replace(/^Built/, "Built by my brother,")).route, "ask");
 });
 test("work done together is never told as done alone", () => {
   const { text, answer } = answers["10_shared"], shared = toRoad(answer, text).options.find((o) => o.basis === "shared");
