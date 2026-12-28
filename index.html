@@ -21,22 +21,38 @@
 </ol></nav>
 <main id="main">
 <section id="story" aria-labelledby="story-h">
+<div class="work">
 <p class="for">לבוגרי קורסים ב-AI שמחפשים לקוח ראשון</p>
 <h1 id="story-h" tabindex="-1">ספרו על פעם אחת שעזרתם למישהו<i class="dot">.</i></h1>
-<p class="lead">מהסיפור נמצא מה אפשר להציע ולמי, ותצאו עם הודעה אחת מוכנה לשליחה. חינם, בלי הרשמה.</p>
+<p class="lead">מהסיפור נמצא מה ידעתם לעשות, מה אפשר להציע ולמי. בסוף תהיה לכם הודעה אחת מוכנה. חינם, בלי הרשמה.</p>
+<button class="plain narrow" id="see-example" type="button">לראות דוגמה</button>
 <form id="story-form" novalidate>
 <label for="story-text">מה הוא ניסה לעשות, ומה עשיתם בשבילו?</label>
 <p class="hint" id="story-hint">שתיים או שלוש שורות, עם AI או בלי. יש לכם כבר רעיון לשירות? כתבו אותו.</p>
 <textarea id="story-text" rows="5" maxlength="6000" aria-describedby="story-hint story-error"></textarea>
 <p class="error" id="story-error" role="alert"></p>
 <div id="ask" class="ask" hidden><label for="ask-text" id="ask-label"></label><textarea id="ask-text" rows="3" maxlength="1500"></textarea></div>
-<figure class="example"><figcaption>דוגמה</figcaption><blockquote>לחבר שלי יש מסעדה, והוא היה מזמין סחורה לפי תחושה וזורק המון. עשיתי לו טבלה שהוא ממלא בסוף היום, והיא אומרת לו כמה להזמין.</blockquote></figure>
 <details id="starts"><summary>לא יודעים איך להתחיל?</summary><p class="hint">בחרו התחלה והשלימו אותה:</p><div class="act"><button class="plain" type="button" data-start="לחבר שלי סידרתי">לחבר שלי סידרתי…</button><button class="plain" type="button" data-start="בעבודה הכנתי">בעבודה הכנתי…</button><button class="plain" type="button" data-start="אנשים מתקשרים אליי כדי לשאול">אנשים מתקשרים אליי כדי לשאול…</button></div></details>
 <div class="act"><button class="go" id="story-go" type="submit">למצוא מה להציע</button><button class="plain" id="story-stop" type="button" hidden>לעצור</button></div>
 <p class="status" id="story-status" role="status"></p>
 <p class="fine" id="story-privacy">הטקסט נשלח בלחיצה אל Claude, של חברת Anthropic, ולא נשמר אצלנו. כתבו בלי שמות ופרטים מזהים. <a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
 <button class="plain" id="story-alone" type="button">להמשיך בלי לשלוח, ולמלא לבד</button>
 </form>
+</div>
+<aside class="side" id="example" aria-labelledby="example-h">
+<h2 id="example-h" tabindex="-1">סיפור שהמצאנו, ומה שיצא ממנו</h2>
+<ol class="chain">
+<li data-from="yours"><h3>הסיפור</h3><p class="said">״לחבר שלי יש מסעדה, והוא היה מזמין סחורה לפי תחושה וזורק המון. עשיתי לו טבלה שהוא ממלא בסוף היום, והיא אומרת לו כמה להזמין.״</p></li>
+<li data-from="read"><h3>מה היה צריך לדעת בשביל זה</h3><p>להפוך החלטה שעושים לפי תחושה לרישום יומי קצר שנותן תשובה ברורה.</p></li>
+<li data-from="offered"><h3>מה להציע</h3><p>טבלה שאומרת כמה להזמין.</p></li>
+<li data-from="guess"><h3>למי</h3><p>בעלי מסעדות ובתי קפה קטנים.</p></li>
+<li data-from="offered"><h3>ההודעה</h3><div class="paper"><p>היי,
+בניתי לבעל מסעדה טבלה שממלאים בסוף היום, והיא אומרת כמה סחורה להזמין.
+אני רוצה להציע את זה לעוד אנשים, ורציתי לשאול אותך קודם:
+כמה סחורה נזרקה אצלך בשבוע שעבר, ואיך החלטת כמה להזמין?</p></div></li>
+</ol>
+<button class="plain narrow" id="to-story" type="button">לכתוב סיפור משלי</button>
+</aside>
 </section>
 <section id="view" aria-labelledby="view-h" hidden></section>
 <noscript><p class="error">הכלי צריך JavaScript כדי לעבוד.</p></noscript>
