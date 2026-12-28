@@ -34,5 +34,5 @@ test("model directions keep a stated AI capability visible without inventing a m
  const span="בניתי לוח משמרות לצוות.";const v={id:"m1",evidence:[span],deliverable:"לוח",buyer:"מנהלת",pain:"חוסרים",type:"single"};
  const used=x.f.assessCandidate(v,span+" השתמשתי ב-Claude כדי לנסח הודעות.");
  assert.equal(used.status,"clarify");assert.equal(used.variants.length,0);assert.match(used.reason,/ציינתם שימוש ב-AI/);assert.doesNotMatch(used.reason,/טרם זוהה/);
- for(const raw of [span,span+" לא למדתי ChatGPT."]){const r=x.f.assessCandidate(v,raw);assert.equal(r.status,"clarify");assert.match(r.reason,/טרם זוהה כלי AI/)}
+ for(const raw of [span,span+" לא למדתי ChatGPT."]){const r=x.f.assessCandidate(v,raw);assert.equal(r.status,"clarify");assert.match(r.reason,/אפשר לבחור איך לשלב כלי AI/);assert.doesNotMatch(r.reason,/ציינתם שימוש/)}
 });

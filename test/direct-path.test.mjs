@@ -43,7 +43,7 @@ test("nothing goes to the model on this route without consent",async()=>{
 const ctx=vm.createContext({priorActionPlan,priorOutcomeEnabled:()=>true});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,journeyOutput,callScript}",ctx);
 const starts=vm.runInContext(app.match(/const startsWithVerb=(.+);/)[1],vm.createContext({}));
-const ready=x=>Object.assign(ctx.f.journeyState({origin:"existing"}),{deliverable:"סדנה שבסופה יש לוח תוכן",buyer:"בעלות סטודיו",pain:ANSWER.pain,confirmed:true,supportMode:"grounded",supportEvidence:"בניתי לוח תוכן עם שתי בעלות סטודיו.",demand:"paid",ability:"tested",access:"direct",price:"1,200 שקל."},x);
+const ready=x=>Object.assign(ctx.f.journeyState({origin:"existing"}),{deliverable:"סדנה שבסופה יש לוח תוכן",buyer:"בעלות סטודיו",pain:ANSWER.pain,confirmed:true,supportMode:"grounded",supportEvidence:"בניתי לוח תוכן עם שתי בעלות סטודיו.",scopeConfirmed:true,demand:"paid",ability:"tested",access:"direct",price:"1,200 שקל."},x);
 test("the offer message stays whole when people type full stops, line breaks and ranges",()=>{
  const m=ctx.f.journeyOutput(ready()).msg;
  assert.equal(m,'היי, רציתי לחזור למה שדיברנו עליו. בניתי לוח תוכן עם שתי בעלות סטודיו. זה עדיין קורה אצלך: "'+ANSWER.pain+'"? אם כן, אפשר להתחיל בקטן: סדנה שבסופה יש לוח תוכן. המחיר: 1,200 שקל. מתאים לדבר על מקרה אחד אצלך ולראות מה כלול?');
@@ -94,8 +94,11 @@ test("browser: free text, a draft to edit, one case, and a message that opens in
   assert.equal(await run('document.querySelector(".direction-mine .quote").textContent'),TEXT);
   await press("זה כיוון שאני רוצה לבדוק");
   assert.match(await run('document.querySelector("#panel h2").textContent'),/למי אפשר לפנות/,"the case they told is not asked for again");
-  await press("כבר ביקשו ממני עזרה בזה");
-  await press("כבר הפקתי תוצר דומה בעצמי");await type("#j-price","1,200 שקל");
+  await press("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  await press("כבר ביקשו ממני עזרה בעניין");
+  await press("כבר הפקתי תוצר דומה בעצמי");assert.equal(await run('!!document.querySelector("#j-price")'),false);
+  await run('document.querySelector("#scope-confirmed").click()');
+  await type("#j-price","1,200 שקל");
   const msg=await run('document.querySelector("#j-outreach").value');
   assert.match(msg,/^היי, רציתי לחזור למה שדיברנו עליו\. ישבתי עם שתי בעלות סטודיו/);assert.match(msg,/המחיר: 1,200 שקל\./);
   await run('window.__opened=[];window.open=(...x)=>{window.__opened.push(x);return null}');
@@ -115,6 +118,25 @@ test("browser: free text, a draft to edit, one case, and a message that opens in
   assert.equal(sent.length,calls,"the name and the time are not sent anywhere");
   assert.equal(await run('document.querySelector(".resume-more").open'),false,"the long link stays folded");
   assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+  // Opening previous answers must not erase a hand-edited draft or an agreed scope.
+  await type("#j-outreach","נוסח אישי לבדיקה");
+  await press("חזרה");
+  assert.equal(await run('document.querySelector(".journey-question").dataset.gap'),"ability");
+  await press("כבר הפקתי תוצר דומה בעצמי");
+  assert.equal(await run('document.querySelector("#j-outreach").value'),"נוסח אישי לבדיקה");
+  assert.equal(await run('document.querySelector("#j-price").value'),"1,200 שקל");
+  await run('document.querySelector("#scope-confirmed").click()');
+  assert.equal(await run('!!document.querySelector("#j-price")'),false);
+  await press("עריכת התיאור");
+  assert.equal(await run('document.querySelector("#direction-text").value'),TEXT);
+  await press("חזרה לטיוטה הקיימת");
+  await type("#j-buyer","מנהלות בתי ספר");
+  await press("זה כיוון שאני רוצה לבדוק");
+  assert.equal(await run('document.querySelector(".journey-question").dataset.gap'),"access");
+  await press("אני מכיר/ה מישהו שיכול לחבר אותי");
+  assert.match(await run('document.querySelector("#j-outreach").value'),/מנהלות בתי ספר/);
+  assert.equal(await run('!!document.querySelector("#j-price,#scope-confirmed")'),false);
+  assert.equal(sent.length,1,"navigation never resubmits text");
   // The model is down: the person fills in the form alone, with what they wrote in front of them.
   answer=null;await enter();await type("#direction-text",TEXT);await press("לשלוח ל-Claude ולקבל ניסוח");await until('Boolean(document.querySelector("#j-deliverable"))');
   assert.match(await run('document.querySelector(".direction-note").textContent'),/Claude לא זמין/);assert.equal(await run('document.querySelector(".direction-mine").open'),true);

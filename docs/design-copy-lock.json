@@ -4,8 +4,8 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "authorizedChange": "23.12, owner mandate to close what would stop the first ten participants: a sentence that says a price in the talk, a continuation link, drafts that open with the person's own deed, a working experience button, the report shown first on return, and a true sentence about the language model. app.js rebaselined from 5a06381bacd20c17c1ba68eb2f95af8915b1fa61. 24.12, same mandate: engine.js instructions only. The first test starts with a conversation and nothing prepared, and shared work is named as shared. Two model readers on 65 directions from 45 invented cases: no severe attribution error, relevant 63 and 64, cheap first test 64 and 65 (before: 33 and 27 of 36). Model readers, not a human reader. engine.js rebaselined from 205f55fa1a1f.",
   "sourceFiles": {
-    "index.html": "bb20a0b051aad7b5f4266a5bbd8a0b63b766f954",
-    "app.js": "b649c6a0983ba33f9db49eac38eef3260dfcbb34",
+    "index.html": "2e110dcf445d00d5ed09db29d58b8f0c5f9d972a",
+    "app.js": "7321a65b992ec1230a34516e6ee423f2765b0f22",
     "api/_lib/engine.js": "9ecb0645688c0cf81d033d59b966665e00fbcedc"
   },
   "experiment": {
@@ -126,8 +126,13 @@
     "parentIndex": "bb20a0b051aad7b5f4266a5bbd8a0b63b766f954",
     "scope": "Direct path (25.12), separate branch, after one observed first use: a person who already has a service writes a few free lines and gets a draft to edit from the model, with consent and the same limits, instead of four empty fields; filling in alone and a model that is down keep the form. The offer message is rebuilt so typed full stops, ranges and line breaks stay whole, asks whether the need is still there instead of stating it for the reader, and opens in WhatsApp on a press. The one past case is asked only after the person says there is one. The price field says what to do without a fixed price. The calendar reminder comes first, speaks in words before the link, and the long link is folded. The ?ux=1 comparison keeps its own layout and wording. engine.js and index.html do not change; the new prompt is in api/_lib/direction.js. Merge only on the owner's word."
   },
-  "whoAndWhen": {
+  "p0Journey": {
     "parentApp": "a91bfc18b1b46cb63dec75be3cccac67693f0136",
+    "scope": "28.12. Owner requested P0 journey corrections following observed usability reviews. Separate access from demand, preserve edits and navigation, require scope before pricing, clarify AI mentions and distinguish outcomes from deliverables. Field acceptance remains pending.",
+    "indexWithoutMeasurement": "53dbf28a5e2769abce02a36617cf981f27de56d1"
+  },
+  "whoAndWhen": {
+    "parentApp": "0cb8a05df70ce9210cdcdf5116ee7ef28d44c0b6",
     "scope": "Who and when (28.12), on the owner's word, open to everyone: a person who does not send right away names who, a day and an hour, and gets a calendar entry that says so and holds the message. The question existed behind ?aarrr=1 only, and its file was not a readable calendar file. The question of what happened now comes two days after the time that was set. The name stays in the page and in the calendar file. The ?ux=1 comparison is unchanged. No prompt, schema, engine or index change."
   }
 }
