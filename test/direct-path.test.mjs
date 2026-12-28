@@ -66,7 +66,7 @@ test("browser: free text, a draft to edit, one case, and a message that opens in
   const path=new URL(q.url,"http://x").pathname,reply=(code,x)=>r.writeHead(code,{"content-type":"application/json"}).end(JSON.stringify(x));
   if(path==="/api/status")return reply(200,{connected:true,open:true,model:"test"});
   if(path==="/api/value"){let b="";q.on("data",x=>b+=x);q.on("end",()=>{const x=JSON.parse(b);sent.push(x);answer?reply(200,toDirection(answer,x.text)):reply(502,{error:"model"});});return;}
-  const file=resolve(root,"."+(path==="/"?"/index.html":path));if(!file.startsWith(resolve(root)+sep)||!existsSync(file)||!statSync(file).isFile())return r.writeHead(404).end();
+  const file=resolve(root,"."+(path==="/"?"/classic.html":path));if(!file.startsWith(resolve(root)+sep)||!existsSync(file)||!statSync(file).isFile())return r.writeHead(404).end();
   r.writeHead(200,{"content-type":mime[extname(file)]||"application/octet-stream"}).end(readFileSync(file));
  });
  await new Promise(r=>server.listen(0,"127.0.0.1",r));

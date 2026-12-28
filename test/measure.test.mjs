@@ -15,8 +15,8 @@ const lock = JSON.parse(read("docs/design-copy-lock.json").toString("utf8"));
 const TAG = '<script type="module" src="/measure.js"></script>';
 const good = () => ({ j: "0123456789ab", s: "synthetic", f: ["ux"], q: 0, e: [["arrive", "new", 0], ["screen", "input", 5]] });
 
-test("separation: removing the one measure tag gives the P0 index.html byte for byte", () => {
- const html = read("index.html").toString("utf8");
+test("separation: removing the one measure tag gives the P0 classic.html byte for byte", () => {
+ const html = read("classic.html").toString("utf8");
  assert.equal(html.split(TAG).length - 1, 1, "exactly one measure tag");
  assert.ok(html.indexOf(TAG) < html.indexOf('src="/app.js"'), "measure.js loads before app.js");
  assert.equal(blobSha(Buffer.from(html.replace(TAG, ""), "utf8")), lock.p0Journey.indexWithoutMeasurement);
@@ -152,7 +152,7 @@ test("every label the observer maps still exists verbatim in the app", () => {
  const all = [...LABELS.keys(), ...EXAMPLE_LABELS, ...PERSONAL_LABELS, REMAP_USE, REMAP_TEMPLATE_MARK, PRIOR_SAVE, NEXT_HEADING, FOCUS_PRACTICE, FOCUS_REVIEW, ...ACTION_PREFIXES.map(([p]) => p)];
  for (const label of all) assert.ok(app.includes(label), "missing in app.js: " + label);
  for (const [family, value] of LABELS.values()) assert.ok(FAMILIES[family].includes(value), family + ":" + value);
- for (const id of ["prior-purpose", "prior-response", "j-price", "route-discover", "route-existing"]) assert.ok(app.includes(id) || read("index.html").toString("utf8").includes(id), id);
+ for (const id of ["prior-purpose", "prior-response", "j-price", "route-discover", "route-existing"]) assert.ok(app.includes(id) || read("classic.html").toString("utf8").includes(id), id);
  for (const name of ['r.name="ux-decision"', 'r.name="early-access"']) assert.ok(app.includes(name) || read("decision-ux.js").toString("utf8").includes(name), name);
 });
 

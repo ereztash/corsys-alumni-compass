@@ -9,7 +9,7 @@ import {fileURLToPath} from "node:url";
 import {setTimeout as delay} from "node:timers/promises";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const css=readFileSync(join(root,"style.css"),"utf8");
-const html=readFileSync(join(root,"index.html"),"utf8");
+const html=readFileSync(join(root,"classic.html"),"utf8");
 test("mobile visual order agrees with source: value example before input",()=>{
  assert.ok(html.indexOf('class="example-sheet"')<html.indexOf('id="panel"'));
  assert.match(css,/\.hero-copy\{order:0\}\.example-sheet\{order:1;[^}]+\}\.panel\{order:2;/);
@@ -20,7 +20,7 @@ test("actual Chromium mobile and desktop layout: example, next action, input and
  const profile=mkdtempSync(join(tmpdir(),"compass-browser-"));
  const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".woff2":"font/woff2",".json":"application/json"};
  const server=createServer((req,res)=>{
-  const path=resolve(root,"."+new URL(req.url,"http://localhost").pathname.replace(/\/$/,"/index.html"));
+  const path=resolve(root,"."+new URL(req.url,"http://localhost").pathname.replace(/\/$/,"/classic.html"));
   if(!path.startsWith(resolve(root)+sep)||!existsSync(path)||!statSync(path).isFile()){res.writeHead(404).end();return;}
   res.writeHead(200,{"content-type":mime[extname(path)]||"application/octet-stream","content-security-policy":"default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"}).end(readFileSync(path));
  });

@@ -2,11 +2,13 @@ import Anthropic from "@anthropic-ai/sdk";
 import { inspectText } from "../privacy.js";
 import { EFFORT, MODEL, SCHEMA, SYSTEM, costUsd, parseAnswer, prepareText, toItems, userMessage, requestReserveUsd } from "./_lib/engine.js";
 import { DIRECTION_SCHEMA, DIRECTION_SYSTEM, toDirection } from "./_lib/direction.js";
+import { ROAD_SCHEMA, ROAD_SYSTEM, toRoad } from "./_lib/road.js";
 import { DAILY_BUDGET_USD, addSpend, allowVisitor, hashVisitor, spentToday, reserveSpend } from "./_lib/limits.js";
 
 /*
  * POST /api/value  { text }                     ->  { route, items, reason }
  * POST /api/value  { text, kind: "direction" }  ->  { route: "draft", draft } or { route: "clarify", reason }
+ * POST /api/value  { text, kind: "road" }       ->  { route: "options", noticed, options } or { route: "ask", ask }
  *
  * Reads a description of work experience with Claude and returns up to three directions,
  * each resting on a sentence the visitor wrote. With kind "direction" the visitor already has a
@@ -19,6 +21,11 @@ import { DAILY_BUDGET_USD, addSpend, allowVisitor, hashVisitor, spentToday, rese
 
 const MAX_BODY_BYTES = 64_000;
 const TIMEOUT_MS = 50_000;
+// The questions a page may ask besides discovery. "road" is the main page; "direction" serves classic.html.
+const KINDS = {
+  direction: { system: DIRECTION_SYSTEM, schema: DIRECTION_SCHEMA, shape: toDirection },
+  road: { system: ROAD_SYSTEM, schema: ROAD_SCHEMA, shape: toRoad },
+};
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -63,7 +70,7 @@ async function readInput(request, requireConsent = false) {
   try {
     const body = JSON.parse(raw);
     if (requireConsent && body?.consent !== true) return null;
-    if (body?.kind !== undefined && body.kind !== "direction") return null;
+    if (body?.kind !== undefined && !Object.hasOwn(KINDS, String(body.kind))) return null;
     const text = prepareText(body?.text);
     return text ? { text, kind: body.kind || "discovery" } : null;
   } catch {
@@ -86,7 +93,7 @@ async function handle(request, deps) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
   const input = await readInput(request, deps.requireConsent);
   if (!input) return json({ error: "bad_input" }, 400);
-  const { text, kind } = input, direction = kind === "direction";
+  const { text, kind } = input, asked = Object.hasOwn(KINDS, kind) ? KINDS[kind] : null;
   if (inspectText(text).findings.length) return json({error:"remove_identifiers"},400);
 
   const env = deps.env || process.env;
@@ -107,8 +114,8 @@ async function handle(request, deps) {
     const message = await client.messages.create({
       model: MODEL,
       max_tokens: 6000,
-      system: direction ? DIRECTION_SYSTEM : SYSTEM,
-      output_config: { effort: EFFORT, format: { type: "json_schema", schema: direction ? DIRECTION_SCHEMA : SCHEMA } },
+      system: asked ? asked.system : SYSTEM,
+      output_config: { effort: EFFORT, format: { type: "json_schema", schema: asked ? asked.schema : SCHEMA } },
       messages: [{ role: "user", content: userMessage(text) }],
     });
     usd = costUsd(MODEL, message.usage);
@@ -116,8 +123,9 @@ async function handle(request, deps) {
       outcome = message.stop_reason;
       return json({ error: "model" }, 502);
     }
-    if (direction) {
-      const result = toDirection(parseAnswer(message), text);
+    if (asked) {
+      const { counts: seen = null, ...result } = asked.shape(parseAnswer(message), text);
+      counts = seen;
       outcome = result.route;
       return result.route === "error" ? json({ error: "model" }, 502) : json(result);
     }

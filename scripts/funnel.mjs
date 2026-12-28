@@ -49,7 +49,7 @@ export const OUTCOMES = [
 // File sets behind the three versions every report names.
 export const VERSION_SETS = {
  engine: ["api/_lib/engine.js", "api/_lib/market-context.js", "api/_lib/limits.js", "api/value.js"],
- interface: ["index.html", "app.js", "style.css", "decision-ux.js", "interaction-ux.js", "journey-shell.js", "inference-trace.js", "tool-return.js", "transition-ownership.js", "privacy.js", "privacy.html"],
+ interface: ["classic.html", "app.js", "style.css", "decision-ux.js", "interaction-ux.js", "journey-shell.js", "inference-trace.js", "tool-return.js", "transition-ownership.js", "privacy.js", "privacy.html"],
  measurement: ["measure.js", "measure-codes.js", "api/event.js"],
 };
 

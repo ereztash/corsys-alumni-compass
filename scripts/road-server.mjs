@@ -1,0 +1,46 @@
+/*
+ * The site on this machine with the real server code and a stand-in for the model, for walks and browser tests.
+ *   node scripts/road-server.mjs [port] [delay ms]
+ * Answers come from test/road-answers.json: recorded answers of the model to invented stories, matched by the start of the
+ * story. A story with FAIL in it fails. GET /__calls tells how many times the model was asked.
+ */
+import { createServer } from "node:http";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { extname, join, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { makeHandler } from "../api/value.js";
+
+const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
+const HEADERS = Object.fromEntries(JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).headers[0].headers.map((h) => [h.key, h.value]));
+
+export function startServer({ port = 0, delay = 0 } = {}) {
+  const recorded = Object.values(JSON.parse(readFileSync(join(root, "test/road-answers.json"), "utf8")));
+  const state = { calls: 0, delay };
+  const client = { messages: { create: async ({ messages }) => {
+    state.calls += 1;
+    await new Promise((r) => setTimeout(r, state.delay));
+    const text = messages[0].content;
+    if (text.includes("FAIL")) throw new Error("stand-in failure");
+    const place = (x) => text.lastIndexOf(JSON.stringify(x.text.slice(0, 40)).slice(1, -1));
+    const hit = recorded.filter((x) => place(x) >= 0).sort((x, y) => place(x) - place(y)).at(-1);
+    const answer = hit ? hit.answer : { route: "ask", aim: "clients", ask: "למי עזרתם, ומה עשיתם בשבילו?", noticed: "", options: [] };
+    return { stop_reason: "end_turn", usage: { input_tokens: 2000, output_tokens: 900 }, content: [{ type: "text", text: JSON.stringify(answer) }] };
+  } } };
+  const handle = makeHandler({ client, env: {}, requireConsent: true });
+  const server = createServer(async (req, res) => {
+    const path = new URL(req.url, "http://localhost").pathname;
+    if (path === "/__calls") { res.end(String(state.calls)); return; }
+    if (path === "/api/value") {
+      const chunks = []; for await (const c of req) chunks.push(c);
+      const answer = await handle(new Request("http://" + req.headers.host + path, { method: "POST", headers: { ...req.headers, "x-forwarded-for": "test-" + state.calls }, body: Buffer.concat(chunks) }));
+      if (res.destroyed) return;
+      res.writeHead(answer.status, { "content-type": "application/json" }); res.end(await answer.text()); return;
+    }
+    const file = resolve(root, "." + (path === "/" ? "/index.html" : path));
+    if (!file.startsWith(resolve(root) + sep) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { ...HEADERS, "content-type": TYPES[extname(file)] || "application/octet-stream", "cache-control": "no-store" }); res.end(readFileSync(file));
+  });
+  return new Promise((done) => server.listen(port, "127.0.0.1", () => done({ server, state, url: "http://127.0.0.1:" + server.address().port + "/" })));
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log((await startServer({ port: Number(process.argv[2]) || 4322, delay: Number(process.argv[3]) || 1500 })).url);
