@@ -43,7 +43,7 @@ p{margin:0 0 16px}
 label,legend{display:block;font-weight:600;padding:0;margin-block-end:4px}
 fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}
 legend{font:500 22px/1.35 var(--serif);margin-block-end:8px}
-.hint{color:var(--muted);font-size:15px;line-height:1.5;margin-block-end:8px}
+.hint{color:var(--muted);font-size:15px;line-height:1.5;margin-block-end:12px}
 textarea,input[type=text],input[type=date],input[type=time]{display:block;width:100%;min-width:0;max-width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--edge);border-radius:4px;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans)}
 /* A field grows with its text, so a line is never cut in the middle. Where the browser cannot, the rows of each field hold. */
 textarea{resize:vertical;field-sizing:content;min-height:80px;max-height:60vh}
@@ -79,6 +79,7 @@ input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{bor
 .chain p.said{color:var(--ink)}
 .chain .skill>p{font:500 22px/1.4 var(--serif)}
 .chain .fix{padding-block:4px 12px}
+.chain .fix .hint{margin-block-end:12px}
 .fix .field{margin-block-end:0}
 .fix .field+.field,.fix .act{margin-block-start:16px}
 .fix .plain{margin-inline-start:8px;font-size:16px}

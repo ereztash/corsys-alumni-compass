@@ -94,6 +94,7 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
     await t.test("while something is being corrected there is one thing to press, and giving up puts back exactly what was there", async () => {
       await start(); await tell(story("26_example")); await arrive("אפשר להציע"); const main = () => p.run("[...document.querySelectorAll('#view .go')].filter(b=>b.checkVisibility()).map(b=>b.textContent)");
       assert.deepEqual(await main(), ["זה מתאים, הלאה"]); const was = await part("skill"); await fix("skill"); assert.deepEqual(await main(), ["לשמור"]);
+      assert.ok(await p.run("document.querySelector('#o-skill').getBoundingClientRect().top-document.querySelector('#o-skill').parentElement.querySelector('.hint').getBoundingClientRect().bottom") >= 8, "the focus ring does not cover the line above it");
       await p.type("o-skill", "משהו אחר לגמרי"); await p.press("ביטול"); assert.deepEqual(await part("skill"), was); assert.deepEqual(await main(), ["זה מתאים, הלאה"]); assert.equal(await p.run("document.activeElement.dataset.fix"), "skill");
       await fix("skill"); await p.type("o-skill", "לגרום לצוות להתמיד"); await p.press("לשמור"); await fix("skill"); await p.type("o-skill", "טעות"); await p.press("ביטול"); assert.match((await part("skill")).text, /להתמיד/, "an earlier correction is not lost");
       const first = await p.title(); await p.press("לשנות את השם"); await p.type("o-name", "שם אחר"); await p.press("ביטול"); assert.equal(await p.title(), first); assert.match((await part("skill")).text, /להתמיד/);
