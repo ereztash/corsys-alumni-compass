@@ -9,9 +9,11 @@ const ctx=vm.createContext({priorActionPlan,priorOutcomeEnabled:()=>true});
 vm.runInContext(app.slice(app.indexOf("const journeyState="),app.indexOf("function groupVisualMap("))+";globalThis.f={journeyState,journeyOutput,callScript,callText,ownDeed}",ctx);
 const f=ctx.f,state=(extra={})=>Object.assign(f.journeyState({origin:"existing",buyer:"מנהלות מרפאה",deliverable:"סדר תזכורות לשבוע אחד",pain:"תורים שמתבטלים ברגע האחרון"}),{confirmed:true,supportMode:"grounded",supportEvidence:"סידרתי יומן תורים במרפאה. זה עזר לצוות.",access:"direct",demand:"unknown",ability:"untested",purpose:"offer",aiUse:""},extra);
 const reported=(j,response)=>Object.assign(j,{priorAction:{scope:[j.buyer,j.pain,j.deliverable],purpose:"offer",response,status:"reported_sent"}});
-test("the talk has a sentence that says a price, left open until one is written",()=>{
- const c=f.callScript(state());assert.equal(c.open,true);assert.match(c.ask,/מתי זה קרה/);assert.match(c.say,/סדר תזכורות לשבוע אחד\. המחיר הוא ____\. מתאים לך\?/);
- assert.match(f.callText(c),/קודם שואלים[\s\S]*אם עלה מקרה אמיתי/);
+test("talk asks about scope first and quotes a price only for a defined offer",()=>{
+ const c=f.callScript(state());assert.equal(c.open,true);assert.match(c.ask,/מתמודדים/);assert.match(c.say,/עבור כמה אנשים ועד מתי/);
+ assert.doesNotMatch(f.callText(c),/מחיר|____/);
+ const scoped=f.callScript(state({demand:"asked",ability:"tested",scopeConfirmed:true,price:"450"}));
+ assert.equal(scoped.open,false);assert.match(f.callText(scoped),/סדר תזכורות לשבוע אחד[.] המחיר הוא 450/);
 });
 test("no price sentence when practising, with no contact, or with no defined buyer",()=>{
  for(const x of [{supportMode:"practice"},{access:"none"},{confirmed:false}])assert.equal(f.callScript(state(x)),null,JSON.stringify(x));
