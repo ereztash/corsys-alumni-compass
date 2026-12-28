@@ -9,6 +9,9 @@ const answers = JSON.parse(readFileSync(new URL("./road-answers.json", import.me
 const story = (name) => answers[name].text;
 if (process.env.COMPASS_REQUIRE_BROWSER === "1") test("a browser is available", () => assert.ok(chrome));
 
+/* Some systems draw a date field wider than others. The page must hold either way. */
+const WIDER = `(()=>{const s=new CSSStyleSheet();s.replaceSync("input::-webkit-datetime-edit{padding-inline-end:70px}");document.adoptedStyleSheets=[s];return true})()`;
+
 test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome unavailable" }, async (t) => {
   const site = await startServer(), p = await openChrome();
   const calls = () => site.state.calls;
@@ -133,7 +136,7 @@ test("the road in a real browser", { timeout: 170000, skip: !chrome && "Chrome u
       for (const width of [320, 375, 390, 430, 768, 1280, 1440]) {
         await p.size(width); const check = async (where) => { const r = await p.run(look); assert.deepEqual(r, { wide: 0, cut: [], small: [], nameless: [], labels: 0 }, where + " at " + width); };
         await start(); await check("story"); await tell(story("08_projects_vary")); await arrive("מה מזה"); await p.pick("options", "o1"); await check("offer"); await p.press("הלאה"); await arrive("יכול לעזור"); await p.pick("buyers", "b0"); await p.pick("link", "asked"); await check("who");
-        await p.press("לכתוב את ההודעה"); await arrive("הצעה אחת"); await p.press("לא עכשיו? לקבוע ביומן מתי"); await check("message"); assert.ok(await p.run("document.querySelector('#msg').scrollHeight<=document.querySelector('#msg').clientHeight+2"), "the whole message is visible at " + width);
+        await p.press("לכתוב את ההודעה"); await arrive("הצעה אחת"); await p.press("לא עכשיו? לקבוע ביומן מתי"); await check("message"); await p.run(WIDER); await check("message, with date fields drawn wide"); assert.ok(await p.run("document.querySelector('#msg').scrollHeight<=document.querySelector('#msg').clientHeight+2"), "the whole message is visible at " + width);
       }
     });
     assert.deepEqual(p.problems, [], "no script error and nothing blocked by the security policy");

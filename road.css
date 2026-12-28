@@ -38,7 +38,7 @@ label,legend{display:block;font-weight:600;padding:0;margin-block-end:4px}
 fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}
 legend{font:500 22px/1.35 var(--serif);margin-block-end:8px}
 .hint{color:var(--muted);font-size:15px;line-height:1.5;margin-block-end:8px}
-textarea,input[type=text],input[type=date],input[type=time]{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--edge);border-radius:4px;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans)}
+textarea,input[type=text],input[type=date],input[type=time]{display:block;width:100%;min-width:0;max-width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--edge);border-radius:4px;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans)}
 textarea{resize:vertical}
 input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{border-color:var(--alert);border-width:2px}
 .field{margin-block-end:20px}
@@ -87,7 +87,8 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .later>.hint{margin-block-start:4px}
 .part{margin-block-start:32px;padding-block-start:24px;border-block-start:1px solid var(--rule)}
 .two+details{margin-block:0 16px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:0 12px}
+.two>*{min-width:0}
 dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}
 
 footer{margin-block-start:auto;background:var(--ink);color:#E3E2EA;font-size:15px}
