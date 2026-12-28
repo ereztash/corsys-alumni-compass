@@ -128,7 +128,7 @@ document.addEventListener("input", follow);
 function busy(on) {
   $("story-go").disabled = on; $("story-stop").hidden = !on;
   $("story-text").readOnly = on; $("ask-text").readOnly = on;
-  $("story-go").textContent = on ? "קורא את מה שכתבתם" : MODEL ? "למצוא מה להציע" : "להמשיך";
+  $("story-go").textContent = on ? "Claude קורא את מה שכתבתם" : MODEL ? "למצוא מה להציע" : "להמשיך";
 }
 const WAIT = "זה לוקח בדרך כלל 10 עד 20 שניות.";
 /** The one place that sends anything. Returns nothing when a newer request took its place. */
