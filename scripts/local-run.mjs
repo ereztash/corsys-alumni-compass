@@ -79,15 +79,23 @@ function runCli(user) {
 }
 
 const cases = JSON.parse(readFileSync(casesFile, "utf8"));
-const results = await Promise.all(
-  Object.entries(cases).map(async ([name, raw]) => {
-    const text = prepareText(raw);
-    if (!text) return { name, error: "too_short" };
-    const run = await runCli(userMessage(text));
-    const shaped = run.answer ? asked.shape(run.answer, text) : null;
-    return { name, seconds: run.seconds, usd: run.usd, error: run.error, raw: run.answer, ...shaped };
+// Every call is a process of its own, so only a few run together.
+const waiting = Object.entries(cases);
+const results = [];
+await Promise.all(
+  Array.from({ length: 3 }, async () => {
+    for (let next = waiting.shift(); next; next = waiting.shift()) results.push(await one(next));
   }),
 );
+results.sort((x, y) => x.name.localeCompare(y.name));
+
+async function one([name, raw]) {
+  const text = prepareText(raw);
+  if (!text) return { name, error: "too_short" };
+  const run = await runCli(userMessage(text));
+  const shaped = run.answer ? asked.shape(run.answer, text) : null;
+  return { name, seconds: run.seconds, usd: run.usd, error: run.error, raw: run.answer, ...shaped };
+}
 
 mkdirSync("runs_local", { recursive: true });
 const file = path.join("runs_local", `${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
@@ -100,10 +108,9 @@ for (const r of results) {
   if (r.counts) console.log(`returned=${r.counts.returned} kept=${r.counts.kept} dropped=${r.counts.dropped} quotes_dropped=${r.counts.quotes_dropped}`);
   if (r.reason) console.log(`reason: ${r.reason}`);
   if (r.ask) console.log(`ask: ${r.ask}`);
-  if (r.noticed) console.log(`noticed: ${r.noticed}`);
   for (const o of r.options || []) {
-    console.log(`- [${o.basis}] ${o.name} | ${o.gives}\n  quote: ${o.quote}\n  deed: ${o.deed || "-"}`);
-    for (const b of o.buyers) console.log(`    ${b.who} | ${b.moment} | ${b.question}`);
+    console.log(`- [${o.basis}] ${o.name} | ${o.gives}\n  quote: ${o.quote}\n  deed: ${o.deed || "-"}\n  skill: ${o.skill || "-"}\n  problem: ${o.told ? "(told) " : ""}${o.problem || "-"}`);
+    for (const b of o.buyers) console.log(`    ${b.who} | ${b.moment} | ${b.question} | ${b.assumes || "-"}${b.decides ? " | " + b.decides : ""}`);
   }
   for (const it of r.items || []) {
     console.log(`- ${it.title}\n  offer: ${it.deliverable}\n  buyer: ${it.buyer}\n  loss: ${it.loss}\n  quote: ${it.span}`);

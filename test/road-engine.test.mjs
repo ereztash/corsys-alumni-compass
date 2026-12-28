@@ -6,9 +6,9 @@ import { makeHandler } from "../api/value.js";
 
 const answers = JSON.parse(readFileSync(new URL("./road-answers.json", import.meta.url), "utf8"));
 const story = "חברה ביקשה ממני סדר בהזמנות של המאפייה. עשיתי לה רשימה אחת לכל היום. היא השתמשה בה שבוע.";
-const buyer = { who: "בעלי מאפיות", moment: "שוב שכחתי הזמנה", question: "מתי בפעם האחרונה נשכחה אצלך הזמנה, ומה קרה?" };
-const option = (x = {}) => ({ name: "רשימת הזמנות יומית", gives: "רשימה אחת עם כל ההזמנות של היום", basis: "did", quote: "עשיתי לה רשימה אחת לכל היום", deed: "עשיתי למאפייה רשימה אחת לכל ההזמנות של היום", buyers: [buyer], ...x });
-const reply = (options, x = {}) => ({ route: "options", aim: "clients", ask: "", noticed: "", options, ...x });
+const buyer = { who: "בעלי מאפיות", moment: "שוב שכחתי הזמנה", question: "מתי בפעם האחרונה נשכחה אצלך הזמנה, ומה קרה?", assumes: "הזמנות נשכחות אצלם לפחות פעם בשבוע", decides: "" };
+const option = (x = {}) => ({ name: "רשימת הזמנות יומית", gives: "רשימה אחת עם כל ההזמנות של היום", basis: "did", quote: "עשיתי לה רשימה אחת לכל היום", deed: "עשיתי למאפייה רשימה אחת לכל ההזמנות של היום", skill: "", problem: "", problem_quote: "", buyers: [buyer], ...x });
+const reply = (options, x = {}) => ({ route: "options", aim: "clients", ask: "", options, ...x });
 
 test("what was done needs the person's own words behind it", () => {
   assert.equal(toRoad(reply([option()]), story).options[0].basis, "did");
@@ -49,6 +49,37 @@ test("a story that starts in English is heard as the writer's own, unless someon
 test("work done together is never told as done alone", () => {
   const { text, answer } = answers["10_shared"], shared = toRoad(answer, text).options.find((o) => o.basis === "shared");
   assert.ok(shared); assert.match(shared.deed, /יחד|ביחד|עם /);
+});
+test("the problem is quoted only when the story tells it, whole and in the writer's words", () => {
+  const told = "חברה ביקשה ממני סדר. הזמנות נשכחו לה כל שבוע, כי הכול היה בוואטסאפ. עשיתי לה רשימה אחת לכל היום.";
+  const one = (x) => toRoad(reply([option({ problem: "הזמנות הלכו לאיבוד", ...x })]), told).options[0];
+  const quoted = one({ problem_quote: "הזמנות נשכחו לה כל שבוע" }); assert.equal(quoted.told, true); assert.equal(quoted.problem, "הזמנות נשכחו לה כל שבוע");
+  // A sentence that was never written, the tail of one, a piece that begins inside a word, and the quote about the work itself.
+  for (const problem_quote of ["הלקוחות שלה כעסו עליה מאוד", "כי הכול היה בוואטסאפ", "זמנות נשכחו לה כל שבוע", "עשיתי לה רשימה אחת לכל היום", ""]) {
+    const o = one({ problem_quote }); assert.equal(o.told, false, problem_quote); assert.equal(o.problem, "הזמנות הלכו לאיבוד", problem_quote);
+  }
+  assert.equal(one({ problem: "אבדו לה 40 הזמנות", problem_quote: "" }).problem, "", "a number nobody wrote drops the sentence, and the offer stays");
+});
+test("what someone knew how to do is about the ability: a sentence about the past, a number or an idea has none", () => {
+  const skill = "לרכז בקשות מכמה מקומות לרשימה אחת", one = (x, text = story) => toRoad(reply([option(x)]), text).options[0];
+  assert.equal(one({ skill }).skill, skill);
+  assert.equal(one({ skill: "עשיתי רשימה אחת לכל היום" }).skill, ""); assert.equal(one({ skill: "לקצר את העבודה ב-30 אחוז" }).skill, "");
+  assert.equal(one({ skill, basis: "new", quote: "חברה ביקשה ממני סדר", deed: "" }).skill, "", "an idea was not done yet, so nothing was shown");
+});
+test("the open guess and who approves come through, and a number nobody wrote drops only them", () => {
+  const people = (x) => toRoad(reply([option({ buyers: [{ ...buyer, ...x }] })]), story).options[0].buyers[0];
+  assert.equal(people({}).assumes, buyer.assumes); assert.equal(people({ decides: "מנהלת הרשת" }).decides, "מנהלת הרשת");
+  const loose = people({ assumes: "80 אחוז מהם שוכחים הזמנות" }); assert.equal(loose.assumes, ""); assert.equal(loose.question, buyer.question);
+});
+test("a Hebrew abbreviation keeps its mark, quotation marks go, and a word that came out broken is not shown", () => {
+  const one = (gives) => toRoad(reply([option({ gives })]), story);
+  assert.equal(one('סיכום לעו"ד ולרו"ח').options[0].gives, "סיכום לעו״ד ולרו״ח");
+  assert.equal(one('רשימה שנקראת "היום" אצלם').options[0].gives, "רשימה שנקראת היום אצלם");
+  assert.equal(one("רשימה של ההזמinות של היום").route, "ask");
+});
+test("a correction under the story is read as the writer's own", () => {
+  const { text, answer } = answers["27_corrected"], o = toRoad(answer, text).options[0];
+  assert.match(text, /\nתיקון שלי\. מה ידעתי לעשות: /); assert.match(o.skill, /להתמיד/); assert.match(o.buyers[0].question, /הצוות/); assert.equal(o.told, true);
 });
 test("an idea stays an idea", () => {
   const { text, answer } = answers["25_idea_only"], o = toRoad(answer, text).options[0];

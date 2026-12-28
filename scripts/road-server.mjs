@@ -23,8 +23,10 @@ export function startServer({ port = 0, delay = 0 } = {}) {
     const text = messages[0].content;
     if (text.includes("FAIL")) throw new Error("stand-in failure");
     const place = (x) => text.lastIndexOf(JSON.stringify(x.text.slice(0, 40)).slice(1, -1));
-    const hit = recorded.filter((x) => place(x) >= 0).sort((x, y) => place(x) - place(y)).at(-1);
-    const answer = hit ? hit.answer : { route: "ask", aim: "clients", ask: "למי עזרתם, ומה עשיתם בשבילו?", noticed: "", options: [] };
+    // The same story with a correction under it has a recorded answer of its own.
+    const fixed = (x) => x.includes("תיקון שלי."), fits = (x) => (fixed(x.text) === fixed(text) ? 1 : 0);
+    const hit = recorded.filter((x) => place(x) >= 0).sort((x, y) => place(x) - place(y) || fits(x) - fits(y)).at(-1);
+    const answer = hit ? hit.answer : { route: "ask", aim: "clients", ask: "למי עזרתם, ומה עשיתם בשבילו?", options: [] };
     return { stop_reason: "end_turn", usage: { input_tokens: 2000, output_tokens: 900 }, content: [{ type: "text", text: JSON.stringify(answer) }] };
   } } };
   const handle = makeHandler({ client, env: {}, requireConsent: true });

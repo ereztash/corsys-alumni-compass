@@ -8,7 +8,7 @@ import { DAILY_BUDGET_USD, addSpend, allowVisitor, hashVisitor, spentToday, rese
 /*
  * POST /api/value  { text }                     ->  { route, items, reason }
  * POST /api/value  { text, kind: "direction" }  ->  { route: "draft", draft } or { route: "clarify", reason }
- * POST /api/value  { text, kind: "road" }       ->  { route: "options", noticed, options } or { route: "ask", ask }
+ * POST /api/value  { text, kind: "road" }       ->  { route: "options", options } or { route: "ask", ask }
  *
  * Reads a description of work experience with Claude and returns up to three directions,
  * each resting on a sentence the visitor wrote. With kind "direction" the visitor already has a
