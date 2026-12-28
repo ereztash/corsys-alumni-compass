@@ -183,24 +183,19 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
   assert.equal((await lensState()).view,"access");assert.equal((await lensState()).slot,"2");await visual("access390");
   const beforeAccess=await lensState();
-  await evaluate('document.querySelectorAll(".journey-question .journey-choice")[2].dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}))');
+  await evaluate('document.querySelectorAll(".journey-question .journey-choice")[1].dispatchEvent(new PointerEvent("pointerenter",{pointerType:"mouse"}))');
   assert.equal(await evaluate('document.querySelector(".clarity-lens").dataset.inspect'),"3");
-  assert.match(await evaluate('document.querySelectorAll(".journey-question .journey-choice")[2].querySelector(".choice-consequence").textContent'),/היכרות/);
+  assert.match(await evaluate('document.querySelectorAll(".journey-question .journey-choice")[1].querySelector(".choice-consequence").textContent'),/היכרות/);
   assert.deepEqual(await lensState(),beforeAccess);
-  await evaluate('document.querySelectorAll(".journey-question .journey-choice")[2].dispatchEvent(new PointerEvent("pointerleave",{pointerType:"mouse"}))');
+  await evaluate('document.querySelectorAll(".journey-question .journey-choice")[1].dispatchEvent(new PointerEvent("pointerleave",{pointerType:"mouse"}))');
   assert.equal(await evaluate('document.querySelector(".clarity-lens").hasAttribute("data-inspect")'),false);
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.equal((await lensState()).view,"ready");assert.equal((await lensState()).labels[3],"בירור צורך");await visual("ready390");
   assert.equal(await evaluate('[...document.querySelectorAll(".clarity-context .clarity-name")].filter(n=>n.getBoundingClientRect().height>0).length'),4,"the four stations are visible without a press");
   t.diagnostic("visual ready draft top="+await evaluate('Math.round(document.querySelector("#j-outreach").getBoundingClientRect().top)'));
-  // The price is said in the conversation: typing it changes that sentence only, never the message.
-  assert.equal(await evaluate('document.querySelector("#call-price").getBoundingClientRect().height>=44'),true);
-  const messageBefore=await evaluate('document.querySelector("#j-outreach").value');
-  await fill("call-price","450 שקל.");
-  assert.match(await evaluate('document.querySelector("#call-say").textContent'),/המחיר הוא 450 שקל\. מתאים לך/);
-  assert.equal(await evaluate('document.querySelector("#j-outreach").value'),messageBefore);
-  await fill("call-price","");
-  assert.match(await evaluate('document.querySelector("#call-say").textContent'),/המחיר הוא ____/);
+  assert.equal(await evaluate('!!document.querySelector("#call-price,#scope-confirmed")'),false);
+  assert.match(await evaluate('document.querySelector("#call-say").textContent'),/מי מאשר/);
   const result=await evaluate('({text:document.querySelector("#panel").innerText, draft:document.querySelector("#j-outreach")?.value, price:!!document.querySelector("#j-price")})');
   assert.match(result.text,/שיחת בירור או היכרות לפני מכירה/);
   assert.match(result.text,/למה זה הצעד הבא/);
@@ -218,7 +213,7 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await click("לערוך את הכיוון");
   await fill("j-buyer","");
   await click("זה כיוון שאני רוצה לבדוק");
-  await click("אני רוצה קודם להבין מה הלקוח צריך");
+  assert.equal((await lensState()).view,"buyer");
   await click("אין לי עדיין קהל");
   const unknown=await evaluate('({text:document.querySelector("#panel").innerText,draft:!!document.querySelector("#j-outreach"),price:!!document.querySelector("#j-price")})');
   assert.match(await evaluate('document.querySelector(".journey-map").textContent'),/טרם הוגדר קהל ממוקד/);
@@ -240,6 +235,7 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await click("זה כיוון שאני רוצה לבדוק");
   await click("אני רוצה קודם להבין מה הלקוח צריך");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.match(await evaluate('document.querySelector("#panel").innerText'),/טיוטת מדריך עם ChatGPT/);
   await evaluate('document.querySelector(".more-fold").open=true;document.querySelector(".support-basis.clarity-secondary").open=true;document.querySelector(".discovery-reflection").open=true');
   assert.match(await evaluate('document.querySelector(".discovery-reflection").innerText'),/הדרכה בלבד/);
@@ -523,6 +519,7 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await click("זה כיוון שאני רוצה לבדוק");
   await click("אני רוצה קודם להבין מה הלקוח צריך");
   await click("אני מכיר/ה אדם מהקהל שיכול לדבר איתי");
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.equal(await evaluate('document.querySelector(".journey-question").dataset.gap'),"ready");
   await evaluate('document.querySelector(".prior-action").open=true;document.querySelector("#prior-purpose").value="feedback";document.querySelector("#prior-purpose").dispatchEvent(new Event("change"))');
   await click("לעדכן לפי הפנייה שכבר ביצעתי");
@@ -781,8 +778,9 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   await fill("j-deliverable","סדר תזכורות לשבוע אחד");await fill("j-pain","תורים שמתבטלים ברגע האחרון");await fill("j-buyer","מנהלות מרפאה קטנה");
   await click("זה כיוון שאני רוצה לבדוק");await fill("j-supportEvidence","סידרתי יומן תורים במרפאה.");await click("כן, יש לי ניסיון רלוונטי שאוכל לספר עליו");
   await evaluate('[...document.querySelectorAll("#panel button")].find(b=>b.textContent.startsWith("אני מכיר/ה אדם מהקהל")).click()');
+  await click("עדיין אין לי עדות שהבעיה קיימת אצל קונה");
   assert.equal(await evaluate('document.querySelector(".prior-action").open'),false);
-  assert.match(await evaluate('document.querySelector("#call-say").textContent'),/המחיר הוא ____/);
+  assert.match(await evaluate('document.querySelector("#call-say").textContent'),/מי מאשר/);
   assert.equal(await evaluate('Boolean(document.querySelector("#j-price"))'),false);
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async x=>{window.__link=x}}});[...document.querySelectorAll(".resume-link button")].find(b=>b.textContent==="העתקת קישור להמשך").click()');
   for(let i=0;i<30&&!(await evaluate('Boolean(window.__link)'));i++)await delay(100);
@@ -793,7 +791,7 @@ const localUrl=url+"?model=0" // The model is on by default since 22.12; local-p
   assert.equal(await evaluate('document.querySelector(".prior-action").open'),true);
   assert.match(await evaluate('document.querySelector("#j-outreach").value'),/^היי, סידרתי יומן תורים במרפאה\./);
   await evaluate('document.querySelector("#prior-response").value="meeting"');await click("לעדכן לפי הפנייה שכבר ביצעתי");
-  await fill("j-price","450");assert.match(await evaluate('document.querySelector("#call-say").textContent'),/המחיר הוא 450\. מתאים לך/);
+  assert.equal(await evaluate('!!document.querySelector("#j-price")'),false,"a meeting alone does not establish scope");
   await open(back.slice(0,-20),".resume-failed");
   assert.ok(await evaluate('Boolean(document.querySelector("#route-existing"))'),"a broken link still leaves the entry usable");
   t.diagnostic("UX pilot browser passed: 320/390/1280, both routes, missing evidence, hold/stop, source and consent review, local fallback");

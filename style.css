@@ -1200,3 +1200,13 @@ body:has(#intro[hidden]) .footer-links a:is([href*="insights"],[href*="linkedin.
 /* The one case is typed under "yes"; its button is the only filled one in that box. */
 .support-basis .support-case button.primary{justify-content:center;text-align:center;background:var(--ink);border-color:var(--ink);color:#fff}
 .support-basis .support-case button.primary:not(:disabled):hover{background:#2E2D44;border-color:#2E2D44}
+
+/* Public journey controls stay in normal flow on narrow screens. */
+.p0-nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;margin-block:.25rem .75rem}
+.p0-nav .text-action,.p0-back{min-height:44px;margin:0;padding:.35rem .2rem;width:auto}
+.scope-choice{display:flex;align-items:center;gap:.75rem;cursor:pointer;min-height:44px}
+.scope-choice input[type=checkbox]{width:1.25rem;height:1.25rem;flex:none;accent-color:var(--accent,#08695e)}
+.call-script summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+.model-wait::before{content:"";display:block;width:1.5rem;height:1.5rem;border:3px solid #b9dbd7;border-inline-start-color:#095f56;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.model-wait::before{animation:compass-wait .9s linear infinite}}
+@keyframes compass-wait{to{transform:rotate(360deg)}}
