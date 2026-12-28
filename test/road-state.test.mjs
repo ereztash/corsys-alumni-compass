@@ -54,7 +54,7 @@ test("every recorded offer and audience makes a whole message, with no gap and n
     const s = open(name), id = "o" + (answers[name].answer.options.indexOf(o) + 1);
     if (!R.branch(s).result?.options.some((x) => x.id === id)) continue;
     R.branch(s).choice = id;
-    R.offer(s).buyers.forEach((_, i) => { for (const how of ["know", "asked", "through", "past"]) {
+    R.offer(s).buyers.forEach((_, i) => { for (const how of ["know", "asked", "through", "past", "group"]) {
       R.setPick(s, { buyer: "b" + i }); R.setLink(s, how); const m = R.message(s);
       assert.ok(m.length > 60 && m.length < 700, name + " " + how + " " + m.length); assert.doesNotMatch(m, /undefined|null|—|\.\.|\?\?/, name + how);
     } });
@@ -97,11 +97,64 @@ test("the way back holds the choices and the message, and never the name of the 
   assert.match(R.message(back), /תודה$/); assert.equal(back.text, s.text);
 });
 test("an untouched message comes back untouched, so it still follows the details", async () => {
-  for (const link of ["know", "through", "past", "asked"]) {
+  for (const link of ["know", "through", "past", "asked", "group"]) {
     const s = at("04_restaurant", { link }); if (link === "asked") R.setScope(s, { until: "יום חמישי", price: "600" });
     const back = R.fromLink(await decodeJourney(await encodeJourney(R.toLink(s))));
     assert.equal(R.link(back), link); assert.equal(R.message(back), R.message(s), link); assert.ok(!R.edited(back), link);
   }
+});
+test("every part of an offer says where it came from, and a guess about people is never called a fact", () => {
+  const s = at("26_example");
+  assert.deepEqual(["deed", "skill", "problem", "gives", "who"].map((k) => R.origin(s, k)), ["yours", "read", "yours", "offered", "guess"]);
+  R.editOffer(s, { skill: "לסדר הזמנות", gives: "טבלה אחת" }); assert.equal(R.origin(s, "skill"), "yours"); assert.equal(R.origin(s, "gives"), "yours"); assert.equal(R.origin(s, "who"), "guess");
+  assert.equal(R.origin(at("08_projects_vary"), "problem"), "read", "a problem the story did not tell is our reading");
+});
+test("a field that was emptied goes back to what was there, except the sentence about the past", () => {
+  const s = at("26_example"), was = R.offer(s);
+  R.editOffer(s, { skill: " ", gives: "", deed: "" }); R.tidy(s);
+  assert.equal(R.offer(s).skill, was.skill); assert.equal(R.offer(s).gives, was.gives); assert.equal(R.offer(s).deed, "");
+});
+test("correcting what the offer was built on says so, and correcting its wording does not", () => {
+  const s = at("26_example"), { skill } = R.offer(s); assert.ok(!R.outdated(s));
+  R.editOffer(s, { gives: "טבלה אחת", name: "טבלה", deed: "עשיתי טבלה" }); assert.ok(!R.outdated(s));
+  R.editOffer(s, { skill: skill + " " }); assert.ok(!R.outdated(s), "the same words again are not a correction");
+  R.editOffer(s, { skill: "לגרום לצוות של המטבח להתמיד במילוי הטבלה כל ערב." }); assert.ok(R.outdated(s));
+  assert.equal(R.corrected(s), answers["27_corrected"].text, "one line under the story, and nothing else of what was typed");
+});
+test("a corrected story opens beside the one before it, and a second correction replaces the first", () => {
+  const s = at("26_example"), first = s.at, { text, answer } = answers["27_corrected"]; R.editMessage(s, "הנוסח שלי");
+  R.editOffer(s, { skill: "לגרום לצוות של המטבח להתמיד במילוי הטבלה כל ערב" });
+  R.openCorrected(s, R.corrected(s), toRoad(answer, text)); R.branch(s).choice = "o1";
+  assert.equal(s.text, text); assert.equal(R.before(s), first); assert.equal(R.audience(s), null, "new people, so nobody is chosen yet");
+  R.editOffer(s, { skill: "ללמד צוות לרשום כל ערב" }); const again = R.corrected(s);
+  assert.equal(again.match(/תיקון שלי/g).length, 1); assert.match(again, /ללמד צוות לרשום כל ערב\.$/);
+  R.openBranch(s, R.before(s)); assert.equal(R.message(s), "הנוסח שלי", "going back finds everything where it was"); assert.equal(R.before(s), "");
+});
+test("an idea that was already done once stops being called an idea", () => {
+  const s = at("25_idea_only"); assert.ok(R.isIdea(s)); R.editOffer(s, { deed: "עניתי במקום בעלת צימר לכל מי ששאל" }); assert.ok(!R.isIdea(s));
+  assert.match(R.message(s), /^היי,\nעניתי במקום/); assert.doesNotMatch(R.message(s), /רעיון|עוד לא עשיתי/);
+});
+test("the message beside the choices is the message itself, and says what is still missing", () => {
+  const s = open("26_example"); assert.equal(R.sketch(R.newState()), null);
+  R.branch(s).choice = "o1"; assert.match(R.sketch(s).text, /^היי,\nבניתי/); assert.match(R.sketch(s).next, /שאלה אחת/);
+  R.setPick(s, { buyer: "b0" }); assert.ok(R.sketch(s).text.endsWith(R.audience(s).question)); assert.equal(R.sketch(s).next, "");
+  R.setLink(s, "through"); assert.equal(R.sketch(s).text, R.message(s));
+});
+test("whoever knows nobody asks a group: one question, nothing personal, and no offer for sale", () => {
+  const s = at("26_example", { link: "group" }), text = R.message(s); R.setPerson(s, "דנה");
+  assert.equal(R.message(s), text, "a group has no name"); assert.match(text, /^היי,\nשאלה לבעלי מסעדות/);
+  assert.equal(text.split("?").length, 2, "one question only"); assert.doesNotMatch(text, /מחיר|להציע/);
+  const idea = R.message(at("25_idea_only", { link: "group" })); assert.match(idea, /רעיון/); assert.doesNotMatch(idea, /עשיתי|בניתי/);
+});
+test("the way back also holds what was understood, what is still a guess, and the group", async () => {
+  const s = at("26_example", { link: "group" }), o = R.offer(s), back = R.fromLink(await decodeJourney(await encodeJourney(R.toLink(s))));
+  assert.equal(R.link(back), "group"); assert.equal(R.offer(back).skill, o.skill); assert.equal(R.offer(back).problem, o.problem); assert.equal(R.audience(back).assumes, R.audience(s).assumes);
+  assert.equal(R.origin(back, "problem"), "yours"); assert.equal(R.origin(back, "skill"), "read");
+});
+test("the invented story on the first screen is what the engine really gave for it", () => {
+  const o = R.offer(at("26_example")), page = readFileSync(new URL("../index.html", import.meta.url), "utf8"), box = page.slice(page.indexOf('id="example"')).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const plain = (x) => x.replace(/[.\s]+$/, "");
+  for (const part of [answers["26_example"].text, o.skill, o.name, o.buyers[0].who, ...R.message(at("26_example")).split("\n")]) assert.ok(box.includes(plain(part)), part);
 });
 test("a link made by the earlier version opens here", async () => {
   const j = await decodeJourney(await encodeJourney({ title: "סיכום הזמנות", deliverable: "רשימה אחת לכל היום", buyer: "בעלי מאפיות", pain: "הזמנות מתפזרות", outreach: "היי, יש לי שאלה", price: "400", access: "direct", demand: "known", serviceForm: "שעתיים", confirmed: true }));
@@ -120,11 +173,12 @@ test("the calendar entry holds the message, a link that opens it, and only a tim
 test("the privacy page names the button that sends, the way to send nothing, and what a return link holds", () => {
   const page = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
   const privacy = page("privacy.html"), screen = page("index.html") + page("road.js");
-  for (const label of ["למצוא מה להציע", "להמשיך בלי לשלוח, ולמלא לבד", "לפתוח בוואטסאפ"]) {
+  for (const label of ["למצוא מה להציע", "להמשיך בלי לשלוח, ולמלא לבד", "לפתוח בוואטסאפ", "לבדוק מחדש לפי התיקון"]) {
     assert.ok(privacy.includes("«" + label + "»"), label);
     assert.ok(screen.includes(label), label);
   }
   assert.match(privacy, /הטקסט נשלח רק בלחיצה עליו/);
+  assert.match(privacy, /הסיפור יישלח שוב, יחד עם התיקון/); assert.match(screen, /הסיפור יישלח שוב אל Claude, עם התיקון/);
   assert.match(privacy, /מכיל את מה שכתבתם, בלי שם הנמען/);
   assert.match(privacy, /הדף הראשי לא מודד מה אתם עושים בו/);
 });

@@ -32,14 +32,49 @@ export function openOwn(s, text) {
 }
 export const known = (s, text) => Object.hasOwn(s.branches, text.trim()) && !!s.branches[text.trim()].result;
 
-const EMPTY = { name: "", gives: "", deed: "", quote: "", basis: "own", buyers: [] };
+const EMPTY = { name: "", gives: "", deed: "", quote: "", skill: "", problem: "", told: false, basis: "own", buyers: [] };
+const suggested = (s) => { const b = branch(s); return b?.result?.options.find((o) => o.id === b.choice) || null; };
 export function offer(s) {
   const b = branch(s);
   if (!b || !b.choice) return null;
-  const base = b.result?.options.find((o) => o.id === b.choice) || EMPTY;
-  return { ...base, ...(b.edits[b.choice] || {}) };
+  return { ...EMPTY, ...suggested(s), ...(b.edits[b.choice] || {}) };
 }
 export const editOffer = (s, fields) => { const b = branch(s); b.edits[b.choice] = { ...(b.edits[b.choice] || {}), ...fields }; };
+/** A field that was emptied goes back to what was there. Only the sentence about the past may stay empty: maybe it did not happen. */
+export function tidy(s) {
+  const b = branch(s), e = b.edits[b.choice], base = suggested(s);
+  if (!e || !base) return;
+  for (const k of Object.keys(e)) if (e[k].trim() === (base[k] || "").trim() || (!e[k].trim() && k !== "deed")) delete e[k];
+}
+
+/*
+ * Where each part of the offer came from. "yours" was written by the person, in the story or in a correction. "read" is
+ * what was understood from the story. "offered" is a proposal, and "guess" is about people nobody has asked yet.
+ */
+export function origin(s, key) {
+  const o = offer(s), e = branch(s)?.edits[branch(s).choice] || {};
+  if (key === "who") return "guess";
+  if (Object.hasOwn(e, key) && e[key].trim()) return "yours";
+  if (key === "deed" || (key === "problem" && o.told) || (o[key] && (s.at || "").includes(o[key]))) return "yours";
+  return key === "gives" ? "offered" : "read";
+}
+/** The offer and the people were built on these two. When one of them is corrected, what was built on it may no longer fit. */
+const GROUND = { skill: "תיקון שלי. מה ידעתי לעשות: ", problem: "תיקון שלי. איזו בעיה זה פתר: " };
+const fixes = (s) => { const e = branch(s)?.edits[branch(s).choice] || {}, base = suggested(s); return base ? Object.keys(GROUND).filter((k) => e[k]?.trim() && e[k].trim() !== base[k]) : []; };
+export const outdated = (s) => fixes(s).length > 0;
+/** The story with the corrections under it, one line for each. A second correction of the same thing replaces the first. */
+export function corrected(s) {
+  const fix = fixes(s), e = branch(s).edits[branch(s).choice];
+  const kept = s.at.trim().split("\n").filter((l) => !fix.some((k) => l.startsWith(GROUND[k])));
+  return [...kept, ...fix.map((k) => GROUND[k] + dot(e[k].replace(/\s+/g, " ")))].join("\n");
+}
+/** Opens what came back for the corrected story, and remembers the way to the one before it. */
+export function openCorrected(s, text, result) {
+  const was = s.at; openBranch(s, text, result); branch(s).was = was; s.text = text.trim();
+}
+export const before = (s) => { const w = branch(s)?.was; return w && Object.hasOwn(s.branches, w) ? w : ""; };
+/** An idea stays an idea until the person says they have already done it once. */
+export const isIdea = (s) => { const o = offer(s); return o?.basis === "new" && !o.deed.trim(); };
 export const offerReady = (s) => { const o = offer(s); return !!(o && o.name.trim() && o.gives.trim()); };
 
 const ANY_QUESTION = "מתי בפעם האחרונה זה היה אצלך על הפרק, ואיך זה נפתר?";
@@ -48,7 +83,7 @@ export const setPick = (s, fields) => { const b = branch(s); b.picks[b.choice] =
 export function audience(s) {
   const o = offer(s), p = pick(s);
   if (!o || !p.buyer) return null;
-  if (p.buyer === "own") return p.who.trim() ? { who: p.who.trim().replace(/^ל(?=בעלי|בעלות|מנהל)/, "").replace(/[.,]+$/, ""), moment: "", question: ANY_QUESTION } : null;
+  if (p.buyer === "own") return p.who.trim() ? { who: p.who.trim().replace(/^ל(?=בעלי|בעלות|מנהל)/, "").replace(/[.,]+$/, ""), moment: "", question: ANY_QUESTION, assumes: "", decides: "" } : null;
   return o.buyers[Number(p.buyer.slice(1))] || null;
 }
 const linkKey = (s) => { const b = branch(s); return b.choice + "|" + pick(s).buyer; };
@@ -68,11 +103,22 @@ export const greeting = (person) => (person.trim() ? "היי " + person.trim() +
 
 /** Said only when nothing shows the opposite: a sentence that was dropped on the way does not mean it never happened. */
 const firstTime = (o) => !o.deed.trim() && !["did", "shared"].includes(o.basis);
+/**
+ * The message while it is still being built, for the side of a wide screen: what is known so far, and a place that says
+ * what will come from the step that was not taken yet.
+ */
+export function sketch(s) {
+  const o = offer(s), a = audience(s);
+  if (!o || !(o.deed.trim() || o.gives.trim())) return null;
+  if (a && link(s)) return { text: message(s), next: "" };
+  const lines = ["היי,", o.deed.trim() ? dot(o.deed) : "יש לי רעיון: " + dot(o.gives)];
+  return a ? { text: [...lines, a.question].join("\n"), next: "" } : { text: lines.join("\n"), next: "כאן תבוא שאלה אחת, לפי מי שתבחרו בשלב הבא." };
+}
 /** The message as the page proposes it, before the person touches it. */
 export function draft(s) {
   const o = offer(s), a = audience(s), how = link(s);
   if (!o || !a || !how) return "";
-  const hi = greeting(s.person);
+  const hi = greeting(how === "group" ? "" : s.person);
   if (how === "asked") return priced(s);
   const job = isJob(s), next = "אני רוצה לעשות את זה גם במשרה הבאה שלי", never = firstTime(o) ? " עוד לא עשיתי את זה בשביל אף אחד." : "";
   // To someone who could be the client: speak to them, never about "people like them".
@@ -80,6 +126,8 @@ export function draft(s) {
     const plan = job ? next + ", ורציתי לשאול אותך קודם:" : o.deed ? "אני רוצה להציע את זה לעוד אנשים, ורציתי לשאול אותך קודם:" : "רציתי לשאול אותך לפני הכול:";
     return [hi, o.deed ? dot(o.deed) : "יש לי רעיון: " + dot(o.gives) + never, plan, a.question].join("\n");
   }
+  // To many people at once: no name and nothing personal, one question that can be answered on the spot.
+  if (how === "group") return [hi, "שאלה ל" + glue(a.who) + ": " + a.question, o.deed ? dot(o.deed) : "", job ? next + ", וחשוב לי להבין איך זה נראה במקומות אחרים." : o.deed ? "אני רוצה להבין אם זה קורה גם אצל אחרים." : "יש לי רעיון שקשור לזה, ואני רוצה להבין קודם איך זה נראה אצל אחרים.", "תשובה קצרה כאן או בפרטי תעזור לי מאוד."].filter(Boolean).join("\n");
   // To someone who could introduce them: say exactly who they are looking for.
   const meet = "יש לך מישהו כזה להכיר לי?";
   if (how === "past" && o.deed) return [hi, "יש לי שאלה על מה ש" + (o.basis === "shared" ? "עשינו" : "עשיתי") + " אז: " + dot(o.name), "מה זה שינה אצלך מאז, אם בכלל?", (job ? next + ", ולכן חשוב לי לדבר עם " + a.who : "אני רוצה להציע את זה גם ל" + glue(a.who)) + ". " + meet].join("\n");
@@ -125,6 +173,7 @@ export function setPerson(s, name) {
 }
 export const waLink = (text) => { const u = "https://wa.me/?text=" + encodeURIComponent(text); return u.length <= MAX_WA ? u : ""; };
 
+/** A group is the one way to write that is none of the three, and a link of this page without any of them means it. */
 const ACCESS = { know: "direct", asked: "direct", through: "intro", past: "none" };
 /** The fields a continuation link carries. The name of the person written to is never one of them. */
 export function toLink(s) {
@@ -132,19 +181,19 @@ export function toLink(s) {
   // The name is taken out of the message too, wherever it stands as a word of its own.
   const bare = message(s).replace(name ? greeting(name) : greeting(""), greeting(""));
   const msg = name ? bare.split(/([^\p{L}\p{M}]+)/u).map((w) => (w === name ? "…" : w)).join("") : bare;
-  return { title: o.name, deliverable: o.gives, buyer: a.who, pain: a.moment || a.question, question: a.question, action: o.deed, supportEvidence: o.quote, outreach: msg, source: branch(s).result ? s.at : "", access: ACCESS[how], demand: how === "asked" ? "asked" : "unknown", price: c.price, serviceForm: c.until, confirmed: true };
+  return { title: o.name, deliverable: o.gives, buyer: a.who, pain: a.moment || a.question, question: a.question, action: o.deed, supportEvidence: o.quote, outreach: msg, source: branch(s).result ? s.at : "", access: ACCESS[how], demand: how === "asked" ? "asked" : "unknown", benefit: o.skill, before: o.problem, transferBoundary: a.assumes, price: c.price, serviceForm: c.until, confirmed: true };
 }
 const TOGETHER = /(?:^|\s)(?:ב?יחד|(?!(?:של|אצל|ל|אות|אית|עבור|בשביל)נו(?=[\s,.]|$))[א-ת]{2,}נו)(?=[\s,.]|$)/;
 /** A state from a link, of this page or of the older one. */
 export function fromLink(j) {
   const s = newState(), text = (j.source || j.deliverable).trim();
-  const o = { id: "o1", name: j.title || j.deliverable, gives: j.deliverable, basis: !j.action ? "new" : TOGETHER.test(j.action) ? "shared" : "did", quote: j.supportEvidence || "", deed: j.question ? j.action || "" : "", buyers: [{ who: j.buyer || "", moment: j.question && j.pain === j.question ? "" : j.pain, question: j.question || ANY_QUESTION }] };
+  const o = { id: "o1", name: j.title || j.deliverable, gives: j.deliverable, basis: !j.action ? "new" : TOGETHER.test(j.action) ? "shared" : "did", quote: j.supportEvidence || "", deed: j.question ? j.action || "" : "", skill: (j.question && j.benefit) || "", problem: (j.question && j.before) || "", buyers: [{ who: j.buyer || "", moment: j.question && j.pain === j.question ? "" : j.pain, question: j.question || ANY_QUESTION, assumes: (j.question && j.transferBoundary) || "", decides: "" }] };
   if (j.source) s.text = text;
-  openBranch(s, text, { route: "options", aim: "clients", noticed: "", options: [o] });
+  openBranch(s, text, { route: "options", aim: "clients", options: [o] });
   branch(s).choice = "o1";
   setPick(s, o.buyers[0].who ? { buyer: "b0" } : { buyer: "own" });
   if (audience(s)) {
-    setLink(s, j.demand === "asked" || j.demand === "paid" ? "asked" : j.access === "intro" ? "through" : j.access === "none" && o.deed ? "past" : "know");
+    setLink(s, j.demand === "asked" || j.demand === "paid" ? "asked" : j.access === "intro" ? "through" : j.access === "none" && o.deed ? "past" : j.question && !j.access ? "group" : "know");
     setScope(s, { ...(j.price ? { price: j.price } : {}), ...(j.question && j.serviceForm ? { until: j.serviceForm } : {}) });
     if (j.outreach && j.outreach !== draft(s)) editMessage(s, j.outreach);
   }
