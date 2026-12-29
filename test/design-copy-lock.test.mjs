@@ -8,7 +8,7 @@ function blobSha(bytes){
  return createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
 }
 test("design-only copy and logic freeze: protected source files are byte-identical",()=>{
- assert.deepEqual(Object.keys(lock.sourceFiles).sort(),["api/_lib/engine.js","app.js","index.html"]);
+ assert.deepEqual(Object.keys(lock.sourceFiles).sort(),["api/_lib/engine.js","app.js","classic.html"]);
  for(const [path,sha] of Object.entries(lock.sourceFiles)){
   const bytes=readFileSync(new URL("../"+path,import.meta.url));
   assert.equal(blobSha(bytes),sha,path+" changed. Design-only work must not revise copy/logic or rebaseline the lock.");

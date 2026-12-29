@@ -4,7 +4,7 @@
   "entrySource": "df949a324b7741f611cd7f8477b2a389a6573e39",
   "authorizedChange": "23.12, owner mandate to close what would stop the first ten participants: a sentence that says a price in the talk, a continuation link, drafts that open with the person's own deed, a working experience button, the report shown first on return, and a true sentence about the language model. app.js rebaselined from 5a06381bacd20c17c1ba68eb2f95af8915b1fa61. 24.12, same mandate: engine.js instructions only. The first test starts with a conversation and nothing prepared, and shared work is named as shared. Two model readers on 65 directions from 45 invented cases: no severe attribution error, relevant 63 and 64, cheap first test 64 and 65 (before: 33 and 27 of 36). Model readers, not a human reader. engine.js rebaselined from 205f55fa1a1f.",
   "sourceFiles": {
-    "index.html": "2e110dcf445d00d5ed09db29d58b8f0c5f9d972a",
+    "classic.html": "2e110dcf445d00d5ed09db29d58b8f0c5f9d972a",
     "app.js": "7321a65b992ec1230a34516e6ee423f2765b0f22",
     "api/_lib/engine.js": "9ecb0645688c0cf81d033d59b966665e00fbcedc"
   },
@@ -134,5 +134,8 @@
   "whoAndWhen": {
     "parentApp": "0cb8a05df70ce9210cdcdf5116ee7ef28d44c0b6",
     "scope": "Who and when (28.12), on the owner's word, open to everyone: a person who does not send right away names who, a day and an hour, and gets a calendar entry that says so and holds the message. The question existed behind ?aarrr=1 only, and its file was not a readable calendar file. The question of what happened now comes two days after the time that was set. The name stays in the page and in the calendar file. The ?ux=1 comparison is unchanged. No prompt, schema, engine or index change."
+  },
+  "clearRoad": {
+    "scope": "Clear road (28.12), separate branch, after three observed first uses, on a written mandate from the owner that allows changing screens, steps, wording and look. The first page is new: index.html, road.css, road.js, road-state.js, road-calendar.js and the prompt in api/_lib/road.js. The earlier version is kept whole: its page moved byte for byte from index.html to classic.html with the same hash, and app.js, style.css and engine.js did not change. The lock keeps guarding the earlier version. The new page is guarded by behavior, in test/road-*.test.mjs, and not by a hash of its wording. Decisions and evidence: docs/clear-road-2026-12-28.md. Merge only on the owner's word."
   }
 }

@@ -46,7 +46,7 @@ const server = createServer(async (req, res) => {
    res.writeHead(404, { "cache-control": "no-store" }).end();
    return;
   }
-  const path = resolve(root, "." + url.pathname.replace(/\/$/, "/index.html"));
+  const path = resolve(root, "." + url.pathname.replace(/\/$/, "/classic.html"));
   if (!path.startsWith(root + sep) || !existsSync(path) || !statSync(path).isFile()) { res.writeHead(404).end(); return; }
   res.writeHead(200, { ...siteHeaders, "content-type": mime[extname(path)] || "application/octet-stream" }).end(readFileSync(path));
  } catch {
