@@ -128,8 +128,8 @@ export function draft(s) {
   const job = isJob(s), next = "אני רוצה לעשות את זה גם במשרה הבאה שלי", never = firstTime(o) ? " עוד לא עשיתי את זה בשביל אף אחד." : "";
   // To someone who could be the client: speak to them, never about "people like them".
   if (how === "know") {
-    const plan = job ? next + ", ורציתי לשאול אותך קודם:" : o.deed ? "אני רוצה להציע את זה לעוד אנשים, ורציתי לשאול אותך קודם:" : "רציתי לשאול אותך לפני הכול:";
-    return [hi, o.deed ? dot(o.deed) : "יש לי רעיון: " + dot(o.gives) + never, plan, a.question].join("\n");
+    const plan = job ? next + "." : o.deed ? "אני רוצה להציע את זה גם לאחרים." : "";
+    return [hi, o.deed ? dot(o.deed) : "יש לי רעיון: " + dot(o.gives) + never, plan, a.question].filter(Boolean).join("\n");
   }
   // To many people at once: no name and nothing personal, one question that can be answered on the spot.
   if (how === "group") {
@@ -142,20 +142,26 @@ export function draft(s) {
   // To someone who could introduce them: say exactly who they are looking for.
   const meet = "יש לך מישהו כזה להכיר לי?";
   if (how === "past" && o.deed) return [hi, "יש לי שאלה על מה ש" + (o.basis === "shared" ? "עשינו" : "עשיתי") + " אז: " + dot(o.name), "מה זה שינה אצלך מאז, אם בכלל?", (job ? next + ", ולכן חשוב לי לדבר עם " + a.who : "אני רוצה להציע את זה גם ל" + glue(a.who)) + ". " + meet].join("\n");
-  const ask = job ? next + ", ולכן חשוב לי לדבר עם " + a.who + "." : (o.deed ? "אני רוצה להציע את זה גם ל" + glue(a.who) + ", ולפני כן" : "לפני הכול") + " חשוב לי לשאול מישהו כזה איך זה נראה אצלו.";
+  const ask = job ? next + ", ולכן חשוב לי לדבר עם " + a.who + "." : o.deed ? "אני רוצה להציע את זה גם ל" + glue(a.who) + ", וקודם רק לשאול." : "לפני הכול חשוב לי לשאול מישהו כזה.";
   return [hi, o.deed ? dot(o.deed) : "יש לי רעיון בשביל " + a.who + ": " + dot(o.gives) + never, ask + " עשר דקות בטלפון מספיקות.", meet].join("\n");
 }
 const glue = (who) => (/^[א-ת]/.test(who) ? who : "-" + who);
 
-/** An offer with a price. A price goes out only with what it covers and by when. */
-export const scope = (s) => { const b = branch(s); return { ready: offer(s)?.gives || "", until: "", price: "", ...(b.scope[b.choice] || {}) }; };
+/** An offer with a price. A price goes out only with what it covers and by when. "again" is someone they already worked for. */
+export const scope = (s) => { const b = branch(s); return { ready: offer(s)?.gives || "", until: "", price: "", again: false, ...(b.scope[b.choice] || {}) }; };
 export const setScope = (s, fields) => { const b = branch(s); b.scope[b.choice] = { ...(b.scope[b.choice] || {}), ...fields }; };
 export const missing = (s) => { const c = scope(s); return ["ready", "until", "price"].filter((k) => !c[k].trim()); };
 const money = (c) => (/^[\d,.\s]+$/.test(c.price.trim()) ? c.price.trim() + " ש\"ח" : c.price.trim());
 const by = (c) => c.until.trim().replace(/^עד\s+/, "");
+/** What stands behind the offer: what was already done, or that it was not done yet. Whoever they already worked for knows it. */
+function behind(s) {
+  const o = offer(s), did = o.deed.trim();
+  if (scope(s).again) return "";
+  return [did && "מה כבר עשיתי: " + dot(did), o.basis === "shared" && !TOGETHER.test(did) && "עשיתי את זה קודם יחד עם אחרים.", firstTime(o) && "את זה עוד לא עשיתי קודם."].filter(Boolean).join("\n");
+}
 function priced(s) {
-  const c = scope(s), o = offer(s), before = o.basis === "shared" ? "עשיתי את זה קודם יחד עם אחרים." : firstTime(o) ? "זו הפעם הראשונה שאני עושה את זה בשביל לקוח." : "";
-  return [greeting(s.person), "בהמשך למה שדיברנו, זו ההצעה שלי:", "מה יהיה מוכן: " + (c.ready.trim() || "…"), "עד מתי: " + (by(c) || "…"), "מחיר: " + (money(c) || "…"), before, "מתאים לך? אם משהו כאן לא מדויק, כדאי שנשנה אותו לפני שמתחילים."].filter(Boolean).join("\n");
+  const c = scope(s);
+  return [greeting(s.person), "בהמשך למה שדיברנו, זו ההצעה שלי:", "מה יהיה מוכן: " + (c.ready.trim() || "…"), "עד מתי: " + (by(c) || "…"), "מחיר: " + (money(c) || "…"), behind(s), "אם משהו כאן לא מדויק, נשנה אותו לפני שמתחילים. מתאים לך?"].filter(Boolean).join("\n");
 }
 /** What to write back after a yes: the same three details, and a time to begin. */
 export function agreed(s) {
@@ -198,7 +204,7 @@ export function toLink(s) {
   const bare = message(s).replace(greeting(name), greeting(""));
   // Only an edited message can hold the name again. The drafted one is made of the fields below.
   const msg = name && edited(s) ? withoutName(bare, name) : bare;
-  return { title: o.name, deliverable: o.gives, buyer: a.who, pain: a.moment || a.question, question: a.question, action: o.deed, supportEvidence: o.quote, outreach: msg, source: branch(s).result ? s.at : "", access: ACCESS[how], demand: how === "asked" ? "asked" : "unknown", benefit: o.skill, before: o.problem, transferBoundary: a.assumes, decides: a.decides, aim: isJob(s) ? "job" : "clients", price: c.price, ready: c.ready === o.gives ? "" : c.ready, serviceForm: c.until, confirmed: true };
+  return { title: o.name, deliverable: o.gives, buyer: a.who, pain: a.moment || a.question, question: a.question, action: o.deed, supportEvidence: o.quote, outreach: msg, source: branch(s).result ? s.at : "", access: ACCESS[how], demand: how !== "asked" ? "unknown" : c.again ? "paid" : "asked", benefit: o.skill, before: o.problem, transferBoundary: a.assumes, decides: a.decides, aim: isJob(s) ? "job" : "clients", price: c.price, ready: c.ready === o.gives ? "" : c.ready, serviceForm: c.until, confirmed: true };
 }
 const TOGETHER = /(?:^|\s)(?:ב?יחד|(?!(?:של|אצל|ל|אות|אית|עבור|בשביל)נו(?=[\s,.]|$))[א-ת]{2,}נו)(?=[\s,.]|$)/;
 /** A state from a link, of this page or of the older one. */
@@ -211,7 +217,7 @@ export function fromLink(j) {
   setPick(s, o.buyers[0].who ? { buyer: "b0" } : { buyer: "own" });
   if (audience(s)) {
     setLink(s, j.demand === "asked" || j.demand === "paid" ? "asked" : j.access === "intro" ? "through" : j.access === "none" && o.deed ? "past" : j.question && !j.access ? "group" : "know");
-    setScope(s, { ...(j.ready ? { ready: j.ready } : {}), ...(j.price ? { price: j.price } : {}), ...(j.question && j.serviceForm ? { until: j.serviceForm } : {}) });
+    setScope(s, { ...(j.ready ? { ready: j.ready } : {}), ...(j.price ? { price: j.price } : {}), ...(j.question && j.serviceForm ? { until: j.serviceForm } : {}), ...(j.question && j.demand === "paid" ? { again: true } : {}) });
     if (j.outreach && j.outreach !== draft(s)) editMessage(s, j.outreach);
   }
   return s;
