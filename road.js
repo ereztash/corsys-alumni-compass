@@ -1,6 +1,6 @@
 import { inspectText } from "./privacy.js";
 import { decodeJourney, encodeJourney } from "./resume-link.js";
-import { askFile, plannedAt, sendFile } from "./road-calendar.js";
+import { askDay, askFile, plannedAt, sendFile } from "./road-calendar.js";
 import * as R from "./road-state.js";
 
 const $ = (id) => document.getElementById(id);
@@ -151,6 +151,8 @@ async function askClaude(text) {
     const res = await fetch("/api/value", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, consent: true, kind: "road" }), signal: AbortSignal.any ? AbortSignal.any([run.signal, AbortSignal.timeout(58000)]) : run.signal });
     answer = await res.json();
     if (!res.ok) fail = answer?.error || "other";
+    // Neither a question nor an offer is no answer. It is said, instead of a screen that waits for ever.
+    else if (!(answer?.route === "ask" ? answer.ask : answer?.options?.length)) fail = "other";
   } catch { fail = run.signal.aborted ? "stopped" : "other"; }
   if (sending !== run) return null;
   sending = null;
@@ -450,7 +452,7 @@ function messageScreen() {
     h("div", { className: "field letter" }, h("label", { htmlFor: "msg" }, h("strong", {}, "ההודעה."), " שנו מה שלא נשמע כמוכם."), msg, old, redo), err,
     bar, h("div", { className: "act" }, plain("או להעתיק", async () => { if (!ready()) return; await copy(msg.value, note, "ההודעה הועתקה. הדביקו אותה בצ׳אט או במייל, ושלחו."); gone(); })), note, mine, after, made, check, plan, came];
 }
-const remind = (note) => plain("תזכורת ליומן, בעוד יומיים", async () => { const asked = R.audience(S)?.question; save(askFile({ from: plannedAt(S.day, S.time) || new Date(), person: R.link(S) === "group" ? "" : S.person, offer: R.offer(S).name, question: asked && R.message(S).includes(asked) ? asked : "", back: await backLink() }), "מצפן-מה-ענו.ics"); note().textContent = "הקובץ ירד. ביומן יהיה קישור שמחזיר לכאן."; });
+const remind = (note) => plain("תזכורת ליומן, " + (askDay(plannedAt(S.day, S.time) || new Date()).moved ? "ביום ראשון" : "בעוד יומיים"), async () => { const asked = R.audience(S)?.question; save(askFile({ from: plannedAt(S.day, S.time) || new Date(), person: R.link(S) === "group" ? "" : S.person, offer: R.offer(S).name, question: asked && R.message(S).includes(asked) ? asked : "", back: await backLink() }), "מצפן-מה-ענו.ics"); note().textContent = "הקובץ ירד. ביומן יהיה קישור שמחזיר לכאן."; });
 /** The link holds what was written, so it is made only on a press. From then on a refresh returns here too. */
 const keepLink = (note) => async () => {
   const url = await backLink();

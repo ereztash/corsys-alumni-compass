@@ -19,8 +19,14 @@ export function sendFile({ at, person, message, wa, back, now = new Date() }) {
   const who = person.trim();
   return calendarFile({ at, now, summary: "לכתוב" + (who ? (/^[א-ת]/.test(who) ? " ל" : " ל-") + who : " את ההודעה"), text: message + "\n\n" + (wa ? "לפתוח את ההודעה בוואטסאפ:" : "לחזור למצפן:") + "\n", link: wa || back });
 }
-/** Two days after now, or after the time set for sending, at ten in the morning. It says who was written to, about what, and what they were asked. */
+/** Two days later, at ten in the morning. Nobody is asked about work on a Saturday, so that one moves to Sunday. */
+export function askDay(from) {
+  const at = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 2, 10), moved = at.getDay() === 6;
+  if (moved) at.setDate(at.getDate() + 1);
+  return { at, moved };
+}
+/** Counted from now, or from the time set for sending. It says who was written to, about what, and what they were asked. */
 export function askFile({ from, person = "", offer = "", question = "", back, now = new Date() }) {
   const who = person.trim(), about = offer.trim() ? " על «" + offer.trim() + "»" : " על ההודעה ששלחתי";
-  return calendarFile({ at: new Date(from.getFullYear(), from.getMonth(), from.getDate() + 2, 10), now, summary: (who ? "מה התשובה של " + who : "מה ענו לי") + about + "?", text: (question ? "השאלה ששלחתם: " + question + "\n\n" : "") + "פותחים את הקישור, מסמנים מה ענו, ורואים מה הצעד הבא.\nהקישור ארוך כי מה שכתבתם שמור בתוכו, ולא אצלנו.\n\n", link: back });
+  return calendarFile({ at: askDay(from).at, now, summary: (who ? "מה התשובה של " + who : "מה ענו לי") + about + "?", text: (question ? "השאלה ששלחתם: " + question + "\n\n" : "") + "פותחים את הקישור, מסמנים מה ענו, ורואים מה הצעד הבא.\nהקישור ארוך כי מה שכתבתם שמור בתוכו, ולא אצלנו.\n\n", link: back });
 }

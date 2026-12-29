@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import * as R from "../road-state.js";
 import { toRoad } from "../api/_lib/road.js";
 import { decodeJourney, encodeJourney } from "../resume-link.js";
-import { askFile, plannedAt, sendFile } from "../road-calendar.js";
+import { askDay, askFile, plannedAt, sendFile } from "../road-calendar.js";
+import { inspectText } from "../privacy.js";
 
 const answers = JSON.parse(readFileSync(new URL("./road-answers.json", import.meta.url), "utf8"));
 const open = (name) => { const { text, answer } = answers[name], s = R.newState(); s.text = text; R.openBranch(s, text, toRoad(answer, text)); return s; };
@@ -211,6 +212,19 @@ test("the calendar entry holds the message, a link that opens it, and only a tim
   assert.match(flat, /SUMMARY:מה התשובה של דנה על «טבלת הזמנות»\?/); assert.match(flat, /DESCRIPTION:השאלה ששלחתם: כמה נזרק\?/);
   assert.match(askFile({ from: when, offer: "טבלת הזמנות", back: "https://example.test/#c=1", now }).replace(/\r\n /g, ""), /SUMMARY:מה ענו לי על «טבלת הזמנות»\?/);
   assert.match(ask, /DTSTART:20261231T100000/); for (const l of ask.split("\r\n")) assert.ok(new TextEncoder().encode(l).length <= 75);
+});
+
+test("the reminder comes two days later, and never on a Saturday", () => {
+  const on = (...d) => { const { at, moved } = askDay(new Date(...d)); return [at.getMonth() + 1, at.getDate(), at.getDay(), at.getHours(), moved]; };
+  assert.deepEqual(on(2026, 11, 30, 23, 59), [1, 1, 5, 10, false]); assert.deepEqual(on(2026, 11, 31, 17), [1, 3, 0, 10, true]); assert.deepEqual(on(2027, 0, 1, 9), [1, 3, 0, 10, false]);
+});
+test("numbers that identify someone are taken out, whatever stands around them, and ordinary numbers stay", () => {
+  for (const x of ["052-1234567", "(052) 123 4567", "+972 52 123 4567", "972521234567", "+972-(0)52-123-4567", "052.123.4567", "03-1234567", "תז 123456789", "מספר:123456789."]) assert.equal(inspectText("התקשרו: " + x + " בערב").findings.length, 1, x);
+  assert.deepEqual(inspectText("0521234567 0531234567,123456789"), { cleaned: "[טלפון הוסר] [טלפון הוסר],[מספר מזהה הוסר]", findings: [{ kind: "phone", count: 2 }, { kind: "id", count: 1 }] });
+  for (const x of ["חסכתי לו 120 שעות ב-2026", "15,000 ש״ח ב-12/11/2026", "מ-08:00 עד 16:30", "1,250,000 שורות", "05.10.2026", "גרסה 2024-2025-2026", "הזמנה 12345678901234"]) assert.equal(inspectText(x).findings.length, 0, x);
+});
+test("nothing the page loads uses a pattern that an older iPhone cannot read", () => {
+  for (const f of ["road.js", "road-state.js", "road-calendar.js", "resume-link.js", "privacy.js"]) assert.doesNotMatch(readFileSync(new URL("../" + f, import.meta.url), "utf8"), /\(\?<[=!]/, f);
 });
 
 test("the button that sends names whoever it goes to", () => {
