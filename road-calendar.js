@@ -19,7 +19,8 @@ export function sendFile({ at, person, message, wa, back, now = new Date() }) {
   const who = person.trim();
   return calendarFile({ at, now, summary: "לכתוב" + (who ? (/^[א-ת]/.test(who) ? " ל" : " ל-") + who : " את ההודעה"), text: message + "\n\n" + (wa ? "לפתוח את ההודעה בוואטסאפ:" : "לחזור למצפן:") + "\n", link: wa || back });
 }
-/** Two days after now, or after the time set for sending, at ten in the morning. */
-export function askFile({ from, back, now = new Date() }) {
-  return calendarFile({ at: new Date(from.getFullYear(), from.getMonth(), from.getDate() + 2, 10), now, summary: "מה ענו להודעה ששלחתי?", text: "פותחים את הקישור, מסמנים מה ענו, ורואים מה הצעד הבא.\nהקישור ארוך כי מה שכתבתם שמור בתוכו, ולא אצלנו.\n\n", link: back });
+/** Two days after now, or after the time set for sending, at ten in the morning. It says who was written to, about what, and what they were asked. */
+export function askFile({ from, person = "", offer = "", question = "", back, now = new Date() }) {
+  const who = person.trim(), about = offer.trim() ? " על «" + offer.trim() + "»" : " על ההודעה ששלחתי";
+  return calendarFile({ at: new Date(from.getFullYear(), from.getMonth(), from.getDate() + 2, 10), now, summary: (who ? "מה התשובה של " + who : "מה ענו לי") + about + "?", text: (question ? "השאלה ששלחתם: " + question + "\n\n" : "") + "פותחים את הקישור, מסמנים מה ענו, ורואים מה הצעד הבא.\nהקישור ארוך כי מה שכתבתם שמור בתוכו, ולא אצלנו.\n\n", link: back });
 }

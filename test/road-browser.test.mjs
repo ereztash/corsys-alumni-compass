@@ -159,6 +159,11 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await toMessage("04_restaurant", "asked"); await arrive("הצעה אחת"); await p.run("window.open=(u)=>{window.__wa=u;return null}"); await p.press("לפתוח בוואטסאפ"); assert.match(await p.text(), /עד מתי/); assert.equal(await p.run("window.__wa"), undefined);
       await p.type("p-until", "יום חמישי"); await p.press("לפתוח בוואטסאפ"); assert.equal(await p.run("window.__wa"), undefined); await p.type("p-price", "600"); await p.press("לפתוח בוואטסאפ"); assert.match(decodeURIComponent(await p.run("window.__wa")), /600/);
     });
+    await t.test("someone they already worked for gets an offer without the introduction, and the reminder says who and what", async () => {
+      await toMessage("04_restaurant", "asked"); await arrive("הצעה אחת"); await p.type("m-person", "דנה"); await p.type("p-until", "יום חמישי"); await p.type("p-price", "600"); assert.match(await p.value("msg"), /מה כבר עשיתי: [^]*מתאים לך\?$/);
+      await p.run("document.querySelector('#p-again').closest('label').click()"); assert.doesNotMatch(await p.value("msg"), /מה כבר עשיתי|עוד לא עשיתי/); assert.match(await p.value("msg"), /600[^]*מתאים לך\?$/);
+      await p.run("HTMLAnchorElement.prototype.click=()=>{};URL.createObjectURL=(b)=>{b.text().then(x=>{window.__ics=x.replace(/\\r\\n /g,'')});return 'blob:x'}"); await p.press("להעתיק"); await p.press("תזכורת ליומן, בעוד יומיים"); await p.until("window.__ics", "the calendar file"); assert.match(await p.run("window.__ics"), /SUMMARY:מה התשובה של דנה על «/);
+    });
     await t.test("every answer that can come back has a next step", async () => {
       await toMessage(); await arrive("הודעה אחת"); await p.press("להעתיק"); await p.press("מה ענו לכם?"); await arrive("מה ענו");
       await p.press("מה עכשיו"); assert.match(await p.text(), /סמנו תשובה אחת/);
@@ -199,7 +204,7 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
     await t.test("no screen is wider than the window, no press target is small, and every field has a name", async () => {
       const look = `(()=>{const seen=[...document.querySelectorAll("a,button,input,textarea,summary")].filter(e=>e.checkVisibility()&&!e.matches(".skip-link"));
         return {wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,cut:[...document.querySelectorAll("main *,nav *")].filter(e=>e.checkVisibility()&&(e.getBoundingClientRect().left<-0.5||e.getBoundingClientRect().right>innerWidth+0.5)).map(e=>e.className||e.tagName).slice(0,3),
-        small:seen.filter(e=>!e.matches("input[type=radio],p a")&&e.getBoundingClientRect().height<44).map(e=>e.textContent||e.id),nameless:seen.filter(e=>e.matches("input,textarea")&&!e.labels?.length&&!e.getAttribute("aria-label")).map(e=>e.id),
+        small:seen.filter(e=>!e.matches("p a")&&(e.closest("label.row")||e).getBoundingClientRect().height<44).map(e=>e.textContent||e.id),nameless:seen.filter(e=>e.matches("input,textarea")&&!e.labels?.length&&!e.getAttribute("aria-label")).map(e=>e.id),
         labels:[...document.querySelectorAll("#steps button")].filter(b=>b.scrollWidth>b.clientWidth+1).length}})()`;
       for (const width of [320, 360, 375, 390, 430, 768, 1000, 1280, 1440, 1920]) {
         await p.size(width); const check = async (where) => { const r = await p.run(look); assert.deepEqual(r, { wide: 0, cut: [], small: [], nameless: [], labels: 0 }, where + " at " + width); };

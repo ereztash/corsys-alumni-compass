@@ -13,7 +13,7 @@ const at = (name, { choice = "o1", buyer = "b0", link = "know" } = {}) => { cons
 test("the message opens with what the person did, says it is an offer, and ends with one question", () => {
   const s = at("04_restaurant"), lines = R.message(s).split("\n"), o = R.offer(s);
   assert.equal(lines[1], o.deed.replace(/\.$/, "") + ".");
-  assert.match(lines[2], /^אני רוצה להציע את זה לעוד אנשים, ורציתי לשאול אותך קודם:$/);
+  assert.equal(lines[2], "אני רוצה להציע את זה גם לאחרים.");
   assert.ok(!R.message(s).includes(o.buyers[0].who), "whoever could be the client is spoken to, not described to themselves");
   assert.equal(lines[3], o.buyers[0].question);
   assert.equal(R.message(s).split("?").length, 2, "one question only");
@@ -27,12 +27,31 @@ test("no message says that something was done when it was not", () => {
 });
 test("a sentence that was dropped on the way never becomes a claim that it did not happen", () => {
   const s = at("04_restaurant"); R.editOffer(s, { deed: "" });
-  for (const link of ["know", "through", "asked"]) { R.setLink(s, link); assert.doesNotMatch(R.message(s), /עוד לא עשיתי|הפעם הראשונה/, link); }
+  for (const link of ["know", "through", "asked"]) { R.setLink(s, link); assert.doesNotMatch(R.message(s), /עוד לא עשיתי/, link); }
 });
-test("an offer with a price says it is a first time, or that it was done with others", () => {
-  const first = at("25_idea_only", { link: "asked" }); assert.match(R.message(first), /הפעם הראשונה שאני עושה את זה/);
-  const done = at("04_restaurant", { link: "asked" }); assert.doesNotMatch(R.message(done), /הפעם הראשונה|יחד עם אחרים/);
+test("a first message is short: what was done, one line on why they are asked, and one question", () => {
+  const words = (t) => t.split(/\s+/).length;
+  for (const link of ["know", "through"]) {
+    const s = at("26_example", { link }), o = R.offer(s), own = words(o.deed) + (link === "know" ? words(R.audience(s).question) : words(R.audience(s).who));
+    assert.ok(words(R.message(s)) - own <= (link === "know" ? 9 : 21), link + " " + words(R.message(s))); assert.match(R.message(s), /\?$/, link);
+  }
+  assert.ok(words(R.message(at("26_example"))) <= 32);
+});
+test("an offer with a price shows what stands behind it, and ends by asking whether it fits", () => {
+  const first = at("25_idea_only", { link: "asked" }); assert.match(R.message(first), /את זה עוד לא עשיתי קודם/); assert.doesNotMatch(R.message(first), /מה כבר עשיתי/);
+  const done = at("04_restaurant", { link: "asked" }); assert.ok(R.message(done).includes("מה כבר עשיתי: " + R.offer(done).deed.replace(/\.$/, "") + ".")); assert.doesNotMatch(R.message(done), /עוד לא עשיתי|יחד עם אחרים/);
   R.branch(done).result.options[0].basis = "shared"; assert.match(R.message(done), /קודם יחד עם אחרים/);
+  const together = at("10_shared", { link: "asked" }); assert.doesNotMatch(R.message(together), /יחד עם אחרים/, "the sentence itself already says with whom");
+  for (const s of [first, done, together]) assert.match(R.message(s), /מתאים לך\?$/);
+});
+test("someone they already worked for is not told what they know, and never that this is a first time", async () => {
+  for (const name of ["25_idea_only", "04_restaurant"]) {
+    const s = at(name, { link: "asked" }); R.setScope(s, { until: "יום חמישי", price: "600", again: true });
+    assert.doesNotMatch(R.message(s), /עוד לא עשיתי|מה כבר עשיתי|יחד עם אחרים/, name); assert.deepEqual(R.missing(s), []);
+    const back = R.fromLink(await decodeJourney(await encodeJourney(R.toLink(s)))); assert.equal(R.scope(back).again, true, name); assert.equal(R.message(back), R.message(s), name); assert.ok(!R.edited(back), name);
+  }
+  const old = R.fromLink(await decodeJourney(await encodeJourney({ title: "סיכום", deliverable: "רשימה אחת", buyer: "בעלי מאפיות", pain: "הזמנות מתפזרות", demand: "paid", confirmed: true })));
+  assert.equal(R.link(old), "asked"); assert.equal(R.scope(old).again, false, "in the earlier version it meant that somebody paid, not this person");
 });
 test("after a yes there is one line that repeats what was agreed", () => {
   const s = at("04_restaurant", { link: "asked" }); assert.equal(R.agreed(s), "מתי נוח לך להתחיל?");
@@ -188,7 +207,9 @@ test("the calendar entry holds the message, a link that opens it, and only a tim
   assert.equal(plannedAt("2026-12-28", "09:30", now), null); assert.equal(plannedAt("", "09:30", now), null);
   const ics = sendFile({ at: when, person: "דנה", message: "היי דנה,\nשאלה; אחת", wa: "https://wa.me/?text=x", back: "https://example.test/#c=1", now }).replace(/\r\n /g, "");
   assert.match(ics, /SUMMARY:לכתוב לדנה/); assert.match(ics, /DTSTART:20261229T093000/); assert.match(ics, /שאלה\\; אחת/); assert.match(ics, /URL:https:\/\/wa\.me/);
-  const ask = askFile({ from: when, back: "https://example.test/#c=1", now });
+  const ask = askFile({ from: when, person: "דנה ", offer: "טבלת הזמנות", question: "כמה נזרק?", back: "https://example.test/#c=1", now }), flat = ask.replace(/\r\n /g, "");
+  assert.match(flat, /SUMMARY:מה התשובה של דנה על «טבלת הזמנות»\?/); assert.match(flat, /DESCRIPTION:השאלה ששלחתם: כמה נזרק\?/);
+  assert.match(askFile({ from: when, offer: "טבלת הזמנות", back: "https://example.test/#c=1", now }).replace(/\r\n /g, ""), /SUMMARY:מה ענו לי על «טבלת הזמנות»\?/);
   assert.match(ask, /DTSTART:20261231T100000/); for (const l of ask.split("\r\n")) assert.ok(new TextEncoder().encode(l).length <= 75);
 });
 

@@ -107,6 +107,7 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .row .maybe{margin-block-start:4px;color:var(--muted)}
 .rename{margin-block:-8px 8px}
 .rename .fix{margin-block:16px}
+.lone{margin-block:0 24px;border-block-end:1px solid var(--rule)}
 .row:has(input:checked){background:var(--sheet);box-shadow:0 0 0 8px var(--sheet);border-color:transparent}
 .row:has(input:checked)+.row,.row:has(input:checked)+:not(.row)+.row{border-color:transparent}
 .row:has(input:checked) .gives{display:none}
