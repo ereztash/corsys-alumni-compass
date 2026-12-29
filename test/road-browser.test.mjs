@@ -45,6 +45,27 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await start(); await p.run("(()=>{const real=window.setTimeout;window.setTimeout=(f,ms,...a)=>real(f,ms===25000?100:ms,...a);return true})()"); site.state.delay = 700; await tell(story("04_restaurant")); await p.until("document.querySelector('#view-late')?.textContent.includes('יותר מהרגיל')"); assert.match(await p.title(), /יותר מהרגיל/);
       await arrive("אפשר להציע"); site.state.delay = 0;
     });
+    await t.test("in a low window the field and its button are both in sight, and nothing covers what has to be pressed", async () => {
+      // What is seen of an element, between the top of the window and the bar that stays at its bottom.
+      const seen = (sel) => p.run(`(()=>{scrollTo({top:0,behavior:"instant"});const e=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(),b=[...document.querySelectorAll('.act.main')].find(x=>x.checkVisibility()),stuck=getComputedStyle(b).position==='sticky';return {hidden:Math.round(e.bottom-Math.min(innerHeight,stuck?b.getBoundingClientRect().top:innerHeight)),height:Math.round(e.height),stuck}})()`);
+      for (const [w, h] of [[1240, 528], [1093, 500], [1000, 560], [1280, 585], [1240, 620], [1366, 657], [1000, 700], [1000, 720], [1280, 720], [820, 700], [360, 560], [375, 548], [360, 640], [360, 656], [390, 664]]) { await p.size(w, h); await start(); const r = await seen("#story-text"); assert.ok(r.hidden <= 0 && r.stuck, `${w}x${h}: ${r.hidden} of ${r.height} hidden`); }
+      for (const [w, h] of [[844, 340], [667, 320], [320, 256]]) { await p.size(w, h); await start(); const r = await seen("#story-h"); assert.ok(!r.stuck && r.hidden <= 0, `${w}x${h}: the headline is seen and no bar covers it`); }
+      await p.size(390);
+    });
+    await t.test("an answer that holds nothing is told as a failure, and asking again works", async () => {
+      for (const body of ["null", "{}", '{"route":"options","options":[]}', '{"route":"ask","ask":""}']) {
+        await start(); await p.run(`(()=>{const real=window.fetch;window.fetch=async()=>{window.fetch=real;return new Response(${JSON.stringify(body)},{status:200})};return true})()`);
+        await tell(story("04_restaurant")); await arrive("לא הגיעה"); await p.press("לנסות שוב"); await arrive("אפשר להציע");
+      }
+    });
+    await t.test("one very long word breaks inside its place, also on the button", async () => {
+      await toMessage(); await arrive("הודעה אחת"); await p.type("m-person", "א".repeat(40)); await p.size(320, 568);
+      assert.ok(await p.run("[...document.querySelectorAll('#view .act .go')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&b.scrollWidth<=b.clientWidth+1})")); await p.size(390);
+    });
+    await t.test("beside the task on a wide screen the example is parted by a line, and is never louder than the task", async () => {
+      for (const w of [1000, 1040, 1280]) { await p.size(w, 800); await start(); const r = await p.run("(()=>{const a=document.querySelector('#story .work').getBoundingClientRect(),e=document.querySelector('#story .side'),b=e.getBoundingClientRect(),c=getComputedStyle(e);return {gap:Math.round(a.left-b.right),line:parseFloat(c.borderInlineStartWidth),bold:[...e.querySelectorAll('p')].some(x=>parseInt(getComputedStyle(x).fontWeight)>500)}})()"); assert.ok(r.gap >= 32 && r.line >= 1 && !r.bold, w + ": " + JSON.stringify(r)); }
+      await p.size(390);
+    });
     await t.test("the button says to whom, and a group has no name", async () => {
       const sends = () => p.run("document.querySelector('#view .act.main .go').textContent"); await toMessage(); await arrive("הודעה אחת"); assert.equal(await sends(), "לשלוח בוואטסאפ"); await p.type("m-person", "דנה"); assert.equal(await sends(), "לשלוח לדנה בוואטסאפ"); await p.type("m-person", "Dana"); assert.equal(await sends(), "לשלוח ל-Dana בוואטסאפ");
       assert.match(await p.text(), /שום דבר לא נשלח עד שתשלחו/); await toMessage("26_example", "group"); await arrive("לקבוצה"); assert.equal(await sends(), "לשלוח בוואטסאפ");
@@ -190,7 +211,7 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
     await t.test("someone they already worked for gets an offer without the introduction, and the reminder says who and what", async () => {
       await toMessage("04_restaurant", "asked"); await arrive("הצעה אחת"); await p.type("m-person", "דנה"); await p.type("p-until", "יום חמישי"); await p.type("p-price", "600"); assert.match(await p.value("msg"), /מה כבר עשיתי: [^]*מתאים לך\?$/);
       await p.run("document.querySelector('#p-again').closest('label').click()"); assert.doesNotMatch(await p.value("msg"), /מה כבר עשיתי|עוד לא עשיתי/); assert.match(await p.value("msg"), /600[^]*מתאים לך\?$/);
-      await p.run("HTMLAnchorElement.prototype.click=()=>{};URL.createObjectURL=(b)=>{b.text().then(x=>{window.__ics=x.replace(/\\r\\n /g,'')});return 'blob:x'}"); await p.press("או להעתיק"); await p.press("תזכורת ליומן, בעוד יומיים"); await p.until("window.__ics", "the calendar file"); assert.match(await p.run("window.__ics"), /SUMMARY:מה התשובה של דנה על «/);
+      await p.run("HTMLAnchorElement.prototype.click=()=>{};URL.createObjectURL=(b)=>{b.text().then(x=>{window.__ics=x.replace(/\\r\\n /g,'')});return 'blob:x'}"); await p.press("או להעתיק"); await p.press(await p.run("[...document.querySelectorAll('#view button')].find(b=>b.textContent.startsWith('תזכורת ליומן')).textContent")); await p.until("window.__ics", "the calendar file"); assert.match(await p.run("window.__ics"), /SUMMARY:מה התשובה של דנה על «/);
     });
     await t.test("one thing leads each screen: the message on its own, the choice on the way to it", async () => {
       await p.size(390, 844); const top = (sel) => p.run(`Math.round(document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top+scrollY)`), shown = (sel) => p.run(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.checkVisibility()).length`);
