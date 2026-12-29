@@ -96,6 +96,23 @@ test("the way back holds the choices and the message, and never the name of the 
   assert.equal(R.reach(back), 3); assert.equal(R.offer(back).name, R.offer(s).name); assert.equal(R.audience(back).who, R.audience(s).who);
   assert.match(R.message(back), /תודה$/); assert.equal(back.text, s.text);
 });
+test("a full name leaves the message in every form it was written, and other words stay", async () => {
+  const through = async (name, line) => { const s = at("04_restaurant"); R.setPerson(s, name); R.editMessage(s, R.message(s) + "\n" + line); return (await decodeJourney(await encodeJourney(R.toLink(s)))).outreach.split("\n").pop(); };
+  assert.equal(await through("דנה כהן", "תודה לדנה כהן, דנה ודנה כהן."), "תודה ל…, … ו….");
+  assert.equal(await through("בת-אל לוי", "בת-אל, מתי נוח?"), "…, מתי נוח?");
+  assert.equal(await through("Dana Levi", "Thanks Dana Levi"), "Thanks …");
+  assert.equal(await through("טל", "בטל את זה אם לא מתאים, טל"), "בטל את זה אם לא מתאים, …");
+  const s = at("04_restaurant"), plain = R.message(s); R.setPerson(s, "דנה כהן");
+  assert.equal((await decodeJourney(await encodeJourney(R.toLink(s)))).outreach, plain, "a drafted message only loses its greeting name");
+});
+test("the way back holds what was priced, what the person is after, and who approves", async () => {
+  const again = async (s) => R.fromLink(await decodeJourney(await encodeJourney(R.toLink(s))));
+  const s = at("04_restaurant", { link: "asked" }); R.setScope(s, { ready: "טבלה לשבוע אחד בלבד", until: "יום חמישי", price: "600" });
+  const back = await again(s);
+  assert.equal(R.scope(back).ready, "טבלה לשבוע אחד בלבד"); assert.equal(R.offer(back).gives, R.offer(s).gives); assert.equal(R.agreed(back), R.agreed(s)); assert.equal(R.isJob(back), false);
+  const job = at("17_job_seeker"); assert.equal(R.isJob(job), true); assert.equal(R.isJob(await again(job)), true);
+  const p = at("04_restaurant"); R.audience(p).decides = "בעל הרשת"; assert.equal(R.audience(await again(p)).decides, "בעל הרשת");
+});
 test("an untouched message comes back untouched, so it still follows the details", async () => {
   for (const link of ["know", "through", "past", "asked", "group"]) {
     const s = at("04_restaurant", { link }); if (link === "asked") R.setScope(s, { until: "יום חמישי", price: "600" });

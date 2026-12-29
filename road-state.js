@@ -186,26 +186,32 @@ export const waLink = (text) => { const u = "https://wa.me/?text=" + encodeURICo
 
 /** A group is the one way to write that is none of the three, and a link of this page without any of them means it. */
 const ACCESS = { know: "direct", asked: "direct", through: "intro", past: "none" };
-/** The fields a continuation link carries. The name of the person written to is never one of them. */
+/** Takes a name out of a text: all of it, any one part of it, and either after a one-letter prefix as in "לדנה". */
+function withoutName(text, name) {
+  const parts = name.split(/[^\p{L}\p{M}]+/u).filter(Boolean);
+  const hide = (w) => (parts.includes(w) ? "…" : /^[ולבמשכ]/.test(w) && w.length > 3 && parts.includes(w.slice(1)) ? w[0] + "…" : w);
+  return parts.length ? text.split(/([^\p{L}\p{M}]+)/u).map(hide).join("").replace(/…(?:[ '"׳־-]…)+/g, "…") : text;
+}
+/** The fields a continuation link carries. The field with the name of the person written to is never one of them. */
 export function toLink(s) {
   const o = offer(s), a = audience(s), c = scope(s), how = link(s), name = s.person.trim();
-  // The name is taken out of the message too, wherever it stands as a word of its own.
-  const bare = message(s).replace(name ? greeting(name) : greeting(""), greeting(""));
-  const msg = name ? bare.split(/([^\p{L}\p{M}]+)/u).map((w) => (w === name ? "…" : w)).join("") : bare;
-  return { title: o.name, deliverable: o.gives, buyer: a.who, pain: a.moment || a.question, question: a.question, action: o.deed, supportEvidence: o.quote, outreach: msg, source: branch(s).result ? s.at : "", access: ACCESS[how], demand: how === "asked" ? "asked" : "unknown", benefit: o.skill, before: o.problem, transferBoundary: a.assumes, price: c.price, serviceForm: c.until, confirmed: true };
+  const bare = message(s).replace(greeting(name), greeting(""));
+  // Only an edited message can hold the name again. The drafted one is made of the fields below.
+  const msg = name && edited(s) ? withoutName(bare, name) : bare;
+  return { title: o.name, deliverable: o.gives, buyer: a.who, pain: a.moment || a.question, question: a.question, action: o.deed, supportEvidence: o.quote, outreach: msg, source: branch(s).result ? s.at : "", access: ACCESS[how], demand: how === "asked" ? "asked" : "unknown", benefit: o.skill, before: o.problem, transferBoundary: a.assumes, decides: a.decides, aim: isJob(s) ? "job" : "clients", price: c.price, ready: c.ready === o.gives ? "" : c.ready, serviceForm: c.until, confirmed: true };
 }
 const TOGETHER = /(?:^|\s)(?:ב?יחד|(?!(?:של|אצל|ל|אות|אית|עבור|בשביל)נו(?=[\s,.]|$))[א-ת]{2,}נו)(?=[\s,.]|$)/;
 /** A state from a link, of this page or of the older one. */
 export function fromLink(j) {
   const s = newState(), text = (j.source || j.deliverable).trim();
-  const o = { id: "o1", name: j.title || j.deliverable, gives: j.deliverable, basis: !j.action ? "new" : TOGETHER.test(j.action) ? "shared" : "did", quote: j.supportEvidence || "", deed: j.question ? j.action || "" : "", skill: (j.question && j.benefit) || "", problem: (j.question && j.before) || "", buyers: [{ who: j.buyer || "", moment: j.question && j.pain === j.question ? "" : j.pain, question: j.question || ANY_QUESTION, assumes: (j.question && j.transferBoundary) || "", decides: "" }] };
+  const o = { id: "o1", name: j.title || j.deliverable, gives: j.deliverable, basis: !j.action ? "new" : TOGETHER.test(j.action) ? "shared" : "did", quote: j.supportEvidence || "", deed: j.question ? j.action || "" : "", skill: (j.question && j.benefit) || "", problem: (j.question && j.before) || "", buyers: [{ who: j.buyer || "", moment: j.question && j.pain === j.question ? "" : j.pain, question: j.question || ANY_QUESTION, assumes: (j.question && j.transferBoundary) || "", decides: j.decides || "" }] };
   if (j.source) s.text = text;
-  openBranch(s, text, { route: "options", aim: "clients", options: [o] });
+  openBranch(s, text, { route: "options", aim: j.aim || "clients", options: [o] });
   branch(s).choice = "o1";
   setPick(s, o.buyers[0].who ? { buyer: "b0" } : { buyer: "own" });
   if (audience(s)) {
     setLink(s, j.demand === "asked" || j.demand === "paid" ? "asked" : j.access === "intro" ? "through" : j.access === "none" && o.deed ? "past" : j.question && !j.access ? "group" : "know");
-    setScope(s, { ...(j.price ? { price: j.price } : {}), ...(j.question && j.serviceForm ? { until: j.serviceForm } : {}) });
+    setScope(s, { ...(j.ready ? { ready: j.ready } : {}), ...(j.price ? { price: j.price } : {}), ...(j.question && j.serviceForm ? { until: j.serviceForm } : {}) });
     if (j.outreach && j.outreach !== draft(s)) editMessage(s, j.outreach);
   }
   return s;

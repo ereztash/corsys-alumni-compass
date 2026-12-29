@@ -1,8 +1,8 @@
 // A link that carries the journey after the "#". A browser does not send that part to any server, and nothing is stored on the device.
 // Whoever holds the link can read what is in it, so the screen says to send it only to yourself.
 // Only the fields below travel, with a length cap. No address is ever taken from a link, so a crafted link cannot add one to the screen.
-const TEXT={benefit:400,serviceForm:200,title:200,source:2500,before:1500,action:1500,after:1500,buyer:500,pain:700,deliverable:500,supportEvidence:500,transferBoundary:500,judgmentQuestion:500,judgmentAnswer:500,aiUse:400,price:100,outreach:2500,question:300};
-const CHOICE={origin:["existing","value","case","reauthored","confirmed","graph"],purpose:["offer","buyer","practice"],supportMode:["grounded","explore","practice"],demand:["unknown","known","asked","paid"],ability:["learned","untested","tested"],access:["direct","intro","none"]};
+const TEXT={benefit:400,serviceForm:200,title:200,source:2500,before:1500,action:1500,after:1500,buyer:500,pain:700,deliverable:500,supportEvidence:500,transferBoundary:500,judgmentQuestion:500,judgmentAnswer:500,aiUse:400,price:100,outreach:2500,question:300,decides:300,ready:500};
+const CHOICE={origin:["existing","value","case","reauthored","confirmed","graph"],purpose:["offer","buyer","practice"],supportMode:["grounded","explore","practice"],demand:["unknown","known","asked","paid"],ability:["learned","untested","tested"],access:["direct","intro","none"],aim:["clients","job"]};
 const FLAG=["scopeConfirmed","confirmed","uxNeedsEvidenceReview"];
 const PREFIX="#c=",MAX_LINK=24000,MAX_JSON=60000;
 /** The part of a journey that may travel in a link. Unknown keys, long texts and values outside the lists are dropped. */
