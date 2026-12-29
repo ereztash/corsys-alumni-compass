@@ -104,10 +104,12 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .row strong{display:block;font-weight:600}
 .row.big strong{font:500 22px/1.35 var(--serif)}
 .row span{display:block}
-.row .maybe{margin-block-start:4px;color:var(--muted)}
+/* The choice leads. What explains it is a step below, and once one is picked the others keep only their name. */
+.row strong~span{color:var(--muted);font-size:15px;line-height:1.5}
+.row .maybe{margin-block-start:4px}
+.rows:has(input:checked) .row:not(:has(input:checked)) :is(.maybe,.mark){display:none}
 .rename{margin-block:-8px 8px}
 .rename .fix{margin-block:16px}
-.lone{margin-block:0 24px;border-block-end:1px solid var(--rule)}
 .row:has(input:checked){background:var(--sheet);box-shadow:0 0 0 8px var(--sheet);border-color:transparent}
 .row:has(input:checked)+.row,.row:has(input:checked)+:not(.row)+.row{border-color:transparent}
 .row:has(input:checked) .gives{display:none}
@@ -116,15 +118,24 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .sum{color:var(--muted);font-size:15px;margin-block-end:24px}
 .sum b{color:var(--ink);font-weight:500}
 
-#msg{min-height:180px;max-height:none;background:var(--sheet);border-color:var(--edge);line-height:1.65}
+/* The message is the one thing on its screen: a sheet of its own. The blanks above it are small, and the rest waits below. */
+.blanks{margin-block-end:28px}
+.blanks label{color:var(--muted);font-weight:500;font-size:15px}
+.blanks .field{margin-block-end:12px}
+.blanks .lone{display:flex;align-items:center;min-height:44px;padding:0;border:0;margin-block:-4px 8px;color:var(--ink);font-weight:400}
+.blanks .lone input{margin:0}
+.blanks .lone:has(input:checked){background:none;box-shadow:none}
+.blanks details{margin:0}
+.letter label,.letter .hint{display:inline;font-size:15px;color:var(--muted)}
+.letter .hint{margin-inline-start:8px}
+#msg{min-height:180px;max-height:none;margin-block-start:8px;padding:20px 24px;border-color:var(--edge);border-radius:2px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 14px 28px -12px rgb(28 28 46/.34);font-size:18px;line-height:1.65}
 .later{margin-block-start:8px}
 .later>.hint{margin-block-start:4px}
 .part{margin-block-start:32px;padding-block-start:24px;border-block-start:1px solid var(--rule)}
 #see-example{margin-block:-20px 12px}
-.two+details{margin-block:0 16px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:0 12px}
 .two>*{min-width:0}
-dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}
+dl{margin:0}dt{font-weight:500}dd{margin:0 0 12px;color:var(--muted);font-size:15px}
 
 footer{margin-block-start:auto;background:var(--ink);color:#E3E2EA;font-size:15px}
 footer>div{max-width:1160px;margin:auto;padding:32px 20px 40px}
