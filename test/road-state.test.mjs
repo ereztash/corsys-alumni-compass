@@ -216,7 +216,7 @@ test("the calendar entry holds the message, a link that opens it, and only a tim
 test("the privacy page names the button that sends, the way to send nothing, and what a return link holds", () => {
   const page = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
   const privacy = page("privacy.html"), screen = page("index.html") + page("road.js");
-  for (const label of ["למצוא מה להציע", "למלא לבד, בלי Claude", "לפתוח בוואטסאפ", "לבדוק מחדש לפי התיקון"]) {
+  for (const label of ["למצוא מה להציע", "או לכתוב הצעה לבד, בלי Claude", "לפתוח בוואטסאפ", "לבדוק מחדש לפי התיקון"]) {
     assert.ok(privacy.includes("«" + label + "»"), label);
     assert.ok(screen.includes(label), label);
   }
