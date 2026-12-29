@@ -10,9 +10,9 @@
    text    ink: the choice, the offer. What we found is ink, what the person already told us is grey.
    sheet   white: words that go out to somebody.
    .hint   small and grey: help, one line.
-   .go     the one full button. It stays in sight, at the bottom of the window.
+   .go     the one full button. It stays in sight, at the bottom of the window. What corrects or stops stands beside it.
    teal    words in teal are pressed, always, and nothing else is written in teal. */
-:root{--ground:#EBEAF0;--sheet:#F6F6F9;--ink:#1C1C2E;--teal:#2A6B6B;--copper:#B87333;--rule:#CFCED9;--edge:#777789;--muted:#45455A;--alert:#8C2F2F;--serif:"Frank Ruhl Libre",serif;--sans:Heebo,Arial,sans-serif}
+:root{--ground:#EBEAF0;--sheet:#F6F6F9;--ink:#1C1C2E;--teal:#2A6B6B;--copper:#B87333;--rule:#CFCED9;--edge:#777789;--muted:#45455A;--alert:#8C2F2F;--room:680px;--serif:"Frank Ruhl Libre",serif;--sans:Heebo,Arial,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-block-end:96px;background:var(--ground);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
@@ -71,11 +71,18 @@ input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{bor
 /* The button that moves on is always at hand: at the bottom of the window until its own place is reached. */
 .act.main{position:sticky;bottom:0;z-index:1;margin:12px -20px 0;padding:12px 20px;background:var(--ground);box-shadow:0 -10px 10px var(--ground)}
 .act.main+.act{margin-block-start:0}
+/* Reading the story and the offer that comes of it are one screen. Its room is kept from the start, so the headline, the
+   person's own words, the button and what is under the page stay where they are when the offer comes. */
+.work:has(>.chain){display:flex;flex-direction:column;min-height:var(--room)}
+.work:has(>.chain)>.act.main{margin-block-start:auto}
+.work:has(>.chain)>h1{min-height:calc(27px + 2.3em)}
+.act:empty{min-height:44px}
 .go,.also{min-height:52px;padding:12px 24px;border-radius:4px;font:600 17px/1.3 var(--sans);cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .go{background:var(--ink);color:#fff;border:1px solid var(--ink)}
 .go:disabled{background:var(--muted);border-color:var(--muted);cursor:progress}
 .also{background:transparent;color:var(--ink);border:1px solid var(--edge)}
 .plain{min-height:44px;padding:8px 0;border:0;background:none;color:var(--teal);font:500 15px/1.4 var(--sans);text-align:start;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.plain:disabled{color:var(--muted);cursor:progress}
 
 .said{margin:0}
 /* From what was done to who may need it. A full dot is the person's own words, a ring is ours, a broken ring is a guess. */
@@ -87,31 +94,27 @@ input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{bor
 .chain .k{display:flex;flex-wrap:wrap;align-items:center;min-height:28px;margin-block-start:8px}
 .chain h2,.chain h3,.chain .tag{font:400 15px/1.4 var(--sans);color:var(--muted);margin:0}
 .chain .tag:before{content:"·";margin-inline:6px}
-.chain .k .plain{margin-inline-start:auto}
 /* As large as a finger, without pushing the lines apart. */
-.chain .k .pen{margin-block:-8px}
+.chain .k .plain{margin-inline-start:auto;margin-block:-8px}
 .chain p{margin:0}
 .chain :is(.deed,.problem)>p{color:var(--muted);font-size:15px;line-height:1.5}
 .chain .skill>p{font-weight:600}
-/* A pencil for "correct this": the same sign in every place, and its name is there for whoever does not see it. */
-.pen{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
-svg.pencil{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hint svg.pencil{vertical-align:-3px;color:var(--teal)}
-.titled{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
-.titled h1{margin-block-end:4px}
-.rename:has(.fix){grid-column:1/-1}
-.chain .fix{padding-block:4px 12px}
-.chain .fix .hint{margin-block-end:12px}
-.fix .field{margin-block-end:0}
-.fix .field+.field,.fix .act{margin-block-start:16px}
-.fix .plain{margin-inline-start:8px}
+.chain:focus{outline:0}
+/* Open for correction: each line becomes a field in its place, under the name it already had. */
+.chain.open label{color:var(--muted);font-weight:400;font-size:15px}
+.chain.open .hint{margin-block-end:8px}
+.chain.open .field{margin-block:8px 0}
+/* What was not read yet: a place for each line, without words. */
+.blank i{display:block;height:16px;width:82%;border-radius:8px;background:var(--rule)}
+.blank i:first-child{height:12px;width:34%;margin-block:16px 14px}
+.chain .blank:before{background:var(--rule)}
 .side .chain h3{padding-block:4px 2px}
-.paper{margin-block-start:8px;padding:20px 24px;background:var(--sheet);border-radius:2px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 10px 24px -12px rgb(28 28 46/.28)}
+.paper{margin-block-start:8px;padding:20px 24px;background:var(--sheet);border-radius:16px;border-end-end-radius:4px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 10px 24px -12px rgb(28 28 46/.28)}
 .paper p{margin:0;white-space:pre-line;line-height:1.65}
 .paper .next{margin-block-start:8px;padding:12px;border:1px dashed var(--edge);color:var(--muted);font-size:15px;line-height:1.5}
 details{margin-block-start:12px}
 summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;font-size:15px;cursor:pointer}
-#starts .act{margin:0;gap:0;flex-direction:column;align-items:flex-start}
+.starts .act{margin:0;gap:0;flex-direction:column;align-items:flex-start}
 .ask>p{margin-block-end:4px}
 .ask .act{margin-block-start:12px}
 .ask{margin-block:20px;padding:16px;background:var(--sheet);border-inline-start:3px solid var(--teal)}
@@ -130,7 +133,6 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .row .maybe{margin-block-start:4px}
 .rows:has(input:checked) .row:not(:has(input:checked)) :is(.maybe,.gives){display:none}
 .row:not(:has(input:checked)) .then{display:none}
-.rename .fix{margin-block:16px}
 .row:has(input:checked){background:var(--sheet);box-shadow:0 0 0 8px var(--sheet);border-color:transparent}
 .row:has(input:checked)+.row,.row:has(input:checked)+:not(.row)+.row{border-color:transparent}
 .row:has(input:checked) .gives{display:none}
@@ -147,7 +149,7 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .blanks details{margin:0}
 .letter label,.letter .hint{display:inline;font-weight:400;font-size:15px;color:var(--muted)}
 .letter .hint{margin-inline-start:8px}
-#msg{min-height:180px;max-height:none;margin-block-start:8px;padding:20px 24px;border-color:var(--edge);border-radius:2px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 14px 28px -12px rgb(28 28 46/.34);font-size:18px;line-height:1.65}
+#msg{min-height:180px;max-height:none;margin-block-start:8px;padding:20px 24px;border-color:var(--edge);border-radius:16px;border-end-end-radius:4px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 14px 28px -12px rgb(28 28 46/.34);font-size:18px;line-height:1.65}
 .later{margin-block-start:4px}
 .later>.hint{margin-block-start:4px}
 .part{margin-block-start:32px;padding-block-start:24px;border-block-start:1px solid var(--rule)}
@@ -165,20 +167,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{color:#E3E2EA;display:inline-flex;align-items:center;min-height:44px}
 footer :focus-visible{outline-color:#B3D6D2}
 
-@media(max-width:479px){.go,.also{width:100%}.act{flex-direction:column;align-items:stretch}.act .plain{text-align:center}.steps button{font-size:13px}.steps b{margin-inline-end:4px}}
-@media(min-width:768px){.steps ol{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}.steps small{display:block}}
+@media(max-width:479px){.go,.also{width:100%}.act{flex-direction:column;align-items:stretch}.act .plain{text-align:center}.act.main{flex-direction:row;gap:20px}.act.main .go{flex:1;width:auto}.act.main .plain{flex:none}.steps button{font-size:13px}.steps b{margin-inline-end:4px}}
+@media(min-width:768px){.steps ol{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}.steps small{display:block}.steps button{min-height:64px}}
 @media(min-width:1000px){
+:root{--room:580px}
 .page{padding-block-start:16px}
 .steps ol{margin-block-end:48px}
 #story,#view{display:grid;grid-template-columns:minmax(0,600px) minmax(0,420px);justify-content:space-between;align-items:start}
 .side{margin:0;padding:0;border:0}
 .side.wide{display:block;position:sticky;top:32px}
 .narrow{display:none!important}
+.act.main .go{min-width:220px}
 }
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
-/* The one movement: what was scattered lines up and stops. */
-.fresh li{animation:settle .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--n)*60ms)}
+/* While the story is read, the empty lines breathe. When it is done, what was scattered lines up and stops. */
+.blank i{animation:breathe 1.8s ease-in-out infinite;animation-delay:calc(var(--n)*150ms)}
+.blank:nth-child(2){--n:0}.blank:nth-child(3){--n:1}.blank:nth-child(4){--n:2}
+@keyframes breathe{50%{opacity:.4}}
+.fresh li:not(.deed){animation:settle .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--n)*60ms)}
 .fresh li:nth-child(odd){--x:16px}.fresh li:nth-child(even){--x:-14px}
 .fresh li:nth-child(1){--n:0}.fresh li:nth-child(2){--n:1}.fresh li:nth-child(3){--n:2}.fresh li:nth-child(4){--n:3}.fresh li:nth-child(5){--n:4}
 @keyframes settle{from{opacity:.25;transform:translateX(var(--x))}}

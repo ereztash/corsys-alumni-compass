@@ -213,10 +213,13 @@ test("the calendar entry holds the message, a link that opens it, and only a tim
   assert.match(ask, /DTSTART:20261231T100000/); for (const l of ask.split("\r\n")) assert.ok(new TextEncoder().encode(l).length <= 75);
 });
 
+test("the button that sends names whoever it goes to", () => {
+  assert.equal(R.sendTo(" דנה "), "לשלוח לדנה בוואטסאפ"); assert.equal(R.sendTo("Dana"), "לשלוח ל-Dana בוואטסאפ"); assert.equal(R.sendTo("  "), "לשלוח בוואטסאפ");
+});
 test("the privacy page names the button that sends, the way to send nothing, and what a return link holds", () => {
   const page = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
-  const privacy = page("privacy.html"), screen = page("index.html") + page("road.js");
-  for (const label of ["למצוא מה להציע", "או לכתוב הצעה לבד, בלי Claude", "לפתוח בוואטסאפ", "לבדוק מחדש לפי התיקון"]) {
+  const privacy = page("privacy.html"), screen = page("index.html") + page("road.js") + page("road-state.js");
+  for (const label of ["למצוא מה להציע", "או לכתוב הצעה לבד, בלי Claude", R.sendTo(""), "לבדוק מחדש לפי התיקון"]) {
     assert.ok(privacy.includes("«" + label + "»"), label);
     assert.ok(screen.includes(label), label);
   }

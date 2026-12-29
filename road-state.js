@@ -145,6 +145,8 @@ export function draft(s) {
   const ask = job ? next + ", ולכן חשוב לי לדבר עם " + a.who + "." : o.deed ? "אני רוצה להציע את זה גם ל" + glue(a.who) + ", וקודם רק לשאול." : "לפני הכול חשוב לי לשאול מישהו כזה.";
   return [hi, o.deed ? dot(o.deed) : "יש לי רעיון בשביל " + a.who + ": " + dot(o.gives) + never, ask + " עשר דקות בטלפון מספיקות.", meet].join("\n");
 }
+/** What the button that sends says: to whom, when there is a name. */
+export const sendTo = (person) => (person.trim() ? "לשלוח ל" + glue(person.trim()) + " בוואטסאפ" : "לשלוח בוואטסאפ");
 const glue = (who) => (/^[א-ת]/.test(who) ? who : "-" + who);
 
 /** An offer with a price. A price goes out only with what it covers and by when. "again" is someone they already worked for. */
