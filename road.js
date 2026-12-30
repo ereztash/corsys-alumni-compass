@@ -43,6 +43,33 @@ const go = (text, onclick, type = "button") => h("button", { type, className: "g
 const also = (text, onclick) => h("button", { type: "button", className: "also", onclick }, text);
 const plain = (text, onclick) => h("button", { type: "button", className: "plain", onclick }, text);
 const main = (...b) => h("div", { className: "act main" }, ...b);
+/** What a word says in reading, a shape says at a glance. It is never alone: the word is beside it, or is read aloud. */
+const SHAPES = {
+  yes: "M4 12.5l5.5 5.5L20 6.5", pen: "M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19 4 20z", down: "M12 2v19M4 13l8 8 8-8",
+  send: "M22 3L2 10.5l6.5 2.6L20 5 10.8 14.2V21l3.6-4.6 4.4 2.2z",
+  person: "M12 12a4.6 4.6 0 1 0 0-9.2 4.6 4.6 0 0 0 0 9.2zm0 2.2c-4.6 0-8.6 2.4-8.6 5.6V22h17.2v-2.2c0-3.2-4-5.6-8.6-5.6z",
+  group: "M12 11.8a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zm0 1.7c-3.6 0-6.6 2-6.6 4.7V20h13.2v-1.8c0-2.7-3-4.7-6.6-4.7zM4.7 11.3a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm14.6 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM4.4 12.6C2 12.7.4 14 .4 15.9V18h3.3c0-2 .9-3.7 2.4-4.9-.5-.3-1-.5-1.7-.5zm15.2 0c2.4.1 4 1.4 4 3.3V18h-3.3c0-2-.9-3.7-2.4-4.9.5-.3 1-.5 1.7-.5z",
+};
+function shape(name) {
+  const make = (tag, props) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in props) e.setAttribute(k, props[k]); return e; };
+  const s = make("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", class: "shape is-" + name });
+  s.append(make("path", { d: SHAPES[name] }));
+  return s;
+}
+const shaped = (name, button) => { button.prepend(shape(name)); return button; };
+/** b.waits() is the place that still waits for the person, if there is one. Pressed too early, the button says what is missing. */
+const until = (b, waits) => { b.waits = waits; return b; };
+/** The button that goes on is full only when there is where to go. Until then it is an outline, and the empty field stands out. */
+function wake() {
+  for (const e of document.querySelectorAll(".now")) e.classList.remove("now");
+  for (const b of document.querySelectorAll("main .go")) {
+    const at = b.waits?.();
+    b.classList.toggle("idle", !!at);
+    if (at?.matches("textarea,input:not([type=radio])")) at.classList.add("now");
+  }
+}
+for (const e of ["input", "change"]) document.addEventListener(e, wake);
+addEventListener("pageshow", wake);
 const status = () => h("p", { className: "status", role: "status" });
 const error = (id) => h("p", { className: "error", id, role: "alert" });
 function field(id, label, { hint, value = "", rows, type = "text", oninput, max = 200, ...rest } = {}) {
@@ -107,7 +134,7 @@ function paintSteps(step = stepOf(view)) {
     if (notes[b.dataset.step] && !small) b.append((small = h("small")));
     if (small) small.textContent = notes[b.dataset.step] || "";
   }
-  paintSketch();
+  paintSketch(); wake();
 }
 /** Beside the choices, on a wide screen: the message as it stands after each of them. */
 const sketchBox = () => h("aside", { className: "side wide", id: "so-far", "aria-labelledby": "so-far-h" }, h("h2", { id: "so-far-h" }, "כך ההודעה נראית עכשיו"), h("div", { className: "paper" }));
@@ -141,7 +168,7 @@ function follow() {
 document.addEventListener("input", follow);
 
 /* ---------- 1. the story ---------- */
-const WAIT = "זה לוקח בדרך כלל 10 עד 20 שניות.", LATE = "לוקח קצת יותר מהרגיל. אפשר לחכות, או לעצור.", SLOW = 25000;
+const WAIT = "זה לוקח בדרך כלל 10 עד 20 שניות.", LATE = "לוקח יותר מהרגיל. אפשר לחכות, או לעצור.", SLOW = 25000;
 /** The one place that sends anything. Returns nothing when a newer request took its place. */
 async function askClaude(text) {
   sending?.abort();
@@ -158,6 +185,8 @@ async function askClaude(text) {
   sending = null;
   return { answer, fail };
 }
+/** Too short, or a beginning that nobody finished. */
+const short = (text) => text.length < 12 || STARTS.includes(text);
 /** Forgets what is being read, so an answer that is still on its way changes nothing. */
 const drop = () => { turn = null; sending?.abort(); };
 function submitStory(event) {
@@ -209,6 +238,7 @@ function stop() {
 }
 /** The beginning of a sentence, for whoever does not know where to begin. They finish it. */
 const STARTS = [...document.querySelectorAll("#starts button")].map((b) => b.dataset.start);
+until($("story-go"), () => (short($("story-text").value.trim()) ? $("story-text") : null));
 const begin = (to) => (e) => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -223,17 +253,20 @@ $("story-form").addEventListener("submit", submitStory);
 $("story-alone").addEventListener("click", alone);
 
 /* ---------- 2. what to offer ---------- */
-const cut = (text, most) => (text.length > most ? text.slice(0, most).replace(/\s\S*$/, "") + "…" : text);
+/** The joiner after the three dots keeps the closing quotation mark from falling to a line of its own. */
+const cut = (text, most) => (text.length > most ? text.slice(0, most).replace(/\s\S*$/, "").replace(/[\s.,;:!?…]+$/, "") + "…\u2060" : text);
+/** The person's own words look like something they said, on every screen that shows them. */
+const mine = (text, name = "מה כתבתם") => h("div", { className: "mine", "data-from": "yours" }, h("h2", { className: "sr" }, name), h("p", { className: "said" }, "״" + text + "״"));
 /** The second step before there is an offer on it. Everything stands where it will stand in the offer. */
 function turnScreen() {
   const now = turn, by = "או לכתוב הצעה לבד, בלי Claude", under = (...b) => h("div", { className: "act" }, ...b);
-  const chain = (...more) => h("ol", { className: "chain" }, h("li", { className: "deed", "data-from": "yours" }, h("div", { className: "k" }, h("h2", {}, "מה כתבתם")), h("p", { className: "said" }, "״" + cut(now.text, 110) + "״")), ...more);
+  const way = (...more) => h("div", { className: "way" }, mine(cut(now.text, 72)), ...more);
   if (now.kind === "reading") {
-    const line = () => h("li", { className: "blank", "aria-hidden": "true" }, h("i"), h("i")), wait = go("Claude קורא…");
+    const wait = go("Claude קורא…");
     wait.disabled = true;
-    return [head("מחפשים מה להציע.", now.late ? LATE : WAIT), chain(line(), line(), line()), h("p", { className: "sr", role: "status", id: "view-late" }), main(wait, plain("לעצור", stop)), under()];
+    return [head("מחפשים מה להציע.", now.late ? LATE : WAIT), way(shape("down"), h("div", { className: "thing blank", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i"))), h("p", { className: "sr", role: "status", id: "view-late" }), main(wait, plain("לעצור", stop)), under()];
   }
-  if (now.kind === "none") return [head(now.title, now.over), chain(), h("p", {}, now.line), main(now.again ? go("לנסות שוב", () => { turn = null; find(now.text); }) : go("לכתוב הצעה לבד", alone)), under(now.again ? plain(by, alone) : plain("לחזור לסיפור", () => show("story")))];
+  if (now.kind === "none") return [head(now.title, now.over), way(), h("p", {}, now.line), main(now.again ? go("לנסות שוב", () => { turn = null; find(now.text); }) : go("לכתוב הצעה לבד", alone)), under(now.again ? plain(by, alone) : plain("לחזור לסיפור", () => show("story")))];
   const err = error("ask-error"), starts = $("starts").cloneNode(true), box = h("textarea", { id: "ask-text", rows: 3, maxLength: 1500, value: now.more, oninput: () => { now.more = box.value; box.removeAttribute("aria-invalid"); err.textContent = ""; } });
   starts.removeAttribute("id"); starts.open = now.first; starts.addEventListener("click", begin(() => box));
   const answer = () => {
@@ -243,7 +276,7 @@ function turnScreen() {
     if (findings.length) { box.value = now.more = cleaned; complain(err, PRIVATE, box); return; }
     find(($("story-text").value = now.text + "\n" + more));
   };
-  return [head("חסר דבר אחד.", "קראנו את מה שכתבתם"), chain(), h("div", { className: "field", id: "ask" }, h("label", { htmlFor: "ask-text", id: "ask-label" }, now.question), box), starts, main(go("למצוא מה להציע", answer)), under(plain(by, alone))];
+  return [head("חסר דבר אחד.", "קראנו את מה שכתבתם"), way(), h("div", { className: "field", id: "ask" }, h("label", { htmlFor: "ask-text", id: "ask-label" }, now.question), box), starts, main(until(go("למצוא מה להציע", answer), () => (!box.value.trim() || STARTS.includes(box.value.trim()) ? box : null))), under(plain(by, alone))];
 }
 const BASIS = { shared: "עשיתם את זה יחד עם אחרים, וכך זה ייכתב בהודעה. בדקו שתוכלו לעשות את זה לבד.", new: "זה רעיון שעוד לא ניסיתם, וכך זה ייכתב בהודעה." };
 /** Every part of the offer says where it came from, in words and not only in the shape of the dot beside it. */
@@ -258,36 +291,41 @@ const FIELDS = {
 /** With a label of its own, a field stands in the place of a line that was already read, and needs no explanation. */
 const offerField = (k, label, hint) => { const [ask, help, rows, max] = FIELDS[k]; return field("o-" + k, label || ask, { value: R.offer(S)[k], hint: label ? hint : help, rows, max, oninput: (v) => { R.editOffer(S, { [k]: v }); paintSteps(); } }); };
 /**
- * From what was done to who may need it, one under the other. One press opens all of it at once, each line in its place.
+ * What they said, an arrow, and what came of it: one look, and one question over it. How it was reached opens on a press.
+ * Among several options the chosen row is already the sheet, so only what stands behind it comes under it.
+ * One press opens all of it for correction, each line in its place.
  * settled(ways) runs after every drawing. While the lines are open, ways are the two ways to close them.
  */
-function chainOf(settled) {
-  const now = R.branch(S), list = h("ol", { className: now.seen ? "chain" : "chain fresh", tabIndex: -1 });
+function wayOf(one, settled) {
+  const now = R.branch(S), place = h("div", { className: now.seen ? "way" : "way fresh", tabIndex: -1 });
   now.seen = true;
   const draw = (open = false) => {
-    if (list.firstChild) list.classList.remove("fresh");
-    const o = R.offer(S), idea = R.isIdea(S), deed = R.origin(S, "deed") === "yours" && R.branch(S).edits[o.id]?.deed || o.quote || o.deed;
+    if (place.firstChild) place.classList.remove("fresh");
+    const o = R.offer(S), idea = R.isIdea(S), deed = R.origin(S, "deed") === "yours" && R.branch(S).edits[o.id]?.deed || o.quote || o.deed, bare = (t) => t.replace(/[.\s]+$/, "");
     const label = { name: "איך קוראים לזה", deed: idea ? "הרעיון שלכם" : "מה עשיתם", skill: "מה ידעתם לעשות", problem: idea ? "הבעיה שזה יכול לפתור" : "הבעיה שפתרתם", gives: "מה הלקוח מקבל" };
-    list.classList.toggle("open", open);
     if (open) {
       const keys = ["name", "deed", "skill", "problem", "gives"].filter((k) => k === "deed" || o[k]), back = R.hold(S, keys);
-      list.replaceChildren(...keys.map((k) => h("li", { className: k }, k !== "deed" ? offerField(k, label[k]) : idea ? offerField(k) : offerField(k, label[k], "כך תיפתח ההודעה."))));
+      place.replaceChildren(h("ol", { className: "chain open" }, keys.map((k) => h("li", { className: k }, k !== "deed" ? offerField(k, label[k]) : idea ? offerField(k) : offerField(k, label[k], "כך תיפתח ההודעה.")))));
       settled({ save: () => { R.tidy(S); draw(); }, cancel: () => { back(); draw(); } });
       return;
     }
-    const item = (key, text, note, did) => {
+    const item = (key, text) => {
       if (!text) return null;
-      const from = R.origin(S, key), own = key === "deed" || from === "yours", bare = text.replace(/[.\s]+$/, "");
-      return h("li", { className: key, "data-from": from }, h("div", { className: "k" }, h("h2", { id: "c-" + key }, label[key]), h("span", { className: from === "yours" ? "tag sr" : "tag" }, FROM[from]), did),
-        h("p", { className: own ? "said" : "" }, own ? "״" + bare + "״" : bare + "."), note && h("p", { className: "mark" }, note));
+      const from = R.origin(S, key), own = key === "deed" || from === "yours";
+      return h("li", { className: key, "data-from": from }, h("div", { className: "k" }, h("h3", {}, label[key]), h("span", { className: "tag" }, FROM[from])), h("p", { className: own ? "said" : "" }, own ? "״" + bare(text) + "״" : bare(text) + "."));
     };
-    list.replaceChildren(...[
-      item("deed", deed, BASIS[idea ? "new" : o.basis === "shared" ? "shared" : ""], idea && plain("כבר עשיתי את זה", () => { draw(true); $("o-deed").focus(); })),
-      item("skill", o.skill), item("problem", o.problem), item("gives", o.gives),
+    const behind = [one ? null : item("deed", deed), item("skill", o.skill), item("problem", o.problem)].filter(Boolean);
+    const basis = BASIS[idea ? "new" : o.basis === "shared" ? "shared" : ""], fixed = ["name", "gives"].filter((k) => R.origin(S, k) === "yours" && Object.hasOwn(R.branch(S).edits[o.id] || {}, k)).length;
+    place.replaceChildren(...[
+      one && deed && mine(bare(deed), label.deed),
+      basis && h("p", { className: "mark" }, basis), idea && plain("כבר עשיתי את זה", () => { draw(true); $("o-deed").focus(); }),
+      one && shape("down"),
+      one && h("div", { className: "thing", "data-from": R.origin(S, "gives") }, h("span", { className: "chip" }, ["טיוטה של Claude", "טיוטה של Claude, עם תיקון שלכם", "המילים שלכם"][fixed]), h("h2", { id: "offer-name" }, o.name), h("p", {}, h("span", { className: "sr" }, label.gives + ": "), bare(o.gives) + ".")),
+      behind.length && h("details", { className: "how" }, h("summary", {}, "איך הגענו לזה"), h("ol", { className: "chain" }, behind)),
     ].filter(Boolean));
     settled(null);
   };
-  return { list, draw };
+  return { place, draw };
 }
 /** Sends the story again with the correction under it, only on a press. Nothing on the screen changes until an answer is here. */
 function recheck(freeze) {
@@ -321,38 +359,38 @@ function offerScreen() {
     if (!R.offerReady(S)) { complain(err, "מלאו את השדה הזה כדי להמשיך.", ["o-gives", "o-name"].map($).find((x) => !x.value.trim())); return; }
     show("who");
   };
-  const blank = () => ["gives", "name", "deed"].map((k) => offerField(k));
-  if (!options.length) { b.choice = "own"; return [head("מה אתם רוצים להציע?"), S.text && h("p", { className: "seen" }, h("span", {}, "כתבתם:"), cut(S.text, 220)), ...blank(), err, main(go("הלאה", next)), sketchBox()]; }
+  const blank = () => ["gives", "name", "deed"].map((k) => offerField(k)), empty = () => ["o-gives", "o-name"].map($).find((x) => x && !x.value.trim());
+  if (!options.length) { b.choice = "own"; return [head("מה אתם רוצים להציע?"), S.text && mine(cut(S.text, 220)), ...blank(), err, main(until(go("הלאה", next), empty)), sketchBox()]; }
   const undo = R.before(S) && h("p", { className: "mark" }, "כך זה נראה אחרי התיקון שלכם. ", plain("לחזור להצעה הקודמת", () => { const to = R.before(S); R.openBranch(S, to); S.text = $("story-text").value = to; show("offer", { push: false }); }));
-  // One bar: to go on, and beside it one way to correct. While the lines are open the same two places save, or give up.
-  const one = options.length === 1, title = h("span"), up = () => scrollTo({ top: 0, behavior: "instant" });
-  const on = go(one ? "זה מתאים, הלאה" : "הלאה", next), fix = plain("לתקן", () => { draw(true); if (one) up(); list.focus({ preventScroll: one }); }), bar = main(on);
+  // Two answers to one question, side by side and equally easy to press. While the lines are open the same two places save, or give up.
+  const one = options.length === 1, up = () => scrollTo({ top: 0, behavior: "instant" });
+  const ask = one ? head("הבנו נכון?", "קראנו מה שכתבתם") : head("מה תציעו?", "טיוטות של Claude"), open = head("מה לתקן?", "קראנו מה שכתבתם");
+  ask.setAttribute("aria-describedby", "offer-name");
+  const on = until(one ? shaped("yes", go("כן, הלאה", next)) : go("הלאה", next), () => (!b.choice ? $("options") : b.choice === "own" ? empty() : null));
+  const fix = shaped("pen", also(one ? "לא בדיוק" : "לתקן", () => { draw(true); if (one) { up(); open.focus({ preventScroll: true }); } else place.focus(); })), bar = main(on);
   const other = one && h("div", { className: "act" }, plain("זה לא זה. לספר על משהו אחר", () => show("story")));
-  const again = recheck((wait) => { list.inert = fix.disabled = wait; if (!one) $("options").querySelectorAll("input").forEach((x) => { x.disabled = wait; }); });
-  const { list, draw } = chainOf((ways) => {
+  const again = recheck((wait) => { place.inert = fix.disabled = wait; if (!one) $("options").querySelectorAll("input").forEach((x) => { x.disabled = wait; }); });
+  const { place, draw } = wayOf(one, (ways) => {
     const after = (way) => () => { way(); if (one) up(); fix.focus({ preventScroll: one }); };
     again.paint(ways); err.textContent = ""; if (other) other.hidden = !!ways;
+    if (one) (ways ? ask : open).replaceWith(ways ? open : ask);
     bar.replaceChildren(...(ways ? [go("לשמור", after(ways.save)), plain("ביטול", after(ways.cancel))] : [on, fix]));
     if (ways) return;
-    const name = (title.textContent = R.offer(S).name), row = list.closest("fieldset")?.querySelector("input:checked")?.parentElement.querySelector("strong");
-    if (row) row.textContent = name;
+    const o = R.offer(S), row = place.closest("fieldset")?.querySelector("input:checked")?.parentElement;
+    if (row) { row.querySelector("strong").textContent = o.name; row.querySelector(".gives").textContent = o.gives.replace(/[.\s]+$/, "") + "."; }
     paintSteps();
   });
-  if (one) {
-    b.choice = options[0].id; draw();
-    const top = head("", R.isIdea(S) ? "את הרעיון אפשר להציע כך" : "אפשר להציע"); top.querySelector(".dot").before(title);
-    return [top, undo, list, again.box, err, bar, other, sketchBox()];
-  }
+  if (one) { b.choice = options[0].id; draw(); return [ask, undo, place, again.box, err, bar, other, sketchBox()]; }
   const own = h("div", { className: "under" });
   const box = rows("options", "אפשרויות מהסיפור שלכם", [...options.map((o) => [o.id, b.edits[o.id]?.name || o.name, h("span", { className: "gives" }, (b.edits[o.id]?.gives || o.gives) + ".")]), ["own", "משהו אחר"]], b.choice, (v) => { b.choice = v; settle(); });
   function settle() {
-    err.textContent = ""; list.remove(); own.remove(); bar.replaceChildren(on);
+    err.textContent = ""; place.remove(); own.remove(); bar.replaceChildren(on);
     if (!b.choice) return;
     const row = box.querySelector("input[value=" + b.choice + "]").closest("label");
-    if (b.choice === "own") { again.paint(); own.replaceChildren(...blank()); row.after(own); paintSteps(); } else { row.after(list); draw(); }
+    if (b.choice === "own") { again.paint(); own.replaceChildren(...blank()); row.after(own); paintSteps(); } else { row.after(place); draw(); }
   }
   settle();
-  return [head("מה תציעו?", "מהסיפור שלכם"), undo, box, again.box, err, bar, sketchBox()];
+  return [ask, undo, box, again.box, err, bar, sketchBox()];
 }
 
 /* ---------- 3. for whom ---------- */
@@ -369,7 +407,7 @@ function whoScreen() {
   };
   return [head(o.buyers.length ? "מי מאלה הכי מוכר לכם?" : "למי זה יכול לעזור?", over),
     o.buyers.length ? rows("buyers", "מי מאלה הכי מוכר לכם?", [...o.buyers.map((x, i) => ["b" + i, x.who, x.moment && h("span", { className: "maybe" }, "אולי תשמעו: " + x.moment + (/[?]$/.test(x.moment) ? "" : "."))]), ["own", "מישהו אחר"]], p.buyer, picked) : null,
-    ownBox, err, main(go("הלאה", next)), sketchBox()];
+    ownBox, err, main(until(go("הלאה", next), () => (!R.pick(S).buyer ? $("buyers") : R.audience(S) ? null : $("w-own")))), sketchBox()];
 }
 /** What each answer leads to is said once it is chosen. Before that the answers alone are enough to choose by. */
 function linkScreen() {
@@ -377,17 +415,19 @@ function linkScreen() {
   const next = () => { if (!R.link(S)) { complain(err, "סמנו תשובה אחת.", $("link").querySelector("input")); return; } show(R.link(S) === "asked" ? "price" : "message"); };
   return [head("יש לכם מישהו כזה שאפשר לכתוב לו?", "למי: " + a.who), a.decides && h("p", { className: "hint" }, "מי שמאשר שם תשלום: " + a.decides + "."),
     rows("link", "יש לכם מישהו כזה שאפשר לכתוב לו?", [
-      ["know", "כן, ועוד לא דיברנו על זה", then("נכתוב לו שאלה אחת.")],
+      ["know", "כן, ועוד לא דיברנו על זה", then("נכתוב לו שאלה אחת. עדיף מי שכבר סיפר שזה מציק לו.")],
       !R.isJob(S) && ["asked", "כן, וכבר ביקשו ממני את זה", then("נכתוב הצעה עם היקף ומחיר.")],
       ["through", "לא, אבל מישהו יכול לחבר", then("נבקש היכרות.")],
       o.deed.trim() && ["past", "לא, אבל יש מי שכבר עזרתי לו", then("נשאל מה השתנה אצלו, ונבקש היכרות.")],
       ["group", "לא, ואין לי את מי לשאול", then("נכתוב שאלה לקבוצה שבה אנשים כאלה נמצאים.")],
     ].filter(Boolean), R.link(S), (v) => { R.setLink(S, v); err.textContent = ""; paintSteps(); }),
-    err, main(go("לכתוב את ההודעה", next)), sketchBox()];
+    err, main(until(go("לכתוב את ההודעה", next), () => (R.link(S) ? null : $("link")))), sketchBox()];
 }
 
 /* ---------- 4. the message ---------- */
 const TO = { know: (w) => w, through: (w) => "מישהו שמכיר " + w, past: () => (R.offer(S).deed ? "מישהו שכבר עזרתם לו" : "מישהו שמכיר הרבה אנשים"), group: (w) => "קבוצה שיש בה " + w, asked: () => (S.told ? "מי שסיפר לכם מה קרה לו" : "מי שביקש את זה") };
+/** What went out went to these people, in this way. For anyone else the message is a new one. */
+const target = () => [S.text, R.branch(S).choice, R.pick(S).buyer, R.link(S)].join("\n");
 function messageScreen() {
   const how = R.link(S), a = R.audience(S), sale = how === "asked", many = how === "group";
   const fit = () => { msg.style.height = "auto"; msg.style.height = msg.scrollHeight + 4 + "px"; };
@@ -395,25 +435,29 @@ function messageScreen() {
   const redo = plain("לחזור לנוסח המוצע", () => { R.resetMessage(S); refresh(); });
   const old = h("p", { className: "mark" }, "שיניתם פרט אחרי שערכתם את ההודעה, והיא לא התעדכנה.");
   const note = status(), err = error("msg-error"), to = () => R.sendTo(many ? "" : S.person);
-  const refresh = (text = true) => { if (text) msg.value = R.message(S); wa.textContent = to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); fit(); paintSteps(); };
+  const refresh = (text = true) => { if (text) msg.value = R.message(S); words.textContent = to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); fit(); paintSteps(); };
+  const lacks = () => (sale && !R.edited(S) && R.missing(S)[0]) || "";
   const ready = () => {
-    const gap = sale && !R.edited(S) ? R.missing(S)[0] : "";
+    const gap = lacks();
     if (gap === "ready") made.open = true;
     if (gap) { complain(err, { ready: "כתבו מה יהיה מוכן.", until: "כתבו עד מתי. מחיר בלי מועד קשה לקבל.", price: "כתבו סכום אחד." }[gap], $("p-" + gap)); return false; }
     err.textContent = "";
     return true;
   };
   // Before it goes out: is it clear, and when to send it. After: what came back. Never both at once.
-  const sent = () => { after.hidden = false; came.hidden = mine.hidden = true; if (S.sent) { wa.className = "also"; wa.parentElement?.classList.remove("main"); back.className = "go"; if (check) check.hidden = true; if (!plan.open) plan.hidden = true; } };
+  const sent = () => { top.replaceChildren(...head(sale ? "ההצעה שלכם." : many ? "השאלה שלכם." : "ההודעה שלכם.", over).childNodes); after.hidden = false; came.hidden = mine.hidden = true; if (S.sent === target()) { wa.className = "also"; wa.parentElement?.classList.remove("main"); back.className = "go"; if (check) check.hidden = true; if (!plan.open) plan.hidden = true; } };
   const setScope = (k) => (v) => { R.setScope(S, { [k]: v }); err.textContent = ""; refresh(); };
   const c = R.scope(S);
   // One thing leads here, the message. Above it only what is missing from it; what is already filled in opens on a press, below.
   const made = sale && h("details", { className: "later", open: !c.ready.trim() }, h("summary", {}, "לשנות עוד פרטים"), field("p-ready", "מה יהיה מוכן?", { value: c.ready, rows: 2, hint: "אם כל פרויקט יוצא אחרת, כתבו רק את החלק הראשון.", oninput: setScope("ready"), max: 220 }),
     h("label", { className: "row lone" }, h("input", { id: "p-again", type: "checkbox", checked: c.again, onchange: (e) => setScope("again")(e.target.checked) }), h("span", {}, "כבר עבדתי בשביל האדם הזה, לא צריך לספר לו מה עשיתי")));
-  const blanks = !many && h("div", { className: "blanks" },
-    field("m-person", "איך קוראים למי שתכתבו לו?", { value: S.person, hint: sale ? "" : how === "know" ? "עדיף מי שכבר סיפר שזה מציק לו. אפשר גם בלי שם." : "אפשר גם בלי שם.", oninput: (v) => { R.setPerson(S, v); refresh(); }, max: 40 }),
-    sale && h("div", { className: "two" }, field("p-until", "מוכן עד מתי?", { value: c.until, placeholder: "למשל, יום חמישי", oninput: setScope("until"), max: 60 }), field("p-price", "מחיר בשקלים", { value: c.price, oninput: setScope("price"), max: 40, inputMode: "numeric" })),
-    sale && h("details", {}, h("summary", {}, "לא יודעים כמה לבקש?"), h("p", {}, "העריכו כמה שעות זה ייקח, כולל תיקונים, וכמה אתם צריכים להרוויח בשעה. הכפילו, ואמרו סכום אחד לכל העבודה. אם כבר שילמו לכם על משהו דומה, התחילו משם.")));
+  const blanks = sale && h("div", { className: "blanks" },
+    h("div", { className: "two" }, field("p-until", "מוכן עד מתי?", { value: c.until, placeholder: "למשל, יום חמישי", oninput: setScope("until"), max: 60 }), field("p-price", "מחיר בשקלים", { value: c.price, oninput: setScope("price"), max: 40, inputMode: "numeric" })),
+    h("details", {}, h("summary", {}, "לא יודעים כמה לבקש?"), h("p", {}, "העריכו כמה שעות זה ייקח, כולל תיקונים, וכמה אתם צריכים להרוויח בשעה. הכפילו, ואמרו סכום אחד לכל העבודה. אם כבר שילמו לכם על משהו דומה, התחילו משם.")));
+  // A chat that is ready to go: who it is for at its head, and the words in it, open to change. A name may be left out, and it looks that way.
+  const chat = h("div", { className: "chat" },
+    many ? h("div", { className: "to" }, shape("group"), "קבוצה") : h("div", { className: "to" }, h("label", { htmlFor: "m-person" }, shape("person"), h("span", { className: "sr" }, "איך קוראים למי שתכתבו לו? אפשר גם בלי שם.")), h("input", { id: "m-person", type: "text", value: S.person, placeholder: "שם, אם רוצים", maxLength: 40, autocomplete: "off", oninput: (e) => { R.setPerson(S, e.target.value); refresh(); } })),
+    h("div", { className: "bub" }, msg, h("label", { className: "pen", htmlFor: "msg" }, shape("pen"), h("span", { className: "sr" }, "ההודעה. שנו מה שלא נשמע כמוכם."))));
   const day = field("m-day", "יום", { type: "date", value: S.day, oninput: (v) => { S.day = v; } }), time = field("m-time", "שעה", { type: "time", value: S.time, oninput: (v) => { S.time = v; } });
   const planNote = status();
   const plan = h("details", { className: "later", id: "later", open: !!S.day }, h("summary", {}, "לא עכשיו? לקבוע ביומן מתי"), h("p", { className: "hint" }, "הקובץ נכנס ליומן שלכם, עם ההודעה בפנים."), h("div", { className: "two" }, day, time),
@@ -436,20 +480,20 @@ function messageScreen() {
     : [h("dt", {}, "נתנו לכם שם"), h("dd", {}, "חזרו לכאן ונכתוב לאדם הזה שאלה אחת."), h("dt", {}, "לא עלה להם אף אחד"), h("dd", {}, "שאלו עוד אדם אחד, או בחרו אנשים אחרים.")]));
   const backNote = status(), mine = h("p", { className: "fine" }, "שום דבר לא נשלח עד שתשלחו בעצמכם בוואטסאפ. " + (many ? "ההודעה נשארת אצלכם." : "השם וההודעה נשארים אצלכם."));
   // Once it went out, the button that stands out is the next step, and the window moves to it.
-  const back = also("מה ענו לכם?", () => show("news")), gone = () => { S.sent = true; sent(); note.scrollIntoView({ block: "center" }); };
+  const back = also("מה ענו לכם?", () => show("news")), gone = () => { S.sent = target(); sent(); note.scrollIntoView({ block: "center" }); };
   const after = h("section", { className: "part", hidden: true }, h("p", { className: "strong" }, "שלחתם? כשיענו, חזרו לכאן."), h("div", { className: "act" },
     back,
     remind(() => backNote),
     plain("להעתיק קישור לחזרה", keepLink(() => backNote))), backNote, signs);
-  const wa = go(to(), () => { if (!ready()) return; const u = R.waLink(msg.value); if (!u) { note.textContent = "ההודעה ארוכה מדי לקישור. העתיקו אותה."; return; } window.open(u, "_blank", "noopener"); note.textContent = "וואטסאפ נפתח עם ההודעה. שם בוחרים למי לשלוח."; gone(); });
-  const bar = main(wa);
-  if (S.sent) sent();
+  const words = h("span"), wa = go("", () => { if (!ready()) return; const u = R.waLink(msg.value); if (!u) { note.textContent = "ההודעה ארוכה מדי לקישור. העתיקו אותה."; return; } window.open(u, "_blank", "noopener"); note.textContent = "וואטסאפ נפתח עם ההודעה. שם בוחרים למי לשלוח."; gone(); });
+  wa.append(shape("send"), words); until(wa, () => { const gap = lacks(); return gap ? $("p-" + gap) : null; });
+  const bar = main(wa), over = "למי: " + TO[how](a.who), top = head(sale ? "שלחו הצעה אחת, עם מחיר." : many ? "השאלה מוכנה. לשלוח?" : "ההודעה מוכנה. לשלוח?", over);
+  if (S.sent === target()) sent();
   queueMicrotask(() => refresh(false));
-  return [head(sale ? "שלחו הצעה אחת, עם מחיר." : many ? "שלחו שאלה אחת, לקבוצה." : "שלחו הודעה אחת, לאדם אחד.", "למי: " + TO[how](a.who)),
+  return [top,
     sale && h("p", { className: "hint" }, "מה שתמלאו ייכנס להודעה, במקום הנקודות."),
     many && h("p", { className: "hint" }, "קבוצה מקצועית, של היישוב או של הקורס. בדקו קודם שמותר לשאול שם."),
-    blanks,
-    h("div", { className: "field letter" }, h("label", { htmlFor: "msg" }, h("strong", {}, "ההודעה."), " שנו מה שלא נשמע כמוכם."), msg, old, redo), err,
+    blanks, h("div", { className: "letter" }, chat, old, redo), err,
     bar, h("div", { className: "act" }, plain("או להעתיק", async () => { if (!ready()) return; await copy(msg.value, note, "ההודעה הועתקה. הדביקו אותה בצ׳אט או במייל, ושלחו."); gone(); })), note, mine, after, made, check, plan, came];
 }
 const remind = (note) => plain("תזכורת ליומן, " + (askDay(plannedAt(S.day, S.time) || new Date()).moved ? "ביום ראשון" : "בעוד יומיים"), async () => { const asked = R.audience(S)?.question; save(askFile({ from: plannedAt(S.day, S.time) || new Date(), person: R.link(S) === "group" ? "" : S.person, offer: R.offer(S).name, question: asked && R.message(S).includes(asked) ? asked : "", back: await backLink() }), "מצפן-מה-ענו.ics"); note().textContent = "הקובץ ירד. ביומן יהיה קישור שמחזיר לכאן."; });
@@ -472,7 +516,7 @@ function newsScreen() {
   if (!list.some(([k]) => k === S.news)) S.news = "";
   const asked = R.audience(S)?.question;
   return [head("מה ענו לכם?", asked && R.message(S).includes(asked) ? "שאלתם: ״" + asked + "״" : "הצעתם: " + R.offer(S).name), rows("news", "מה ענו לכם?", list, S.news, (v) => { S.news = v; err.textContent = ""; }), err,
-    main(go("מה עכשיו", () => { if (!S.news) { complain(err, "סמנו תשובה אחת.", $("news").querySelector("input")); return; } show("result"); })), sentBox()];
+    main(until(go("מה עכשיו", () => { if (!S.news) { complain(err, "סמנו תשובה אחת.", $("news").querySelector("input")); return; } show("result"); }), () => (S.news ? null : $("news")))), sentBox()];
 }
 /** After a group the next step is one person, so the first thing to say is who. */
 const another = () => { if (R.link(S) === "group") { S.sent = false; show("who"); return; } if (R.link(S) === "asked") R.setLink(S, "know"); R.setPerson(S, ""); S.sent = false; S.day = S.time = ""; show("message"); };
@@ -513,12 +557,14 @@ function resultScreen() {
 async function openLink() {
   const j = await decodeJourney(location.hash);
   if (!j) { $("story-status").textContent = "הקישור לא שלם, אז לא הצלחנו לפתוח ממנו. אפשר להתחיל כאן מחדש."; history.replaceState({ view: "story" }, "", location.pathname + location.search); return; }
-  drop(); S = R.fromLink(j); S.keep = S.sent = true;
+  drop(); S = R.fromLink(j); S.keep = true;
   $("story-text").value = S.text;
   const at = R.reach(S);
+  if (at === 3) S.sent = target();
   show(at === 3 ? "news" : at === 2 ? "who" : "offer", { push: false });
   history.replaceState({ view }, "", location.pathname + location.search + location.hash);
   follow();
 }
 if (!MODEL) { $("story-privacy").hidden = $("story-alone").hidden = true; $("story-go").textContent = "להמשיך"; }
+wake();
 if (location.hash.startsWith("#c=")) openLink(); else history.replaceState({ view: "story" }, "", location.pathname + location.search);

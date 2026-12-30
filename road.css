@@ -8,11 +8,14 @@
    .over   small and grey, above the headline: what was already decided.
    h1      the one large thing: what to do here.
    text    ink: the choice, the offer. What we found is ink, what the person already told us is grey.
-   sheet   white: words that go out to somebody.
+   .mine   a grey bubble: the person's own words. An arrow leads from it to what came of them.
+   sheet   white: what we wrote and the person decides on. Words that go out stand in a chat.
    .hint   small and grey: help, one line.
-   .go     the one full button. It stays in sight, at the bottom of the window. What corrects or stops stands beside it.
+   .go     the one full button. It stays in sight, at the bottom of the window. It is full only when there is where to go:
+           until then it is an outline, and the empty field is the one that stands out (.now).
+           A question has two answers, side by side and equally wide.
    teal    words in teal are pressed, always, and nothing else is written in teal. */
-:root{--ground:#EBEAF0;--sheet:#F6F6F9;--ink:#1C1C2E;--teal:#2A6B6B;--copper:#B87333;--rule:#CFCED9;--edge:#777789;--muted:#45455A;--alert:#8C2F2F;--room:680px;--serif:"Frank Ruhl Libre",serif;--sans:Heebo,Arial,sans-serif}
+:root{--ground:#EBEAF0;--sheet:#F6F6F9;--ink:#1C1C2E;--teal:#2A6B6B;--copper:#B87333;--rule:#CFCED9;--edge:#777789;--muted:#45455A;--alert:#8C2F2F;--bubble:#DAD9E6;--head:#CBCADB;--room:652px;--serif:"Frank Ruhl Libre",serif;--sans:Heebo,Arial,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-block-end:96px;background:var(--ground);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
@@ -60,7 +63,10 @@ textarea,input[type=text],input[type=date],input[type=time]{display:block;width:
 /* A field grows with its text, so a line is never cut in the middle. Where the browser cannot, the rows of each field hold. */
 textarea{resize:vertical;field-sizing:content;min-height:80px;max-height:60vh}
 #story-text{min-height:160px}
-input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{border-color:var(--alert);border-width:2px}
+/* The one empty field that everything waits for. A shadow and not a wider border, so nothing moves when it is filled. */
+textarea.now,input.now{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 0 6px rgb(42 107 107/.14)}
+.now:focus-visible{box-shadow:none}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--alert);border-width:2px}
 .field{margin-block-end:20px}
 .error{color:var(--alert);font-size:15px;font-weight:500;margin:8px 0}
 .error:empty,.status:empty{margin:0}
@@ -73,18 +79,40 @@ input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{bor
 .act.main+.act{margin-block-start:0}
 /* Reading the story and the offer that comes of it are one screen. Its room is kept from the start, so the headline, the
    person's own words, the button and what is under the page stay where they are when the offer comes. */
-.work:has(>.chain){display:flex;flex-direction:column;min-height:var(--room)}
-.work:has(>.chain)>.act.main{margin-block-start:auto}
-.work:has(>.chain)>h1{min-height:calc(27px + 2.3em)}
+.work:has(>.way){display:flex;flex-direction:column;min-height:var(--room)}
+.work:has(>.way)>.act.main{margin-block-start:auto}
 .act:empty{min-height:44px}
 .go,.also{min-height:52px;padding:12px 24px;border-radius:4px;font:600 17px/1.3 var(--sans);cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.go,.also{gap:10px}
 .go{background:var(--ink);color:#fff;border:1px solid var(--ink)}
-.go:disabled{background:var(--muted);border-color:var(--muted);cursor:progress}
+.go.idle,.go:disabled{background:transparent;color:var(--muted);border-color:var(--rule);box-shadow:inset 0 0 0 1px var(--rule)}
+.go:disabled{cursor:progress}
 .also{background:transparent;color:var(--ink);border:1px solid var(--edge)}
 .plain{min-height:44px;padding:8px 0;border:0;background:none;color:var(--teal);font:500 15px/1.4 var(--sans);text-align:start;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .plain:disabled{color:var(--muted);cursor:progress}
+.act.main:has(>:nth-child(2)){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act.main>:is(.go,.also):not(:only-child){padding-inline:10px}
+.act.main .also{background:#fff;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.act.main .plain{text-align:center}
+.shape{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.shape:is(.is-send,.is-person,.is-group){fill:currentColor;stroke:none}
+/* It flies the way the page is read. */
+.is-send{transform:scaleX(-1)}
 
 .said{margin:0}
+/* What they said, an arrow, and what came of it. */
+.way{margin-block-start:8px}
+.way:focus{outline:0}
+.mine{width:fit-content;max-width:88%;margin-block:0 8px;padding:12px 16px;border-radius:18px 4px 18px 18px;background:var(--bubble);color:var(--muted);font-size:16px;line-height:1.5;text-wrap:pretty}
+.way>.shape{display:block;width:30px;height:30px;margin:4px auto 10px;stroke-width:2.2;color:var(--muted)}
+.way>.mark{margin-block-end:4px}
+.thing{padding:18px 20px 20px;border-radius:12px;background:#fff;box-shadow:0 6px 22px rgb(28 28 46/.13)}
+.thing h2{margin:10px 0 6px;font-size:27px;line-height:1.2;text-wrap:balance}
+.thing p{margin:0;font-size:16px;line-height:1.5}
+.chip{display:inline-block;padding:3px 8px;border-radius:4px;background:var(--ground);color:var(--muted);font:400 14px/1.4 var(--sans)}
+.how{margin-block-start:4px}
+.how .chain{margin-block-start:4px}
+.under+.how,.rows .way{margin:12px 0}
 /* From what was done to who may need it. A full dot is the person's own words, a ring is ours, a broken ring is a guess. */
 .chain{list-style:none;margin:0 0 12px;padding:0}
 .chain li{position:relative;padding-inline-start:32px;padding-block-end:12px}
@@ -97,19 +125,19 @@ input[aria-invalid=true],textarea[aria-invalid=true],#msg[aria-invalid=true]{bor
 /* As large as a finger, without pushing the lines apart. */
 .chain .k .plain{margin-inline-start:auto;margin-block:-8px}
 .chain p{margin:0}
-.chain :is(.deed,.problem)>p{color:var(--muted);font-size:15px;line-height:1.5}
+.chain li:not(.skill)>p{color:var(--muted);font-size:15px;line-height:1.5}
 .chain .skill>p{font-weight:600}
 /* In the example beside the task nothing is louder than the task itself. */
 .side .chain .skill>p{font-weight:400}
-.chain:focus{outline:0}
 /* Open for correction: each line becomes a field in its place, under the name it already had. */
 .chain.open label{color:var(--muted);font-weight:400;font-size:15px}
 .chain.open .hint{margin-block-end:8px}
 .chain.open .field{margin-block:8px 0}
-/* What was not read yet: a place for each line, without words. */
-.blank i{display:block;height:16px;width:82%;border-radius:8px;background:var(--rule)}
-.blank i:first-child{height:12px;width:34%;margin-block:16px 14px}
-.chain .blank:before{background:var(--rule)}
+/* What was not read yet: a place for each line of the sheet, without words. */
+.blank i{display:block;height:16px;width:88%;margin-block-start:10px;border-radius:8px;background:var(--rule)}
+.blank i:first-child{height:24px;width:42%;margin:0;border-radius:99px}
+.blank i:nth-child(2){height:26px;width:72%;margin-block:14px}
+.blank i:last-child{width:54%}
 .side .chain h3{padding-block:4px 2px}
 .paper{margin-block-start:8px;padding:20px 24px;background:var(--sheet);border-radius:16px;border-end-end-radius:4px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 10px 24px -12px rgb(28 28 46/.28)}
 .paper p{margin:0;white-space:pre-line;line-height:1.65}
@@ -137,21 +165,28 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .row:not(:has(input:checked)) .then{display:none}
 .row:has(input:checked){background:var(--sheet);box-shadow:0 0 0 8px var(--sheet);border-color:transparent}
 .row:has(input:checked)+.row,.row:has(input:checked)+:not(.row)+.row{border-color:transparent}
-.row:has(input:checked) .gives{display:none}
-.rows .chain{margin:20px 0 12px}
 .under{margin:12px 0 24px;padding-inline-start:36px}
 
-/* The message is the one thing on its screen: a sheet of its own. The blanks above it are small, and the rest waits below. */
-.blanks{margin-block-end:28px}
+/* The message is the one thing on its screen: a chat that is ready to go. The blanks above it are small, and the rest waits below. */
+.blanks{margin-block-end:20px}
 .blanks label{color:var(--muted);font-weight:400;font-size:15px}
-.blanks .field{margin-block-end:12px}
+.blanks .field{margin-block-end:4px}
+.chat{margin-block-start:16px;border-radius:16px;overflow:hidden;background:var(--bubble)}
+.to{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 16px;background:var(--head);color:var(--muted);font-size:16px}
+.to label{margin:0;flex:none}
+.to .shape{display:block;width:38px;height:38px}
+/* Small, and with a broken line under it: it may stay empty. */
+.to input[type=text]{flex:1;min-height:44px;padding:4px 0;border:0;border-block-end:1.5px dashed var(--edge);border-radius:0;background:none;font-size:16px}
+.to input[type=text]:not(:placeholder-shown){border-block-end-color:transparent;color:var(--ink);font-weight:600}
+.bub{position:relative;margin:18px 16px 18px 34px;border-radius:16px 16px 16px 3px;background:#fff;box-shadow:0 2px 6px rgb(28 28 46/.13)}
+.pen{position:absolute;inset-inline-end:-18px;top:-12px;display:grid;place-items:center;width:40px;height:40px;margin:0;border-radius:50%;background:var(--ground);color:var(--teal);box-shadow:0 2px 6px rgb(28 28 46/.2);cursor:pointer}
+.pen .shape{width:19px;height:19px}
 .lone{display:flex;align-items:center;min-height:44px;padding:0;border:0;margin-block:-4px 8px;color:var(--ink);font-weight:400}
 .lone input{margin:0}
 .lone:has(input:checked){background:none;box-shadow:none}
 .blanks details{margin:0}
-.letter label,.letter .hint{display:inline;font-weight:400;font-size:15px;color:var(--muted)}
-.letter .hint{margin-inline-start:8px}
-#msg{min-height:180px;max-height:none;margin-block-start:8px;padding:20px 24px;border-color:var(--edge);border-radius:16px;border-end-end-radius:4px;box-shadow:0 1px 2px rgb(28 28 46/.12),0 14px 28px -12px rgb(28 28 46/.34);font-size:18px;line-height:1.65}
+#msg{min-height:150px;max-height:none;padding:16px 16px 18px;border:0;border-radius:inherit;background:none;font-size:18px;line-height:1.55;resize:none}
+#msg[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--alert)}
 .later{margin-block-start:4px}
 .later>.hint{margin-block-start:4px}
 .part{margin-block-start:32px;padding-block-start:24px;border-block-start:1px solid var(--rule)}
@@ -169,10 +204,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{color:#E3E2EA;display:inline-flex;align-items:center;min-height:44px}
 footer :focus-visible{outline-color:#B3D6D2}
 
-@media(max-width:479px){.go,.also{width:100%}.act{flex-direction:column;align-items:stretch}.act .plain{text-align:center}.act.main{flex-direction:row;gap:20px}.act.main .go{flex:1;width:auto}.act.main .plain{flex:none}.steps button{font-size:13px}.steps b{margin-inline-end:4px}}
+@media(max-width:479px){.go,.also{width:100%}.act{flex-direction:column;align-items:stretch}.act .plain{text-align:center}.steps button{font-size:13px}.steps b{margin-inline-end:4px}}
 @media(min-width:768px){.steps ol{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}.steps small{display:block}.steps button{min-height:64px}}
 @media(min-width:1000px){
-:root{--room:580px}
+:root{--room:553px}
 .page{padding-block-start:16px}
 .steps ol{margin-block-end:48px}
 #story,#view{display:grid;grid-template-columns:minmax(0,600px) minmax(0,420px);column-gap:40px;justify-content:space-between;align-items:start}
@@ -192,16 +227,27 @@ footer :focus-visible{outline-color:#B3D6D2}
 #story-text{min-height:96px}
 }
 /* A phone on its side, a very large zoom, or an open keyboard: a button that stays at the bottom would cover what it is for. */
-@media(max-height:489px){.act.main{position:static}html{scroll-padding-block-end:16px}}
+@media(max-height:489px){
+.act.main{position:static}
+html{scroll-padding-block-end:16px}
+/* So little height that the headline alone would fill it: every line above the thing itself becomes one short line. */
+.top{padding-block:0}
+.steps button{min-height:44px;padding-block:10px 6px}
+.steps small{display:none}
+h1{font-size:28px;margin-block-end:6px}
+.way{margin-block-start:0}
+.mine{padding-block:6px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.way>.shape{width:20px;height:20px;margin:0 auto 4px}
+.thing{padding-block:12px 16px}
+}
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
-/* While the story is read, the empty lines breathe. When it is done, what was scattered lines up and stops. */
+/* While the story is read, the empty lines breathe. When it is done, the words come in and stop. */
 .blank i{animation:breathe 1.8s ease-in-out infinite;animation-delay:calc(var(--n)*150ms)}
-.blank:nth-child(2){--n:0}.blank:nth-child(3){--n:1}.blank:nth-child(4){--n:2}
+.blank i:nth-child(1){--n:0}.blank i:nth-child(2){--n:1}.blank i:nth-child(3){--n:2}.blank i:nth-child(4){--n:3}
 @keyframes breathe{50%{opacity:.4}}
-.fresh li:not(.deed){animation:settle .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--n)*60ms)}
-.fresh li:nth-child(odd){--x:16px}.fresh li:nth-child(even){--x:-14px}
-.fresh li:nth-child(1){--n:0}.fresh li:nth-child(2){--n:1}.fresh li:nth-child(3){--n:2}.fresh li:nth-child(4){--n:3}.fresh li:nth-child(5){--n:4}
-@keyframes settle{from{opacity:.25;transform:translateX(var(--x))}}
+.fresh .thing>*{animation:settle .5s cubic-bezier(.2,.7,.2,1) backwards}
+.fresh .thing>:nth-child(2){--x:-14px;animation-delay:60ms}.fresh .thing>:nth-child(3){--x:12px;animation-delay:120ms}
+@keyframes settle{from{opacity:.25;transform:translateX(var(--x,16px))}}
 }
-@media(forced-colors:active){.steps button{border-block-end-color:Canvas}.steps button[aria-current]{border-block-end-color:Highlight;text-decoration:underline}}
+@media(forced-colors:active){.go.idle,.go:disabled{border-style:dashed}.thing,.bub,.mine{border:1px solid CanvasText}.steps button{border-block-end-color:Canvas}.steps button[aria-current]{border-block-end-color:Highlight;text-decoration:underline}}
