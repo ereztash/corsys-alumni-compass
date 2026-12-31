@@ -290,7 +290,7 @@ const FIELDS = {
   deed: ["משפט אחד על מה שכבר עשיתם", "הוא יפתח את ההודעה. עוד לא עשיתם? השאירו ריק.", 2, 260],
   skill: ["", "", 2, 200],
   problem: ["", "", 2, 200],
-  gives: ["מה יש ללקוח בסוף?", "דבר אחד שאפשר לראות. למשל: טבלה שאומרת כמה להזמין מחר.", 2, 200],
+  gives: ["מה יש ללקוח בסוף?", "דבר אחד שאפשר לראות, או דבר אחד שהלקוח יכול לעשות ולא יכול היה קודם. למשל: טבלה שאומרת כמה להזמין מחר. או: יודע איפה העבודה נתקעת ומה מתקנים קודם.", 2, 200],
 };
 /** With a label of its own, a field stands in the place of a line that was already read, and needs no explanation. */
 const offerField = (k, label, hint) => { const [ask, help, rows, max] = FIELDS[k]; return field("o-" + k, label || ask, { value: R.offer(S)[k], hint: label ? hint : help, rows, max, oninput: (v) => { R.editOffer(S, { [k]: v }); paintSteps(); } }); };
