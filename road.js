@@ -430,7 +430,7 @@ function offerScreen() {
 /** What they knew how to do is what can serve someone else too, so it stands over the people it led to. */
 const knew = (o) => o.skill.trim() && h("p", { className: "knew" }, "מה שידעתם לעשות: ", h("strong", {}, o.skill.trim().replace(/[.\s]+$/, "") + "."));
 /** Why these people, in the words of the page and not of the model. Who they are is a guess in all of them. */
-const WHY = { reach: "לפי מה שכתבתם, יש לכם דרך אליהם", same: "כמו במקרה שסיפרתם", moment: "אולי אותו קושי" };
+const WHY = { want: "עליהם כתבתם", reach: "לפי מה שכתבתם, יש לכם דרך אליהם", same: "כמו במקרה שסיפרתם", moment: "אולי אותו קושי" };
 const why = (x, i) => (!i && R.stand(S)?.kind === "no_way" ? "עליהם כתבתם" : x.from === "same" && R.employee(S) ? "כמו מקום העבודה מהסיפור. בדקו שזה לא מתחרה בו" : WHY[x.from]);
 function whoScreen() {
   const o = R.offer(S), p = R.pick(S), err = error("who-error"), over = "מציעים: " + o.name;
@@ -439,12 +439,12 @@ function whoScreen() {
   if (!o.buyers.length) R.setPick(S, { buyer: "own" });
   const picked = (v) => { R.setPick(S, { buyer: v }); ownBox.hidden = v !== "own"; err.textContent = ""; paintSteps(); };
   const next = () => {
-    if (!R.pick(S).buyer) { complain(err, "סמנו את מי שהכי קל לכם להגיע אליו.", $("buyers").querySelector("input")); return; }
+    if (!R.pick(S).buyer) { complain(err, "סמנו עם מי מתאים לכם לעבוד עכשיו.", $("buyers").querySelector("input")); return; }
     if (!R.audience(S)) { complain(err, "כתבו מי הם, בכמה מילים.", $("w-own")); return; }
     show("link");
   };
-  return [head(o.buyers.length ? "למי מאלה הכי קל לכם להגיע?" : "למי זה יכול לעזור?", over), o.buyers.length ? knew(o) : null,
-    o.buyers.length ? rows("buyers", "למי מאלה הכי קל לכם להגיע?", [...o.buyers.map((x, i) => ["b" + i, x.who, why(x, i) && h("span", { className: "why" }, why(x, i) + "."),
+  return [head(o.buyers.length ? "עם מי מאלה מתאים לכם לעבוד עכשיו?" : "למי זה יכול לעזור?", over), o.buyers.length ? knew(o) : null,
+    o.buyers.length ? rows("buyers", "עם מי מאלה מתאים לכם לעבוד עכשיו?", [...o.buyers.map((x, i) => ["b" + i, x.who, why(x, i) && h("span", { className: "why" }, why(x, i) + "."),
       x.moment && h("span", { className: "then maybe" }, "אולי תשמעו: " + x.moment + (/[?]$/.test(x.moment) ? "" : ".")), x.assumes && h("span", { className: "then" }, "עוד לא יודעים אם " + x.assumes + ". את זה שואלים קודם.")]), ["own", "מישהו אחר"]], p.buyer, picked, "אלה ניחושים לבדיקה.") : null,
     ownBox, err, main(until(go("הלאה", next), () => (!R.pick(S).buyer ? $("buyers") : R.audience(S) ? null : $("w-own")))), sketchBox()];
 }
