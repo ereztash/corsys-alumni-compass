@@ -115,3 +115,24 @@ test("the page's server code sends the new prompt, keeps the counts out of the a
   } finally { console.log = log; }
 });
 test("the prompt has no real person in it and no long dash", () => { assert.doesNotMatch(ROAD_SYSTEM, /—/); assert.equal(ROAD_SCHEMA.additionalProperties, false); });
+
+test("where the person already stands is heard only from their own words, whole, and never from the opposite of them", () => {
+  const got = (stand, quote, line, x = {}) => toRoad(reply([option()], { stand, stand_quote: quote, again: true, ...x }), story + " " + line).stand;
+  assert.deepEqual(got("asked", "אחותה שאלה כמה זה עולה.", "אחותה שאלה כמה זה עולה."), { kind: "asked", quote: "אחותה שאלה כמה זה עולה", again: true });
+  assert.deepEqual(got("person", "יש לי שכן שמנהל מאפייה", "יש לי שכן שמנהל מאפייה ואני לא יודע מה לכתוב לו."), { kind: "person", quote: "יש לי שכן שמנהל מאפייה", again: false }, "only whoever already got something from them knows the work");
+  assert.equal(got("no_way", "אין לי דרך להגיע לבעלי מאפיות", "אין לי דרך להגיע לבעלי מאפיות.").kind, "no_way");
+  for (const [stand, quote, line] of [
+    ["asked", "היא רוצה עוד אחת", "עבר חודש"], ["asked", "רוצה להמשיך", "היא לא רוצה להמשיך"], ["asked", "אף אחד לא ביקש ממני עוד", "אף אחד לא ביקש ממני עוד"], ["asked", "מישהי תבקש ממני כזה", "הלוואי שמישהי תבקש ממני כזה"], ["asked", "היא תבקש עוד אחת", "אם היא תבקש עוד אחת אשמח"],
+    ["person", "אין לי למי לכתוב על זה", "אין לי למי לכתוב על זה"], ["person", "אני לא מכיר אף מאפייה", "אני לא מכיר אף מאפייה"], ["no_way", "יש לי הרבה חברים עם מאפיות", "יש לי הרבה חברים עם מאפיות"],
+    ["open", "אחותה שאלה כמה זה עולה", "אחותה שאלה כמה זה עולה"], ["asked", "", "אחותה שאלה כמה זה עולה"], ["other", "אחותה שאלה כמה זה עולה", "אחותה שאלה כמה זה עולה"],
+  ]) assert.equal(got(stand, quote, line) ?? null, null, stand + ": " + line);
+  assert.equal(toRoad(reply([option()]), story).stand ?? null, null, "an answer without it still opens");
+});
+test("what the person said about where they stand is about the first offer, so without it nothing is settled", () => {
+  const line = "אחותה שאלה כמה זה עולה", r = toRoad(reply([option({ quote: "דבר שלא נכתב בשום מקום" }), option({ name: "רשימה שנייה" })], { stand: "asked", stand_quote: line, again: false }), story + " " + line + ".");
+  assert.deepEqual(r.options.map((o) => o.name), ["רשימה שנייה"]); assert.equal(r.stand ?? null, null);
+});
+test("whoever says that they have no way to those people is never told that they know them", () => {
+  const r = toRoad(answers["36_no_way"].answer, answers["36_no_way"].text); assert.equal(r.stand.kind, "no_way"); assert.match(r.options[0].buyers[0].who, /כוורנים/); assert.ok(r.options[0].buyers.every((b) => b.from !== "reach"));
+  const two = toRoad(answers["37_no_way_two"].answer, answers["37_no_way_two"].text); assert.match(two.options[0].buyers[0].who, /ציוד מחנאות/, "the one they are stuck with comes first, not the one that already works");
+});

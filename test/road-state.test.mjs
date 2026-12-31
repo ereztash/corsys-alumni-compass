@@ -245,7 +245,7 @@ test("the button that sends names whoever it goes to", () => {
 test("the privacy page names the button that sends, the way to send nothing, and what a return link holds", () => {
   const page = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
   const privacy = page("privacy.html"), screen = page("index.html") + page("road.js") + page("road-state.js");
-  for (const label of ["למצוא מה להציע", "או לכתוב הצעה לבד, בלי Claude", R.sendTo(""), "לבדוק מחדש לפי התיקון", "לחפש שוב עם התשובה"]) {
+  for (const label of ["לקבל הצעה והודעה", "או לכתוב הצעה לבד, בלי Claude", R.sendTo(""), "לבדוק מחדש לפי התיקון", "לחפש שוב עם התשובה"]) {
     assert.ok(privacy.includes("«" + label + "»"), label);
     assert.ok(screen.includes(label), label);
   }
@@ -253,4 +253,41 @@ test("the privacy page names the button that sends, the way to send nothing, and
   assert.match(privacy, /הסיפור יישלח שוב, יחד עם התיקון/); assert.match(screen, /הסיפור יישלח שוב אל Claude, עם התיקון/);
   assert.match(privacy, /מכיל את מה שכתבתם, בלי שם הנמען/);
   assert.match(privacy, /הדף הראשי לא מודד מה אתם עושים בו/);
+});
+
+test("whoever was already asked is one step from a price, and one press takes it back", async () => {
+  const s = open("39_asked"); R.branch(s).choice = "o1";
+  assert.ok(R.settled(s)); assert.equal(R.pick(s).buyer, "b0"); assert.equal(R.link(s), "asked"); assert.deepEqual(R.missing(s), ["until", "price"]);
+  assert.match(R.message(s), /בהמשך למה שדיברנו[^]*מה כבר עשיתי/); assert.equal(R.scope(s).again, false, "someone new does not know what was done");
+  R.setScope(s, { until: "יום חמישי", price: "600" });
+  const back = R.fromLink(await decodeJourney(await encodeJourney(R.toLink(s)))); assert.equal(R.link(back), "asked"); assert.equal(R.message(back), R.message(s));
+  R.setSettled(s, false); assert.ok(!R.settled(s)); assert.equal(R.pick(s).buyer, ""); assert.equal(R.link(s), "");
+  R.setPick(s, { buyer: "b0" }); assert.equal(R.link(s), "", "and nothing is marked again behind their back");
+  R.setSettled(s, true); assert.ok(R.settled(s)); assert.equal(R.link(s), "asked");
+  R.setPick(s, { buyer: "b1" }); assert.ok(!R.settled(s)); assert.equal(R.link(s), "", "other people did not ask");
+});
+test("whoever has one person to write to, or no way to anybody, is not asked for whom or how", () => {
+  const one = open("38_person"); R.branch(one).choice = "o1"; assert.ok(R.settled(one)); assert.equal(R.link(one), "know"); assert.match(R.message(one), /\?$/); assert.doesNotMatch(R.message(one), /מחיר/);
+  const none = open("36_no_way"); R.branch(none).choice = "o1"; assert.ok(R.settled(none)); assert.equal(R.link(none), "group"); assert.match(R.audience(none).who, /כוורנים/); assert.equal(R.gap(none) && !R.settled(none), false);
+  R.setLink(none, "know"); assert.ok(!R.settled(none), "one was found, and what they chose is never replaced"); assert.equal(R.link(none), "know"); assert.match(R.audience(none).who, /כוורנים/);
+  const two = open("37_no_way_two"); assert.equal(R.branch(two).choice, "o1", "of several, the one it was said about is marked"); assert.ok(R.settled(two)); R.branch(two).choice = "o2"; assert.equal(R.stand(two), null); assert.equal(R.pick(two).buyer, ""); assert.equal(R.link(two), "");
+});
+test("a story that settles nothing opens as before, and a correction keeps what the person took off", () => {
+  for (const name of ["04_restaurant", "25_idea_only", "30_board"]) { const s = open(name); R.branch(s).choice = "o1"; assert.equal(R.stand(s), null, name); assert.equal(R.pick(s).buyer, ""); assert.equal(R.link(s), ""); }
+  assert.equal(R.branch(open("08_projects_vary")).choice, "", "several, nothing said: none is marked");
+  const s = open("39_asked"), { text, answer } = answers["39_asked"]; R.branch(s).choice = "o1"; R.setSettled(s, false); R.branch(s).gapDraft = "חצי משפט";
+  R.openCorrected(s, text + "\nתיקון שלי. זה קובץ אחד", toRoad(answer, text)); R.branch(s).choice = "o1"; assert.ok(!R.settled(s)); assert.equal(R.branch(s).gapDraft, "חצי משפט");
+});
+test("whoever has nobody to ask gets searches that they run themselves, and never a group that the page claims to know", () => {
+  const got = (who) => R.searches(who).map((x) => x.kind + ":" + x.text).join(" | ");
+  assert.equal(got("כוורנים קטנים עם עד מאה כוורות"), "groups:כוורנים | circles:כוורנים", "their size makes a search find less");
+  assert.equal(got("בעלי חנויות ציוד מחנאות"), "map:חנויות ציוד מחנאות | groups:בעלי חנויות ציוד מחנאות | circles:בעלי חנויות ציוד מחנאות", "a place of business is on the map");
+  assert.equal(got("בעלי מוסכים"), "map:מוסכים | groups:בעלי מוסכים | circles:בעלי מוסכים"); assert.equal(got("מנהלי משמרות במפעלים"), "groups:מנהלי משמרות במפעלים | circles:מנהלי משמרות במפעלים"); assert.equal(got("  "), "");
+  for (const { text, answer } of Object.values(answers)) for (const o of toRoad(answer, text).options || []) for (const b of o.buyers) {
+    const all = R.searches(b.who); assert.ok(all.length >= 2, b.who); assert.ok(all.every((x) => /^https:\/\/www\.google\.com\/(?:search\?q=|maps\/search\/\?api=1&query=)/.test(x.url)), b.who); assert.ok(all.every((x) => b.who.includes(x.text.split(" ")[0])), b.who);
+  }
+});
+test("an idea of when reads as people say it", () => {
+  const s = open("39_asked"); R.branch(s).choice = "o1"; const agreed = (until) => { R.setScope(s, { until, price: "600" }); return R.agreed(s); };
+  assert.match(agreed("עד יום חמישי"), /, עד יום חמישי, במחיר/); assert.match(agreed("יום חמישי"), /, עד יום חמישי, במחיר/); assert.match(agreed("תוך שבועיים"), /, תוך שבועיים, במחיר/); assert.match(agreed("בעוד שבוע"), /, בעוד שבוע, במחיר/);
 });

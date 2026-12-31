@@ -185,6 +185,16 @@ summary{min-height:44px;padding-block:10px;color:var(--teal);font-weight:500;fon
 .pen .shape{width:19px;height:19px}
 .lone{display:flex;align-items:center;min-height:44px;padding:0;border:0;margin-block:-4px 8px;color:var(--ink);font-weight:400}
 .lone input{margin:0}
+/* Where they stand with those people, as the story tells it: a line under the offer, and the box is level with its first words. */
+.stand{align-items:flex-start;margin-block:20px 4px;padding-block:8px}
+.stand input{flex:none;margin-block-start:3px}
+.where{margin-block:12px 20px}
+.where ul{margin:0 0 4px;padding:0;list-style:none}
+.where li{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;border-block-end:1px solid var(--rule)}
+.where li a{padding-block:10px;font-weight:500}
+.where li span{color:var(--muted);font-size:15px}
+.where .hint{margin-block:8px 0}
+.where .act{margin-block-start:0;gap:0 24px}
 .lone:has(input:checked){background:none;box-shadow:none}
 .blanks details{margin:0}
 #msg{min-height:150px;max-height:none;padding:16px 16px 18px;border:0;border-radius:inherit;background:none;font-size:18px;line-height:1.55;resize:none}

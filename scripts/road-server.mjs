@@ -28,7 +28,8 @@ export function startServer({ port = 0, delay = 0 } = {}) {
     const whole = (x) => (text.includes(JSON.stringify(x.text).slice(1, -1)) ? x.text.length : 0);
     const hit = recorded.filter((x) => place(x) >= 0).sort((x, y) => place(x) - place(y) || fits(x) - fits(y) || whole(x) - whole(y)).at(-1);
     const answer = hit ? hit.answer : { route: "ask", aim: "clients", ask: "למי עזרתם, ומה עשיתם בשבילו?", options: [] };
-    return { stop_reason: "end_turn", usage: { input_tokens: 2000, output_tokens: 900 }, content: [{ type: "text", text: JSON.stringify(answer) }] };
+    // A small pretend cost, so that a long run of tests stays under the real limit of a day.
+    return { stop_reason: "end_turn", usage: { input_tokens: 200, output_tokens: 90 }, content: [{ type: "text", text: JSON.stringify(answer) }] };
   } } };
   const handle = makeHandler({ client, env: {}, requireConsent: true });
   const server = createServer(async (req, res) => {
