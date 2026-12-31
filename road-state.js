@@ -7,7 +7,7 @@
  */
 export const STEPS = ["story", "offer", "who", "message"];
 export const MAX_WA = 3000;
-const branchOf = (result) => ({ result, choice: "", edits: {}, picks: {}, links: {}, notes: {}, scope: {} });
+const branchOf = (result) => ({ result, choice: "", edits: {}, picks: {}, links: {}, notes: {}, scope: {}, gapDraft: "" });
 
 export const newState = () => ({ step: "story", text: "", branches: {}, at: null, person: "", day: "", time: "", news: "" });
 export const branch = (s) => (s.at === null ? null : s.branches[s.at]);
@@ -20,6 +20,8 @@ export function openBranch(s, text, result) {
   s.at = key;
   const b = branch(s);
   if (!b.result || !b.result.options.length) b.choice = "own";
+  // The person already said which one, so it is marked, and any other can be chosen instead.
+  else if (!b.choice && b.result.stand) b.choice = b.result.options[0].id;
   return b;
 }
 /** Filling it in alone gets a branch of its own, so it never reopens the answer it was meant to replace. */
@@ -75,15 +77,34 @@ export function corrected(s) {
 }
 /** Opens what came back for the corrected story, and remembers the way to the one before it. */
 export function openCorrected(s, text, result) {
-  const was = s.at; openBranch(s, text, result); branch(s).was = was; s.text = text.trim();
+  const was = s.at, { unstood, gapDraft } = branch(s); openBranch(s, text, result); Object.assign(branch(s), { was, unstood, gapDraft }); s.text = text.trim();
 }
 export const before = (s) => { const w = branch(s)?.was; return w && Object.hasOwn(s.branches, w) ? w : ""; };
+/**
+ * What became different, and who brought it about, decides what the offer is. When the story does not say, it is asked
+ * once and waits for nobody. After a return by link it is not known whether the story said it, so it is not asked.
+ */
+const CHANGED = "מה השתנה: ";
+export const gap = (s) => { const b = branch(s), o = suggested(s); return !!o && o.basis !== "new" && b.result.change === "" && !s.at.includes("\n" + CHANGED); };
+export const filled = (s, answer) => s.at.trim() + "\n" + CHANGED + dot(answer.replace(/\s+/g, " "));
+/** What the story said about the change, for the lines that explain the offer. */
+export const change = (s) => { const r = branch(s)?.result; return suggested(s) && r?.change ? { text: r.change, led: r.led } : null; };
+export const employee = (s) => !!branch(s)?.result?.employee;
 /** An idea stays an idea until the person says they have already done it once. */
 export const isIdea = (s) => { const o = offer(s); return o?.basis === "new" && !o.deed.trim(); };
 export const offerReady = (s) => { const o = offer(s); return !!(o && o.name.trim() && o.gives.trim()); };
 
 const ANY_QUESTION = "מתי בפעם האחרונה זה היה אצלך על הפרק, ואיך זה נפתר?";
-export const pick = (s) => { const b = branch(s); return b?.picks[b.choice] || { buyer: "", who: "" }; };
+/**
+ * The story already says who it is for and how they are connected: somebody is waiting for it, there is one person to
+ * write to, or there is no way to reach them. So both are marked ahead of time, and only until the person marks something
+ * else: whatever they chose is never replaced.
+ */
+const WAY = { asked: "asked", person: "know", no_way: "group" };
+/** What the story settled about the chosen offer. It speaks of the first one, and a price is no use to whoever looks for a job. */
+export const stand = (s) => { const b = branch(s), t = b?.result?.stand, first = b?.result?.options[0]; return t && first?.buyers.length && b.choice === first.id && !(t.kind === "asked" && isJob(s)) ? t : null; };
+const ahead = (s) => (branch(s)?.unstood ? "" : WAY[stand(s)?.kind] || "");
+export const pick = (s) => { const b = branch(s); return b?.picks[b.choice] || { buyer: ahead(s) ? "b0" : "", who: "" }; };
 export const setPick = (s, fields) => { const b = branch(s); b.picks[b.choice] = { ...pick(s), ...fields }; };
 export function audience(s) {
   const o = offer(s), p = pick(s);
@@ -92,8 +113,16 @@ export function audience(s) {
   return o.buyers[Number(p.buyer.slice(1))] || null;
 }
 const linkKey = (s) => { const b = branch(s); return b.choice + "|" + pick(s).buyer; };
-export const link = (s) => branch(s)?.links[linkKey(s)] || "";
+export const link = (s) => { const b = branch(s); return b?.links[linkKey(s)] || (b && pick(s).buyer === "b0" ? ahead(s) : ""); };
 export const setLink = (s, v) => { branch(s).links[linkKey(s)] = v; };
+/** True while the way that the story settled is the way it goes, so nothing about people is left to ask before the message. */
+export const settled = (s) => !!ahead(s) && pick(s).buyer === "b0" && link(s) === ahead(s);
+/** One press takes it off, and then the page asks as it asks everyone. Another press brings it back. */
+export function setSettled(s, yes) {
+  const b = branch(s);
+  b.unstood = !yes; delete b.links[b.choice + "|b0"];
+  if (yes) delete b.picks[b.choice]; else setPick(s, { buyer: "" });
+}
 export const isJob = (s) => branch(s)?.result?.aim === "job";
 
 /** The furthest step that has everything it needs. */
@@ -128,7 +157,7 @@ export function draft(s) {
   const job = isJob(s), next = "אני רוצה לעשות את זה גם במשרה הבאה שלי", never = firstTime(o) ? " עוד לא עשיתי את זה בשביל אף אחד." : "";
   // To someone who could be the client: speak to them, never about "people like them".
   if (how === "know") {
-    const plan = job ? next + "." : o.deed ? "אני רוצה להציע את זה גם לאחרים." : "";
+    const plan = job ? next + "." : !o.deed ? "" : change(s)?.led === "undone" ? "קודם חשוב לי להבין איך זה עובד אצל אחרים." : "אני רוצה להציע את זה גם לאחרים.";
     return [hi, o.deed ? dot(o.deed) : "יש לי רעיון: " + dot(o.gives) + never, plan, a.question].filter(Boolean).join("\n");
   }
   // To many people at once: no name and nothing personal, one question that can be answered on the spot.
@@ -150,7 +179,7 @@ export const sendTo = (person) => (person.trim() ? "לשלוח ל" + glue(person
 const glue = (who) => (/^[א-ת]/.test(who) ? who : "-" + who);
 
 /** An offer with a price. A price goes out only with what it covers and by when. "again" is someone they already worked for. */
-export const scope = (s) => { const b = branch(s); return { ready: offer(s)?.gives || "", until: "", price: "", again: false, ...(b.scope[b.choice] || {}) }; };
+export const scope = (s) => { const b = branch(s); return { ready: offer(s)?.gives || "", until: "", price: "", again: settled(s) && stand(s).again, ...(b.scope[b.choice] || {}) }; };
 export const setScope = (s, fields) => { const b = branch(s); b.scope[b.choice] = { ...(b.scope[b.choice] || {}), ...fields }; };
 export const missing = (s) => { const c = scope(s); return ["ready", "until", "price"].filter((k) => !c[k].trim()); };
 const money = (c) => (/^[\d,.\s]+$/.test(c.price.trim()) ? c.price.trim() + " ש\"ח" : c.price.trim());
@@ -168,7 +197,7 @@ function priced(s) {
 /** What to write back after a yes: the same three details, and a time to begin. */
 export function agreed(s) {
   const c = scope(s);
-  return (missing(s).length ? "" : "סיכמנו: " + c.ready.trim().replace(/[.\s]+$/, "") + ", עד " + by(c) + ", במחיר " + money(c) + ". ") + "מתי נוח לך להתחיל?";
+  return (missing(s).length ? "" : "סיכמנו: " + c.ready.trim().replace(/[.\s]+$/, "") + ", " + (/^(?:ב?תוך|בעוד)\s/.test(by(c)) ? "" : "עד ") + by(c) + ", במחיר " + money(c) + ". ") + "מתי נוח לך להתחיל?";
 }
 
 const noteKey = (s) => linkKey(s) + "|" + link(s);
@@ -189,6 +218,24 @@ export function setPerson(s, name) {
   if (!edited(s)) return;
   const n = branch(s).notes[noteKey(s)];
   if (n.text.startsWith(was)) n.text = greeting(s.person) + n.text.slice(was.length);
+}
+/*
+ * Where people like these can be looked for. These are searches that the person runs, and never a group or a business that
+ * the page claims to know. A place of business is on the map, and a map finds it also when no group of its owners exists.
+ */
+const RUNS = /^(?:בעלי|בעלות|מנהלי|מנהלות)\s+/;
+const PLACE = /^(?:חנו(?:ת|יות)|מכו(?:ן|ני|נים)|משרד(?:י|ים)?|מסעד(?:ה|ות)|בתי?|גני|גן|אול(?:ם|מות|מי)|סטודיו|מרפא(?:ה|ות)|קליניק(?:ה|ות)|מספר(?:ה|ות)|מאפי(?:ה|ות)|נגרי(?:ה|ות)|מסגרי(?:ה|ות)|מוס(?:ך|כים|כי)|חוו(?:ה|ות|ת)|סוכנ(?:ות|ויות)|בוטיק(?:ים)?|מעד(?:נייה|ניות)|פיצרי(?:ה|ות)|מכול(?:ת|ות)|צימרים|מלונות|יקבים|מפעל(?:ים|י)?|מעבד(?:ה|ות)|פנסיונים?|חדרי|מועדוני)(?=\s|$)/;
+/** Only the kind of people. Their size and what is said about them after it make a search find less. */
+const kind = (who) => who.split(/[,(:]|\s(?:עם|בלי|ללא|עד|כמו|אשר|וגם|או|ש(?:יש|אין|לא|כבר|רק|עדיין|עובד|מנהל|מוכר|עוסק|רוצ|צריכ|מחפש|מתחיל|מזמינ|מטפל|מלמד|מארגנ|מקבל)[א-ת]*)(?=\s|$)/)[0]
+  .split(/\s+/).filter((w) => w && !/^(?:קטנ|עצמאי|קטן|גדול|מקומי|פרטי)[א-ת]*$/.test(w)).slice(0, 4).join(" ");
+export function searches(who) {
+  const q = kind(who.trim()), place = [q.replace(RUNS, ""), q].find((x) => PLACE.test(x)), on = (text) => "https://www.google.com/search?q=" + encodeURIComponent(text);
+  if (!q) return [];
+  return [
+    place && { kind: "map", text: place, url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place) },
+    { kind: "groups", text: q, url: on("site:facebook.com/groups " + q) },
+    { kind: "circles", text: q, url: on(q + " קבוצה או ארגון") },
+  ].filter(Boolean);
 }
 export const waLink = (text) => { const u = "https://wa.me/?text=" + encodeURIComponent(text); return u.length <= MAX_WA ? u : ""; };
 

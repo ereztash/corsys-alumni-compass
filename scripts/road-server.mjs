@@ -23,11 +23,13 @@ export function startServer({ port = 0, delay = 0 } = {}) {
     const text = messages[0].content;
     if (text.includes("FAIL")) throw new Error("stand-in failure");
     const place = (x) => text.lastIndexOf(JSON.stringify(x.text.slice(0, 40)).slice(1, -1));
-    // The same story with a correction under it has a recorded answer of its own.
-    const fixed = (x) => x.includes("תיקון שלי."), fits = (x) => (fixed(x.text) === fixed(text) ? 1 : 0);
-    const hit = recorded.filter((x) => place(x) >= 0).sort((x, y) => place(x) - place(y) || fits(x) - fits(y)).at(-1);
+    // The same story with a correction or an answer under it has a recorded answer of its own, and so do stories that only end differently.
+    const kind = (x) => ["תיקון שלי.", "מה השתנה: "].map((w) => x.includes(w)).join(), fits = (x) => (kind(x.text) === kind(text) ? 1 : 0);
+    const whole = (x) => (text.includes(JSON.stringify(x.text).slice(1, -1)) ? x.text.length : 0);
+    const hit = recorded.filter((x) => place(x) >= 0).sort((x, y) => place(x) - place(y) || fits(x) - fits(y) || whole(x) - whole(y)).at(-1);
     const answer = hit ? hit.answer : { route: "ask", aim: "clients", ask: "למי עזרתם, ומה עשיתם בשבילו?", options: [] };
-    return { stop_reason: "end_turn", usage: { input_tokens: 2000, output_tokens: 900 }, content: [{ type: "text", text: JSON.stringify(answer) }] };
+    // A small pretend cost, so that a long run of tests stays under the real limit of a day.
+    return { stop_reason: "end_turn", usage: { input_tokens: 200, output_tokens: 90 }, content: [{ type: "text", text: JSON.stringify(answer) }] };
   } } };
   const handle = makeHandler({ client, env: {}, requireConsent: true });
   const server = createServer(async (req, res) => {
