@@ -294,6 +294,18 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await p.pick("buyers", "b0"); await p.press("הלאה"); await arrive("אפשר לכתוב לו"); assert.ok((await p.text()).includes("למי: " + who), "the people over the next question are the people that were chosen");
       await p.pick("link", "through"); await p.press("לכתוב את ההודעה"); await arrive("ההודעה מוכנה"); assert.ok((await p.run("document.querySelector('#msg').value")).includes("גם ל" + who), "and so are the people in the message");
     });
+    await t.test("what is written under something else can be read again with the story, and comes back with people and a question", async () => {
+      const said = "בעלת הסטודיו יודעת מה הכי מפריע לה השבוע, ויש לה דבר אחד מוכן שפותר את זה", first = answers["42_three_things_own"].answer.options[0];
+      await p.size(390, 844); await start(); await tell(story("41_three_things")); await arrive("ממה להתחיל"); await p.pick("options", "own");
+      assert.match(await p.run("document.querySelector('#o-gives').closest('.field').innerText"), /יכול לעשות ולא יכול היה קודם/, "the blank field also invites what the client can do");
+      const before = calls(); await p.press("לחפש שוב עם מה שכתבתם"); assert.match(await p.text(), /כתבו קודם מה יש ללקוח בסוף/); assert.equal(calls(), before, "nothing is sent before they wrote what the client has");
+      await p.type("o-gives", said); assert.ok(await p.run("document.documentElement.scrollWidth<=innerWidth")); await p.press("לחפש שוב עם מה שכתבתם");
+      await p.until("document.querySelector('#view .mark')?.textContent.includes('כך זה נראה עם מה שהוספתם')", "the reading with what was added"); assert.equal(calls(), before + 1, "one press, one call");
+      assert.ok((await p.text()).includes(first.name), "the first option is built on their words");
+      await p.pick("options", "o1"); await p.press("הלאה"); await arrive("מתאים לכם לעבוד"); assert.equal(await p.run("document.querySelectorAll('#buyers input[type=radio]').length"), first.buyers.length + 1, "and the people come with it");
+      await p.run("history.back()"); await arrive("ממה להתחיל"); await p.press("לחזור להצעה הקודמת"); await p.until("document.querySelectorAll('#options input[type=radio]').length===4", "the three options from before");
+      assert.equal(await p.run("document.querySelector('#o-gives').value"), said, "and what they wrote is still there");
+    });
     await t.test("whoever has no way to those people is shown where to look before the question, and one press goes on when somebody is found", async () => {
       await p.size(390, 844); await start(); await tell(story("37_no_way_two")); await arrive("ממה להתחיל"); assert.equal(await p.run("document.querySelector('#options input:checked').value"), "o1"); assert.match(await p.run("document.querySelector('#o-stand').closest('label').innerText"), /אין לי דרך להגיע אליהם[^]*למי: בעלי חנויות ציוד מחנאות\.[^]*איפה לחפש/);
       const before = calls(); await p.press("הלאה"); await arrive("איפה שואלים"); const links = await p.run("[...document.querySelectorAll('.where a')].map(a=>[a.textContent,decodeURIComponent(a.href),a.rel,a.target,a.offsetHeight])"); assert.equal(links.length, 3);

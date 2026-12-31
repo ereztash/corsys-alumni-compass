@@ -415,12 +415,15 @@ function offerScreen() {
   });
   if (one) { b.choice = options[0].id; draw(); return [ask, undo, place, again.box, err, bar, missing.box, other, sketchBox()]; }
   const own = h("div", { className: "under" });
+  // Written by hand, the offer has no people and no question. One press sends the story again with these words under it.
+  const read = MODEL && resend("לחפש שוב עם מה שכתבתם", () => { const text = R.ownLine(S); if (!text) complain(err, "כתבו קודם מה יש ללקוח בסוף.", $("o-gives")); return text; }, (on) => { own.querySelectorAll("textarea, input").forEach((x) => { x.disabled = on; }); freeze(on); });
+  const readBox = read && h("div", { className: "ask", id: "own-read" }, h("p", {}, "אפשר לקבל גם למי לפנות ומה לשאול."), h("p", { className: "hint" }, "הסיפור יישלח שוב אל Claude, עם מה שכתבתם כאן."), read.act, read.note);
   const box = rows("options", "אפשרויות מהסיפור שלכם", [...options.map((o) => [o.id, b.edits[o.id]?.name || o.name, h("span", { className: "gives" }, (b.edits[o.id]?.gives || o.gives) + ".")]), ["own", "משהו אחר"]], b.choice, (v) => { b.choice = v; settle(); });
   function settle() {
     err.textContent = ""; place.remove(); own.remove(); bar.replaceChildren(on);
     if (!b.choice) return;
     const row = box.querySelector("input[value=" + b.choice + "]").closest("label");
-    if (b.choice === "own") { again.paint(); missing.paint(); own.replaceChildren(...blank()); row.after(own); paintSteps(); } else { row.after(place); draw(); }
+    if (b.choice === "own") { again.paint(); missing.paint(); own.replaceChildren(...blank(), ...(readBox ? [readBox] : [])); row.after(own); paintSteps(); } else { row.after(place); draw(); }
   }
   settle();
   return [ask, undo, box, again.box, err, bar, missing.box, sketchBox()];
