@@ -474,7 +474,7 @@ function messageScreen() {
   const redo = plain("לחזור לנוסח המוצע", () => { R.resetMessage(S); refresh(); });
   const old = h("p", { className: "mark" }, "שיניתם פרט אחרי שערכתם את ההודעה, והיא לא התעדכנה.");
   const note = status(), err = error("msg-error"), to = () => R.sendTo(many ? "" : S.person);
-  const refresh = (text = true) => { if (text) msg.value = R.message(S); words.textContent = many ? "להעתיק את ההודעה" : to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); fit(); paintSteps(); };
+  const refresh = (text = true) => { if (text) msg.value = R.message(S); words.textContent = many ? "להעתיק את ההודעה" : to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); if (tests) tests.hidden = unsure.hidden; fit(); paintSteps(); };
   const lacks = () => (sale && !R.edited(S) && R.missing(S)[0]) || "";
   const ready = () => {
     const gap = lacks();
@@ -511,6 +511,8 @@ function messageScreen() {
   const check = !sale && h("details", { className: "later" }, h("summary", {}, "להראות קודם למישהו קרוב"), h("p", {}, "הראו לו את ההודעה, ושאלו רק: ״" + clear + "״ אם התשובה רחוקה ממה שהתכוונתם, שנו את המשפט הראשון."), plain("להעתיק את השאלה", () => copy(clear, clearNote, "השאלה הועתקה.")), clearNote);
   // The open guess is named only while the message still holds the question that checks it.
   const unsure = !sale && a.assumes && h("p", { className: "seen" }, h("span", {}, "מה עוד לא יודעים על " + a.who + ":"), "אם " + a.assumes + ". השאלה שבהודעה בודקת את זה.");
+  // Whoever came straight here never passed the screen that says what is still a guess. So one line says what the question is for.
+  const tests = unsure && R.settled(S) && h("p", { className: "hint", id: "m-tests" }, "השאלה בודקת אם " + a.assumes + ".");
   // After sending, the same way in stands higher, beside the reminder.
   const came = plain("כבר ענו לי", () => show("news"));
   const signs = h("details", { className: "later" }, h("summary", {}, "מה התשובה תגיד לכם"), unsure, h("dl", {}, sale
@@ -535,7 +537,7 @@ function messageScreen() {
   return [top,
     sale && h("p", { className: "hint" }, "מה שתמלאו ייכנס להודעה, במקום הנקודות."),
     many && whereBox(a.who),
-    blanks, h("div", { className: "letter" }, chat, old, redo), err,
+    blanks, h("div", { className: "letter" }, chat, old, redo), tests, err,
     bar, h("div", { className: "act" }, plain(many ? "או לשלוח בוואטסאפ" : "או להעתיק", many ? byChat : byCopy)), note, mine, after, made, check, plan, came];
 }
 /** For whoever has nobody to ask, the question alone is no help. So before it: where to look, and what to do once one is found. */
