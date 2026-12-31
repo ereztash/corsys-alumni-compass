@@ -126,6 +126,9 @@ test("where the person already stands is heard only from their own words, whole,
     ["person", "אין לי למי לכתוב על זה", "אין לי למי לכתוב על זה"], ["person", "אני לא מכיר אף מאפייה", "אני לא מכיר אף מאפייה"], ["no_way", "יש לי הרבה חברים עם מאפיות", "יש לי הרבה חברים עם מאפיות"],
     ["open", "אחותה שאלה כמה זה עולה", "אחותה שאלה כמה זה עולה"], ["asked", "", "אחותה שאלה כמה זה עולה"], ["other", "אחותה שאלה כמה זה עולה", "אחותה שאלה כמה זה עולה"],
   ]) assert.equal(got(stand, quote, line) ?? null, null, stand + ": " + line);
+  for (const line of ["יש לי שכן שמנהל מאפייה, אבל אני לא יודע אם נכון להתחיל ממנו.", "יש לי שכן שמנהל מאפייה ואני לא בטוחה שכדאי לפנות דווקא אליו", "יש לי שכן שמנהל מאפייה ואני מתלבט אם להתחיל ממנו או ממישהו אחר."]) assert.equal(got("person", "יש לי שכן שמנהל מאפייה", line) ?? null, null, "whoever is not sure of them still has to see the others: " + line);
+  assert.equal(got("person", "יש לי שכן שמנהל מאפייה, אבל אני לא יודע אם נכון להתחיל ממנו", "יש לי שכן שמנהל מאפייה, אבל אני לא יודע אם נכון להתחיל ממנו.") ?? null, null, "the doubt inside the quote counts as well");
+  for (const line of ["יש לי שכן שמנהל מאפייה ואני מתלבט איך לפתוח.", "יש לי שכן שמנהל מאפייה. אני לא יודע אם המחיר שלי נכון."]) assert.equal(got("person", "יש לי שכן שמנהל מאפייה", line)?.kind, "person", "not knowing how to say it, or a doubt about another thing, takes nothing away: " + line);
   assert.equal(toRoad(reply([option()]), story).stand ?? null, null, "an answer without it still opens");
 });
 test("what the person said about where they stand is about the first offer, so without it nothing is settled", () => {

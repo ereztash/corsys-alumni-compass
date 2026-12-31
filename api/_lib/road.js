@@ -28,7 +28,7 @@ Before the options, settle what the writer's own part was:
 - employee: true when the writer did this as a worker of the place in the story and not as an outside supplier or a friend.
 - stand: where the writer already stands today with the people this could serve. The page does not ask again about what the writer has settled, so a wrong answer here skips a question they needed. In every case of doubt answer "open".
   - "asked": another person asked the writer to do it for them, asked what it costs, or wants to go on after earlier work, and the text does not show that it was settled. It is not this when the writer already did what was asked, when people ask often and the writer does it each time, when only the writer wants it, when people said it is nice or should be sold, when a manager or a teacher gave it as a task, when the writer already told that person a price, when that person gave up or chose someone else, when it only might happen, or when people asked something of the client and not of the writer.
-  - "person": the text tells of one particular person or business that the writer can write to today and wants to offer this to, or is unsure how to put it to them. It is never the one the story was done for: wanting to go on with that same client is "open", because the message would tell them about themselves. Knowing many people of that kind is not this either.
+  - "person": the text tells of one particular person or business that the writer can write to today and wants to offer this to, or is unsure how to put it to them. It is never the one the story was done for: wanting to go on with that same client is "open", because the message would tell them about themselves. Knowing many people of that kind is not this either. When the writer says they are not sure this is the one to start with, they still have to compare, and it is "open".
   - "no_way": the writer names the kind of people the offer is for, says there is no way to reach them, and names nobody else they can reach. Not knowing who it is for, having no time, being shy to write, or having written and got no answer is "open".
   - "open": everything else.
 - stand_quote: the passage that tells it, copied character for character, up to 140 characters, understood when read alone. For "open" return "".
@@ -121,6 +121,8 @@ const NOT_BEFORE = /(?:^|\s)(?:[ושה]?לא|אם|כשאם|הלוואי(?:\s+ש)
 const NOT_INSIDE = /(?:^|\s)(?:[ושה]?לא|אף\s+אחד(?:\s+מהם)?|אף\s+אחת(?:\s+מהן)?)\s+(?:(?:עוד|עדיין|ממש|באמת)\s+)*(?:לא\s+)?(?:ביקש|רוצ|רצ[הו]|רצתה|שאל|מעוניי?נ)/;
 /** Whoever has no way to somebody says so with one of these, and whoever has somebody to write to does not. */
 const LACKS = /(?:^|\s)[ושאבל]*(?:אין|לא|בלי|איך|חסר[הו]?|חסרים|קשה)(?=\s)/, NOBODY = /(?:^|\s)[וש]?(?:אין\s+לי\s+(?:את\s+מי|למי|אף|מישהו|מישהי|דרך|קשר|גישה)|לא\s+מכיר|אף\s+אח[דת])/;
+/** Whoever is not sure that this is the one to start with still has to see the others. Not knowing how to say it is another thing. */
+const UNSURE = /(?:^|\s)[וש]?(?:לא\s+(?:יודעת?|בטוחה?|סגורה?)\s+(?:אם|ש(?:זה|היא|הוא|כדאי|נכון))|מתלבטת?\s+(?:אם|בין|ממי|למי))(?=\s|$)/;
 /**
  * Where the writer already stands, only with their own words behind it. A wrong answer here would skip a question that they
  * needed, and a missing one only asks what the page always asked, so whatever is not certain is left open.
@@ -128,7 +130,7 @@ const LACKS = /(?:^|\s)[ושאבל]*(?:אין|לא|בלי|איך|חסר[הו]?|�
 function standing(answer, text) {
   const quote = String(answer.stand_quote || "").trim(), at = text.indexOf(quote), kind = answer.stand;
   if (quote.length < 8 || quote.length > 200 || at < 0 || /[א-ת]$/.test(text.slice(0, at)) || !quoteFound(quote, text)) return null;
-  const fits = { asked: () => !NOT_INSIDE.test(quote) && !NOT_BEFORE.test(text.slice(0, at).trimEnd()), person: () => !NOBODY.test(quote), no_way: () => LACKS.test(quote) }[kind];
+  const fits = { asked: () => !NOT_INSIDE.test(quote) && !NOT_BEFORE.test(text.slice(0, at).trimEnd()), person: () => !NOBODY.test(quote) && !UNSURE.test(quote + text.slice(at + quote.length).match(/^[^.!?\n]*/)[0]), no_way: () => LACKS.test(quote) }[kind];
   return fits?.() ? { kind, quote: quote.replace(/[.,\s]+$/, ""), again: kind === "asked" && answer.again === true } : null;
 }
 
