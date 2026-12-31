@@ -23,7 +23,7 @@ const FAIL = {
   local_only: "Claude לא מחובר בגרסה הזאת. אפשר למלא לבד.",
 };
 /** The same failures when only a correction was sent: nothing is lost, and going on is always possible. */
-const KEPT = { today: "אי אפשר לבדוק שוב היום. התיקון נשמר, ואפשר להמשיך איתו.", other: "לא הגיעה תשובה. התיקון נשמר, ואפשר לנסות שוב.", none: "מהתיקון לא יצאה הצעה חדשה. הקודמת נשארה, עם המילים שלכם.", stopped: "עצרנו. התיקון נשמר.", private: "בתיקון יש פרט מזהה, כמו מייל או טלפון. הורידו אותו ולחצו שוב." };
+const KEPT = { today: "אי אפשר לבדוק שוב היום. מה שכתבתם נשמר, ואפשר להמשיך.", other: "לא הגיעה תשובה. מה שכתבתם נשמר, ואפשר לנסות שוב.", none: "לא יצאה מזה הצעה חדשה. הקודמת נשארה.", stopped: "עצרנו. מה שכתבתם נשמר.", private: "בתיקון יש פרט מזהה, כמו מייל או טלפון. הורידו אותו ולחצו שוב." };
 const TITLES = { story: "מה אפשר להציע, ולמי", offer: "מה להציע", who: "למי", link: "למי", message: "ההודעה", news: "מה ענו", result: "מה עכשיו", price: "הצעה עם מחיר" };
 
 /* ---------- small helpers ---------- */
@@ -114,8 +114,8 @@ function show(name, { push = true, focus = true, stay = false } = {}) {
   const step = stepOf(name);
   $("story").hidden = name !== "story";
   $("view").hidden = name === "story";
-  // A screen is one column of work. What stands beside it on a wide screen comes after it on a narrow one.
-  const parts = name === "story" ? [] : SCREENS[name]().flat().filter(Boolean), beside = parts.filter((x) => x.matches(".side"));
+  // A screen is one column of work. What stands beside it on a wide screen, or under it, comes after it, and moves nothing in it.
+  const parts = name === "story" ? [] : SCREENS[name]().flat().filter(Boolean), beside = parts.filter((x) => x.matches(".side,.gap"));
   $("view").replaceChildren(...(parts.length ? [h("div", { className: "work" }, parts.filter((x) => !beside.includes(x))), ...beside] : []));
   document.title = TITLES[name] + " | מצפן הבוגרים";
   paintSteps(step);
@@ -279,6 +279,8 @@ function turnScreen() {
   return [head("חסר דבר אחד.", "קראנו את מה שכתבתם"), way(), h("div", { className: "field", id: "ask" }, h("label", { htmlFor: "ask-text", id: "ask-label" }, now.question), box), starts, main(until(go("למצוא מה להציע", answer), () => (!box.value.trim() || STARTS.includes(box.value.trim()) ? box : null))), under(plain(by, alone))];
 }
 const BASIS = { shared: "עשיתם את זה יחד עם אחרים, וכך זה ייכתב בהודעה. בדקו שתוכלו לעשות את זה לבד.", new: "זה רעיון שעוד לא ניסיתם, וכך זה ייכתב בהודעה." };
+/** Whose change it was decides what is offered, so the page says how it understood that, and the person can object. */
+const LED = { other: "כתבתם שמישהו אחר הוביל את השינוי, אז ההצעה היא מה שאתם עשיתם.", undone: "כתבתם שזה לא החזיק. לפני שמציעים לאחרים, כדאי לשאול שם מה קרה." };
 /** Every part of the offer says where it came from, in words and not only in the shape of the dot beside it. */
 const FROM = { yours: "המילים שלכם", read: "ניסוח של Claude", offered: "הצעה של Claude", guess: "ניחוש של Claude" };
 const FIELDS = {
@@ -302,7 +304,7 @@ function wayOf(one, settled) {
   const draw = (open = false) => {
     if (place.firstChild) place.classList.remove("fresh");
     const o = R.offer(S), idea = R.isIdea(S), deed = R.origin(S, "deed") === "yours" && R.branch(S).edits[o.id]?.deed || o.quote || o.deed, bare = (t) => t.replace(/[.\s]+$/, "");
-    const label = { name: "איך קוראים לזה", deed: idea ? "הרעיון שלכם" : "מה עשיתם", skill: "מה ידעתם לעשות", problem: idea ? "הבעיה שזה יכול לפתור" : "הבעיה שפתרתם", gives: "מה הלקוח מקבל" };
+    const label = { name: "איך קוראים לזה", deed: idea ? "הרעיון שלכם" : "מה עשיתם", skill: "מה ידעתם לעשות", change: "מה השתנה", problem: idea ? "הבעיה שזה יכול לפתור" : "הבעיה שפתרתם", gives: "מה הלקוח מקבל" };
     if (open) {
       const keys = ["name", "deed", "skill", "problem", "gives"].filter((k) => k === "deed" || o[k]), back = R.hold(S, keys);
       place.replaceChildren(h("ol", { className: "chain open" }, keys.map((k) => h("li", { className: k }, k !== "deed" ? offerField(k, label[k]) : idea ? offerField(k) : offerField(k, label[k], "כך תיפתח ההודעה.")))));
@@ -314,27 +316,29 @@ function wayOf(one, settled) {
       const from = R.origin(S, key), own = key === "deed" || from === "yours";
       return h("li", { className: key, "data-from": from }, h("div", { className: "k" }, h("h3", {}, label[key]), h("span", { className: "tag" }, FROM[from])), h("p", { className: own ? "said" : "" }, own ? "״" + bare(text) + "״" : bare(text) + "."));
     };
-    const behind = [one ? null : item("deed", deed), item("skill", o.skill), item("problem", o.problem)].filter(Boolean);
+    const changed = R.change(S), told = changed && h("li", { className: "change", "data-from": "yours" }, h("div", { className: "k" }, h("h3", {}, label.change), h("span", { className: "tag" }, FROM.yours)), h("p", { className: "said" }, "״" + bare(changed.text) + "״"));
+    const behind = [one ? null : item("deed", deed), item("skill", o.skill), item("problem", o.problem), told].filter(Boolean);
     const basis = BASIS[idea ? "new" : o.basis === "shared" ? "shared" : ""], fixed = ["name", "gives"].filter((k) => R.origin(S, k) === "yours" && Object.hasOwn(R.branch(S).edits[o.id] || {}, k)).length;
     place.replaceChildren(...[
       one && deed && mine(bare(deed), label.deed),
       basis && h("p", { className: "mark" }, basis), idea && plain("כבר עשיתי את זה", () => { draw(true); $("o-deed").focus(); }),
       one && shape("down"),
       one && h("div", { className: "thing", "data-from": R.origin(S, "gives") }, h("span", { className: "chip" }, ["טיוטה של Claude", "טיוטה של Claude, עם תיקון שלכם", "המילים שלכם"][fixed]), h("h2", { id: "offer-name" }, o.name), h("p", {}, h("span", { className: "sr" }, label.gives + ": "), bare(o.gives) + ".")),
+      LED[changed?.led] && h("p", { className: "mark led" }, LED[changed.led]),
       behind.length && h("details", { className: "how" }, h("summary", {}, "איך הגענו לזה"), h("ol", { className: "chain" }, behind)),
     ].filter(Boolean));
     settled(null);
   };
   return { place, draw };
 }
-/** Sends the story again with the correction under it, only on a press. Nothing on the screen changes until an answer is here. */
-function recheck(freeze) {
-  const note = status(), send = also("לבדוק מחדש לפי התיקון", check), stop = plain("לעצור", () => sending?.abort());
-  const box = h("div", { className: "ask", hidden: true }, h("p", {}, "ההצעה והאנשים נכתבו לפני התיקון שלכם."), h("p", { className: "hint" }, "הסיפור יישלח שוב אל Claude, עם התיקון."), h("div", { className: "act" }, send, stop), note);
+/** Sends the story again with a line added under it, only on a press. Nothing on the screen changes until an answer is here. */
+function resend(label, words, freeze) {
+  const note = status(), send = also(label, check), stop = plain("לעצור", () => sending?.abort());
   stop.hidden = true;
   const wait = (on) => { checking = on; send.disabled = on; stop.hidden = !on; freeze(on); };
   async function check() {
-    const text = R.corrected(S);
+    const text = words();
+    if (!text) return;
     if (inspectText(text).findings.length) { note.textContent = KEPT.private; return; }
     let answer = null;
     if (!R.known(S, text)) {
@@ -348,7 +352,27 @@ function recheck(freeze) {
     R.openCorrected(S, text, answer); $("story-text").value = text;
     show("offer", { push: false });
   }
+  return { note, act: h("div", { className: "act" }, send, stop) };
+}
+function recheck(freeze) {
+  const { note, act } = resend("לבדוק מחדש לפי התיקון", () => R.corrected(S), freeze);
+  const box = h("div", { className: "ask", hidden: true }, h("p", {}, "ההצעה והאנשים נכתבו לפני התיקון שלכם."), h("p", { className: "hint" }, "הסיפור יישלח שוב אל Claude, עם התיקון."), act, note);
   return { box, paint: (open) => { box.hidden = !MODEL || !!open || !R.outdated(S); if (!box.hidden && !checking) note.textContent = ""; } };
+}
+/**
+ * The one question whose answers lead to different offers: what changed there, and who brought it about. It is asked only
+ * when the story does not say, below the button that goes on, so whoever is content with the offer just goes on.
+ */
+function gapBox(freeze) {
+  const err = error("gap-error"), text = h("textarea", { id: "gap-text", rows: 2, maxLength: 500, "aria-describedby": "gap-hint gap-error", oninput: () => { text.removeAttribute("aria-invalid"); err.textContent = ""; } });
+  const { note, act } = resend("לחפש שוב עם התשובה", () => {
+    const { cleaned, findings } = inspectText(text.value.trim());
+    if (!text.value.trim()) { complain(err, "כתבו משפט אחד, או המשיכו בלי זה.", text); return ""; }
+    if (findings.length) { text.value = cleaned; complain(err, PRIVATE, text); return ""; }
+    return R.filled(S, text.value);
+  }, (on) => { text.disabled = on; freeze(on); });
+  const box = h("section", { className: "part gap", hidden: true }, h("div", { className: "field" }, h("label", { htmlFor: "gap-text" }, "מה השתנה שם מאז, ומי גרם לזה?"), h("p", { className: "hint", id: "gap-hint" }, "עוד לא כתבתם את זה, וזה יכול לשנות את ההצעה. הסיפור יישלח שוב אל Claude."), text), act, note);
+  return { box, paint: (open) => { box.hidden = !MODEL || !!open || !R.gap(S) || R.outdated(S); } };
 }
 function offerScreen() {
   if (turn) return turnScreen();
@@ -361,18 +385,19 @@ function offerScreen() {
   };
   const blank = () => ["gives", "name", "deed"].map((k) => offerField(k)), empty = () => ["o-gives", "o-name"].map($).find((x) => x && !x.value.trim());
   if (!options.length) { b.choice = "own"; return [head("מה אתם רוצים להציע?"), S.text && mine(cut(S.text, 220)), ...blank(), err, main(until(go("הלאה", next), empty)), sketchBox()]; }
-  const undo = R.before(S) && h("p", { className: "mark" }, "כך זה נראה אחרי התיקון שלכם. ", plain("לחזור להצעה הקודמת", () => { const to = R.before(S); R.openBranch(S, to); S.text = $("story-text").value = to; show("offer", { push: false }); }));
+  const undo = R.before(S) && h("p", { className: "mark" }, "כך זה נראה עם מה שהוספתם. ", plain("לחזור להצעה הקודמת", () => { const to = R.before(S); R.openBranch(S, to); S.text = $("story-text").value = to; show("offer", { push: false }); }));
   // Two answers to one question, side by side and equally easy to press. While the lines are open the same two places save, or give up.
   const one = options.length === 1, up = () => scrollTo({ top: 0, behavior: "instant" });
-  const ask = one ? head("הבנו נכון?", "קראנו מה שכתבתם") : head("מה תציעו?", "טיוטות של Claude"), open = head("מה לתקן?", "קראנו מה שכתבתם");
+  const ask = one ? head("הבנו נכון?", "קראנו מה שכתבתם") : head("ממה להתחיל?", "בהודעה מציעים דבר אחד."), open = head("מה לתקן?", "קראנו מה שכתבתם");
   ask.setAttribute("aria-describedby", "offer-name");
   const on = until(one ? shaped("yes", go("כן, הלאה", next)) : go("הלאה", next), () => (!b.choice ? $("options") : b.choice === "own" ? empty() : null));
   const fix = shaped("pen", also(one ? "לא בדיוק" : "לתקן", () => { draw(true); if (one) { up(); open.focus({ preventScroll: true }); } else place.focus(); })), bar = main(on);
   const other = one && h("div", { className: "act" }, plain("זה לא זה. לספר על משהו אחר", () => show("story")));
-  const again = recheck((wait) => { place.inert = fix.disabled = wait; if (!one) $("options").querySelectorAll("input").forEach((x) => { x.disabled = wait; }); });
+  const freeze = (wait) => { place.inert = fix.disabled = wait; if (!one) $("options").querySelectorAll("input").forEach((x) => { x.disabled = wait; }); };
+  const again = recheck(freeze), missing = gapBox(freeze);
   const { place, draw } = wayOf(one, (ways) => {
     const after = (way) => () => { way(); if (one) up(); fix.focus({ preventScroll: one }); };
-    again.paint(ways); err.textContent = ""; if (other) other.hidden = !!ways;
+    again.paint(ways); missing.paint(ways); err.textContent = ""; if (other) other.hidden = !!ways;
     if (one) (ways ? ask : open).replaceWith(ways ? open : ask);
     bar.replaceChildren(...(ways ? [go("לשמור", after(ways.save)), plain("ביטול", after(ways.cancel))] : [on, fix]));
     if (ways) return;
@@ -380,20 +405,25 @@ function offerScreen() {
     if (row) { row.querySelector("strong").textContent = o.name; row.querySelector(".gives").textContent = o.gives.replace(/[.\s]+$/, "") + "."; }
     paintSteps();
   });
-  if (one) { b.choice = options[0].id; draw(); return [ask, undo, place, again.box, err, bar, other, sketchBox()]; }
+  if (one) { b.choice = options[0].id; draw(); return [ask, undo, place, again.box, err, bar, missing.box, other, sketchBox()]; }
   const own = h("div", { className: "under" });
   const box = rows("options", "אפשרויות מהסיפור שלכם", [...options.map((o) => [o.id, b.edits[o.id]?.name || o.name, h("span", { className: "gives" }, (b.edits[o.id]?.gives || o.gives) + ".")]), ["own", "משהו אחר"]], b.choice, (v) => { b.choice = v; settle(); });
   function settle() {
     err.textContent = ""; place.remove(); own.remove(); bar.replaceChildren(on);
     if (!b.choice) return;
     const row = box.querySelector("input[value=" + b.choice + "]").closest("label");
-    if (b.choice === "own") { again.paint(); own.replaceChildren(...blank()); row.after(own); paintSteps(); } else { row.after(place); draw(); }
+    if (b.choice === "own") { again.paint(); missing.paint(); own.replaceChildren(...blank()); row.after(own); paintSteps(); } else { row.after(place); draw(); }
   }
   settle();
-  return [ask, undo, box, again.box, err, bar, sketchBox()];
+  return [ask, undo, box, again.box, err, bar, missing.box, sketchBox()];
 }
 
 /* ---------- 3. for whom ---------- */
+/** What they knew how to do is what can serve someone else too, so it stands over the people it led to. */
+const knew = (o) => o.skill.trim() && h("p", { className: "knew" }, "מה שידעתם לעשות: ", h("strong", {}, o.skill.trim().replace(/[.\s]+$/, "") + "."));
+/** Why these people, in the words of the page and not of the model. Who they are is a guess in all of them. */
+const WHY = { reach: "לפי מה שכתבתם, יש לכם דרך אליהם", same: "כמו במקרה שסיפרתם", moment: "אולי אותו קושי" };
+const why = (x) => (x.from === "same" && R.employee(S) ? "כמו מקום העבודה מהסיפור. בדקו שזה לא מתחרה בו" : WHY[x.from]);
 function whoScreen() {
   const o = R.offer(S), p = R.pick(S), err = error("who-error"), over = "מציעים: " + o.name;
   const own = field("w-own", "מי הם?", { value: p.who, hint: "סוג של אנשים או עסקים. למשל: בעלי בתי קפה קטנים.", oninput: (v) => { R.setPick(S, { buyer: "own", who: v }); paintSteps(); }, max: 80 });
@@ -401,12 +431,13 @@ function whoScreen() {
   if (!o.buyers.length) R.setPick(S, { buyer: "own" });
   const picked = (v) => { R.setPick(S, { buyer: v }); ownBox.hidden = v !== "own"; err.textContent = ""; paintSteps(); };
   const next = () => {
-    if (!R.pick(S).buyer) { complain(err, "סמנו את מי שאתם מכירים הכי טוב.", $("buyers").querySelector("input")); return; }
+    if (!R.pick(S).buyer) { complain(err, "סמנו את מי שהכי קל לכם להגיע אליו.", $("buyers").querySelector("input")); return; }
     if (!R.audience(S)) { complain(err, "כתבו מי הם, בכמה מילים.", $("w-own")); return; }
     show("link");
   };
-  return [head(o.buyers.length ? "מי מאלה הכי מוכר לכם?" : "למי זה יכול לעזור?", over),
-    o.buyers.length ? rows("buyers", "מי מאלה הכי מוכר לכם?", [...o.buyers.map((x, i) => ["b" + i, x.who, x.moment && h("span", { className: "maybe" }, "אולי תשמעו: " + x.moment + (/[?]$/.test(x.moment) ? "" : "."))]), ["own", "מישהו אחר"]], p.buyer, picked) : null,
+  return [head(o.buyers.length ? "למי מאלה הכי קל לכם להגיע?" : "למי זה יכול לעזור?", over), o.buyers.length ? knew(o) : null,
+    o.buyers.length ? rows("buyers", "למי מאלה הכי קל לכם להגיע?", [...o.buyers.map((x, i) => ["b" + i, x.who, why(x) && h("span", { className: "why" }, why(x) + "."),
+      x.moment && h("span", { className: "then maybe" }, "אולי תשמעו: " + x.moment + (/[?]$/.test(x.moment) ? "" : ".")), x.assumes && h("span", { className: "then" }, "עוד לא יודעים אם " + x.assumes + ". את זה שואלים קודם.")]), ["own", "מישהו אחר"]], p.buyer, picked, "אלה ניחושים לבדיקה.") : null,
     ownBox, err, main(until(go("הלאה", next), () => (!R.pick(S).buyer ? $("buyers") : R.audience(S) ? null : $("w-own")))), sketchBox()];
 }
 /** What each answer leads to is said once it is chosen. Before that the answers alone are enough to choose by. */
@@ -484,7 +515,8 @@ function messageScreen() {
   const after = h("section", { className: "part", hidden: true }, h("p", { className: "strong" }, "שלחתם? כשיענו, חזרו לכאן."), h("div", { className: "act" },
     back,
     remind(() => backNote),
-    plain("להעתיק קישור לחזרה", keepLink(() => backNote))), backNote, signs);
+    plain("להעתיק קישור לחזרה", keepLink(() => backNote))), backNote, signs,
+    h("p", { className: "fine" }, "בפעם הבאה אפשר גם לבד: מה היה קשה, מה עשיתם, מה השתנה, ולמי עוד זה קורה."));
   const words = h("span"), wa = go("", () => { if (!ready()) return; const u = R.waLink(msg.value); if (!u) { note.textContent = "ההודעה ארוכה מדי לקישור. העתיקו אותה."; return; } window.open(u, "_blank", "noopener"); note.textContent = "וואטסאפ נפתח עם ההודעה. שם בוחרים למי לשלוח."; gone(); });
   wa.append(shape("send"), words); until(wa, () => { const gap = lacks(); return gap ? $("p-" + gap) : null; });
   const bar = main(wa), over = "למי: " + TO[how](a.who), top = head(sale ? "שלחו הצעה אחת, עם מחיר." : many ? "השאלה מוכנה. לשלוח?" : "ההודעה מוכנה. לשלוח?", over);

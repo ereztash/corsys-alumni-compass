@@ -78,6 +78,16 @@ export function openCorrected(s, text, result) {
   const was = s.at; openBranch(s, text, result); branch(s).was = was; s.text = text.trim();
 }
 export const before = (s) => { const w = branch(s)?.was; return w && Object.hasOwn(s.branches, w) ? w : ""; };
+/**
+ * What became different, and who brought it about, decides what the offer is. When the story does not say, it is asked
+ * once and waits for nobody. After a return by link it is not known whether the story said it, so it is not asked.
+ */
+const CHANGED = "מה השתנה: ";
+export const gap = (s) => { const b = branch(s), o = suggested(s); return !!o && o.basis !== "new" && b.result.change === "" && !s.at.includes("\n" + CHANGED); };
+export const filled = (s, answer) => s.at.trim() + "\n" + CHANGED + dot(answer.replace(/\s+/g, " "));
+/** What the story said about the change, for the lines that explain the offer. */
+export const change = (s) => { const r = branch(s)?.result; return suggested(s) && r?.change ? { text: r.change, led: r.led } : null; };
+export const employee = (s) => !!branch(s)?.result?.employee;
 /** An idea stays an idea until the person says they have already done it once. */
 export const isIdea = (s) => { const o = offer(s); return o?.basis === "new" && !o.deed.trim(); };
 export const offerReady = (s) => { const o = offer(s); return !!(o && o.name.trim() && o.gives.trim()); };

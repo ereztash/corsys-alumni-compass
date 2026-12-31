@@ -167,6 +167,18 @@ test("a corrected story opens beside the one before it, and a second correction 
   assert.equal(again.match(/תיקון שלי/g).length, 1); assert.match(again, /ללמד צוות לרשום כל ערב\.$/);
   R.openBranch(s, R.before(s)); assert.equal(R.message(s), "הנוסח שלי", "going back finds everything where it was"); assert.equal(R.before(s), "");
 });
+test("what changed is asked once, only when the story does not say it, and never about an idea", () => {
+  const s = at("30_board"); assert.ok(R.gap(s)); assert.equal(R.change(s), null);
+  const text = R.filled(s, "  היום כולם פותחים את הבוקר מהלוח.\nישבתי עם כל אחד עד שהתרגל. "); assert.equal(text, answers["31_board_answered"].text); assert.equal(R.filled(s, "אין שינוי").split("\n").length, 2);
+  assert.ok(!R.gap(at("31_board_answered")), "it was answered"); assert.equal(R.change(at("31_board_answered")).led, "writer");
+  for (const name of ["25_idea_only", "28_page_example", "32_board_led", "33_board_other", "34_board_undone"]) assert.ok(!R.gap(at(name)), name);
+  const old = at("30_board"); delete R.branch(old).result.change; assert.ok(!R.gap(old), "an answer from before the question existed is left as it is");
+});
+test("the same board gives another first offer when the writer led the move, and the board when somebody else did", () => {
+  const first = (name) => R.offer(at(name)).name; assert.match(first("32_board_led"), /מעבר/); assert.match(first("31_board_answered"), /מעבר/); assert.doesNotMatch(first("30_board"), /מעבר/); assert.doesNotMatch(first("33_board_other"), /מעבר/); assert.doesNotMatch(first("34_board_undone"), /מעבר/);
+  assert.deepEqual(["32_board_led", "33_board_other", "34_board_undone"].map((n) => R.change(at(n)).led), ["writer", "other", "undone"]);
+  assert.ok(R.employee(at("35_employee_led"))); assert.ok(!R.employee(at("28_page_example")));
+});
 test("an idea that was already done once stops being called an idea", () => {
   const s = at("25_idea_only"); assert.ok(R.isIdea(s)); R.editOffer(s, { deed: "עניתי במקום בעלת צימר לכל מי ששאל" }); assert.ok(!R.isIdea(s));
   assert.match(R.message(s), /^היי,\nעניתי במקום/); assert.doesNotMatch(R.message(s), /רעיון|עוד לא עשיתי/);
@@ -194,9 +206,9 @@ test("the way back also holds what was understood, what is still a guess, and th
   assert.equal(R.origin(back, "problem"), "yours"); assert.equal(R.origin(back, "skill"), "read");
 });
 test("the invented story on the first screen is what the engine really gave for it", () => {
-  const o = R.offer(at("26_example")), page = readFileSync(new URL("../index.html", import.meta.url), "utf8"), box = page.slice(page.indexOf('id="example"')).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const o = R.offer(at("28_page_example")), page = readFileSync(new URL("../index.html", import.meta.url), "utf8"), box = page.slice(page.indexOf('id="example"')).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const plain = (x) => x.replace(/[.\s]+$/, "");
-  for (const part of [answers["26_example"].text, o.skill, o.name, o.buyers[0].who, ...R.message(at("26_example")).split("\n")]) assert.ok(box.includes(plain(part)), part);
+  for (const part of [answers["28_page_example"].text, o.skill, o.name, o.buyers[0].who, ...R.message(at("28_page_example")).split("\n")]) assert.ok(box.includes(plain(part)), part);
 });
 test("a link made by the earlier version opens here", async () => {
   const j = await decodeJourney(await encodeJourney({ title: "סיכום הזמנות", deliverable: "רשימה אחת לכל היום", buyer: "בעלי מאפיות", pain: "הזמנות מתפזרות", outreach: "היי, יש לי שאלה", price: "400", access: "direct", demand: "known", serviceForm: "שעתיים", confirmed: true }));
@@ -233,7 +245,7 @@ test("the button that sends names whoever it goes to", () => {
 test("the privacy page names the button that sends, the way to send nothing, and what a return link holds", () => {
   const page = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
   const privacy = page("privacy.html"), screen = page("index.html") + page("road.js") + page("road-state.js");
-  for (const label of ["למצוא מה להציע", "או לכתוב הצעה לבד, בלי Claude", R.sendTo(""), "לבדוק מחדש לפי התיקון"]) {
+  for (const label of ["למצוא מה להציע", "או לכתוב הצעה לבד, בלי Claude", R.sendTo(""), "לבדוק מחדש לפי התיקון", "לחפש שוב עם התשובה"]) {
     assert.ok(privacy.includes("«" + label + "»"), label);
     assert.ok(screen.includes(label), label);
   }

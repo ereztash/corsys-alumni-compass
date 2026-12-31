@@ -81,6 +81,17 @@ test("a correction under the story is read as the writer's own", () => {
   const { text, answer } = answers["27_corrected"], o = toRoad(answer, text).options[0];
   assert.match(text, /\nתיקון שלי\. מה ידעתי לעשות: /); assert.match(o.skill, /להתמיד/); assert.match(o.deed, /להתמיד/, "the message says it too"); assert.ok(o.buyers.some(b => /הצוות/.test(b.question))); assert.equal(o.told, true);
 });
+test("what changed is told only in the writer's own words, and without it nobody is said to have led it", () => {
+  const moved = story + " היום כולן פותחות את הבוקר מהרשימה.", said = "היום כולן פותחות את הבוקר מהרשימה";
+  for (const led of ["writer", "other", "undone"]) { const r = toRoad(reply([option()], { change_quote: said, led }), moved); assert.equal(r.change, said); assert.equal(r.led, led); }
+  for (const change_quote of ["העסק עבר לשיטת עבודה חדשה", "", undefined]) { const r = toRoad(reply([option()], { change_quote, led: "writer" }), moved); assert.equal(r.change, "", String(change_quote)); assert.equal(r.led, "none"); }
+  assert.equal(toRoad(reply([option()], { change_quote: said, led: "boss" }), moved).led, "none", "an unknown answer is no answer");
+});
+test("why each kind of people is offered comes through, and anything unknown is called a guess", () => {
+  const r = toRoad(reply([option({ buyers: [{ ...buyer, from: "reach" }, { ...buyer, from: "same" }, { ...buyer, from: "sure" }] })], { employee: true }), story);
+  assert.deepEqual(r.options[0].buyers.map((b) => b.from), ["reach", "same", "moment"]); assert.equal(r.employee, true);
+  assert.equal(toRoad(reply([option()]), story).employee, false);
+});
 test("an idea stays an idea", () => {
   const { text, answer } = answers["25_idea_only"], o = toRoad(answer, text).options[0];
   assert.equal(o.basis, "new"); assert.equal(o.deed, "");

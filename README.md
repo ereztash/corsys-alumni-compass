@@ -4,7 +4,7 @@
 
 [פתיחת המצפן](https://corsys-alumni-compass.vercel.app/) · [COR-SYS](https://corsys.co.il/) · [חוזה התכלית והאופטימיזציה](docs/telos-optimization-contract.md)
 
-**סטטוס התיעוד:** 30.12.2026. מתאר את הגרסה של [PR #82](https://github.com/ereztash/corsys-alumni-compass/pull/82), שבה כל מסך נבדק ב-20 גדלים של חלון ובתקלות שליחה. לפניה, ב-[PR #80](https://github.com/ereztash/corsys-alumni-compass/pull/80), מסך ההצעה נפתח מיד ושום דבר בו לא זז כשהתשובה מגיעה, אחרי ש-[PR #78](https://github.com/ereztash/corsys-alumni-compass/pull/78) נתן לכל מסך אותם רבדים ופחות מילים, [PR #77](https://github.com/ereztash/corsys-alumni-compass/pull/77) סידר מה מוביל בכל מסך, ו-[PR #76](https://github.com/ereztash/corsys-alumni-compass/pull/76) קיצר את ההודעות של [PR #75](https://github.com/ereztash/corsys-alumni-compass/pull/75). #75 מוזג ל-`main` ב-29.12.2026 וכולל את כל מה שיש ב-#74, ולכן #74 נסגר בלי מיזוג. הגרסה הקודמת, קומיט [ec7f659](https://github.com/ereztash/corsys-alumni-compass/commit/ec7f659), זמינה ב-`/classic.html`. יש להבחין בין מימוש ציבורי, ניסוי מאחורי דגלים וארכיטקטורת יעד.
+**סטטוס התיעוד:** 31.12.2026. באתר נמצאת הגרסה של [PR #83](https://github.com/ereztash/corsys-alumni-compass/pull/83). בענף, ועוד לא באתר, [PR #84](https://github.com/ereztash/corsys-alumni-compass/pull/84): ההצעה מבחינה בין מה שנבנה לבין השינוי שהאדם הוביל. לפניהם, ב-[PR #82](https://github.com/ereztash/corsys-alumni-compass/pull/82), כל מסך נבדק ב-20 גדלים של חלון ובתקלות שליחה. לפניה, ב-[PR #80](https://github.com/ereztash/corsys-alumni-compass/pull/80), מסך ההצעה נפתח מיד ושום דבר בו לא זז כשהתשובה מגיעה, אחרי ש-[PR #78](https://github.com/ereztash/corsys-alumni-compass/pull/78) נתן לכל מסך אותם רבדים ופחות מילים, [PR #77](https://github.com/ereztash/corsys-alumni-compass/pull/77) סידר מה מוביל בכל מסך, ו-[PR #76](https://github.com/ereztash/corsys-alumni-compass/pull/76) קיצר את ההודעות של [PR #75](https://github.com/ereztash/corsys-alumni-compass/pull/75). #75 מוזג ל-`main` ב-29.12.2026 וכולל את כל מה שיש ב-#74, ולכן #74 נסגר בלי מיזוג. הגרסה הקודמת, קומיט [ec7f659](https://github.com/ereztash/corsys-alumni-compass/commit/ec7f659), זמינה ב-`/classic.html`. יש להבחין בין מימוש ציבורי, ניסוי מאחורי דגלים וארכיטקטורת יעד.
 
 ## 1. תכלית המוצר
 
@@ -126,9 +126,10 @@ flowchart TD
 
 ## 4. מצב המוצר ושינויים אחרונים
 
-| שכבה | מצב ב-30.12.2026 |
+| שכבה | מצב ב-31.12.2026 |
 | --- | --- |
-| האתר הציבורי (`main`) | הגרסה של [PR #83](https://github.com/ereztash/corsys-alumni-compass/pull/83): סיפור אחד, הודעה אחת, ארבעה שלבים. הצורה של כל מסך אומרת מה לעשות בו, ואפשר לפתוח ולתקן כל שורה בדרך מהסיפור להצעה. ניתוח ב-Claude (`claude-opus-5-6`) מוצע לכל מבקר. אף אדם עוד לא השתמש בגרסה הזאת. המדידה אינה מחוברת אליה, ומדידה מרחוק סגורה ב-Production. |
+| האתר הציבורי (`main`) | הגרסה של [PR #83](https://github.com/ereztash/corsys-alumni-compass/pull/83): סיפור אחד, הודעה אחת, ארבעה שלבים. הצורה של כל מסך אומרת מה לעשות בו, ואפשר לפתוח ולתקן כל שורה בדרך מהסיפור להצעה. ניתוח ב-Claude (`claude-opus-5-6`) מוצע לכל מבקר. שני אנשים התנסו בה בליווי, ועוד לא תועד שמישהו מהם שלח הודעה. המדידה אינה מחוברת אליה, ומדידה מרחוק סגורה ב-Production. |
+| [PR #84](https://github.com/ereztash/corsys-alumni-compass/pull/84), ענף `feat/core-contribution-2026-12-31` | לפני ההצעות נקבע מה השתנה אצל האנשים ומי הוביל את זה. כשהסיפור לא אומר, נשאלת שאלה אחת. ליד כל קהל כתוב למה הוא שם. נבדק על 18 סיפורים מומצאים ולא על אנשים. פתוח, לא באתר. [ההכרעות והמדידות](docs/core-contribution-2026-12-31.md). |
 | [`/classic.html`](classic.html) | הגרסה שהייתה באתר עד 29.12, קומיט `ec7f659`. |
 | [PR #74](https://github.com/ereztash/corsys-alumni-compass/pull/74), ענף `feat/compass-clear-road-2026-12-28` | דף ראשי חדש: סיפור אחד, הודעה אחת, ארבעה שלבים. הגרסה הקודמת עוברת ל-`/classic.html`. נסגר בלי מיזוג, כי #75 כולל אותו. הענף נשאר, כנקודת השוואה. |
 | [PR #47](https://github.com/ereztash/corsys-alumni-compass/pull/47) | פיילוט בקשות שירות מתוארכות, מאחורי דגל `demand`. טיוטה פתוחה, לא שחרור ציבורי. |
@@ -155,7 +156,7 @@ flowchart TD
 | 30.12 | בחלון נמוך שום דבר לא מכסה את הכותרת ואת התיבה. במחשב קו מפריד בין המשימה לדוגמה. תשובה ריקה מהמודל נאמרת כתקלה ואפשר לנסות שוב. מילה ארוכה נשברת במקומה. התזכורת לא נופלת בשבת. עוד צורות של מספר טלפון מוסרות לפני השליחה. לכתובת שלא קיימת יש דף בעברית. | [#82](https://github.com/ereztash/corsys-alumni-compass/pull/82) |
 | 30.12 | הצורה של המסך אומרת מה לעשות. ההצעה מגיעה כתגובה למילים של המשתמש: בועה, חץ, כרטיס טיוטה, ושני כפתורים באותו גודל, «כן, הלאה» ו«לא בדיוק». ההודעה נראית כמו חלון שיחה מוכן לשליחה. הכפתור מלא רק כשאפשר להתקדם, וכשחסר משהו השדה הריק מודגש. עוד לא נבדק עם אדם. | [#83](https://github.com/ereztash/corsys-alumni-compass/pull/83) |
 
-282 בדיקות עברו על הגרסה של PR #83, כולל דפדפן אמיתי ברוחב 320, 360, 375, 390, 430, 768, 1000, 1280, 1440 ו-1920. ב-31 סיפורים מומצאים שהורצו מול המודל, חציון ההודעה הראשונה למי שיכול להיות לקוח היה 30 מילים. אלה בדיקות תוכנה. הן אינן מראות שאנשים פונים לקונה או אומרים לו מחיר.
+287 בדיקות עברו על הענף של PR #84, ו-282 על הגרסה של PR #83, כולל דפדפן אמיתי ברוחב 320, 360, 375, 390, 430, 768, 1000, 1280, 1440 ו-1920. ב-31 סיפורים מומצאים שהורצו מול המודל, חציון ההודעה הראשונה למי שיכול להיות לקוח היה 30 מילים. אלה בדיקות תוכנה. הן אינן מראות שאנשים פונים לקונה או אומרים לו מחיר.
 
 ממצאים מענף השחרור (PR #49), נכון ל-[דוח ה-16.12](https://github.com/ereztash/corsys-alumni-compass/blob/release/readiness-2026-12-16/docs/release-readiness/release-report.md):
 
@@ -254,6 +255,7 @@ node scripts/road-server.mjs 4322
 - [מעברי מצב](docs/state-transition-first-wave.md) · [ממשמעות להזדמנות](docs/meaning-to-opportunity.md) · [חוזה מסע המשתמש](docs/journey-contract-2026-12-13.md)
 - [פיילוט מודל](docs/model-pilot-2026-12-12.md) · [מדידה](docs/measurement-2026-12-14.md)
 - [הדרך הקצרה: ראיות, חלופות, הכרעות ומגבלות](docs/clear-road-2026-12-28.md) · [פרוטוקול להתנסויות הבאות ותחזיות](docs/field-protocol-2026-12-28.md)
+- [התרומה המרכזית: מה השתנה ומי הוביל, הכרעות ומדידות](docs/core-contribution-2026-12-31.md)
 - [השרשרת הפתוחה: השוואה בין שלוש הגרסאות, מטריצת כיסוי, הכרעות ותחזיות](docs/open-chain-2026-12-29.md)
 - [דוח השחרור הניסויי](https://github.com/ereztash/corsys-alumni-compass/blob/release/readiness-2026-12-16/docs/release-readiness/release-report.md) · [החלטות בעלים](https://github.com/ereztash/corsys-alumni-compass/blob/release/readiness-2026-12-16/docs/release-readiness/owner-decisions.md) · [פרוטוקול פיילוט](https://github.com/ereztash/corsys-alumni-compass/blob/release/readiness-2026-12-16/docs/release-readiness/pilot-protocol.md)
 
