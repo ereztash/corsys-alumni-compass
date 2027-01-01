@@ -283,6 +283,8 @@ const BASIS = { shared: "עשיתם את זה יחד עם אחרים, וכך ז�
 const LED = { other: "כתבתם שמישהו אחר הוביל את השינוי, אז ההצעה היא מה שאתם עשיתם.", undone: "כתבתם שזה לא החזיק. לפני שמציעים לאחרים, כדאי לשאול שם מה קרה." };
 /** Where the story says the person stands with those people, and what comes next because of it. Marked ahead of time, and one press takes it off. */
 const STANDS = { asked: ["כבר ביקשו ממני את זה", "נכתוב הצעה עם מחיר."], person: ["יש לי למי לכתוב", "נכתוב הודעה עם שאלה אחת."], no_way: ["אין לי דרך להגיע אליהם", "נראה איפה לחפש אותם, ונכתוב שאלה אחת."] };
+/** With no way to them, whoever already did it for one person starts from that person. The search stays one press away, on the message. */
+const HELPED = "נתחיל ממי שכבר עזרתם לו, ונבקש היכרות.";
 /** Every part of the offer says where it came from, in words and not only in the shape of the dot beside it. */
 const FROM = { yours: "המילים שלכם", read: "ניסוח של Claude", offered: "הצעה של Claude", guess: "ניחוש של Claude" };
 const FIELDS = {
@@ -320,7 +322,7 @@ function wayOf(one, settled) {
     };
     const changed = R.change(S), told = changed && h("li", { className: "change", "data-from": "yours" }, h("div", { className: "k" }, h("h3", {}, label.change), h("span", { className: "tag" }, FROM.yours)), h("p", { className: "said" }, "״" + bare(changed.text) + "״"));
     const behind = [one ? null : item("deed", deed), item("skill", o.skill), item("problem", o.problem), told].filter(Boolean);
-    const stand = R.stand(S), [stands, next] = STANDS[stand?.kind] || [];
+    const stand = R.stand(S), [stands, search] = STANDS[stand?.kind] || [], next = R.standWay(S) === "past" ? HELPED : search;
     // Whoever they already worked for knows what was done, so the message to them does not tell it.
     const said = BASIS[idea ? "new" : o.basis === "shared" ? "shared" : ""], basis = said && R.scope(S).again ? said.replace(WRITTEN, "") : said, fixed = ["name", "gives"].filter((k) => R.origin(S, k) === "yours" && Object.hasOwn(R.branch(S).edits[o.id] || {}, k)).length;
     place.replaceChildren(...[
@@ -537,13 +539,15 @@ function messageScreen() {
   // A group is found in a search, not in a list of chats. So there the full button copies.
   const wa = go("", many ? byCopy : byChat); wa.append(...(many ? [] : [shape("send")]), words); until(wa, () => { const gap = lacks(); return gap ? $("p-" + gap) : null; });
   const bar = main(wa), over = "למי: " + TO[how](a.who), top = head(sale ? "שלחו הצעה אחת, עם מחיר." : many ? "השאלה מוכנה. איפה שואלים?" : "ההודעה מוכנה. לשלוח?", over);
+  // The story led here without asking. Whoever cannot ask that person still has the search, one press away.
+  const elsewhere = how === "past" && R.settled(S) && plain("לא מתאים לכתוב לו. לראות איפה לחפש", () => { R.setLink(S, "group"); show("message"); });
   if (S.sent === target()) sent();
   queueMicrotask(() => refresh(false));
   return [top,
     sale && h("p", { className: "hint" }, "מה שתמלאו ייכנס להודעה, במקום הנקודות."),
     many && whereBox(a.who),
     blanks, h("div", { className: "letter" }, chat, old, redo), bell, tests, err,
-    bar, h("div", { className: "act" }, plain(many ? "או לשלוח בוואטסאפ" : "או להעתיק", many ? byChat : byCopy)), note, mine, after, made, check, plan, came];
+    bar, h("div", { className: "act" }, plain(many ? "או לשלוח בוואטסאפ" : "או להעתיק", many ? byChat : byCopy), elsewhere), note, mine, after, made, check, plan, came];
 }
 /** For whoever has nobody to ask, the question alone is no help. So before it: where to look, and what to do once one is found. */
 const FINDS = { map: "עסקים כאלה במפה", groups: "קבוצות בפייסבוק", circles: "ארגונים וקבוצות אחרות" };

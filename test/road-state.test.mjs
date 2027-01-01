@@ -294,9 +294,24 @@ test("whoever was already asked is one step from a price, and one press takes it
 });
 test("whoever has one person to write to, or no way to anybody, is not asked for whom or how", () => {
   const one = open("38_person"); R.branch(one).choice = "o1"; assert.ok(R.settled(one)); assert.equal(R.link(one), "know"); assert.match(R.message(one), /\?$/); assert.doesNotMatch(R.message(one), /מחיר/);
-  const none = open("36_no_way"); R.branch(none).choice = "o1"; assert.ok(R.settled(none)); assert.equal(R.link(none), "group"); assert.match(R.audience(none).who, /כוורנים/); assert.equal(R.gap(none) && !R.settled(none), false);
+  const none = open("36_no_way"); R.branch(none).choice = "o1"; assert.ok(R.settled(none)); assert.equal(R.link(none), "past", "one was already helped, so that is where it starts"); assert.match(R.audience(none).who, /כוורנים/); assert.equal(R.gap(none) && !R.settled(none), false);
   R.setLink(none, "know"); assert.ok(!R.settled(none), "one was found, and what they chose is never replaced"); assert.equal(R.link(none), "know"); assert.match(R.audience(none).who, /כוורנים/);
   const two = open("37_no_way_two"); assert.equal(R.branch(two).choice, "o1", "of several, the one it was said about is marked"); assert.ok(R.settled(two)); R.branch(two).choice = "o2"; assert.equal(R.stand(two), null); assert.equal(R.pick(two).buyer, ""); assert.equal(R.link(two), "");
+});
+test("whoever has no way to those people, and already did it for one person, starts from that person and not from strangers", async () => {
+  const at = (change) => { const s = open("36_no_way"); R.branch(s).choice = "o1"; change?.(s); return s; };
+  const s = at(); assert.ok(R.settled(s)); assert.equal(R.standWay(s), "past"); assert.equal(R.link(s), "past");
+  assert.match(R.message(s), /מה זה שינה אצלך מאז, אם בכלל\?[^]*להכיר לי\?$/); assert.doesNotMatch(R.message(s), /שאלה לכוורנים/, "nothing goes to a group that was not chosen");
+  const words = (t) => t.split(/\s+/).filter(Boolean).length, near = words(R.message(s));
+  const back = R.fromLink(await decodeJourney(await encodeJourney(R.toLink(s)))); assert.equal(R.link(back), "past"); assert.equal(R.message(back), R.message(s));
+  R.setLink(s, "group"); assert.ok(!R.settled(s), "the search is one press away, and then the choice is theirs"); assert.equal(R.link(s), "group"); assert.match(R.message(s), /^היי,\nשאלה לכוורנים/); assert.ok(near < words(R.message(s)), "and the nearer step is also the shorter message");
+  R.setSettled(s, true); assert.equal(R.link(s), "past", "one press takes it back");
+  // Where it stays as it was: a workplace, what did not hold, and nobody helped yet.
+  assert.equal(R.link(at((x) => { R.branch(x).result.employee = true; })), "group", "a workplace is not asked for a way to those who compete with it");
+  assert.equal(R.link(at((x) => { R.branch(x).result.led = "undone"; })), "group", "what did not hold is no reason to write");
+  assert.equal(R.link(at((x) => R.editOffer(x, { deed: " " }))), "group", "nobody was helped yet");
+  assert.equal(R.link(open("37_no_way_two")), "group", "an idea that was done for nobody still starts from the search");
+  for (const name of ["38_person", "39_asked"]) { const o = open(name); R.branch(o).choice = "o1"; assert.notEqual(R.link(o), "past", name + ": whoever has somebody to write to is not sent elsewhere"); }
 });
 test("a story that settles nothing opens as before, and a correction keeps what the person took off", () => {
   for (const name of ["04_restaurant", "25_idea_only", "30_board"]) { const s = open(name); R.branch(s).choice = "o1"; assert.equal(R.stand(s), null, name); assert.equal(R.pick(s).buyer, ""); assert.equal(R.link(s), ""); }
