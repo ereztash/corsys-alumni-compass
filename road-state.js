@@ -114,7 +114,15 @@ const ANY_QUESTION = "מתי בפעם האחרונה זה היה אצלך על �
 const WAY = { asked: "asked", person: "know", no_way: "group" };
 /** What the story settled about the chosen offer. It speaks of the first one, and a price is no use to whoever looks for a job. */
 export const stand = (s) => { const b = branch(s), t = b?.result?.stand, first = b?.result?.options[0]; return t && first?.buyers.length && b.choice === first.id && !(t.kind === "asked" && isJob(s)) ? t : null; };
-const ahead = (s) => (branch(s)?.unstood ? "" : WAY[stand(s)?.kind] || "");
+/**
+ * Whoever has no way to those people, and already did this for one person, starts from that person: what changed there, and
+ * who they know. Strangers in a group stay one press away. Not at a workplace, where it would ask for a way to those who
+ * compete with it, and not where the story says it did not hold.
+ */
+const helped = (s) => { const r = branch(s).result; return !!offer(s)?.deed.trim() && !r.employee && r.led !== "undone"; };
+/** The way that the story leads to, also while the person has taken the mark off. */
+export const standWay = (s) => { const k = stand(s)?.kind; return k === "no_way" && helped(s) ? "past" : WAY[k] || ""; };
+const ahead = (s) => (branch(s)?.unstood ? "" : standWay(s));
 export const pick = (s) => { const b = branch(s); return b?.picks[b.choice] || { buyer: ahead(s) ? "b0" : "", who: "" }; };
 export const setPick = (s, fields) => { const b = branch(s); b.picks[b.choice] = { ...pick(s), ...fields }; };
 export function audience(s) {
