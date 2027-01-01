@@ -91,6 +91,8 @@ test("why each kind of people is offered comes through, and anything unknown is 
   const r = toRoad(reply([option({ buyers: [{ ...buyer, from: "reach" }, { ...buyer, from: "same" }, { ...buyer, from: "sure" }] })], { employee: true }), story);
   assert.deepEqual(r.options[0].buyers.map((b) => b.from), ["reach", "same", "moment"]); assert.equal(r.employee, true);
   assert.equal(toRoad(reply([option()]), story).employee, false);
+  // Whoever the writer says they want to work with is told apart from whoever is only easy to reach.
+  assert.deepEqual(toRoad(reply([option({ buyers: [{ ...buyer, from: "want" }, { ...buyer, from: "reach" }] })]), story).options[0].buyers.map((b) => b.from), ["want", "reach"]);
 });
 test("an idea stays an idea", () => {
   const { text, answer } = answers["25_idea_only"], o = toRoad(answer, text).options[0];

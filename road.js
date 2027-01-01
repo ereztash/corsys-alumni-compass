@@ -290,7 +290,7 @@ const FIELDS = {
   deed: ["משפט אחד על מה שכבר עשיתם", "הוא יפתח את ההודעה. עוד לא עשיתם? השאירו ריק.", 2, 260],
   skill: ["", "", 2, 200],
   problem: ["", "", 2, 200],
-  gives: ["מה יש ללקוח בסוף?", "דבר אחד שאפשר לראות. למשל: טבלה שאומרת כמה להזמין מחר.", 2, 200],
+  gives: ["מה יש ללקוח בסוף?", "דבר שאפשר לראות, או דבר שהלקוח יכול לעשות ולא יכול היה קודם. למשל: יודע איפה העבודה נתקעת ומה מתקנים קודם.", 2, 200],
 };
 /** With a label of its own, a field stands in the place of a line that was already read, and needs no explanation. */
 const offerField = (k, label, hint) => { const [ask, help, rows, max] = FIELDS[k]; return field("o-" + k, label || ask, { value: R.offer(S)[k], hint: label ? hint : help, rows, max, oninput: (v) => { R.editOffer(S, { [k]: v }); paintSteps(); } }); };
@@ -415,12 +415,15 @@ function offerScreen() {
   });
   if (one) { b.choice = options[0].id; draw(); return [ask, undo, place, again.box, err, bar, missing.box, other, sketchBox()]; }
   const own = h("div", { className: "under" });
+  // Written by hand, the offer has no people and no question. One press sends the story again with these words under it.
+  const read = MODEL && resend("לשלוח שוב עם מה שכתבתם", () => { const text = R.ownLine(S); if (!text) complain(err, "כתבו קודם מה יש ללקוח בסוף.", $("o-gives")); return text; }, (on) => { own.querySelectorAll("textarea, input").forEach((x) => { x.disabled = on; }); freeze(on); });
+  const readBox = read && h("div", { className: "ask", id: "own-read" }, h("p", {}, "רוצים גם למי לפנות ומה לשאול?"), read.act, read.note);
   const box = rows("options", "אפשרויות מהסיפור שלכם", [...options.map((o) => [o.id, b.edits[o.id]?.name || o.name, h("span", { className: "gives" }, (b.edits[o.id]?.gives || o.gives) + ".")]), ["own", "משהו אחר"]], b.choice, (v) => { b.choice = v; settle(); });
   function settle() {
     err.textContent = ""; place.remove(); own.remove(); bar.replaceChildren(on);
     if (!b.choice) return;
     const row = box.querySelector("input[value=" + b.choice + "]").closest("label");
-    if (b.choice === "own") { again.paint(); missing.paint(); own.replaceChildren(...blank()); row.after(own); paintSteps(); } else { row.after(place); draw(); }
+    if (b.choice === "own") { again.paint(); missing.paint(); own.replaceChildren(...blank(), ...(readBox ? [readBox] : [])); row.after(own); paintSteps(); } else { row.after(place); draw(); }
   }
   settle();
   return [ask, undo, box, again.box, err, bar, missing.box, sketchBox()];
@@ -430,7 +433,7 @@ function offerScreen() {
 /** What they knew how to do is what can serve someone else too, so it stands over the people it led to. */
 const knew = (o) => o.skill.trim() && h("p", { className: "knew" }, "מה שידעתם לעשות: ", h("strong", {}, o.skill.trim().replace(/[.\s]+$/, "") + "."));
 /** Why these people, in the words of the page and not of the model. Who they are is a guess in all of them. */
-const WHY = { reach: "לפי מה שכתבתם, יש לכם דרך אליהם", same: "כמו במקרה שסיפרתם", moment: "אולי אותו קושי" };
+const WHY = { want: "עליהם כתבתם", reach: "לפי מה שכתבתם, יש לכם דרך אליהם", same: "כמו במקרה שסיפרתם", moment: "אולי אותו קושי" };
 const why = (x, i) => (!i && R.stand(S)?.kind === "no_way" ? "עליהם כתבתם" : x.from === "same" && R.employee(S) ? "כמו מקום העבודה מהסיפור. בדקו שזה לא מתחרה בו" : WHY[x.from]);
 function whoScreen() {
   const o = R.offer(S), p = R.pick(S), err = error("who-error"), over = "מציעים: " + o.name;
@@ -439,12 +442,12 @@ function whoScreen() {
   if (!o.buyers.length) R.setPick(S, { buyer: "own" });
   const picked = (v) => { R.setPick(S, { buyer: v }); ownBox.hidden = v !== "own"; err.textContent = ""; paintSteps(); };
   const next = () => {
-    if (!R.pick(S).buyer) { complain(err, "סמנו את מי שהכי קל לכם להגיע אליו.", $("buyers").querySelector("input")); return; }
+    if (!R.pick(S).buyer) { complain(err, "סמנו עם מי מתאים לכם לעבוד עכשיו.", $("buyers").querySelector("input")); return; }
     if (!R.audience(S)) { complain(err, "כתבו מי הם, בכמה מילים.", $("w-own")); return; }
     show("link");
   };
-  return [head(o.buyers.length ? "למי מאלה הכי קל לכם להגיע?" : "למי זה יכול לעזור?", over), o.buyers.length ? knew(o) : null,
-    o.buyers.length ? rows("buyers", "למי מאלה הכי קל לכם להגיע?", [...o.buyers.map((x, i) => ["b" + i, x.who, why(x, i) && h("span", { className: "why" }, why(x, i) + "."),
+  return [head(o.buyers.length ? "עם מי מאלה מתאים לכם לעבוד עכשיו?" : "למי זה יכול לעזור?", over), o.buyers.length ? knew(o) : null,
+    o.buyers.length ? rows("buyers", "עם מי מאלה מתאים לכם לעבוד עכשיו?", [...o.buyers.map((x, i) => ["b" + i, x.who, why(x, i) && h("span", { className: "why" }, why(x, i) + "."),
       x.moment && h("span", { className: "then maybe" }, "אולי תשמעו: " + x.moment + (/[?]$/.test(x.moment) ? "" : ".")), x.assumes && h("span", { className: "then" }, "עוד לא יודעים אם " + x.assumes + ". את זה שואלים קודם.")]), ["own", "מישהו אחר"]], p.buyer, picked, "אלה ניחושים לבדיקה.") : null,
     ownBox, err, main(until(go("הלאה", next), () => (!R.pick(S).buyer ? $("buyers") : R.audience(S) ? null : $("w-own")))), sketchBox()];
 }
@@ -472,9 +475,11 @@ function messageScreen() {
   const fit = () => { msg.style.height = "auto"; msg.style.height = msg.scrollHeight + 4 + "px"; };
   const msg = h("textarea", { id: "msg", value: R.message(S), rows: 8, maxLength: 2500, oninput: () => { R.editMessage(S, msg.value); refresh(false); } });
   const redo = plain("לחזור לנוסח המוצע", () => { R.resetMessage(S); refresh(); });
+  // The short request stays as it is. The sentence such a person says is a guess, so it goes in only on a press. One line, because little is read before the button.
+  const bell = R.sign(S) && h("div", { id: "m-sign" }, plain("להוסיף משפט שיעזור לו להיזכר במישהו", () => { R.addSign(S); refresh(); }));
   const old = h("p", { className: "mark" }, "שיניתם פרט אחרי שערכתם את ההודעה, והיא לא התעדכנה.");
   const note = status(), err = error("msg-error"), to = () => R.sendTo(many ? "" : S.person);
-  const refresh = (text = true) => { if (text) msg.value = R.message(S); words.textContent = many ? "להעתיק את ההודעה" : to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); if (tests) tests.hidden = unsure.hidden; fit(); paintSteps(); };
+  const refresh = (text = true) => { if (text) msg.value = R.message(S); words.textContent = many ? "להעתיק את ההודעה" : to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (bell) bell.hidden = !R.canSign(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); if (tests) tests.hidden = unsure.hidden; fit(); paintSteps(); };
   const lacks = () => (sale && !R.edited(S) && R.missing(S)[0]) || "";
   const ready = () => {
     const gap = lacks();
@@ -537,7 +542,7 @@ function messageScreen() {
   return [top,
     sale && h("p", { className: "hint" }, "מה שתמלאו ייכנס להודעה, במקום הנקודות."),
     many && whereBox(a.who),
-    blanks, h("div", { className: "letter" }, chat, old, redo), tests, err,
+    blanks, h("div", { className: "letter" }, chat, old, redo), bell, tests, err,
     bar, h("div", { className: "act" }, plain(many ? "או לשלוח בוואטסאפ" : "או להעתיק", many ? byChat : byCopy)), note, mine, after, made, check, plan, came];
 }
 /** For whoever has nobody to ask, the question alone is no help. So before it: where to look, and what to do once one is found. */

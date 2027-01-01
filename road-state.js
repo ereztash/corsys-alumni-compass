@@ -75,6 +75,17 @@ export function corrected(s) {
   const kept = s.at.trim().split("\n").filter((l) => !fix.some((k) => l.startsWith(GROUND[k])));
   return [...kept, ...fix.map((k) => GROUND[k] + dot(e[k].replace(/\s+/g, " ")))].join("\n");
 }
+/**
+ * What they wrote by hand under "something else", as one line under the story. Read again with it, the story comes back
+ * with people and a question, which an offer written alone does not have. A second line replaces the first.
+ */
+const OWN = "תיקון שלי. מה אני מציע: ";
+export function ownLine(s) {
+  const b = branch(s), e = (b?.choice === "own" && b.edits.own) || {}, one = (x) => (x || "").replace(/\s+/g, " ").trim();
+  if (!b || !one(e.gives)) return "";
+  const said = [one(e.name), one(e.gives)].filter(Boolean).map(dot).join(" ") + (one(e.deed) ? " מה כבר עשיתי: " + dot(one(e.deed)) : "");
+  return [...s.at.trim().split("\n").filter((l) => !l.startsWith(OWN)), OWN + said].join("\n");
+}
 /** Opens what came back for the corrected story, and remembers the way to the one before it. */
 export function openCorrected(s, text, result) {
   const was = s.at, { unstood, gapDraft } = branch(s); openBranch(s, text, result); Object.assign(branch(s), { was, unstood, gapDraft }); s.text = text.trim();
@@ -210,6 +221,20 @@ export function editMessage(s, text) {
   else b.notes[k] = { text, base: body(draft(s)) };
 }
 export const resetMessage = (s) => { delete branch(s).notes[noteKey(s)]; };
+/** Whoever introduces knows people by what they heard them say. The sentence is a guess, so it is worded as one, and it enters the message only when the writer adds it. */
+export function sign(s) {
+  const a = audience(s);
+  return link(s) === "through" && a?.moment ? "אולי שמעת מישהו אומר: " + (/[?]$/.test(a.moment) ? a.moment : dot(a.moment)) : "";
+}
+export const canSign = (s) => !!sign(s) && !message(s).includes(audience(s).moment);
+/** The line goes in right before the request that ends the message. */
+export function addSign(s) {
+  if (!canSign(s)) return false;
+  const rows = message(s).split("\n");
+  rows.splice(Math.max(rows.length - 1, 0), 0, sign(s));
+  editMessage(s, rows.join("\n"));
+  return true;
+}
 /** True when a detail changed after the person edited the message, so the edit may no longer fit. */
 export const stale = (s) => edited(s) && branch(s).notes[noteKey(s)].base !== body(draft(s));
 export function setPerson(s, name) {
