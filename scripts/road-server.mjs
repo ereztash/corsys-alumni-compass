@@ -14,7 +14,7 @@ const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
 const HEADERS = Object.fromEntries(JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).headers[0].headers.map((h) => [h.key, h.value]));
 
-export function startServer({ port = 0, delay = 0 } = {}) {
+export function startServer({ port = 0, delay = 0, model = null } = {}) {
   const recorded = Object.values(JSON.parse(readFileSync(join(root, "test/road-answers.json"), "utf8")));
   const state = { calls: 0, delay };
   const client = { messages: { create: async ({ messages }) => {
@@ -31,7 +31,8 @@ export function startServer({ port = 0, delay = 0 } = {}) {
     // A small pretend cost, so that a long run of tests stays under the real limit of a day.
     return { stop_reason: "end_turn", usage: { input_tokens: 200, output_tokens: 90 }, content: [{ type: "text", text: JSON.stringify(answer) }] };
   } } };
-  const handle = makeHandler({ client, env: {}, requireConsent: true });
+  // With a model given (scripts/road-live.mjs), the stand-in steps aside and every story is a real call.
+  const handle = makeHandler({ client: model ? { messages: { create: async (asked) => { state.calls += 1; return model(asked); } } } : client, env: {}, requireConsent: true });
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, "http://localhost").pathname;
     if (path === "/__calls") { res.end(String(state.calls)); return; }
