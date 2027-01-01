@@ -300,7 +300,7 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await p.pick("link", "know"); await p.press("לכתוב את ההודעה"); await arrive("ההודעה מוכנה"); assert.equal(await p.run("!!document.querySelector('#m-sign')"), false, "whoever could be the client is not told what people like them say");
       await p.run("history.back()"); await arrive("אפשר לכתוב לו"); await p.pick("link", "through"); await p.press("לכתוב את ההודעה"); await arrive("ההודעה מוכנה");
       const short = await value(); assert.ok(!short.includes(b.moment), "the request goes out short unless the writer adds the sentence");
-      assert.ok(await p.run("document.querySelector('#m-sign').checkVisibility()")); await p.press("להוסיף להודעה משפט כזה");
+      assert.ok(await p.run("document.querySelector('#m-sign').checkVisibility()")); assert.equal(await p.run("document.querySelector('#m-sign').textContent"), "להוסיף משפט שיעזור לו להיזכר במישהו", "one line and no more, so that little is read before the button"); await p.press("להוסיף משפט שיעזור לו להיזכר במישהו");
       assert.deepEqual((await value()).split("\n").slice(-2), [line, "יש לך מישהו כזה להכיר לי?"], "the sentence stands right before the request");
       assert.equal(await p.run("document.querySelector('#m-sign').checkVisibility()"), false, "once it is in, the offer to add it is gone"); assert.ok(await p.run("document.documentElement.scrollWidth<=innerWidth"));
       await p.press("לחזור לנוסח המוצע"); assert.equal(await value(), short); assert.ok(await p.run("document.querySelector('#m-sign').checkVisibility()"), "and it can be added again");
