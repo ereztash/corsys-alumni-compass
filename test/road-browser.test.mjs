@@ -309,8 +309,8 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       const said = "בעלת הסטודיו יודעת מה הכי מפריע לה השבוע, ויש לה דבר אחד מוכן שפותר את זה", first = answers["42_three_things_own"].answer.options[0];
       await p.size(390, 844); await start(); await tell(story("41_three_things")); await arrive("ממה להתחיל"); await p.pick("options", "own");
       assert.match(await p.run("document.querySelector('#o-gives').closest('.field').innerText"), /יכול לעשות ולא יכול היה קודם/, "the blank field also invites what the client can do");
-      const before = calls(); await p.press("לחפש שוב עם מה שכתבתם"); assert.match(await p.text(), /כתבו קודם מה יש ללקוח בסוף/); assert.equal(calls(), before, "nothing is sent before they wrote what the client has");
-      await p.type("o-gives", said); assert.ok(await p.run("document.documentElement.scrollWidth<=innerWidth")); await p.press("לחפש שוב עם מה שכתבתם");
+      const before = calls(); await p.press("לשלוח שוב עם מה שכתבתם"); assert.match(await p.text(), /כתבו קודם מה יש ללקוח בסוף/); assert.equal(calls(), before, "nothing is sent before they wrote what the client has");
+      await p.type("o-gives", said); assert.ok(await p.run("document.documentElement.scrollWidth<=innerWidth")); await p.press("לשלוח שוב עם מה שכתבתם");
       await p.until("document.querySelector('#view .mark')?.textContent.includes('כך זה נראה עם מה שהוספתם')", "the reading with what was added"); assert.equal(calls(), before + 1, "one press, one call");
       assert.ok((await p.text()).includes(first.name), "the first option is built on their words");
       await p.pick("options", "o1"); await p.press("הלאה"); await arrive("מתאים לכם לעבוד"); assert.equal(await p.run("document.querySelectorAll('#buyers input[type=radio]').length"), first.buyers.length + 1, "and the people come with it");
