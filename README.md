@@ -4,7 +4,9 @@
 
 [פתיחת המצפן](https://corsys-alumni-compass.vercel.app/) · [COR-SYS](https://corsys.co.il/) · [חוזה התכלית והאופטימיזציה](docs/telos-optimization-contract.md)
 
-**סטטוס התיעוד:** 31.12.2026. באתר נמצאת הגרסה של [PR #85](https://github.com/ereztash/corsys-alumni-compass/pull/85): מי שכתב שהוא לא בטוח ממי להתחיל רואה את ההשוואה בין הקהלים, ומי שדילג רואה ליד ההודעה מה השאלה באה לבדוק. לפניה, ב-[PR #84](https://github.com/ereztash/corsys-alumni-compass/pull/84), ההצעה מבחינה בין מה שנבנה לבין השינוי שהאדם הוביל, ומי שכבר הכריע למי או איך לא נשאל על זה שוב. לפניהם, ב-[PR #82](https://github.com/ereztash/corsys-alumni-compass/pull/82), כל מסך נבדק ב-20 גדלים של חלון ובתקלות שליחה. לפניה, ב-[PR #80](https://github.com/ereztash/corsys-alumni-compass/pull/80), מסך ההצעה נפתח מיד ושום דבר בו לא זז כשהתשובה מגיעה, אחרי ש-[PR #78](https://github.com/ereztash/corsys-alumni-compass/pull/78) נתן לכל מסך אותם רבדים ופחות מילים, [PR #77](https://github.com/ereztash/corsys-alumni-compass/pull/77) סידר מה מוביל בכל מסך, ו-[PR #76](https://github.com/ereztash/corsys-alumni-compass/pull/76) קיצר את ההודעות של [PR #75](https://github.com/ereztash/corsys-alumni-compass/pull/75). #75 מוזג ל-`main` ב-29.12.2026 וכולל את כל מה שיש ב-#74, ולכן #74 נסגר בלי מיזוג. הגרסה הקודמת, קומיט [ec7f659](https://github.com/ereztash/corsys-alumni-compass/commit/ec7f659), זמינה ב-`/classic.html`. יש להבחין בין מימוש ציבורי, ניסוי מאחורי דגלים וארכיטקטורת יעד.
+**באתר הציבורי · 1.1.2027** הגרסה הפעילה כוללת את [#85](https://github.com/ereztash/corsys-alumni-compass/pull/85). מי שמתלבט למי לפנות רואה השוואה בין קהלים. מי שכבר בחר נמען רואה ליד ההודעה מה השאלה בודקת. [#86](https://github.com/ereztash/corsys-alumni-compass/pull/86) עדכן תיעוד בלבד. [הגרסה הקודמת](classic.html) עדיין זמינה.
+
+**בבדיקה** [#87](https://github.com/ereztash/corsys-alumni-compass/pull/87) משנה את סדר ההצעות ואת אפשרויות התיקון. [#88](https://github.com/ereztash/corsys-alumni-compass/pull/88) בנוי עליו ומשנה את הצעד הראשון כשאין למי לפנות. שני השינויים טרם הגיעו לאתר הציבורי. [רשימת בקשות המיזוג בזמן אמת](https://github.com/ereztash/corsys-alumni-compass/pulls).
 
 ## 1. תכלית המוצר
 
@@ -128,14 +130,26 @@ flowchart TD
 
 ## 4. מצב המוצר ושינויים אחרונים
 
-| שכבה | מצב ב-31.12.2026 |
+| שכבה | מצב ב־1.1.2027 |
 | --- | --- |
-| האתר הציבורי (`main`) | הגרסה של [PR #85](https://github.com/ereztash/corsys-alumni-compass/pull/85), מ-31.12: סיפור אחד, הודעה אחת, ארבעה שלבים. לפני ההצעות נקבע מה השתנה אצל האנשים ומי הוביל את זה. כשהסיפור לא אומר, נשאלת שאלה אחת. ליד כל קהל כתוב למה הוא שם. מי שכתב שכבר ביקשו ממנו, שיש לו למי לכתוב או שאין לו דרך להגיע לאנשים, עובר מההצעה להודעה, ומי שאין לו דרך מקבל גם איפה לחפש. מי שכתב שהוא לא בטוח ממי להתחיל לא מדלג על ההשוואה בין הקהלים, ומי שדילג רואה ליד ההודעה שורה אחת שאומרת מה השאלה באה לבדוק. ניתוח ב-Claude (`claude-opus-5-6`) מוצע לכל מבקר. הגרסה נבדקה על סיפורים מומצאים, ועוד לא עם אנשים. בגרסה של [PR #83](https://github.com/ereztash/corsys-alumni-compass/pull/83) התנסו שלושה אנשים בליווי, ולא תועד שמישהו מהם שלח הודעה. המדידה אינה מחוברת, ומדידה מרחוק סגורה ב-Production. [התרומה המרכזית](docs/core-contribution-2026-12-31.md), [איפה האדם כבר עומד](docs/entry-state-2026-12-31.md), [מה האדם כבר מביא איתו](docs/prior-knowledge-2026-12-31.md). |
+| האתר הציבורי (`main`) | הגרסה של [PR #85](https://github.com/ereztash/corsys-alumni-compass/pull/85), מ-31.12: סיפור אחד, הודעה אחת, ארבעה שלבים. לפני ההצעות נקבע מה השתנה אצל האנשים ומי הוביל את זה. כשהסיפור לא אומר, נשאלת שאלה אחת. ליד כל קהל כתוב למה הוא שם. מי שכתב שכבר ביקשו ממנו, שיש לו למי לכתוב או שאין לו דרך להגיע לאנשים, עובר מההצעה להודעה, ומי שאין לו דרך מקבל גם איפה לחפש. מי שכתב שהוא לא בטוח ממי להתחיל לא מדלג על ההשוואה בין הקהלים, ומי שדילג רואה ליד ההודעה שורה אחת שאומרת מה השאלה באה לבדוק. ניתוח ב-Claude (`claude-opus-5-6`) מוצע לכל מבקר. תועדו התנסויות בליווי, כולל אחת בגרסת #85. טרם אומתה שליחה עצמאית בעקבות השימוש בגרסה זו. המדידה אינה מחוברת, ומדידה מרחוק סגורה ב-Production. [התרומה המרכזית](docs/core-contribution-2026-12-31.md), [איפה האדם כבר עומד](docs/entry-state-2026-12-31.md), [מה האדם כבר מביא איתו](docs/prior-knowledge-2026-12-31.md). |
 | [`/classic.html`](classic.html) | הגרסה שהייתה באתר עד 29.12, קומיט `ec7f659`. |
 | [PR #74](https://github.com/ereztash/corsys-alumni-compass/pull/74), ענף `feat/compass-clear-road-2026-12-28` | דף ראשי חדש: סיפור אחד, הודעה אחת, ארבעה שלבים. הגרסה הקודמת עוברת ל-`/classic.html`. נסגר בלי מיזוג, כי #75 כולל אותו. הענף נשאר, כנקודת השוואה. |
-| [PR #47](https://github.com/ereztash/corsys-alumni-compass/pull/47) | פיילוט בקשות שירות מתוארכות, מאחורי דגל `demand`. טיוטה פתוחה, לא שחרור ציבורי. |
-| [PR #49](https://github.com/ereztash/corsys-alumni-compass/pull/49), ענף `release/readiness-2026-12-16` | ניסויי פרופיל, התערבות, נכסים, ביקוש ומדידה. טיוטה פתוחה, לא למיזוג. |
-| [PR #64](https://github.com/ereztash/corsys-alumni-compass/pull/64) | דף שמחבר בין צורך של עסק לבין מי שיודע לתת לו מענה, מאחורי דגלים. טיוטה פתוחה, לא שחרור ציבורי. |
+| [#87](https://github.com/ereztash/corsys-alumni-compass/pull/87) · טיוטה מול `main` | הקהל הרצוי מוצג תחילה, דרך עבודה משותפת יכולה להפוך להצעה אחת, ואפשר לבקש ניתוח חוזר של תיקון ולהוסיף רמז לבקשת היכרות. [תוצאות ומגבלות](https://github.com/ereztash/corsys-alumni-compass/blob/559664462a5ee73d50ec567bdc7777171661eba1/docs/telos-round-2027-01-01.md) |
+| [#88](https://github.com/ereztash/corsys-alumni-compass/pull/88) · טיוטת המשך ל־[#87](https://github.com/ereztash/corsys-alumni-compass/pull/87) | כשהמשתמש עזר למישהו וחסרה לו דרך להגיע לקהל, מוצעת קודם פנייה לאותו אדם. חיפוש בקבוצות נשאר חלופה. [ניסוי והוראות הרצה](https://github.com/ereztash/corsys-alumni-compass/blob/e7f1e24a173dbd774447a2f0b534f78a59430812/docs/being-round-2027-01-01.md) |
+
+### מה נשמר מהניסויים הקודמים
+
+| בקשת מיזוג | מטרת הענף |
+| --- | --- |
+| [#54](https://github.com/ereztash/corsys-alumni-compass/pull/54) ו־[#56](https://github.com/ereztash/corsys-alumni-compass/pull/56) | שני ניסויי ביקוש נפרדים שנבנו על ענפי [#52](https://github.com/ereztash/corsys-alumni-compass/pull/52) ו־[#55](https://github.com/ereztash/corsys-alumni-compass/pull/55) בהתאמה. יש לבדוק את ההבדל מול ענף הבסיס של כל ניסוי לפני שימוש חוזר. |
+| [#57](https://github.com/ereztash/corsys-alumni-compass/pull/57) ו־[#58](https://github.com/ereztash/corsys-alumni-compass/pull/58) | מועמדת לשחרור מ־20.12 וניסוי מודל שנבנה עליה ל־Preview בלבד. אלה גרסאות היסטוריות עם הגדרות פריסה שונות. |
+| [#64](https://github.com/ereztash/corsys-alumni-compass/pull/64) | ניסוי מאחורי דגלים לחיבור בין צורך של עסק למי שיכול לתת לו מענה. |
+
+ב־1.1.2027 נסגרו 16 טיוטות ביניים ללא מיזוג. כל הקומיטים שלהן נשמרו בהיסטוריה של [ענף הניסוי של #58](https://github.com/ereztash/corsys-alumni-compass/commit/f12ec4137141b183855cec976391b2fea99bf73e). הסגירה אינה מעידה שהתכונות עלו לאתר. הענפים נשמרו.
+
+- ממשק, תנועה, לוגיקה וביקוש · [#36](https://github.com/ereztash/corsys-alumni-compass/pull/36), [#37](https://github.com/ereztash/corsys-alumni-compass/pull/37), [#38](https://github.com/ereztash/corsys-alumni-compass/pull/38), [#39](https://github.com/ereztash/corsys-alumni-compass/pull/39), [#40](https://github.com/ereztash/corsys-alumni-compass/pull/40), [#41](https://github.com/ereztash/corsys-alumni-compass/pull/41), [#42](https://github.com/ereztash/corsys-alumni-compass/pull/42), [#43](https://github.com/ereztash/corsys-alumni-compass/pull/43), [#44](https://github.com/ereztash/corsys-alumni-compass/pull/44), [#45](https://github.com/ereztash/corsys-alumni-compass/pull/45), [#47](https://github.com/ereztash/corsys-alumni-compass/pull/47).
+- מוכנות לשחרור, שכבות המודל, ערך ראשוני, תיעוד וראיות ביקוש · [#49](https://github.com/ereztash/corsys-alumni-compass/pull/49), [#51](https://github.com/ereztash/corsys-alumni-compass/pull/51), [#52](https://github.com/ereztash/corsys-alumni-compass/pull/52), [#53](https://github.com/ereztash/corsys-alumni-compass/pull/53), [#55](https://github.com/ereztash/corsys-alumni-compass/pull/55).
 
 שינויים באתר הציבורי מאז 17.12:
 
