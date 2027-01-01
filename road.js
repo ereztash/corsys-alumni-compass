@@ -475,9 +475,11 @@ function messageScreen() {
   const fit = () => { msg.style.height = "auto"; msg.style.height = msg.scrollHeight + 4 + "px"; };
   const msg = h("textarea", { id: "msg", value: R.message(S), rows: 8, maxLength: 2500, oninput: () => { R.editMessage(S, msg.value); refresh(false); } });
   const redo = plain("לחזור לנוסח המוצע", () => { R.resetMessage(S); refresh(); });
+  // The short request stays as it is. The sentence such a person says is a guess, so it goes in only on a press, and the line above the button says why it helps.
+  const bell = R.sign(S) && h("div", { id: "m-sign" }, h("p", { className: "hint" }, "מי שמחבר מזהה אנשים לפי משהו ששמע מהם."), plain("להוסיף להודעה משפט כזה", () => { R.addSign(S); refresh(); }));
   const old = h("p", { className: "mark" }, "שיניתם פרט אחרי שערכתם את ההודעה, והיא לא התעדכנה.");
   const note = status(), err = error("msg-error"), to = () => R.sendTo(many ? "" : S.person);
-  const refresh = (text = true) => { if (text) msg.value = R.message(S); words.textContent = many ? "להעתיק את ההודעה" : to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); if (tests) tests.hidden = unsure.hidden; fit(); paintSteps(); };
+  const refresh = (text = true) => { if (text) msg.value = R.message(S); words.textContent = many ? "להעתיק את ההודעה" : to(); redo.hidden = !R.edited(S); old.hidden = !R.stale(S); if (bell) bell.hidden = !R.canSign(S); if (unsure) unsure.hidden = !R.message(S).includes(a.question); if (tests) tests.hidden = unsure.hidden; fit(); paintSteps(); };
   const lacks = () => (sale && !R.edited(S) && R.missing(S)[0]) || "";
   const ready = () => {
     const gap = lacks();
@@ -540,7 +542,7 @@ function messageScreen() {
   return [top,
     sale && h("p", { className: "hint" }, "מה שתמלאו ייכנס להודעה, במקום הנקודות."),
     many && whereBox(a.who),
-    blanks, h("div", { className: "letter" }, chat, old, redo), tests, err,
+    blanks, h("div", { className: "letter" }, chat, old, redo), bell, tests, err,
     bar, h("div", { className: "act" }, plain(many ? "או לשלוח בוואטסאפ" : "או להעתיק", many ? byChat : byCopy)), note, mine, after, made, check, plan, came];
 }
 /** For whoever has nobody to ask, the question alone is no help. So before it: where to look, and what to do once one is found. */

@@ -69,6 +69,32 @@ test("someone looking for a job gets no offer for sale, and whoever could introd
   assert.match(text, /במשרה הבאה/); assert.doesNotMatch(text, /להציע/);
   for (const link of ["through", "past"]) { const s = at("17_job_seeker", { link }); assert.ok(R.message(s).includes(R.audience(s).who), link); }
 });
+test("the sentence such a person says enters a request for an introduction only when it is added, once, right before the request", () => {
+  let seen = 0;
+  for (const name of Object.keys(answers)) for (const o of answers[name].answer.options) {
+    const s = open(name), id = "o" + (answers[name].answer.options.indexOf(o) + 1);
+    if (!R.branch(s).result?.options.some((x) => x.id === id)) continue;
+    R.branch(s).choice = id;
+    R.offer(s).buyers.forEach((b, i) => {
+      R.setPick(s, { buyer: "b" + i });
+      for (const how of ["know", "asked", "past", "group"]) { R.setLink(s, how); assert.equal(R.sign(s), "", name + " " + how); assert.equal(R.addSign(s), false); }
+      R.setLink(s, "through");
+      const short = R.message(s);
+      assert.ok(!short.includes(b.moment), name + " the request stays short until the writer adds the sentence");
+      assert.equal(R.sign(s), "אולי שמעת מישהו אומר: " + b.moment + (/[.?]$/.test(b.moment) ? "" : "."), name);
+      assert.equal(R.addSign(s), true);
+      const rows = R.message(s).split("\n");
+      assert.deepEqual([rows.at(-2), rows.at(-1)], [R.sign(s), "יש לך מישהו כזה להכיר לי?"], name);
+      assert.equal(R.addSign(s), false, name + " once"); assert.equal(R.canSign(s), false);
+      R.resetMessage(s); assert.equal(R.message(s), short); assert.equal(R.canSign(s), true);
+      seen++;
+    });
+  }
+  assert.ok(seen > 80, "recorded audiences: " + seen);
+  // People written by hand have no such sentence, so there is nothing to add.
+  const s = at("04_restaurant"); R.setPick(s, { buyer: "own", who: "בעלי קונדיטוריות" }); R.setLink(s, "through");
+  assert.equal(R.sign(s), ""); assert.equal(R.canSign(s), false);
+});
 test("every recorded offer and audience makes a whole message, with no gap and no long dash", () => {
   for (const name of Object.keys(answers)) for (const o of answers[name].answer.options) {
     const s = open(name), id = "o" + (answers[name].answer.options.indexOf(o) + 1);

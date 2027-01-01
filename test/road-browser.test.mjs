@@ -294,6 +294,17 @@ test("the road in a real browser", { timeout: 240000, skip: !chrome && "Chrome u
       await p.pick("buyers", "b0"); await p.press("הלאה"); await arrive("אפשר לכתוב לו"); assert.ok((await p.text()).includes("למי: " + who), "the people over the next question are the people that were chosen");
       await p.pick("link", "through"); await p.press("לכתוב את ההודעה"); await arrive("ההודעה מוכנה"); assert.ok((await p.run("document.querySelector('#msg').value")).includes("גם ל" + who), "and so are the people in the message");
     });
+    await t.test("a request for an introduction stays short, and the sentence such a person says is added on a press and taken out on another", async () => {
+      const b = answers["40_want_soft"].answer.options[0].buyers[0], line = "אולי שמעת מישהו אומר: " + b.moment + ".", value = () => p.run("document.querySelector('#msg').value");
+      await p.size(390, 844); await start(); await tell(story("40_want_soft")); await arrive("הבנו נכון"); await p.press("כן, הלאה"); await arrive("מתאים לכם לעבוד"); await p.pick("buyers", "b0"); await p.press("הלאה"); await arrive("אפשר לכתוב לו");
+      await p.pick("link", "know"); await p.press("לכתוב את ההודעה"); await arrive("ההודעה מוכנה"); assert.equal(await p.run("!!document.querySelector('#m-sign')"), false, "whoever could be the client is not told what people like them say");
+      await p.run("history.back()"); await arrive("אפשר לכתוב לו"); await p.pick("link", "through"); await p.press("לכתוב את ההודעה"); await arrive("ההודעה מוכנה");
+      const short = await value(); assert.ok(!short.includes(b.moment), "the request goes out short unless the writer adds the sentence");
+      assert.ok(await p.run("document.querySelector('#m-sign').checkVisibility()")); await p.press("להוסיף להודעה משפט כזה");
+      assert.deepEqual((await value()).split("\n").slice(-2), [line, "יש לך מישהו כזה להכיר לי?"], "the sentence stands right before the request");
+      assert.equal(await p.run("document.querySelector('#m-sign').checkVisibility()"), false, "once it is in, the offer to add it is gone"); assert.ok(await p.run("document.documentElement.scrollWidth<=innerWidth"));
+      await p.press("לחזור לנוסח המוצע"); assert.equal(await value(), short); assert.ok(await p.run("document.querySelector('#m-sign').checkVisibility()"), "and it can be added again");
+    });
     await t.test("what is written under something else can be read again with the story, and comes back with people and a question", async () => {
       const said = "בעלת הסטודיו יודעת מה הכי מפריע לה השבוע, ויש לה דבר אחד מוכן שפותר את זה", first = answers["42_three_things_own"].answer.options[0];
       await p.size(390, 844); await start(); await tell(story("41_three_things")); await arrive("ממה להתחיל"); await p.pick("options", "own");

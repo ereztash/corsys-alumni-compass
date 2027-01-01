@@ -221,6 +221,20 @@ export function editMessage(s, text) {
   else b.notes[k] = { text, base: body(draft(s)) };
 }
 export const resetMessage = (s) => { delete branch(s).notes[noteKey(s)]; };
+/** Whoever introduces knows people by what they heard them say. The sentence is a guess, so it is worded as one, and it enters the message only when the writer adds it. */
+export function sign(s) {
+  const a = audience(s);
+  return link(s) === "through" && a?.moment ? "אולי שמעת מישהו אומר: " + (/[?]$/.test(a.moment) ? a.moment : dot(a.moment)) : "";
+}
+export const canSign = (s) => !!sign(s) && !message(s).includes(audience(s).moment);
+/** The line goes in right before the request that ends the message. */
+export function addSign(s) {
+  if (!canSign(s)) return false;
+  const rows = message(s).split("\n");
+  rows.splice(Math.max(rows.length - 1, 0), 0, sign(s));
+  editMessage(s, rows.join("\n"));
+  return true;
+}
 /** True when a detail changed after the person edited the message, so the edit may no longer fit. */
 export const stale = (s) => edited(s) && branch(s).notes[noteKey(s)].base !== body(draft(s));
 export function setPerson(s, name) {
